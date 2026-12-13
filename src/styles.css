@@ -88,10 +88,22 @@ code { font-family: var(--font-mono); font-size: .88em; background: var(--surfac
 .topbar .pill { background: transparent; border-color: var(--shell-line); color: var(--shell-muted); }
 .pill strong { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--accent); }
 .topbar .pill strong { color: #fff; }
+/* Kardeş uygulamaya giden düğme, Engrun'un tasarım diliyle: altın birincil düğme, Bungee, yuvarlak köşe, alttan 3D gölge. */
+.sib-engrun {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px;
+  background: #ffc847; color: #1d1400; text-decoration: none; letter-spacing: .04em;
+  font-family: "Bungee", "Arial Black", Impact, sans-serif; font-size: 13px; line-height: 1;
+  box-shadow: 0 3px 0 #8c6e27; margin-bottom: 3px; transition: transform .08s, box-shadow .08s, filter .15s;
+}
+.sib-engrun:hover { filter: brightness(1.06); }
+.sib-engrun:active { transform: translateY(2px); box-shadow: 0 1px 0 #8c6e27; }
+.sib-engrun:focus-visible { outline: 2px solid #3fd8f7; outline-offset: 2px; }
 .iconbtn { width: 48px; height: 48px; border: 0; background: transparent; display: inline-grid; place-items: center; flex: none; color: inherit; }
 .iconbtn:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .iconbtn svg { width: 20px; height: 20px; }
 .topbar .iconbtn { margin-right: -16px; }
+
+@media (max-width: 400px) { .topbar .pill .lbl { display: none; } .topbar .wrap { gap: 8px; } }
 
 /* ---------- alt gezinme ---------- */
 main { padding-block: 20px 112px; }

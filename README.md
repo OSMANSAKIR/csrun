@@ -4,6 +4,8 @@ Bilgisayar mühendisliği, 101'den 402'ye: bütün lisans müfredatını kapsaya
 
 > *A gamified study app for the whole undergraduate computer engineering curriculum. Turkish interface; technical terms stay in English. No coding, conceptual multiple-choice questions only.*
 
+**Hemen dene:** https://osmansakir.com/csrun/ · Kardeş proje: [ENGRUN](https://osmansakir.com/engrun/) (YDS, e-YDS ve YÖKDİL)
+
 - 13 dal, 600 özgün soru: her sorunun neden doğru olduğu ve her yanlış şıkkın neden yanlış olduğu açıklanır.
 - Kod yazdırmaz. Big-O ya da eşzamanlılık gibi konularda en fazla 8 satırlık pseudocode okutur.
 - TypeScript, çerçevesiz ve çalışma anında bağımlılıksız. Sunucu yok, hesap yok; ilerleme tarayıcında saklanır.
@@ -51,4 +53,4 @@ cevabı görmeden ikinci bir çözüm yaptırıp anahtarı doğrulamak için kul
 
 ## Lisans
 Kod MIT (`LICENSE`). Sorular ve açıklamalar CC BY-NC 4.0 (`data/LICENSE.md`).
-Yazı tipi: IBM Plex Sans ve IBM Plex Mono (SIL Open Font License, `fonts/OFL-ibm-plex.txt`).
+Yazı tipleri: IBM Plex Sans ve IBM Plex Mono; üst çubuktaki ENGRUN düğmesi için Bungee (hepsi SIL Open Font License, `fonts/OFL-*.txt`).
