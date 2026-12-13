@@ -3,20 +3,32 @@
 import { DUCK_LEVELS, type Level } from "../config/sections";
 import { S } from "../core/store";
 
-type ModeName = "major" | "dorian" | "mixo" | "minor" | "lydian" | "phryg";
-const MODES: Record<ModeName, number[]> = { major: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], mixo: [0, 2, 4, 5, 7, 9, 10], minor: [0, 2, 3, 5, 7, 8, 10], lydian: [0, 2, 4, 6, 7, 9, 11], phryg: [0, 1, 3, 5, 7, 8, 10] };
+// CSRUN müziği Engrun'unkinden bilerek farklı: davul yok, minimal elektronik.
+// İki "tokmak" sesi (FM sentez, cam/marimba tınısı) farklı uzunlukta kalıpları üst üste çalar; kalıplar her turda
+// birbirine göre kayar (Steve Reich'in faz kaydırması gibi). Altta sabit bir dron, dörtlü aralıklı yumuşak akorlar
+// ve işlemci saati gibi hafif tıklar var.
+const PENTA = [0, 2, 4, 7, 9], LYDIAN = [0, 2, 4, 6, 7, 9, 11], DORIAN = [0, 2, 3, 5, 7, 9, 10], MINPENTA = [0, 3, 5, 7, 10], WHOLE = [0, 2, 4, 6, 8, 10];
+type Pat = (number | null)[];      // dizi derecesi ya da sus; uzunluğu kalıbın döngü boyu
+const _ = null;
 
-interface Track { bpm: number; root: number; mode: ModeName; prog: number[]; kick: number[]; snare: number[]; hat: number; arp: number; swing: number; lead: OscillatorType }
+interface Track {
+  bpm: number; root: number; scale: number[];
+  a: Pat; b: Pat;                    // a: orta ses, b: bir oktav yukarıda; farklı uzunluklar faz kaydırır
+  pads: number[];                    // 2 ölçüde bir değişen akorun kök derecesi
+  tick: 0 | 1 | 2;                   // 0 yok, 1 sekizlik, 2 onaltılık saat tıkı
+  ratio: number;                     // FM oranı: 2 yumuşak marimba, 3,5 cam/çan
+  bright: number;                    // FM derinliği (parlaklık)
+}
 export type TrackName = "lobby" | Level;
 
-// Her seviyenin kendi havası: 101 sakin ve aydınlık, 401-402 yoğun ve gergin. Uzun okumalı seviyelerde müzik kısılır.
+// 101 aydınlık ve seyrek; seviye arttıkça kalıplar sıklaşır ve dizi kararır; 402 tam ton dizisiyle gergin.
 const TRACKS: Record<TrackName, Track> = {
-  lobby: { bpm: 82,  root: 57, mode: "dorian", prog: [0, 3, 6, 4], kick: [0, 10], snare: [8], hat: 2, arp: .45, swing: .12, lead: "triangle" },
-  101:   { bpm: 96,  root: 60, mode: "major",  prog: [0, 5, 3, 4], kick: [0, 8], snare: [4, 12], hat: 2, arp: .6, swing: .08, lead: "triangle" },
-  201:   { bpm: 108, root: 62, mode: "mixo",   prog: [0, 6, 3, 4], kick: [0, 8, 11], snare: [4, 12], hat: 2, arp: .7, swing: .05, lead: "square" },
-  301:   { bpm: 116, root: 57, mode: "dorian", prog: [0, 3, 4, 3], kick: [0, 6, 8, 14], snare: [4, 12], hat: 1, arp: .8, swing: 0, lead: "square" },
-  401:   { bpm: 84,  root: 55, mode: "minor",  prog: [0, 5, 2, 6], kick: [0, 10], snare: [8], hat: 4, arp: .35, swing: .1, lead: "sine" },
-  402:   { bpm: 72,  root: 52, mode: "phryg",  prog: [0, 1, 0, 6], kick: [0], snare: [], hat: 4, arp: .3, swing: .1, lead: "sine" }
+  lobby: { bpm: 76,  root: 57, scale: PENTA,    a: [0, _, _, 2, _, _, 4, _, _, 3, _, _],              b: [],                                                 pads: [0, 3],       tick: 0, ratio: 2,   bright: 1.2 },
+  101:   { bpm: 92,  root: 60, scale: PENTA,    a: [0, _, 2, _, 4, _, 2, _],                          b: [_, _, _, 4, _, _, _, _, 5, _, _, 7],              pads: [0, 3, 1, 3], tick: 1, ratio: 2,   bright: 1.5 },
+  201:   { bpm: 104, root: 62, scale: LYDIAN,   a: [0, 2, _, 4, _, 6, 4, _, 2, _, 7, _],              b: [7, _, _, 9, _, _, 11, _, _, 9, _, _, 8, _, _, _],  pads: [0, 4, 1, 3], tick: 1, ratio: 3.5, bright: 1.8 },
+  301:   { bpm: 112, root: 57, scale: DORIAN,   a: [0, _, 2, 4, _, 2, 6, _, 4, 2, _, 5],              b: [7, 9, _, 8, _, 11, 9, _, 7, _],                    pads: [0, 3, 6, 4], tick: 2, ratio: 3.5, bright: 2.2 },
+  401:   { bpm: 84,  root: 55, scale: MINPENTA, a: [0, _, _, 1, _, _, 2, _, _, _, 3, _, 2, _, _, _],  b: [_, _, 5, _, _, _, 7, _, _, _, 6, _],              pads: [0, 2, 3, 1], tick: 1, ratio: 2.8, bright: 1.6 },
+  402:   { bpm: 70,  root: 52, scale: WHOLE,    a: [0, _, 3, _, _, 1, _, 4, _],                       b: [_, _, _, _, 6, _, _, _, 8, _, _, _, _, _, 7, _],   pads: [0, 2],       tick: 0, ratio: 3.5, bright: 2.6 }
 };
 
 const mtof = (m: number): number => 440 * Math.pow(2, (m - 69) / 12);
@@ -31,7 +43,6 @@ class SoundEngine {
   private timer: ReturnType<typeof setInterval> | undefined;
   private next = 0;
   private step = 0;
-  private bar = 0;
   examMute = false;                        // deneme modu tamamen sessiz
 
   get ready(): boolean { return !!this.g; }
@@ -43,7 +54,7 @@ class SoundEngine {
       const master = ctx.createGain(); master.gain.value = S().volume ?? .6; master.connect(ctx.destination);
       const music = ctx.createGain(); music.gain.value = .55;
       const duck = ctx.createGain(); duck.gain.value = 1;
-      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200; lp.Q.value = .4;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 7000; lp.Q.value = .4;   // tokmak parlaklığı ve saat tıkları geçsin
       music.connect(lp); lp.connect(duck); duck.connect(master);
       const sfx = ctx.createGain(); sfx.gain.value = .9; sfx.connect(master);
       const len = ctx.sampleRate; const noise = ctx.createBuffer(1, len, ctx.sampleRate); const d = noise.getChannelData(0);
@@ -92,28 +103,51 @@ class SoundEngine {
   }
 
   private advance(): void {
-    const t = TRACKS[this.track]; const s16 = 60 / t.bpm / 4;
-    const sw = (this.step % 2 === 0) ? s16 * (1 + t.swing) : s16 * (1 - t.swing);
-    this.next += sw; this.step = (this.step + 1) % 16; if (this.step === 0) this.bar = (this.bar + 1) % 4;
+    this.next += 60 / TRACKS[this.track].bpm / 4;
+    this.step++;                        // sınırsız sayaç: farklı uzunluktaki kalıplar bu sayede kayar
   }
 
-  private chord(): number[] {
-    const t = TRACKS[this.track]; const sc = MODES[t.mode]; const deg = t.prog[this.bar % t.prog.length]!;
-    const note = (i: number) => { const k = deg + i; return t.root + sc[k % 7]! + 12 * Math.floor(k / 7); };
-    return [note(0), note(2), note(4), note(6)];
-  }
+  private note(t: Track, deg: number): number { const n = t.scale.length; return t.root + t.scale[((deg % n) + n) % n]! + 12 * Math.floor(deg / n); }
 
   private playStep(g: Graph, st: number, time: number): void {
-    const t = TRACKS[this.track]; const ch = this.chord(); const barLen = 60 / t.bpm * 4;
-    if (t.kick.includes(st)) this.kick(g, time);
-    if (t.snare.includes(st)) this.noiseHit(g, time, .16, .12, "bandpass", 1800, g.music);
-    if (t.hat && st % t.hat === (t.hat > 1 ? t.hat / 2 : 0)) this.noiseHit(g, time, .04, st % 4 === 2 ? .05 : .03, "highpass", 7000, g.music);
-    if (st === 0) { this.pad(g, ch, time, barLen); this.bass(g, ch[0]! - 24, time, barLen * .45); }
-    if (st === 8 && t.kick.length) this.bass(g, ch[0]! - 24, time, barLen * .4);
-    if (st % 2 === 0) {
-      const h = (this.bar * 16 + st) * 2654435761 % 100 / 100;  // deterministik "rastgele"
-      if (h < t.arp) { const idx = [0, 1, 2, 3, 2, 1, 0, 2][(st / 2) % 8]!; this.osc(g, t.lead, mtof(ch[idx]! + 12), time, .16, .045, g.music); }
+    const t = TRACKS[this.track]; const s16 = 60 / t.bpm / 4; const bar = Math.floor(st / 16), pos = st % 16;
+    if (pos === 0) {
+      if (bar % 2 === 0) this.pad(g, this.note(t, t.pads[(bar / 2) % t.pads.length]!), time, s16 * 32);
+      if (bar % 4 === 0) this.drone(g, t.root - 24, time, s16 * 64);
     }
+    if (t.tick && pos % (t.tick === 1 ? 2 : 1) === 0) this.noiseHit(g, time, .012, pos % 4 === 0 ? .03 : .016, "highpass", 6000, g.music);
+    const a = t.a[st % t.a.length]; if (a != null) this.mallet(g, mtof(this.note(t, a)), time, s16 * 6, .07, t);
+    const b = t.b.length ? t.b[st % t.b.length] : null; if (b != null) this.mallet(g, mtof(this.note(t, b) + 12), time, s16 * 4, .04, t);
+  }
+
+  /** FM tokmak: taşıyıcı + hızla sönen modülatör; cam/marimba arası bir tını. */
+  private mallet(g: Graph, f: number, t0: number, dur: number, gain: number, t: Track): void {
+    const c = g.ctx.createOscillator(), m = g.ctx.createOscillator(), mg = g.ctx.createGain(), v = g.ctx.createGain();
+    c.frequency.value = f; m.frequency.value = f * t.ratio;
+    mg.gain.setValueAtTime(f * t.bright, t0); mg.gain.exponentialRampToValueAtTime(f * .05, t0 + .12);
+    v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(gain, t0 + .004); v.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    m.connect(mg); mg.connect(c.frequency); c.connect(v); v.connect(g.music);
+    m.start(t0); c.start(t0); m.stop(t0 + dur + .05); c.stop(t0 + dur + .05);
+  }
+
+  /** Dörtlü aralıklı yumuşak akor (kök, +5, +10): üçlüsüz, "modern" ve yönsüz bir renk. */
+  private pad(g: Graph, root: number, t0: number, dur: number): void {
+    const f = g.ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1400; const v = g.ctx.createGain();
+    v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(.035, t0 + dur * .35); v.gain.linearRampToValueAtTime(0, t0 + dur * 1.05);
+    f.connect(v); v.connect(g.music);
+    for (const iv of [0, 5, 10]) for (const det of [-4, 4]) {
+      const o = g.ctx.createOscillator(); o.type = "triangle"; o.frequency.value = mtof(root + iv); o.detune.value = det;
+      o.connect(f); o.start(t0); o.stop(t0 + dur * 1.05 + .1);
+    }
+  }
+
+  /** Dron: kök ve beşli, yavaşça açılıp kapanan filtreyle nefes alır. */
+  private drone(g: Graph, m: number, t0: number, dur: number): void {
+    const f = g.ctx.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 2;
+    f.frequency.setValueAtTime(180, t0); f.frequency.linearRampToValueAtTime(520, t0 + dur * .5); f.frequency.linearRampToValueAtTime(180, t0 + dur);
+    const v = g.ctx.createGain(); v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(.12, t0 + dur * .2); v.gain.linearRampToValueAtTime(0, t0 + dur * 1.02);
+    f.connect(v); v.connect(g.music);
+    for (const iv of [0, 7, 12]) { const o = g.ctx.createOscillator(); o.type = iv === 12 ? "triangle" : "sine"; o.frequency.value = mtof(m + iv); o.connect(f); o.start(t0); o.stop(t0 + dur * 1.02 + .1); }
   }
 
   private osc(g: Graph, type: OscillatorType, f: number, t0: number, dur: number, gain: number, dest: AudioNode, attack = .005): OscillatorNode {
@@ -124,30 +158,11 @@ class SoundEngine {
     return o;
   }
 
-  private kick(g: Graph, t0: number): void { const o = this.osc(g, "sine", 120, t0, .32, .55, g.music); o.frequency.exponentialRampToValueAtTime(42, t0 + .18); }
-
   private noiseHit(g: Graph, t0: number, dur: number, gain: number, ft: BiquadFilterType, ff: number, dest: AudioNode): void {
     const s = g.ctx.createBufferSource(); s.buffer = g.noise;
     const f = g.ctx.createBiquadFilter(); f.type = ft; f.frequency.value = ff; const v = g.ctx.createGain();
     v.gain.setValueAtTime(gain, t0); v.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
     s.connect(f); f.connect(v); v.connect(dest); s.start(t0, Math.random() * .5); s.stop(t0 + dur + .02);
-  }
-
-  private bass(g: Graph, m: number, t0: number, dur: number): void {
-    const o = g.ctx.createOscillator(); const f = g.ctx.createBiquadFilter(); const v = g.ctx.createGain();
-    o.type = "triangle"; o.frequency.value = mtof(m); f.type = "lowpass"; f.frequency.value = 500;
-    v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(.22, t0 + .02); v.gain.setTargetAtTime(0, t0 + dur * .7, .08);
-    o.connect(f); f.connect(v); v.connect(g.music); o.start(t0); o.stop(t0 + dur + .4);
-  }
-
-  private pad(g: Graph, ch: number[], t0: number, dur: number): void {
-    const f = g.ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900; const v = g.ctx.createGain();
-    v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(.05, t0 + dur * .3); v.gain.linearRampToValueAtTime(0, t0 + dur * 1.02);
-    f.connect(v); v.connect(g.music);
-    for (const m of ch.slice(0, 3)) for (const det of [-6, 6]) {
-      const o = g.ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = mtof(m); o.detune.value = det;
-      o.connect(f); o.start(t0); o.stop(t0 + dur + .1);
-    }
   }
 
   /* ---- efektler ---- */
@@ -162,8 +177,6 @@ class SoundEngine {
   tick(i = 0): void { this.fx((g, t) => this.osc(g, "square", 1400 + i * 60, t, .03, .05, g.sfx)); }
   flip(): void { this.fx((g, t) => this.noiseHit(g, t, .18, .12, "highpass", 2500, g.sfx)); }
   click(): void { this.fx((g, t) => { this.osc(g, "triangle", 1250, t, .045, .07, g.sfx); this.noiseHit(g, t, .015, .03, "highpass", 5000, g.sfx); }); }
-  mark(): void { this.fx((g, t) => { const o = this.osc(g, "sine", 660, t, .13, .13, g.sfx); o.frequency.exponentialRampToValueAtTime(1180, t + .08); }); }
-  unmark(): void { this.fx((g, t) => { const o = this.osc(g, "sine", 1000, t, .1, .09, g.sfx); o.frequency.exponentialRampToValueAtTime(520, t + .08); }); }
   unlock(): void { this.fx((g, t) => { [0, 5, 9, 12, 17].forEach((n, i) => this.osc(g, "triangle", mtof(72 + n), t + i * .07, .25, .12, g.sfx)); }); }
 }
 
