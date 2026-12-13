@@ -1,0 +1,762 @@
+{
+  "id": "arch-a",
+  "title": "Bilgisayar mimarisi · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "arch-a-01",
+      "n": 1,
+      "section": "arch",
+      "level": 101,
+      "passage": null,
+      "stem": "8 bitlik işaretli bir tamsayı two's complement ile saklanıyor. Bellekte `11111111` bit dizisi duruyor. Bu değer kaçtır?",
+      "options": {
+        "A": "255",
+        "B": "-127",
+        "C": "-1",
+        "D": "-128",
+        "E": "-0"
+      },
+      "answer": "C",
+      "tags": [
+        "arch.numbers"
+      ],
+      "explain": {
+        "short": "Two's complement'te bütün bitleri 1 olan dizi -1'dir; ona 1 eklersen taşan biti atınca `00000000` elde edersin.",
+        "why": "Two's complement'te en soldaki bitin ağırlığı -128'dir, diğer bitler normal artı değerlerdir: -128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = -1. Arabanın kilometre sayacını düşün: 00000'dan bir geri sarınca 99999 olur, Ayşe bunu '-1 km' diye okur. Two's complement da aynı fikirdir: sıfırın bir altı, bütün basamakların en büyük değeri olur.",
+        "others": {
+          "A": "255, aynı bitlerin işaretsiz (unsigned) okunuşudur; tip işaretli olduğu için en üst bit negatif ağırlık taşır.",
+          "B": "-127, en üst biti yalnızca işaret sayan sign-magnitude gösteriminin sonucudur, two's complement'in değil.",
+          "D": "-128 en küçük değerdir ama bit dizisi `10000000`'dır; bütün bitler 1 olunca çıkan değer -1'dir.",
+          "E": "-0 yalnızca ones' complement ve sign-magnitude gibi gösterimlerde vardır; two's complement'in tek bir sıfırı vardır."
+        },
+        "tip": "Bir sayının negatifini almak için bitlerini ters çevirip 1 ekle; `x + (~x)` her zaman bütün bitleri 1 olan diziyi, yani -1'i verir."
+      }
+    },
+    {
+      "id": "arch-a-02",
+      "n": 2,
+      "section": "arch",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir yarım toplayıcı (half adder) iki tek bitlik girişi toplar ve iki çıkış üretir: toplam biti ve elde (carry) biti. Toplam bitini hangi kapı üretir?",
+      "options": {
+        "A": "AND",
+        "B": "XOR",
+        "C": "OR",
+        "D": "NAND",
+        "E": "XNOR"
+      },
+      "answer": "B",
+      "tags": [
+        "arch.logic"
+      ],
+      "explain": {
+        "short": "Toplam biti girişler farklıyken 1, aynıyken 0 olur; bu tam olarak XOR'dur.",
+        "why": "Doğruluk tablosuna bak: 0+0 = 0, 0+1 = 1, 1+0 = 1, 1+1 = 10, yani toplam biti 0 ve elde 1. Toplam biti 'girişler farklıysa 1' kuralına uyar. Merdivenin altında ve üstünde birer anahtar olan lamba gibi: anahtarlar farklı konumdaysa lamba yanar, aynı konumdaysa söner. Elde biti ise yalnızca iki giriş de 1 olduğunda oluşur ve onu AND üretir.",
+        "others": {
+          "A": "AND yalnızca iki giriş de 1 iken 1 verir; bu elde bitinin davranışıdır, toplam bitininki değil.",
+          "C": "OR, 1+1 durumunda da 1 verir; oysa 1+1 = 10'dur ve toplam biti 0 olmalıdır.",
+          "D": "NAND, 0+0 durumunda 1 verir; oysa sıfırların toplamı 0 olmalıdır.",
+          "E": "XNOR, XOR'un tersidir; girişler eşitken 1 verdiği için 0+0'ı 1 yapar."
+        },
+        "tip": "Tam toplayıcılar (full adder) yarım toplayıcılardan kurulur; ALU'daki her toplama aslında XOR ve AND kapılarından oluşan bir zincirdir."
+      }
+    },
+    {
+      "id": "arch-a-03",
+      "n": 3,
+      "section": "arch",
+      "level": 101,
+      "passage": null,
+      "stem": "İşlemcinin bir veriye erişme süresine göre en hızlıdan en yavaşa doğru sıralama hangisidir?",
+      "options": {
+        "A": "L1 cache, register, L2 cache, RAM, SSD",
+        "B": "Register, RAM, L1 cache, L2 cache, SSD",
+        "C": "Register, L1 cache, RAM, L2 cache, SSD",
+        "D": "Register, L2 cache, L1 cache, RAM, SSD",
+        "E": "Register, L1 cache, L2 cache, RAM, SSD"
+      },
+      "answer": "E",
+      "tags": [
+        "arch.cache"
+      ],
+      "explain": {
+        "short": "İşlemciye yakın ve küçük olan bellek daha hızlıdır: register, L1, L2, RAM, sonra SSD.",
+        "why": "Register işlemcinin içindedir ve aynı döngüde okunur; L1 yaklaşık 1 ns, L2 birkaç ns, RAM yaklaşık 100 ns, SSD ise onlarca mikrosaniye sürer. Ayşe'nin masasındaki kalem (register), çekmecesi (L1), odadaki dolap (L2), binanın deposu (RAM) ve şehrin öbür ucundaki arşiv (SSD) gibi düşün. Uzaklaştıkça alan büyür ama her gidiş daha pahalı olur.",
+        "others": {
+          "A": "Cache'ler register'dan yavaştır; register işlemcinin hesap yaptığı yerdedir ve hiyerarşinin en tepesindedir.",
+          "B": "Cache, RAM'deki verinin işlemciye yakın, hızlı bir kopyasıdır; RAM'den yavaş olsaydı var olma sebebi kalmazdı.",
+          "C": "L2 cache de işlemci yongasının üzerindedir; RAM'e gitmek L2'ye gitmekten onlarca kat yavaştır.",
+          "D": "L2, L1'den büyük ama yavaştır; büyük ve hızlı bellek pahalı olduğu için en küçük olan en hızlıdır."
+        },
+        "tip": "Kaba ölçek akılda kalsın: L1 yaklaşık 1 ns, RAM yaklaşık 100 ns, SSD onlarca mikrosaniye. RAM'e gitmek L1'e gitmekten yaklaşık yüz kat pahalıdır."
+      }
+    },
+    {
+      "id": "arch-a-04",
+      "n": 4,
+      "section": "arch",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir işlemci tasarımcısı komut işlemeyi beş aşamalı bir pipeline'a bölüyor (getir, çöz, çalıştır, bellek, yaz). İdeal koşullarda pipeline'ın sağladığı temel kazanç nedir?",
+      "options": {
+        "A": "Her komutun baştan sona süresi beşte birine iner",
+        "B": "Komutlar bazı aşamaları atlayıp daha az iş yapar",
+        "C": "Aynı anda beş farklı program çalıştırılabilir",
+        "D": "Birim zamanda biten komut sayısı artar; tek komut kısalmaz",
+        "E": "Bellek aşaması ayrı olduğu için cache miss'ler belirgin biçimde azalır"
+      },
+      "answer": "D",
+      "tags": [
+        "arch.pipeline"
+      ],
+      "explain": {
+        "short": "Pipeline ardışık komutları üst üste bindirerek throughput'u artırır; tek bir komutun latency'si azalmaz.",
+        "why": "Pipeline bir çamaşırhane gibidir: Ayşe'nin bir yükü yıkanırken önceki yük kurutucuda, ondan öncekisi katlanıyordur. Tek bir yükün yıkama, kurutma ve katlama süresi değişmez, ama her aşama dolu olduğu için her aşama süresinde bir yük biter. İşlemcide de her komut beş aşamadan geçer; kazanç birim zamanda biten iş miktarındadır.",
+        "others": {
+          "A": "Bu, latency ile throughput'u karıştırmaktır; tek komut yine beş aşamanın hepsinden geçer.",
+          "B": "Pipeline'da komutlar aşama atlamaz; iş azalmaz, yalnızca aşamalar zaman içinde örtüşür.",
+          "C": "Birden çok programı aynı anda çalıştırmak multicore ya da SMT'nin işidir; pipeline tek bir komut akışındaki ardışık komutları örtüştürür.",
+          "E": "Pipeline bellek erişimini kaldırmaz; cache miss sayısı veri erişim düzenine bağlıdır, aşama sayısına değil."
+        },
+        "tip": "Pipeline ideal hızına ancak her döngüde yeni bir komut girebildiğinde ulaşır; hazard'lar ve yanlış branch tahminleri bu akışı bozan başlıca etkenlerdir."
+      }
+    },
+    {
+      "id": "arch-a-05",
+      "n": 5,
+      "section": "arch",
+      "level": 101,
+      "passage": null,
+      "stem": "Derlenmiş bir program, aynı ISA'yı uygulayan ama iç tasarımı çok farklı iki işlemcide (biri eski, biri yeni nesil) yeniden derlenmeden çalışıyor. Bunu ISA'nın hangi rolü mümkün kılar?",
+      "options": {
+        "A": "İşlemcinin içindeki transistör düzenini ayrıntılı olarak tanımlaması",
+        "B": "Yazılımın gördüğü komut ve register'ları tanımlayan bir sözleşme olması",
+        "C": "Programı çalışma anında her işlemciye göre yeniden derleyen bir ara katman olması",
+        "D": "İşlemcinin saat frekansını ve cache boyutlarını sabitlemesi",
+        "E": "Donanım farklarını system call'larla gizleyen bir yazılım olması"
+      },
+      "answer": "B",
+      "tags": [
+        "arch.isa"
+      ],
+      "explain": {
+        "short": "ISA, yazılım ile donanım arasındaki sözleşmedir; ona uyan her işlemci aynı makine kodunu çalıştırır.",
+        "why": "ISA hangi komutların, hangi register'ların olduğunu ve her komutun ne yaptığını tanımlar; bu işin nasıl yapılacağını (microarchitecture) üreticiye bırakır. Priz standardı gibi: binanın kablolaması yenilense de Ayşe'nin ütüsü aynı fişle çalışır. Üretici iç tasarımı istediği kadar değiştirebilir; sözleşmeye uyduğu sürece eski programlar çalışmaya devam eder.",
+        "others": {
+          "A": "Transistör düzeni microarchitecture'ın konusudur; aynı ISA'yı çok farklı iç tasarımlar uygulayabilir.",
+          "C": "Çalışma anında yeniden derleme JIT'in işidir; işlemci makine kodunu doğrudan çalıştırır, araya böyle bir katman girmez.",
+          "D": "Frekans ve cache boyutu nesilden nesile değişir; ISA bunları belirlemez, bu yüzden aynı program farklı hızlarda çalışır.",
+          "E": "System call'lar işletim sistemi servislerini soyutlar; komutların çalışabilmesi ise ISA uyumluluğuna bağlıdır."
+        },
+        "tip": "ISA 'ne' yapıldığını, microarchitecture 'nasıl' yapıldığını söyler; aynı ISA'daki işlemciler arasındaki performans farkı ikincisinden gelir."
+      }
+    },
+    {
+      "id": "arch-a-06",
+      "n": 6,
+      "section": "arch",
+      "level": 101,
+      "passage": null,
+      "stem": "SIMD (Single Instruction, Multiple Data) komutları neyi mümkün kılar?",
+      "options": {
+        "A": "Birden çok thread'in farklı komutları farklı çekirdeklerde aynı anda çalıştırmasını",
+        "B": "Tek bir komutun aynı işlemi birden çok veri elemanına aynı anda uygulamasını",
+        "C": "Bir komutun sonucunu beklemeden sonraki komutun başlayabilmesini",
+        "D": "İşlemcinin branch'lerin hangi yöne gideceğini önceden tahmin etmesini",
+        "E": "Birden çok çekirdeğin aynı belleği tutarlı biçimde paylaşmasını"
+      },
+      "answer": "B",
+      "tags": [
+        "arch.parallel"
+      ],
+      "explain": {
+        "short": "SIMD'de tek bir komut, geniş bir register'daki birden çok veri elemanına aynı işlemi uygular.",
+        "why": "SIMD'de örneğin tek bir 'topla' komutu, geniş bir register'daki 4, 8 ya da 16 sayıyı karşılıklı olarak aynı anda toplar. Ayşe'nin sekiz bardağı tek tek değil, sekiz musluklu bir semaverden aynı anda doldurması gibidir: hareket bir kez yapılır, sonuç sekiz kez alınır. Görüntü ve ses işleme, matris çarpımı gibi her elemana aynı işlemin yapıldığı işlerde büyük hız kazandırır.",
+        "others": {
+          "A": "Bu, her çekirdeğin kendi komut akışını yürüttüğü multicore paralelliğidir (MIMD), SIMD değil.",
+          "C": "Bu pipelining ya da out-of-order yürütmedir; ardışık komutları örtüştürür, tek komutla çok veri işlemez.",
+          "D": "Bu branch prediction'dır; veri paralelliğiyle ilgisi yoktur.",
+          "E": "Bu cache coherence'tır; çekirdekler arası tutarlılığı sağlar, tek komutla çok veri işlemez."
+        },
+        "tip": "Derleyiciler basit döngüleri kendiliğinden SIMD komutlarına çevirebilir (auto-vectorization); döngüde elemanlar arası bağımlılık varsa bu genellikle engellenir."
+      }
+    },
+    {
+      "id": "arch-a-07",
+      "n": 7,
+      "section": "arch",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir ağ kartı, işlemciye 'veri hazır' bilgisini interrupt ile iletiyor. Bu yöntemin polling'e (işlemcinin aygıtı sürekli yoklamasına) göre temel avantajı nedir?",
+      "options": {
+        "A": "Veri aygıttan belleğe işlemci hiç karışmadan kopyalanır",
+        "B": "Olaylara her zaman polling'den daha düşük gecikmeyle tepki verilir",
+        "C": "Aygıt sürücüsüne gerek kalmaz, işletim sistemi veriyi doğrudan kendisi okur",
+        "D": "İşlemci beklerken boşa döngü harcamaz; aygıt hazır olunca haber verir",
+        "E": "Aygıt, işlemci üzerinde kendi kodunu doğrudan çalıştırabilir"
+      },
+      "answer": "D",
+      "tags": [
+        "arch.io"
+      ],
+      "explain": {
+        "short": "Interrupt'ta aygıt hazır olduğunda işlemciyi uyarır; işlemci bu arada başka iş yapar, aygıtı boş yere yoklamaz.",
+        "why": "Polling, kargo bekleyen Can'ın iki dakikada bir kapıyı açıp bakmasıdır; interrupt ise kuryenin zili çalmasıdır. Zil varken Can işine devam eder, ancak zil çalınca kapıya gider. İşlemci de interrupt geldiğinde o anki işini kısa süreliğine bırakıp handler'ı çalıştırır, sonra kaldığı yerden devam eder.",
+        "others": {
+          "A": "Bu DMA'nın tanımıdır; interrupt yalnızca haber verir, veriyi taşımaz.",
+          "B": "Sürekli yoklayan (busy polling) bir çekirdek olayı interrupt'tan bile hızlı fark edebilir; interrupt'ın kazancı gecikmede değil, boşa harcanmayan işlemci zamanındadır.",
+          "C": "Interrupt geldiğinde çalışan handler zaten sürücünün parçasıdır; sürücü ihtiyacını ortadan kaldırmaz.",
+          "E": "Aygıt işlemcide kod çalıştırmaz; interrupt, işlemcinin önceden kayıtlı bir handler'a dallanmasını sağlar."
+        },
+        "tip": "Interrupt geldiğinde işlemci çalışan kodu yarıda keser; bu yüzden handler'lar kısa tutulur, uzun işler sonraya ertelenir."
+      }
+    },
+    {
+      "id": "arch-a-08",
+      "n": 8,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "Can bir fatura uygulamasında `toplam = 0.1 + 0.2` yazıyor, ardından `if toplam == 0.3: onayla()` ile kontrol ediyor. Sayılar IEEE 754 double. Ne olur?",
+      "options": {
+        "A": "Koşul doğru olur, çünkü double 15-16 basamak hassasiyet taşır",
+        "B": "Program hata verir, çünkü 0.1 double olarak temsil edilemez",
+        "C": "Koşul doğru olur, çünkü derleyici sabitleri önceden hesaplar",
+        "D": "Koşul bazı işlemcilerde doğru, bazılarında yanlış olur",
+        "E": "Koşul yanlış olur, çünkü toplam 0.3'e en yakın double değil"
+      },
+      "answer": "E",
+      "tags": [
+        "arch.numbers"
+      ],
+      "explain": {
+        "short": "0.1 ve 0.2 ikili sistemde tam yazılamaz; yuvarlama hataları yüzünden toplam, `0.3` sabitinden son bitte farklı çıkar.",
+        "why": "0.1 ve 0.2 ikili sistemde sonlu yazılamaz, tıpkı 1/3'ün onlu sistemde 0.333... diye sürüp gitmesi gibi. Her biri en yakın double'a yuvarlanır ve bu küçük hatalar toplamda birleşir: sonuç 0.30000000000000004 civarındadır. `0.3` sabiti ise 0.29999999999999998 civarına yuvarlanmıştır. İki değer son bitte farklı olduğu için `==` yanlış döner.",
+        "others": {
+          "A": "Hassasiyet yüksek olsa da `==` bitlerin birebir aynı olmasını ister; son bitteki tek bir fark eşitliği bozar.",
+          "B": "0.1'in tam temsil edilememesi bir hata değildir; değer sessizce en yakın double'a yuvarlanır ve program çalışmaya devam eder.",
+          "C": "Derleme anında yapılan hesap da aynı IEEE 754 kurallarına uyar; sonuç değişmez.",
+          "D": "IEEE 754 temel işlemlerin nasıl yuvarlanacağını tanımlar; bu karşılaştırma her ortamda 'eşit değil' sonucunu verir."
+        },
+        "tip": "Kesirli sayıları `==` ile karşılaştırma; `abs(a - b) < tolerans` gibi bir yaklaşık karşılaştırma kullan."
+      }
+    },
+    {
+      "id": "arch-a-09",
+      "n": 9,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "32 bitlik `0x12345678` tamsayısı, little-endian bir işlemcide `0x100` adresinden itibaren belleğe yazılıyor. Ayşe `0x100`, `0x101`, `0x102`, `0x103` adreslerindeki baytları sırayla hex olarak yazdırırsa ne görür?",
+      "options": {
+        "A": "12 34 56 78",
+        "B": "87 65 43 21",
+        "C": "34 12 78 56",
+        "D": "78 56 34 12",
+        "E": "56 78 12 34"
+      },
+      "answer": "D",
+      "tags": [
+        "arch.numbers"
+      ],
+      "explain": {
+        "short": "Little-endian'da en düşük anlamlı bayt (`0x78`) en düşük adrese yazılır, öteki baytlar sırayla onu izler.",
+        "why": "Little-endian düzende sayının en küçük basamaklı baytı önce gelir: `78`, `56`, `34`, `12`. Endianness yalnızca baytların sırasını değiştirir; bir baytın içindeki bitlere ya da hex rakamlarına dokunmaz. Tarih yazımı gibi düşün: Türkiye'de gün.ay.yıl (küçük birim önce), ISO'da yıl-ay-gün (büyük birim önce) yazılır; bilgi aynıdır, parçaların sırası farklıdır.",
+        "others": {
+          "A": "Bu big-endian düzenidir; en anlamlı bayt önce yazılır. Ağ protokollerindeki network byte order bu düzendir.",
+          "B": "Endianness hex rakamlarını ters çevirmez; her bayt kendi içinde aynen kalır, yalnızca baytların sırası değişir.",
+          "C": "Bu, 16 bitlik yarımların her birini kendi içinde çevirip yarımların sırasını korumaktır; little-endian'da dört baytın tamamı ters sırada dizilir.",
+          "E": "16 bitlik yarımların yer değiştirmesi diye bir kural yoktur; en düşük anlamlı bayt en düşük adrese gider."
+        },
+        "tip": "İkili bir dosyayı ya da ağ paketini okurken baytların hangi sırayla yazıldığını bilmek zorundasın; aksi hâlde aynı baytlar bambaşka bir sayı olarak okunur."
+      }
+    },
+    {
+      "id": "arch-a-10",
+      "n": 10,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "Zeynep, 4096 × 4096 boyutlu bir double matrisinin bütün elemanlarını aşağıdaki kodla topluyor. Matris bellekte satır öncelikli (row-major) duruyor. Kod, döngülerin yeri değiştirilmiş hâlinden (dışta `i`, içte `j`) kat kat yavaş çalışıyor. Sebep nedir?",
+      "code": "toplam = 0\nfor j in 0..N-1:\n  for i in 0..N-1:\n    toplam += M[i][j]",
+      "options": {
+        "A": "İki sürüm farklı sayıda toplama yaptığı için iş miktarı farklıdır",
+        "B": "Sütun sütun gezmek, döngü branch'inin tahminini zorlaştırır",
+        "C": "İç döngüde `i` değişince adres hesabı her adımda çok pahalı bir çarpma gerektirir",
+        "D": "Ardışık erişimler 32 KB arayla düşer; her line'dan tek eleman kullanılır",
+        "E": "Dışta `j` varken derleyici `toplam`'ı register'da tutamaz"
+      },
+      "answer": "D",
+      "tags": [
+        "arch.cache"
+      ],
+      "explain": {
+        "short": "Kod iç döngüde bir satır ileri atladığı için her erişim ayrı bir cache line getirir ve line'daki komşu elemanlar kullanılmadan atılır.",
+        "why": "Row-major düzende `M[i][0]`, `M[i][1]` ... bellekte yan yanadır; bir cache line (genelde 64 bayt) geldiğinde 8 double birden gelir. Bu kod iç döngüde `i`'yi değiştirdiği için her adımda bir satır, yani 4096 × 8 bayt = 32 KB ileri atlar. Getirilen 64 baytın yalnızca 8'i kullanılır ve sütunun bir sonraki turuna gelindiğinde line çoğu zaman cache'ten atılmış olur. Raftaki ansiklopedinin her cildinden yalnızca bir sayfa okuyup rafa koymak, sonra hepsini yeniden indirmek gibidir.",
+        "others": {
+          "A": "İki sürüm de N² toplama yapar; fark iş miktarında değil, belleğe erişim düzenindedir.",
+          "B": "İç döngü her iki sürümde de N kez döner; döngü branch'i aynı düzende çalışır ve kolayca tahmin edilir.",
+          "C": "Adres hesabının maliyeti iki sürümde de benzerdir ve bir RAM erişiminin yanında önemsizdir.",
+          "E": "`toplam` iki sürümde de register'da tutulabilir; döngü sırası bunu etkilemez."
+        },
+        "tip": "Çok boyutlu dizileri bellekteki diziliş sırasıyla gez: row-major dillerde en içteki döngü son indeksi değiştirmelidir."
+      }
+    },
+    {
+      "id": "arch-a-11",
+      "n": 11,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "1024 elemanlı bir `int32` dizisi (4 KB) 64 bayta hizalı duruyor ve hiçbir parçası cache'te değil; cache line 64 bayt, prefetch yok. Ayşe dizinin bütün elemanlarını sırayla topluyor (1024 erişim). John yalnızca her 16. elemanı topluyor (`a[0]`, `a[16]`, `a[32]` ...; 64 erişim). Her birinin cache miss sayısı nedir?",
+      "options": {
+        "A": "Ayşe 1024, John 64",
+        "B": "Ayşe 64, John 4",
+        "C": "Ayşe 256, John 16",
+        "D": "Ayşe 16, John 1",
+        "E": "Ayşe 64, John 64"
+      },
+      "answer": "E",
+      "tags": [
+        "arch.cache"
+      ],
+      "explain": {
+        "short": "Miss sayısını erişim sayısı değil, dokunulan farklı cache line sayısı belirler; ikisi de 64 line'ın her birine dokunur.",
+        "why": "Miss olduğunda tek bir eleman değil, onu içeren 64 baytlık line'ın tamamı gelir. Ayşe'nin dizisi 4096 / 64 = 64 line'a yayılmıştır; her line'ın ilk elemanında miss, sonraki 15 elemanında hit yaşar. John her 16. elemana, yani 64 baytta bir elemana dokunduğu için her erişimi yeni bir line'a düşer ve o da 64 miss yaşar. Yumurtayı tek tek değil koliyle alırsın; John her koliden bir yumurta kullanıp gerisini bırakıyor.",
+        "others": {
+          "A": "Her erişimi ayrı bir miss saymak, verinin cache'e line'lar hâlinde geldiğini unutmaktır.",
+          "B": "John'un miss'i erişimleriyle birlikte azalmaz; 64 erişiminin her biri farklı bir line'dadır.",
+          "C": "Bu, line'ı 16 bayt sanmaktır; 64 baytlık bir line'a 16 tane `int32` sığar.",
+          "D": "1024 / 64 hesabı eleman sayısını bayta bölmektir; doğru hesap 4096 bayt / 64 bayt = 64 line'dır."
+        },
+        "tip": "Bellek trafiği dokunduğun line sayısıyla ölçülür. Seyrek erişen kod daha az iş yapıyor gibi görünse de neredeyse aynı miktarda veri taşıyabilir."
+      }
+    },
+    {
+      "id": "arch-a-12",
+      "n": 12,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "Beş aşamalı klasik bir pipeline'da (getir, çöz, çalıştır, bellek, yaz) aşağıdaki iki komut art arda geliyor. `ADD` sonucunu register'a ancak son aşamada yazıyor. Burada ortaya çıkan sorun ve donanımın tipik çözümü nedir?",
+      "code": "ADD r1, r2, r3    // r1 = r2 + r3\nSUB r4, r1, r5    // r4 = r1 - r5",
+      "options": {
+        "A": "Control hazard; işlemci `SUB`'ın yönünü önceden tahmin eder",
+        "B": "Structural hazard; `SUB` başka bir çekirdeğe gönderilir",
+        "C": "Sorun yok; komutlar sırayla girdiği için `SUB` güncel `r1`'i okur",
+        "D": "Data hazard; `ADD`'in ALU sonucu forwarding ile `SUB`'a verilir",
+        "E": "Data hazard; derleyici iki komutun sırasını ters çevirir"
+      },
+      "answer": "D",
+      "tags": [
+        "arch.pipeline"
+      ],
+      "explain": {
+        "short": "`SUB`, henüz yazılmamış `r1`'e ihtiyaç duyar (read-after-write); donanım sonucu ALU çıkışından doğrudan aktarır.",
+        "why": "`SUB` çözme aşamasında `r1`'i okumak istediğinde `ADD` daha çalıştır aşamasındadır; sonucu register'a ancak üç döngü sonra yazacaktır. Bu bir read-after-write data hazard'dır. Donanım, sonucun register'a yazılmasını beklemeden onu ALU çıkışından bir sonraki komutun ALU girişine taşır (forwarding). Mutfakta Elif'in doğradığı soğanı tabağa koyup rafa kaldırmasını beklemeden doğrudan tavanın başındaki Can'a uzatması gibidir.",
+        "others": {
+          "A": "Control hazard branch komutlarından doğar; burada dallanma yok, bağımlılık veri üzerinden.",
+          "B": "İki komut ALU'yu farklı döngülerde kullanır; aynı kaynağa aynı anda ihtiyaç olmadığı için structural hazard yoktur.",
+          "C": "Sırayla girmek yetmez; `ADD` sonucu yazmadan `SUB` okuma aşamasına ulaşır ve önlem alınmazsa eski `r1`'i okur.",
+          "E": "`SUB`, `ADD`'in sonucuna bağımlı olduğu için ikisinin yeri değiştirilemez; bu programın anlamını bozar."
+        },
+        "tip": "Forwarding çoğu bağımlılığı çözer, ama bir `load` sonucu hemen sonraki komutta kullanılırsa veri bellek aşamasından önce hazır olmadığı için yine bir döngü beklenir (stall)."
+      }
+    },
+    {
+      "id": "arch-a-13",
+      "n": 13,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "8 bitlik bir ALU'da yalnızca toplayıcı devresi var, ayrı bir çıkarıcı yok. Sayılar two's complement ile tutuluyor. Tasarımcı `A - B` işlemini bu toplayıcıya nasıl yaptırır?",
+      "options": {
+        "A": "`A + B` hesaplanır, sonra sonucun en üst biti ters çevrilir",
+        "B": "`B`'nin yalnızca en üst (işaret) biti ters çevrilir ve sonra `A` ile toplanır",
+        "C": "`B`'nin bütün bitleri ters çevrilir ve `A` ile toplanır",
+        "D": "`A`'nın bitleri ters çevrilir, `B` ile toplanır ve 1 eklenir",
+        "E": "`B`'nin bitleri ters çevrilip `A` ile toplanır, elde girişine 1 verilir"
+      },
+      "answer": "E",
+      "tags": [
+        "arch.logic"
+      ],
+      "explain": {
+        "short": "Two's complement'te `-B = ~B + 1` olduğu için `A - B = A + ~B + 1`'dir; '+1' toplayıcının carry-in girişinden verilir.",
+        "why": "Two's complement'te bir sayının negatifi, bitleri ters çevrilip 1 eklenerek bulunur. Bu yüzden `A - B`, `A + (~B) + 1` olarak hesaplanabilir. Ek '+1' için ayrı bir toplama gerekmez: toplayıcının en alttaki elde (carry-in) girişine 1 verilir. Böylece aynı devre, `B`'nin önüne konan birkaç XOR kapısı ve bir kontrol biti ile hem toplar hem çıkarır; Mehmet'in aynı terazide hem tartıp hem darayı düşmesi gibi, yeni bir alete gerek kalmaz.",
+        "others": {
+          "A": "Toplamın bir bitini çevirmek farkı vermez; `A + B` ile `A - B` arasında böyle basit bir ilişki yoktur.",
+          "B": "Yalnızca işaret bitini çevirmek sign-magnitude gösteriminde negatif almaktır; two's complement'te sayıyı bambaşka bir değere çevirir.",
+          "C": "Yalnızca bitleri çevirmek ones' complement'tir; `~B` aslında `-B - 1` olduğu için sonuç 1 eksik çıkar.",
+          "D": "Ters çevrilen `A` olursa devre `B - A` hesaplar; işlenenlerin rolü karışmıştır."
+        },
+        "tip": "İşlemcilerde çıkarma çoğu zaman ayrı bir devre değil, girişi ters çevrilmiş bir toplamadır; karşılaştırma komutları da bu çıkarmayı yapıp yalnızca bayrakları saklar."
+      }
+    },
+    {
+      "id": "arch-a-14",
+      "n": 14,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "Diziler bellekte birbiriyle çakışmıyor. Derleyici aşağıdaki döngülerden hangisini SIMD komutlarıyla (her komutta birden çok eleman işleyerek) en kolay vektörleştirir?",
+      "options": {
+        "A": "`for i in 1..n: a[i] = a[i-1] + b[i]`",
+        "B": "`for i in 0..n: p = p.next; s += p.deger`",
+        "C": "`for i in 0..n: a[idx[i]] += 1`",
+        "D": "`while x != 1: x = x % 2 == 0 ? x / 2 : 3 * x + 1`",
+        "E": "`for i in 0..n: c[i] = a[i] * 2 + b[i]`"
+      },
+      "answer": "E",
+      "tags": [
+        "arch.parallel"
+      ],
+      "explain": {
+        "short": "Her `c[i]` yalnızca kendi `a[i]` ve `b[i]` değerine bağlıdır; elemanlar bağımsız olduğu için birkaçı tek komutla işlenebilir.",
+        "why": "SIMD, aynı işlemi birbirinden bağımsız elemanlara aynı anda uygular. `c[i] = a[i] * 2 + b[i]` döngüsünde hiçbir adım başka bir adımın sonucunu beklemez; derleyici örneğin 8 elemanı tek komutla çarpıp toplayabilir. Diğer döngülerde ya bir önceki adımın sonucu gerekir ya da hangi adrese dokunulacağı ancak çalışma anında belli olur. Sekiz kişi sekiz kutuyu aynı anda etiketleyebilir; ama her kutunun etiketi bir öncekine bakılarak yazılıyorsa sıra beklenir.",
+        "others": {
+          "A": "`a[i]`, bir önceki adımda hesaplanan `a[i-1]`'e bağlıdır; bu loop-carried dependency elemanların aynı anda işlenmesini engeller.",
+          "B": "Her adım bir önceki düğümün `next` pointer'ını okumayı bekler; sıradaki adres bilinmeden birden çok eleman yüklenemez.",
+          "C": "`idx` içinde aynı indeks birden çok kez geçebilir; aynı anda yapılan artırmalar çakışacağı için derleyici güvenle vektörleştiremez.",
+          "D": "Her adım bir önceki `x`'e bağlıdır ve kaç tur döneceği veriye göre değişir; paralel işlenecek bağımsız eleman yoktur."
+        },
+        "tip": "Sıcak bir döngünün vektörleşmesini istiyorsan adımları birbirinden bağımsız tut ve veriyi düz dizilerde sakla; derleyicinin vectorization raporu neyin engel olduğunu söyler."
+      }
+    },
+    {
+      "id": "arch-a-15",
+      "n": 15,
+      "section": "arch",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir sunucu, 1 GB'lık bir dosyayı NVMe diskten belleğe DMA ile okuyor. Aktarım sürerken işlemci tipik olarak ne yapar?",
+      "options": {
+        "A": "Her baytı diskten okuyup belleğe kendisi kopyalar",
+        "B": "Aktarımı başlatır, başka işlere döner; bitince interrupt alır",
+        "C": "Aktarım bitene kadar o çekirdek tamamen durdurulur",
+        "D": "Veriyi önce kendi register'larına alır, sonra belleğe yazar",
+        "E": "Her 4 KB'lık blok için diski yoklayıp hazır mı diye bakar"
+      },
+      "answer": "B",
+      "tags": [
+        "arch.io"
+      ],
+      "explain": {
+        "short": "DMA'da işlemci yalnızca aktarımı tarif eder; veri işlemciden geçmeden belleğe akar ve bitişi bir interrupt bildirir.",
+        "why": "DMA'da işlemci aygıta 'şu veriyi şu bellek adresine şu kadar taşı' der ve işine döner. Veri işlemciden geçmeden aygıttan belleğe yazılır; aktarım bitince aygıt bir interrupt ile haber verir. Ev taşırken Mehmet'in nakliye firmasına adresi ve listeyi verip işe gitmesi gibi: kolileri kendisi taşımaz, akşam 'teslim edildi' mesajını alır.",
+        "others": {
+          "A": "Bu programmed I/O'dur; DMA'nın amacı işlemciyi tam olarak bu bayt bayt kopyalamadan kurtarmaktır.",
+          "C": "Çekirdek aktarım sırasında başka thread'leri çalıştırabilir; yalnızca o veriyi bekleyen thread bekler.",
+          "D": "Veri belleğe aygıt tarafından yazılır; veriyi işlemcinin üzerinden geçirmek DMA'nın kaldırdığı yüktür.",
+          "E": "Bitişi öğrenmek için bloklar tek tek yoklanmaz; aygıt aktarım tamamlanınca interrupt ile bildirir."
+        },
+        "tip": "Ağ kartları, diskler ve GPU'lar büyük veriyi DMA ile taşır; sürücünün işi aygıta doğru bellek adreslerini (buffer'ları) hazırlayıp vermektir."
+      }
+    },
+    {
+      "id": "arch-a-16",
+      "n": 16,
+      "section": "arch",
+      "level": 301,
+      "passage": null,
+      "stem": "Emre aşağıdaki döngüyü önce rastgele diziyle, sonra aynı dizi sıralandıktan sonra çalıştırıyor (sıralama süresi ölçüme dahil değil). Sıralı dizide döngü birkaç kat hızlı. En olası sebep nedir?",
+      "code": "// veri: 0-255 arası 10 milyon bayt\ntoplam = 0\nfor i in 0..n-1:\n  if veri[i] >= 128:\n    toplam += veri[i]",
+      "options": {
+        "A": "Sıralı dizide küçük sayılar önce toplandığı için toplama komutları daha hızlı biter",
+        "B": "Sıralı dizi cache'e daha iyi sığar, rastgelede her erişim miss olur",
+        "C": "`if` uzun süre hep aynı yöne gittiği için branch tahmini neredeyse hep tutar",
+        "D": "Derleyici sıralı dizide döngünün yarısını atlayabileceğini anlar",
+        "E": "Rastgele değerlerle karşılaştırma komutu daha çok döngü sürer"
+      },
+      "answer": "C",
+      "tags": [
+        "arch.pipeline"
+      ],
+      "explain": {
+        "short": "Sıralı dizide koşul önce hep 'hayır', sonra hep 'evet' olur; branch predictor bunu yakalar, rastgele dizide ise yaklaşık yarı yarıya yanılır.",
+        "why": "İşlemci, `if`'in sonucunu beklemeden sonraki komutları pipeline'a alabilmek için yönü tahmin eder. Rastgele dizide koşul yazı tura gibidir; tahminlerin yaklaşık yarısı tutmaz ve her hatada yanlış yoldaki iş çöpe atılıp pipeline yeniden doldurulur. Sıralı dizide önce milyonlarca 'hayır', sonra milyonlarca 'evet' gelir ve predictor bu düzeni hemen öğrenir. Her sabah aynı saatte çay isteyen John'un çayını sormadan hazırlamak kolaydır; ne zaman isteyeceği belli olmayan birine önceden hazırlanan çayların yarısı boşa gider.",
+        "others": {
+          "A": "Tamsayı toplamanın süresi sayıların büyüklüğüne bağlı değildir.",
+          "B": "İki durumda da aynı boyuttaki dizi baştan sona sırayla gezilir; erişim düzeni ve cache davranışı aynıdır.",
+          "D": "Derleyici kodu dizinin içeriğini görmeden üretir; çalışma anındaki sıralama derlenmiş kodu değiştirmez.",
+          "E": "Karşılaştırma komutunun süresi değerlere bağlı değildir; fark, karşılaştırmanın sonucunun tahmin edilebilirliğindedir."
+        },
+        "tip": "Sıcak döngülerde tahmin edilemeyen branch'ler pahalıdır; veriyi gruplamak ya da koşulu branch'siz bir ifadeye çevirmek ciddi kazanç sağlayabilir."
+      }
+    },
+    {
+      "id": "arch-a-17",
+      "n": 17,
+      "section": "arch",
+      "level": 301,
+      "passage": null,
+      "stem": "Priya 8 çekirdekli bir makinede, her thread'in yalnızca kendi sayacını artırdığı aşağıdaki kodu yazıyor. Thread'ler aynı elemana hiç dokunmadığı için kilit kullanmıyor. 8 thread'li sürüm, tek thread'in 8 sayacı sırayla artırmasından bile yavaş çalışıyor. Sebep nedir?",
+      "code": "sayac = int64 dizisi[8]   // 64 bayt, hizalı: tek cache line\n// t = 0..7, her thread ayrı çekirdekte\nthread t:\n  for k in 1..100_000_000:\n    sayac[t] += 1",
+      "options": {
+        "A": "Sayaçlar aynı cache line'da; line çekirdekler arasında sürekli el değiştirir",
+        "B": "Thread'ler aynı diziye yazdığı için işletim sistemi diziyi kendiliğinden kilitler",
+        "C": "`sayac[t] += 1` atomic olmadığı için sayaçlar bozulur ve döngü uzar",
+        "D": "8 thread'i oluşturup zamanlamak, artırma işinin kendisinden uzun sürer",
+        "E": "Çekirdekler RAM'e aynı anda yazamadığı için bellek veri yolu kilitlenir"
+      },
+      "answer": "A",
+      "tags": [
+        "arch.parallel"
+      ],
+      "explain": {
+        "short": "Bu false sharing'dir: mantıken ayrı sayaçlar aynı cache line'da durduğu için her yazma diğer çekirdeklerin kopyasını geçersiz kılar.",
+        "why": "Cache coherence çekirdeklerin yazmalarını bayt bayt değil line line takip eder. Bir çekirdek `sayac[0]`'a yazınca line'ın tamamını sahiplenir ve öteki çekirdeklerdeki kopyalar geçersiz olur; `sayac[1]`'e yazmak isteyen çekirdek line'ı geri çekmek zorunda kalır. Böylece bağımsız görünen sayaçlar donanım için tek bir nesne olur ve line saniyede milyonlarca kez el değiştirir. Sekiz kişinin aynı defterin farklı satırlarına yazması gibi: herkes kendi satırına yazıyor ama defter tek ve sürekli elden ele geçiyor.",
+        "others": {
+          "B": "İşletim sistemi sıradan bellek yazmalarına kilit koymaz; yavaşlık donanımdaki coherence trafiğinden gelir.",
+          "C": "Her thread yalnızca kendi elemanına yazdığı için race condition yoktur ve sonuçlar doğrudur; sorun doğruluk değil performanstır.",
+          "D": "Thread oluşturmak mikrosaniyeler sürer; her biri yüz milyon artırma yapan bir işte bu maliyet görünmez.",
+          "E": "Çekirdekler her artırmada RAM'e gitmez, kendi cache'lerine yazar; darboğaz aynı line'ın çekirdekler arasında gidip gelmesidir."
+        },
+        "tip": "Thread başına sayaçları ayrı cache line'lara koy (her birini 64 bayta hizala ya da araya dolgu ekle); daha da iyisi her thread yerel bir değişkende sayıp sonunda bir kez toplasın."
+      }
+    },
+    {
+      "id": "arch-a-18",
+      "n": 18,
+      "section": "arch",
+      "level": 301,
+      "passage": null,
+      "stem": "İki işlemci aynı ISA'yı uyguluyor: X 5 aşamalı pipeline ile 2 GHz'de, Y 20 aşamalı pipeline ile 4 GHz'de çalışıyor. Branch'leri kolay tahmin edilen kodda Y belirgin biçimde hızlı. Sık ve tahmin edilemeyen branch'ler içeren kodda ise Y'nin üstünlüğü büyük ölçüde kayboluyor. Temel sebep nedir?",
+      "options": {
+        "A": "Y'de yanlış tahmin, çok daha fazla aşamadaki işin çöpe atılmasına yol açar",
+        "B": "Y'nin yüksek frekansı, branch komutlarının kendisini yavaşlatır",
+        "C": "Y'de branch predictor yoktur, çünkü uzun pipeline tahmine gerek bırakmaz",
+        "D": "Branch'li kod daha çok bellek erişimi yapar ve iki işlemcinin RAM'i aynıdır",
+        "E": "Uzun pipeline aynı anda daha az komut işlediği için paralellik düşer"
+      },
+      "answer": "A",
+      "tags": [
+        "arch.pipeline"
+      ],
+      "explain": {
+        "short": "Branch'in sonucu pipeline'ın ilerisinde belli olur; aşama sayısı arttıkça yanlış tahminde atılan iş, yani ceza büyür.",
+        "why": "Tahmin yanlış çıktığında, branch'in sonucunun anlaşıldığı noktaya kadar pipeline'a alınmış yanlış yoldaki bütün komutlar atılır ve pipeline doğru yoldan yeniden doldurulur. 5 aşamalı X birkaç döngü kaybederken 20 aşamalı Y çok daha fazla döngü kaybeder; yüksek frekansın kazancı bu cezalarla erir. Uzun bir montaj bandında yanlış parça ancak bandın sonunda fark ediliyorsa, bant ne kadar uzunsa o kadar çok yarım ürün sökülür.",
+        "others": {
+          "B": "Frekans arttıkça her döngü kısalır; branch komutu yavaşlamaz, sorun yanlış tahminin kaç döngüye mal olduğudur.",
+          "C": "Uzun pipeline'lı işlemciler tahmine daha çok ihtiyaç duyar ve genellikle daha gelişmiş predictor'larla gelir.",
+          "D": "Branch içermek bellek erişimini kendiliğinden artırmaz; iki kod türü arasındaki fark yanlış tahmin cezasından gelir.",
+          "E": "Uzun pipeline'da aynı anda daha çok komut yoldadır; sorun, yanlış tahminde bu komutların hepsinin boşa gitmesidir."
+        },
+        "tip": "Pipeline'ı derinleştirmek frekansı artırır ama yanlış tahmin cezasını da büyütür; bu yüzden modern işlemciler çok güçlü branch predictor'lar kullanır."
+      }
+    },
+    {
+      "id": "arch-a-19",
+      "n": 19,
+      "section": "arch",
+      "level": 301,
+      "passage": null,
+      "stem": "Can 10 milyon tamsayıyı iki şekilde topluyor: bitişik bir dizide ve düğümleri bellekte rastgele adreslere dağılmış bir linked list'te. İki algoritma da O(n) ve her elemana tam bir kez dokunuyor, ama linked list sürümü kat kat yavaş. En büyük sebep nedir?",
+      "options": {
+        "A": "Her düğümün adresi bir öncekinden okunduğu için RAM gecikmesi tek tek ödenir",
+        "B": "`next` pointer'ını okumak her adımda pahalı bir ek aritmetik işlem gerektirir",
+        "C": "Linked list gezmek aslında O(n log n)'dir, çünkü her adımda arama yapılır",
+        "D": "Dizi stack'te, liste heap'te durduğu için dizinin belleği daha hızlıdır",
+        "E": "Ek pointer'lar yüzünden liste RAM'e sığmaz ve diske taşar"
+      },
+      "answer": "A",
+      "tags": [
+        "arch.cache"
+      ],
+      "explain": {
+        "short": "Listede neredeyse her adım bir cache miss'tir ve sıradaki adres ancak mevcut düğüm geldiğinde bilinir; yaklaşık 100 ns'lik RAM gecikmeleri art arda ödenir.",
+        "why": "Dizide elemanlar yan yanadır: bir cache line 16 tamsayı getirir, donanım prefetcher'ı sıradaki line'ları önceden çeker. Listede düğümler rastgele adreslerde olduğu için hemen her adım bir miss'tir ve sıradaki adres, mevcut düğüm gelmeden bilinmez; işlemci her seferinde RAM'i beklemek zorundadır. Bir toplama 1 ns'den kısa sürerken bir RAM erişimi yaklaşık 100 ns sürer. Ayşe'nin bütün ürünleri tek reyondaysa sepeti hızla doldurur; her ürünün yerini bir önceki ürünün yanındaki not söylüyorsa markette koşturup durur.",
+        "others": {
+          "B": "Pointer okumak tek bir yükleme komutudur ve kendi başına ucuzdur; pahalı olan, okunan adresin cache'te olmamasıdır.",
+          "C": "Liste her düğüme bir kez uğrar; karmaşıklık O(n)'dir, fark sabit çarpandaki bellek gecikmesinden gelir.",
+          "D": "Stack ve heap aynı RAM'dedir; hız bölgeye değil erişim düzenine bağlıdır, ayrıca 10 milyonluk bir dizi genelde zaten heap'te durur.",
+          "E": "Pointer'lar belleği bir miktar artırır ama 10 milyon düğüm RAM'e rahatça sığar; yavaşlık boyuttan değil dağınık erişimden gelir."
+        },
+        "tip": "Big-O aynı olsa da bellek düzeni sabit çarpanı on, hatta yüz kat değiştirebilir; sıcak yolda pointer kovalamak yerine bitişik dizileri tercih et."
+      }
+    },
+    {
+      "id": "arch-a-20",
+      "n": 20,
+      "section": "arch",
+      "level": 301,
+      "passage": null,
+      "stem": "Bugün CISC bir ISA olan x86-64'ü uygulayan işlemciler ile RISC tarzı ARM64'ü uygulayan işlemciler, benzer güç bütçelerinde benzer performans gösterebiliyor. Bunu açıklayan en önemli etken nedir?",
+      "options": {
+        "A": "x86-64 işlemciler programları önce ARM64 komutlarına çevirip öyle yürütür",
+        "B": "ARM64'ün komut sayısı zamanla arttığı için artık CISC sayılır",
+        "C": "x86 işlemciler karmaşık komutları içeride RISC benzeri micro-op'lara böler",
+        "D": "RISC işlemciler pipeline kullanamadığı için açığı yüksek frekansla kapatır",
+        "E": "CISC komutları tek döngüde bittiği için az komutla çok iş yapılır"
+      },
+      "answer": "C",
+      "tags": [
+        "arch.isa"
+      ],
+      "explain": {
+        "short": "Modern x86 işlemcilerin ön ucu komutları basit micro-op'lara çevirir; arkadaki yürütme motoru RISC işlemcilerinkine çok benzer.",
+        "why": "ISA yalnızca yazılımın gördüğü arayüzdür. Modern x86 işlemciler değişken uzunluktaki karmaşık komutları çözüp sabit biçimli, basit micro-op'lara ayırır; bunları yürüten out-of-order motor bir RISC işlemcininkine çok benzer. Performansı belirleyen pipeline, branch predictor, cache'ler ve yürütme birimleri iki dünyada da aynı tekniklerle yapılır. Sipariş ister Türkçe ister İngilizce verilsin, mutfakta aynı aşçılar aynı tezgâhta pişirir; dil yalnızca garsonun not alma işini etkiler.",
+        "others": {
+          "A": "x86 işlemciler ARM komutu çalıştırmaz; kendi komutlarını kendi iç micro-op'larına çevirir.",
+          "B": "RISC ile CISC ayrımı komut sayısıyla değil, load/store mimarisi ve sabit uzunluklu komutlar gibi ilkelerle ilgilidir; ARM64 bu ilkeleri korur.",
+          "D": "RISC tam da pipeline'ı kolaylaştırmak için tasarlanmıştır; sabit uzunluklu basit komutlar pipeline'a çok iyi uyar.",
+          "E": "Karmaşık CISC komutlarının çoğu birden çok döngü sürer ve birden çok micro-op'a karşılık gelir."
+        },
+        "tip": "RISC ile CISC farkı bugün en çok komut çözme (decode) karmaşıklığında ve enerji verimliliğinde hissedilir; performansı anlamak için microarchitecture'a bak."
+      }
+    },
+    {
+      "id": "arch-a-21",
+      "n": 21,
+      "section": "arch",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir sunucunun 25 Gbit/s ağ kartı her gelen paket için bir interrupt üretiyor. Trafik saniyede birkaç milyon küçük pakete çıkınca işlemcinin neredeyse bütün zamanı interrupt'larla geçiyor ve uygulama paketleri işleyemez hâle geliyor (receive livelock). Asıl sebep nedir?",
+      "options": {
+        "A": "Ağ kartının DMA kullanmayıp her paketi işlemciye bayt bayt kopyalatması",
+        "B": "Her interrupt'ın sabit giriş-çıkış maliyetinin paket başına tekrar tekrar ödenmesi",
+        "C": "Interrupt handler'ların düşük öncelikli olup uygulama tarafından sürekli kesilip bekletilmesi",
+        "D": "Paketlerin cache'e sığmayıp her birinin RAM'e yazılmak zorunda kalması",
+        "E": "Ağ kartının paketleri karışık sırada teslim edip yeniden sıralatması"
+      },
+      "answer": "B",
+      "tags": [
+        "arch.io"
+      ],
+      "explain": {
+        "short": "Her interrupt'ın sabit bir giriş-çıkış maliyeti vardır; paket başına bir interrupt, yüksek hızda işlemciyi bu maliyetle boğar.",
+        "why": "Her interrupt'ta işlemci o anki işini keser, durumunu saklar, handler'ı çalıştırır ve geri döner. Paketler seyrekken bu maliyet önemsizdir; saniyede milyonlarca interrupt gelince işlemci zamanının çoğunu bu geçişlere harcar ve interrupt'lar uygulamadan öncelikli olduğu için uygulama sıra bulamaz. Modern sürücüler bu yüzden yük artınca interrupt'ları kapatıp kartı toplu hâlde yoklar ya da interrupt'ları birleştirir (coalescing). Günde üç kargo alan Zeynep zil çalınca kapıya gider; saatte üç yüz kargo gelirse kuryeye 'hepsini kapıya bırak, saatte bir bakarım' demesi gerekir.",
+        "others": {
+          "A": "Modern ağ kartları paketleri zaten DMA ile belleğe yazar; sorun kopyalama değil, paket başına interrupt'tır.",
+          "C": "Durum tersidir: interrupt handler'lar uygulamadan önceliklidir ve uygulamayı sürekli kesen onlardır.",
+          "D": "Paket verisinin RAM'e yazılması olağandır ve DMA ile işlemciyi meşgul etmeden yapılır; livelock'u açıklamaz.",
+          "E": "Paket sırası TCP gibi üst katmanların konusudur; işlemciyi boğan şey sıra değil, interrupt sıklığıdır."
+        },
+        "tip": "Olay başına haber veren her mekanizma yüksek hızda pahalılaşır; çözüm hep benzerdir: olayları toplu işle (batching)."
+      }
+    },
+    {
+      "id": "arch-a-22",
+      "n": 22,
+      "section": "arch",
+      "level": 301,
+      "passage": null,
+      "stem": "8 bitlik bir ALU `0x70 + 0x70` toplamını yapıyor ve sonuç register'ı `0xE0` oluyor. Aynı bitler işaretsiz (unsigned) ya da two's complement işaretli sayı olarak yorumlanabilir. Carry (elde) ve overflow (taşma) bayrakları için hangisi doğrudur?",
+      "options": {
+        "A": "Carry 1, overflow 1; toplam 127'yi aştığı için iki bayrak da kalkar",
+        "B": "Carry 1, overflow 0; sonucun en üst biti 1 olduğu için elde oluşur",
+        "C": "Carry 0, overflow 1; işaretli yorumda iki pozitifin toplamı negatif çıktı",
+        "D": "Carry 0, overflow 0; sonuç 8 bitlik register'a sığdığı için sorun yok",
+        "E": "Carry 0, overflow 0; taşma yalnızca iki negatif sayı toplanınca olur"
+      },
+      "answer": "C",
+      "tags": [
+        "arch.logic",
+        "arch.numbers"
+      ],
+      "explain": {
+        "short": "112 + 112 = 224 işaretsiz 8 bite sığar (carry 0), ama işaretli yorumda iki pozitif sayının toplamı -32 görünür (overflow 1).",
+        "why": "Carry işaretsiz yorumun taşmasını gösterir: en üst bitten dışarı elde çıktı mı? 112 + 112 = 224 ≤ 255 olduğu için çıkmadı, carry 0. Overflow ise işaretli yorumun taşmasını gösterir: gerçek toplam +224, işaretli 8 bitin üst sınırı 127'yi aşıyor ve `0xE0` işaretli okununca -32 oluyor; overflow 1. ALU sayının hangi yorumla kullanıldığını bilmez, iki bayrağı da hesaplar. Ayşe bitleri işaretsiz okuyup 224 görür ve sonucu doğru bulur; John işaretli okuyup -32 görür ve hata olduğunu anlar. Carry Ayşe'nin, overflow John'un bayrağıdır.",
+        "others": {
+          "A": "127 sınırı yalnızca işaretli yorum içindir; işaretsiz yorumda sınır 255'tir ve 224 buna sığdığı için carry kalkmaz.",
+          "B": "Sonucun en üst bitinin 1 olması, en üst bitten dışarı elde çıkması demek değildir; carry yalnızca dokuzuncu bite taşma olursa kalkar.",
+          "D": "Sonucun sığması işaretsiz yorum için doğrudur, ama işaretli yorumda iki pozitiften negatif çıktığı için overflow vardır.",
+          "E": "İki pozitif sayının toplamı da işaretli aralığı aşabilir; burada +224, 127'yi aşıyor."
+        },
+        "tip": "Kural: işaretli toplamada iki işlenenin işareti aynı, sonucun işareti farklıysa overflow vardır. İşaretsiz sayılar için carry'ye, işaretliler için overflow'a bakılır."
+      }
+    },
+    {
+      "id": "arch-a-23",
+      "n": 23,
+      "section": "arch",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir analiz servisi bellekte 50 milyon sipariş kaydı tutuyor. Her kayıt 64 baytlık bir struct (müşteri no, tarih, tutar, adres pointer'ı, durum...) ve kayıtlar tek bir dizide art arda duruyor. En sık çalışan sorgu, bütün kayıtların yalnızca 8 baytlık `tutar` alanını topluyor ve yavaş. Veri RAM'e rahatça sığıyor, kayıtlar nadiren değişiyor ve sorgu tek makinede çalışmak zorunda. Bu sorguyu hızlandırmak için en etkili veri düzeni kararı hangisidir?",
+      "options": {
+        "A": "`tutar` alanlarını ayrı, bitişik bir diziye taşımak (struct of arrays)",
+        "B": "Her kaydı 128 bayta hizalayıp ayrı line'lara yaymak",
+        "C": "Kayıtları dizi yerine `tutar`'a göre sıralı bir linked list'te tutmak",
+        "D": "Kayıtları müşteri numarasına göre bir hash table'a taşımak",
+        "E": "Kayıt dizisini huge page'lerle ayırıp TLB kaçırmalarını azaltmak"
+      },
+      "answer": "A",
+      "tags": [
+        "arch.cache"
+      ],
+      "explain": {
+        "short": "Sorgu kayıt başına 8 bayt kullanırken 64 bayt taşıyor; `tutar`'ları bitişik tutmak taşınan veriyi sekizde birine indirir.",
+        "why": "Bellek cache line'lar hâlinde geldiği için sorgu her kayıttan 8 bayt kullanırken 64 baytın tamamını taşır: 50 milyon × 64 bayt ≈ 3,2 GB okunur, sekizde biri işe yarar. `tutar` değerleri ayrı bir dizide yan yana durursa her line 8 tutar getirir, taşınan veri yaklaşık 400 MB'a iner; ardışık erişim prefetcher ve SIMD ile de çok iyi çalışır. Kitapların yalnızca fiyatlarını toplamak isteyen Mehmet'in her kitabı raftan indirip arka kapağına bakması yerine fiyatları tek bir listede tutması gibidir.",
+        "others": {
+          "B": "Hizalamayı büyütmek kayıt başına taşınan veriyi artırır; zaten bellek trafiğiyle sınırlı bir taramayı daha da yavaşlatır.",
+          "C": "Linked list ardışık taramayı rastgele pointer kovalamaya çevirir; her adımda RAM gecikmesi beklenir.",
+          "D": "Hash table tek anahtarla erişim için iyidir; bütün kayıtları tarayan bir toplamda taşınan veriyi azaltmaz, düzeni dağıtır.",
+          "E": "Huge page TLB kaçırmalarını azaltıp biraz yardım edebilir, ama taşınan 3,2 GB'ı değiştirmez; asıl kayıp kullanılmayan 56 baytı taşımaktır."
+        },
+        "tip": "Bir alanı çok sayıda kayıt üzerinde tarayan sorgularda sütun odaklı (columnar) düzen satır odaklı düzeni çoğu zaman kat kat geçer; analitik veritabanlarının sütun bazlı saklamasının sebebi budur."
+      }
+    },
+    {
+      "id": "arch-a-24",
+      "n": 24,
+      "section": "arch",
+      "level": 401,
+      "passage": null,
+      "stem": "Elif bir ödeme servisinin mutabakat modülünü yazıyor. Tutarlar Türk lirası ve kuruş hassasiyetinde; tek işlem en fazla 10 milyon TL, günde 50 milyon işleme kadar toplanıyor. Gün sonu toplamı bankanın raporuyla kuruşu kuruşuna eşleşmek zorunda. Kullandığı dilde ve veritabanında yerleşik bir decimal tip yok; tamsayı ve IEEE 754 kayan nokta tipleri var. Tutarları nasıl saklayıp toplamalı?",
+      "options": {
+        "A": "`float64` olarak saklayıp toplamak, yalnızca raporda kuruşa yuvarlamak",
+        "B": "`float32` olarak saklamak; bellek yarıya iner, hassasiyet kuruşa yeter",
+        "C": "Kuruş cinsinden `int64` tamsayı olarak saklayıp toplamak",
+        "D": "`float64` saklayıp karşılaştırmalarda küçük bir tolerans kullanmak",
+        "E": "Metin olarak saklayıp toplarken her tutarı `float64`'e çevirmek"
+      },
+      "answer": "C",
+      "tags": [
+        "arch.numbers"
+      ],
+      "explain": {
+        "short": "Kuruş cinsinden tamsayı toplama hiç yuvarlama yapmaz ve en büyük günlük toplam bile `int64`'e rahatça sığar.",
+        "why": "12,34 TL tamsayı olarak `1234` kuruş tutulursa toplama kesindir. 0,10 TL gibi değerler ikili kayan noktada tam yazılamaz ve 50 milyon toplamada küçük hatalar birikir. Üstelik en kötü günde toplam 50 milyon × 10 milyon TL = 5×10¹⁶ kuruşa çıkabilir; `float64` tamsayıları ancak 2⁵³ ≈ 9×10¹⁵'e kadar kesin tutar, bu büyüklükte kuruş basamağı kaybolur. `int64` ise yaklaşık 9×10¹⁸'e kadar kesindir. Bakkal defterini 'aşağı yukarı' tutan Ayşe ay sonunda müşteriyle tartışır; kuruşu kuruşuna sayan John tartışmaz.",
+        "others": {
+          "A": "Sonda yuvarlamak biriken hatayı her zaman düzeltmez; büyük toplamlarda `float64` kuruş basamağını tutamaz ve sonuç kayabilir.",
+          "B": "`float32` yaklaşık 7 anlamlı basamak tutar; tek bir 10 milyon TL'lik işlemin kuruşunu bile kaybeder.",
+          "D": "Tolerans karşılaştırmayı yumuşatır ama toplamın kendisini düzeltmez; mutabakat yaklaşık değil, kuruşu kuruşuna eşleşme ister.",
+          "E": "Metin olarak saklamak kesindir, ama toplarken `float64`'e çevirmek aynı yuvarlama sorununu geri getirir."
+        },
+        "tip": "Para, sayım ve kimlik gibi kesin değerlerde kayan nokta kullanma; en küçük birimi (kuruş, sent) tamsayı olarak tut ya da gerçek bir decimal tip kullan."
+      }
+    },
+    {
+      "id": "arch-a-25",
+      "n": 25,
+      "section": "arch",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir lojistik şirketi maliyet nedeniyle Linux sunucularını x86-64'ten ARM64'e taşımayı planlıyor. Servisler JVM üzerinde çalışan Java ve Kotlin kodu; JVM'in ARM64 sürümü mevcut. Servislerden biri rota hesaplamak için, tedarikçisi kapanmış bir şirketin yalnızca x86-64 için derlenmiş, kaynak kodu olmayan bir native kütüphanesini (`.so`) JNI ile çağırıyor. Taşımanın önündeki en büyük engel hangisidir?",
+      "options": {
+        "A": "x86-64 makine kodu içeren native kütüphanenin ARM64'te çalışmaması",
+        "B": "Java bytecode'unun ARM64 için baştan yeniden derlenmesi gerekmesi",
+        "C": "ARM64'ün big-endian olması yüzünden kayıtlı verilerin yanlış okunması",
+        "D": "RISC komutları basit olduğu için Java kodunun kat kat yavaşlaması",
+        "E": "Servisler arası ağ trafiğinde bayt sırasının işlemciye göre değişmesi"
+      },
+      "answer": "A",
+      "tags": [
+        "arch.isa"
+      ],
+      "explain": {
+        "short": "Bytecode işlemciden bağımsızdır ama native kütüphane x86-64 makine kodudur; kaynak kodu olmadığı için ARM64'e yeniden derlenemez.",
+        "why": "JVM'li kodda derlenmiş çıktı bytecode'dur; ARM64 için yazılmış JVM bunu çalışma anında ARM64 makine koduna çevirir, uygulamayı yeniden derlemek gerekmez. Native kütüphane ise doğrudan x86-64 komutlarından oluşur ve ARM64 işlemci bu komutları çalıştıramaz. Kaynak kodu da tedarikçi de olmadığı için ya yerine geçecek bir çözüm bulunmalı ya da o servis x86-64'te bırakılmalıdır. Yeni eve taşınırken bütün cihazlar prize uyar ama yurt dışından alınmış tek bir cihazın fişi uymuyor ve adaptörü yoksa, asıl sorun odur.",
+        "others": {
+          "B": "Bytecode işlemciden bağımsızdır; ARM64 için yazılmış JVM aynı `.class` dosyalarını olduğu gibi çalıştırır.",
+          "C": "ARM64 Linux sunucuları pratikte little-endian çalışır, x86-64 de little-endian'dır; bayt sırası değişmez.",
+          "D": "RISC komutlarının basitliği yavaşlık demek değildir; modern ARM64 sunucu işlemcileri benzer performans verir ve JIT bu mimari için kod üretir.",
+          "E": "Ağ protokollerinin bayt sırası protokolde sabittir (network byte order); işlemci mimarisine göre değişmez."
+        },
+        "tip": "Mimari değiştirmeden önce native bağımlılıkların envanterini çıkar: JNI kütüphaneleri, container imajlarındaki derlenmiş araçlar, sürücüler. Bytecode'a derlenen kod genelde sorun çıkarmaz; makine kodu çıkarır."
+      }
+    }
+  ]
+}

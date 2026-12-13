@@ -1,0 +1,10 @@
+# Geçici çalışma dosyaları (soru üretimi, günlükler)
+work/
+
+.DS_Store
+__pycache__/
+*.pyc
+
+# Node / Vite
+node_modules/
+dist/

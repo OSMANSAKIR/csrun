@@ -1,0 +1,694 @@
+{
+ "id": "conc-b",
+ "title": "Eşzamanlılık · B",
+ "passages": [],
+ "questions": [
+  {
+   "id": "conc-b-01",
+   "n": 1,
+   "section": "conc",
+   "level": 101,
+   "passage": null,
+   "stem": "Producer-consumer probleminin klasik çözümünde producer'lar ile consumer'lar arasında kapasitesi 100 olan sınırlı (bounded) bir kuyruk vardır. Kuyruk doluyken bir producer yeni öğe eklemeye çalışırsa ne olur?",
+   "options": {
+    "A": "Kuyruktaki en eski öğe silinir, yeni öğe sona eklenir",
+    "B": "Kuyruğun kapasitesi kendiliğinden iki katına çıkarılır",
+    "C": "Yeni öğe sessizce atılır ve producer bundan haberdar olmaz",
+    "D": "Producer, bir consumer yer açana kadar bekletilir",
+    "E": "Sistem deadlock'a girer ve yeniden başlatılması gerekir"
+   },
+   "answer": "D",
+   "tags": [
+    "conc.patterns"
+   ],
+   "explain": {
+    "short": "Bounded buffer doluyken producer bloklanır; bir consumer öğe alıp yer açınca uyanır ve eklemeyi tamamlar.",
+    "why": "Sınırlı kuyruğun amacı, hızlı producer'ın yavaş consumer'ı boğmasını engellemektir: kuyruk dolunca producer durur, buna backpressure denir. Bir consumer öğe alır almaz yer açılır ve bekleyen producer devam eder; hiçbir öğe kaybolmaz. Fırındaki raf gibi düşün: Mehmet usta raf doluyken yeni tepsiyi yere koymaz, tezgâhtar birkaç ekmek satıp yer açana kadar bekler.",
+    "others": {
+     "A": "Eskiyi ezerek yazmak ring buffer ile log tutmak gibi kayıp kabul eden özel tasarımlarda yapılır; klasik producer-consumer'da veri kaybı istenmez.",
+     "B": "Kendiliğinden büyüme dinamik dizinin davranışıdır; kapasitesi büyüyen kuyruk artık sınırlı değildir ve backpressure işlevini kaybeder.",
+     "C": "Sessiz atma veri kaybıdır; bounded buffer tam da bu olmasın diye producer'ı bekletir.",
+     "E": "Bekleme deadlock değildir; consumer'lar çalışmaya devam ettiği sürece yer açılır ve producer kendiliğinden uyanır."
+    },
+    "tip": "Gerçek sistemlerde sınırsız kuyruk yerine sınırlı kuyruk seçmek, yük patladığında belleğin taşması yerine producer'ın yavaşlaması demektir; sorun böylece çökmeden önce görünür olur."
+   }
+  },
+  {
+   "id": "conc-b-02",
+   "n": 2,
+   "section": "conc",
+   "level": 101,
+   "passage": null,
+   "stem": "Tek thread'li bir event loop üzerinde çalışan async bir fonksiyon `await fetch(url)` satırına geldiğinde ne olur?",
+   "options": {
+    "A": "Thread yanıt gelene kadar bloklanır; o sırada başka hiçbir kod çalışmaz",
+    "B": "İstek için yeni bir thread açılır, fonksiyon o thread'de paralel devam eder",
+    "C": "Fonksiyon yanıtı beklemeden hemen bir sonraki satırdan devam eder",
+    "D": "İşlemci yanıtın gelip gelmediğini döngüyle sürekli yoklar (busy-wait)",
+    "E": "Fonksiyon askıya alınır, loop başka işleri yürütür, yanıt gelince devam eder"
+   },
+   "answer": "E",
+   "tags": [
+    "conc.async"
+   ],
+   "explain": {
+    "short": "`await` fonksiyonu o noktada askıya alıp kontrolü event loop'a geri verir; yanıt gelince fonksiyon kaldığı satırdan sürer.",
+    "why": "`await`, \"bu sonuç hazır olana kadar beni beklet ama thread'i boş tutma\" demektir. Fonksiyonun durumu saklanır, event loop sıradaki başka callback'leri ve coroutine'leri çalıştırır; ağ yanıtı gelince fonksiyon kuyruğa geri girer ve kaldığı yerden devam eder. Garson Ayşe gibi: mutfağa siparişi verip başında beklemez, diğer masalara bakar, yemek hazır olunca dönüp servisi tamamlar.",
+    "others": {
+     "A": "Thread'i bloklamak senkron I/O'nun davranışıdır; `await`'in bütün amacı bekleme sırasında loop'u serbest bırakmaktır.",
+     "B": "Event loop modelinde `await` yeni thread açmaz; tek thread birçok bekleyen işi sırayla ilerletir.",
+     "C": "Beklemeden devam etmek, görevi `await` etmeden başlatmanın davranışıdır; `await` sonraki satırı sonuç gelene kadar çalıştırmaz.",
+     "D": "Bekleme işletim sisteminin I/O bildirimleriyle yapılır; işlemci boşa dönerek yoklamaz, bu yüzden bekleyen binlerce görev CPU harcamaz."
+    },
+    "tip": "`await` \"sıra bende değil, başkası çalışsın\" demektir; `await` içermeyen uzun bir hesap ise loop'u kimseye bırakmaz.",
+    "clues": [
+     "tek thread'li bir event loop"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-03",
+   "n": 3,
+   "section": "conc",
+   "level": 101,
+   "passage": null,
+   "stem": "Tek çekirdekli bir işlemcide işletim sistemi iki thread'i birkaç milisaniyelik dilimlerle sırayla çalıştırıyor; kullanıcı iki işin de ilerlediğini görüyor. Bu durum için hangisi doğrudur?",
+   "options": {
+    "A": "Paralellik vardır ama concurrency yoktur",
+    "B": "Concurrency vardır ama paralellik yoktur",
+    "C": "İki işin de ilerlemesi hem concurrency hem paralellik demektir",
+    "D": "İkisi de yoktur; tek çekirdekte program tamamen sıralı çalışır",
+    "E": "Zaman dilimleri sanal çekirdek yarattığı için paralellik vardır"
+   },
+   "answer": "B",
+   "tags": [
+    "conc.parallel"
+   ],
+   "explain": {
+    "short": "İki iş aynı zaman aralığında ilerliyor (concurrency), ama tek çekirdekte hiçbir anda ikisi birden çalışmıyor (paralellik yok).",
+    "why": "Concurrency, birden çok işin aynı zaman aralığında başlayıp bitmeden iç içe ilerlemesidir; paralellik ise aynı anda gerçekten birden fazla işin yürütülmesidir. Tek çekirdekte işletim sistemi işler arasında hızla geçiş yapar, bu yüzden ikisi de ilerler ama herhangi bir anda yalnızca biri çalışır. Tek aşçı Can iki yemeği birden yapıyor gibi: soğanı doğrarken çorbayı karıştırmaya gider, iki yemek de ilerler ama elinde aynı anda tek bıçak vardır.",
+    "others": {
+     "A": "Tersi geçerlidir: paralellik ikinci bir yürütme birimi ister, tek çekirdek bunu sağlamaz.",
+     "C": "Kullanıcının iki işi ilerliyor görmesi concurrency'nin sonucudur; aynı anda çalışma olmadığı için paralellik yoktur.",
+     "D": "İşler sırayla değil iç içe ilerliyor; biri bitmeden öteki başladığı için bu concurrency'dir.",
+     "E": "Zaman dilimleme çekirdeği bölüşür, yeni çekirdek yaratmaz; herhangi bir anda yine tek komut akışı yürür."
+    },
+    "tip": "Concurrency programın yapısıyla, paralellik donanımın aynı anda iş yapmasıyla ilgilidir; concurrent yazılmış bir program çok çekirdekte paralel, tek çekirdekte yalnızca concurrent çalışır.",
+    "clues": [
+     "Tek çekirdekli"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-04",
+   "n": 4,
+   "section": "conc",
+   "level": 201,
+   "passage": null,
+   "stem": "Can'ın programında çalışma süresinin %80'i paralelleştirilebiliyor, %20'si seri kalmak zorunda. Paralel kısım 4 çekirdeğe kusursuz bölünürse ve hiçbir ek yük yoksa toplam hız kazancı yaklaşık kaç olur?",
+   "options": {
+    "A": "1,2 kat",
+    "B": "2,5 kat",
+    "C": "3,2 kat",
+    "D": "4 kat",
+    "E": "5 kat"
+   },
+   "answer": "B",
+   "tags": [
+    "conc.parallel"
+   ],
+   "explain": {
+    "short": "Yeni süre 0,2 + 0,8 / 4 = 0,4 olur; hız kazancı 1 / 0,4 = 2,5'tir.",
+    "why": "Amdahl yasasında yalnızca paralel kısım çekirdek sayısına bölünür, seri kısım olduğu gibi kalır. Eski süreyi 1 kabul edersek seri kısım 0,2, paralel kısım 0,8 / 4 = 0,2 sürer; toplam 0,4 olur ve 1 / 0,4 = 2,5 kat hızlanma çıkar. Taşınma gibi: eşyaları kamyona yüklemeyi dört arkadaş paylaşır ama tek kamyonun yolda geçirdiği süre kaç kişi olursanız olun kısalmaz.",
+    "others": {
+     "A": "Seri ve paralel oranları yer değiştirmiş: 1 / (0,8 + 0,2 / 4) hesabı %80'i seri sanmaktır.",
+     "C": "Paralel oranı çekirdek sayısıyla çarpmak (0,8 × 4) Amdahl formülü değildir; seri kısmın süresini hesaba katmaz.",
+     "D": "Dört kat, işin tamamı paralel olsaydı geçerliydi; seri %20 bu doğrusal kazancı engeller.",
+     "E": "Beş kat, 1 / 0,2 ile bulunan sonsuz çekirdekteki üst sınırdır; 4 çekirdekte buna ulaşılamaz."
+    },
+    "tip": "Hız kazancını tahmin ederken önce seri payı ölç; %20 seri iş, kaç çekirdek eklenirse eklensin kazancı 5 katla sınırlar.",
+    "clues": [
+     "%20'si seri"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-05",
+   "n": 5,
+   "section": "conc",
+   "level": 201,
+   "passage": null,
+   "stem": "Aşağıdaki kod tek thread'li bir event loop'ta çalışıyor. `set_timer(0 ms, f)` verilen fonksiyonu 0 ms sonra çalışmak üzere loop'a kaydeder; `busy_loop` yaklaşık 2 saniye CPU kullanan senkron bir hesaptır. Çıktı sırası ve B'nin ne zaman yazıldığı hangisidir?",
+   "code": "print(\"A\")\nset_timer(0 ms, () => print(\"B\"))\nbusy_loop(2 sn)\nprint(\"C\")",
+   "options": {
+    "A": "A, B, C; 0 ms gecikme callback'in hemen çalışması demektir",
+    "B": "A, C, B; B, C yazıldıktan yaklaşık 2 sn daha sonra yazılır",
+    "C": "Yalnızca A ile C yazılır; süresi geçen 0 ms'lik timer iptal olur",
+    "D": "A, C, B; B, başlangıçtan yaklaşık 2 sn sonra, C'nin hemen ardından",
+    "E": "A, B, C; timer ayrı bir thread'de çalıştığı için hesabı beklemez"
+   },
+   "answer": "D",
+   "tags": [
+    "conc.async"
+   ],
+   "explain": {
+    "short": "Timer callback'i ancak o an çalışan senkron kod bitip loop serbest kalınca çalışır; bu yüzden B, 2 saniyelik hesap ve C'den sonra yazılır.",
+    "why": "Event loop tek thread'dir ve bir callback'i yalnızca mevcut senkron kod bittiğinde sıradan alabilir. Timer 0 ms sonra hazır olur ama `busy_loop` thread'i 2 saniye işgal ettiği için bekler; C yazılır, kod biter, loop sıradaki hazır callback'i çalıştırır ve B hemen ardından gelir. Tek gişeli banka gibi: sıra numaranız anında çıksa da gişedeki memur önündeki müşteriyi bitirmeden sizi çağıramaz.",
+    "others": {
+     "A": "0 ms \"en erken bu kadar sonra\" demektir, \"hemen\" değil; callback çalışan kodu bölüp araya giremez.",
+     "B": "Timer'ın süresi kayıt anında başlamıştı; hesap bitince zaten gecikmiş olduğu için B, C'nin hemen ardından gelir, ayrıca 2 sn beklemez.",
+     "C": "Süresi geçen timer iptal olmaz; sadece geç çalışır.",
+     "E": "Callback'ler loop'un kendi thread'inde çalışır; ayrı thread olsaydı loop'u bloklamak bu kadar zararlı olmazdı."
+    },
+    "tip": "Timer'ların ve olay callback'lerinin gecikmesi, loop'u bloklayan senkron kodun klasik belirtisidir; \"0 ms\" timer'ı 2 sn gecikiyorsa loop'u tutan bir hesap aranmalıdır.",
+    "clues": [
+     "busy_loop(2 sn)",
+     "tek thread'li bir event loop"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-06",
+   "n": 6,
+   "section": "conc",
+   "level": 201,
+   "passage": null,
+   "stem": "Zeynep'in 8 fiziksel çekirdekli sunucusunda (hyper-threading kapalı) yalnızca görüntü sıkıştırma işleri çalıştıran bir thread pool var. İşler tamamen CPU-bound, hiç disk ya da ağ beklemiyor ve kuyrukta her zaman bekleyen iş var. Toplam throughput için pool boyutu en makul hangisidir?",
+   "options": {
+    "A": "Yaklaşık 8 thread, çekirdek sayısı kadar",
+    "B": "1 thread, böylece context switch hiç olmaz",
+    "C": "Yaklaşık 64 thread; thread arttıkça iş artar",
+    "D": "Kuyruktaki iş sayısı kadar, her işe bir thread",
+    "E": "Yaklaşık 4 thread; yarısı OS'e bırakılmalı"
+   },
+   "answer": "A",
+   "tags": [
+    "conc.patterns"
+   ],
+   "explain": {
+    "short": "CPU-bound işlerde her çekirdeğe bir thread yeter; fazlası yalnızca context switch ve bellek maliyeti ekler.",
+    "why": "CPU-bound bir thread hiç beklemediği için bir çekirdeği tek başına tamamen doldurur. 8 çekirdekte 8 thread bütün donanımı kullanır; 9. thread yeni işlem gücü getirmez, yalnızca çekirdekleri paylaşmak için sıraya girer ve context switch ile cache ısınma maliyeti ekler. 8 kasalı market gibi: 8 kasiyer yeterli, 64 kasiyer işe almak kasa sayısını artırmaz, sadece kasalar başında sıra beklenir.",
+    "others": {
+     "B": "Tek thread 8 çekirdekten 7'sini boşta bırakır; context switch'ten kaçınmak throughput'u sekizde birine düşürmeye değmez.",
+     "C": "Thread sayısı işlem gücünü değil, yalnızca sıraya giren iş sayısını artırır; CPU-bound işte fazlası yavaşlatır.",
+     "D": "İş başına thread, kuyruk büyüdükçe binlerce thread demektir; bellek ve zamanlama yükü artar, çekirdek sayısı yine 8'dir.",
+     "E": "Boşta işletim sistemi işleri ihmal edilebilir düzeydedir; çekirdeklerin yarısını ayırmak throughput'u gereksiz yere yarıya indirir."
+    },
+    "tip": "CPU-bound pool için başlangıç değeri çekirdek sayısıdır (bazen +1); sonra ölçerek ayarlanır. I/O bekleyen işlerde kural değişir.",
+    "clues": [
+     "tamamen CPU-bound"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-07",
+   "n": 7,
+   "section": "conc",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir servisteki her görev 20 ms CPU kullanıyor, ardından 80 ms veritabanı yanıtı bekliyor. Sunucuda 4 çekirdek var; veritabanı ve bağlantı havuzu darboğaz değil. Çekirdekleri tam doldurmak için thread pool'da yaklaşık kaç thread gerekir?",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "20",
+    "D": "16",
+    "E": "Sınırsız; bekleyen thread hiç maliyet getirmez"
+   },
+   "answer": "C",
+   "tags": [
+    "conc.patterns"
+   ],
+   "explain": {
+    "short": "Her thread zamanın yalnızca 20/100'ünde CPU kullanır; bir çekirdeği doldurmak için 5 thread, 4 çekirdek için 4 × 5 = 20 thread gerekir.",
+    "why": "Bir görev 100 ms sürüyor ama yalnızca 20 ms'inde çekirdeği kullanıyor, kalan 80 ms'de bekliyor. Bir çekirdek bir thread beklerken başkasını çalıştırabilir; 100 / 20 = 5 thread bir çekirdeği sürekli meşgul eder. Formül: çekirdek × (1 + bekleme / hesap) = 4 × (1 + 80 / 20) = 20. Fırın gibi düşün: her tepsi fırında 20 dakika kalıp sonra 80 dakika soğumaya gidiyorsa, Elif fırını hiç boş bırakmamak için 5 tepsiyi dönüşümlü kullanmalıdır.",
+    "others": {
+     "A": "Çekirdek sayısı kadar thread CPU-bound işin kuralıdır; burada thread'ler zamanın %80'inde beklediği için çekirdekler çoğunlukla boş kalır.",
+     "B": "1 + bekleme / hesap = 5 tek bir çekirdek içindir; çekirdek sayısıyla çarpmak unutulmuş.",
+     "D": "Çekirdek × bekleme / hesap = 16, thread'in kendi CPU süresini, yani formüldeki 1'i unutur.",
+     "E": "Her thread stack belleği ve zamanlama maliyeti taşır; ayrıca gerçekte bağlantı havuzu gibi aşağı akış kaynakları sınırı belirler."
+    },
+    "tip": "I/O-bound pool boyutu için başlangıç: çekirdek × (1 + bekleme / hesap). Gerçek projede bu değeri veritabanı bağlantı havuzunun boyutuyla da karşılaştır; havuzdan büyük pool yalnızca bekleyen thread üretir.",
+    "clues": [
+     "20 ms CPU",
+     "80 ms veritabanı yanıtı bekliyor"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-08",
+   "n": 8,
+   "section": "conc",
+   "level": 201,
+   "passage": null,
+   "stem": "Tek thread'li bir event loop'ta aşağıdaki async kod çalışıyor. `start(x)` görevi hemen başlatıp loop'a verir ve sonucu beklemeden döner. `a`, `b` ve `c` birbirinden bağımsızdır; her biri yaklaşık 1 sn ağ yanıtı bekler, CPU işi ihmal edilebilir. Toplam süre ve sebebi hangisidir?",
+   "code": "t1 = start(a())\nt2 = start(b())\nawait t1\nawait t2\nawait c()",
+   "options": {
+    "A": "Yaklaşık 1 sn; `await` gördüğü her işi aynı anda yürütür",
+    "B": "Yaklaşık 3 sn; `await t1` bitmeden `b` hiç başlamaz",
+    "C": "Yaklaşık 3 sn; tek thread aynı anda tek bir ağ yanıtı bekleyebilir",
+    "D": "Yaklaşık 2 sn; `a` ile `b` birlikte beklenir, `c` sonra başlar",
+    "E": "Yaklaşık 1 sn; `c` de loop'a verildiği için ötekilerle çakışır"
+   },
+   "answer": "D",
+   "tags": [
+    "conc.async"
+   ],
+   "explain": {
+    "short": "`a` ve `b` `start` ile baştan başlatıldığı için 1 sn'de birlikte biter; `c` ise ancak `await c()` satırında başlar ve 1 sn daha sürer.",
+    "why": "`start` iki isteği de hemen gönderir; `await t1` beklerken `b`'nin yanıtı da aynı anda beklenir, bu yüzden iki `await` toplam yaklaşık 1 sn sürer. `c()` ise ancak kendi satırına gelince çağrılır, yani önceki iki iş bitmeden başlamaz ve 1 sn daha ekler. Kargo gibi: John iki paketi aynı anda sipariş edip ikisini birlikte bekler, üçüncüyü ise ancak ilk ikisi gelince sipariş ederse toplam iki teslimat süresi geçer.",
+    "others": {
+     "A": "`await` işi başlatmaz, yalnızca bekler; `c()` çağrısı ilk iki bekleme bitene kadar yapılmaz.",
+     "B": "`b`, `start(b())` satırında başlamıştı; `await t1` yalnızca o satırda beklemek demektir, `b`'yi durdurmaz.",
+     "C": "Tek thread aynı anda binlerce ağ yanıtını bekleyebilir; bekleme işletim sisteminin I/O bildirimlerine bırakılır.",
+     "E": "`c` önceden başlatılmamış; çağrısı iki `await`'ten sonra geldiği için ötekilerle çakışamaz."
+    },
+    "tip": "Bağımsız async işleri önce başlatıp sonra hep birlikte bekle; her işi çağırdığın satırda tek tek `await` edersen async kod sıralı kod kadar yavaş olur.",
+    "clues": [
+     "t1 = start(a())",
+     "await c()"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-09",
+   "n": 9,
+   "section": "conc",
+   "level": 201,
+   "passage": null,
+   "stem": "Can, 200 fotoğrafı yeniden boyutlandıran bir işi tek thread'li bir event loop üzerinde async/await ile yeniden yazdı: her fotoğraf bir `async` fonksiyonda işleniyor ve 200 görev birlikte başlatılıp bekleniyor. Fonksiyonların içinde hiç I/O beklemesi yok, iş tamamen CPU hesabı. 8 çekirdekli makinede eski sıralı sürüme göre ne beklenir?",
+   "options": {
+    "A": "Yaklaşık 8 kat hızlanma; her görev ayrı bir çekirdeğe dağılır",
+    "B": "Yaklaşık 200 kat hızlanma; 200 görev aynı anda başlar",
+    "C": "Belirgin hızlanma; işlemci boşta beklemek yerine sıradaki fotoğrafa geçer",
+    "D": "Program hata verir; CPU hesabı `async` fonksiyonda çalıştırılamaz",
+    "E": "Süre hemen hemen aynı kalır; tek thread aynı anda tek fotoğraf işler"
+   },
+   "answer": "E",
+   "tags": [
+    "conc.parallel",
+    "conc.async"
+   ],
+   "explain": {
+    "short": "Async/await tek thread'de bekleme sürelerini örtüştürür; beklemesi olmayan CPU işi yine tek çekirdekte sırayla yapılır.",
+    "why": "Event loop tek thread olduğu için herhangi bir anda yalnızca bir coroutine çalışır; diğer çekirdekler boşta kalır. Async'in kazancı, bir görev ağdan ya da diskten yanıt beklerken başka göreve geçmektir; burada bekleme olmadığı için geçilecek boşluk da yoktur. Tek aşçı Emre gibi: tencere kaynarken salata doğrarsa vakit kazanır, ama 200 soğan doğraması gerekiyorsa sırayla doğramaktan başka yolu yoktur. CPU-bound iş için birden fazla process ya da thread ile gerçek paralellik gerekir.",
+    "others": {
+     "A": "Event loop coroutine'leri çekirdeklere dağıtmaz; hepsi aynı thread'de, tek çekirdekte sırayla çalışır.",
+     "B": "Görevlerin aynı anda başlatılması aynı anda çalıştıkları anlamına gelmez; concurrency paralellik değildir.",
+     "C": "Geçilecek boşluk yalnızca bir I/O beklemesi varsa doğar; bekleme olmayan hesapta işlemci zaten hiç boşta değildir.",
+     "D": "Async fonksiyon CPU hesabı yapabilir; sorun hata değil, loop'un bu süre boyunca başka işe bakamamasıdır."
+    },
+    "tip": "Async I/O-bound işi ölçekler, CPU-bound işi değil; resim, sıkıştırma ve şifreleme gibi işleri bir process ya da worker pool'a ver.",
+    "clues": [
+     "tamamen CPU hesabı",
+     "tek thread'li"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-10",
+   "n": 10,
+   "section": "conc",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir log toplama servisinde producer saniyede 1000 mesaj üretiyor, tek consumer saniyede en fazla 800 mesaj işleyebiliyor; hızlar sabit. Aradaki sınırsız (unbounded) kuyruk yüzünden servis birkaç saatte bir bellek yetersizliğinden çöküyordu. Ekip kuyruğu, kapasitesi 10 000 olan bounded ve blocking bir kuyrukla değiştirdi. Kuyruk dolduktan sonra sistem nasıl davranır?",
+   "options": {
+    "A": "Kuyruk aradaki farkı emdiği için consumer da saniyede 1000 mesaja yetişir",
+    "B": "Kuyruğun belleği yine büyür; kapasite sınırı yalnızca çöküşü geciktirir",
+    "C": "Producer fiilen saniyede 800 mesaja yavaşlar, kuyruğun belleği sabit kalır",
+    "D": "Producer ve consumer birbirini beklemeye başlar ve sistem deadlock'a girer",
+    "E": "Sığmayan saniyede 200 mesaj sessizce atılır, producer hızını korur"
+   },
+   "answer": "C",
+   "tags": [
+    "conc.patterns"
+   ],
+   "explain": {
+    "short": "Kuyruk dolunca blocking `put` producer'ı bekletir; producer consumer'ın hızına, yani saniyede 800 mesaja iner ve kuyruk 10 000 öğede sabit kalır.",
+    "why": "Sınırsız kuyrukta fark (saniyede 200 mesaj) bellekte birikip sonunda servisi çökertiyordu. Bounded kuyruk dolduğunda her `put` bir consumer yer açana kadar bekler; böylece producer'ın etkin hızı consumer'ınkine eşitlenir ve bellek sabit kalır. Bu backpressure'dır: sorun ortadan kalkmaz, producer tarafında yavaşlama olarak görünür hale gelir. Asansör kapısı gibi: kabin dolunca yeni binen bekler, kabin taşmaz ama lobide sıra oluşur.",
+    "others": {
+     "A": "Kuyruk işlem kapasitesi eklemez; consumer saniyede en fazla 800 mesaj işler, aradaki farkı yalnızca bekletir ya da biriktirir.",
+     "B": "Blocking kuyruk kapasitesinin ötesine büyümez; dolunca ekleme bekler, bu yüzden bellek 10 000 öğede sabitlenir.",
+     "D": "Consumer çalışmaya devam ettiği için her alınan mesaj bir yer açar ve bekleyen producer uyanır; döngüsel bekleme yoktur.",
+     "E": "Mesaj atmak non-blocking ya da düşürme politikalı kuyrukların davranışıdır; blocking kuyruk mesajı atmaz, producer'ı bekletir."
+    },
+    "tip": "Bounded kuyruk bellek çöküşünü görünür bir yavaşlamaya çevirir; kalıcı hız farkının gerçek çözümü consumer sayısını artırmaktır, kuyruğu büyütmek değil.",
+    "clues": [
+     "bounded ve blocking",
+     "saniyede en fazla 800 mesaj"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-11",
+   "n": 11,
+   "section": "conc",
+   "level": 301,
+   "passage": null,
+   "stem": "Emre'nin servisinde gelen her istek 4 thread'li sabit bir pool'da işleniyor. İşleyici, detay sorgusunu aynı pool'a alt görev olarak gönderip sonucunu bekliyor. Düşük yükte sorun yok; ama aynı anda 4 ya da daha fazla istek gelince servis tamamen donuyor ve CPU kullanımı %0'a düşüyor. Kodda başka kilit yok. Sebep hangisidir?",
+   "code": "pool = fixed_thread_pool(4)\nhandle(request):            // pool'daki bir thread'de çalışır\n  f = pool.submit(fetch_detail(request))\n  return f.wait()            // alt görevin sonucunu bekle",
+   "options": {
+    "A": "Paylaşılan sonuç nesnesinde race condition oluşuyor ve thread'ler yanlış sonucu bekliyor",
+    "B": "4 thread'in hepsi, kuyrukta çalışacak thread bulamayan alt görevini bekliyor",
+    "C": "İşler CPU-bound ve pool küçük olduğu için istekler sırayla yavaşça işleniyor",
+    "D": "İki thread iki kilidi ters sırayla aldığı için klasik bir lock-order deadlock oluşuyor",
+    "E": "`fetch_detail`'in gittiği dış servis aynı anda 4'ten fazla bağlantıyı reddediyor"
+   },
+   "answer": "B",
+   "tags": [
+    "conc.patterns"
+   ],
+   "explain": {
+    "short": "Dört işleyici pool'un dört thread'ini de tutup alt görevlerini bekliyor; alt görevler aynı pool'un kuyruğunda boş thread beklediği için hiçbir şey ilerlemiyor.",
+    "why": "Her `handle` bir thread'i işgal eder ve `f.wait()` ile alt görevin bitmesini bekler. Aynı anda 4 istek gelince 4 thread de bu beklemeye girer; alt görevler kuyruğa düşer ama onları çalıştıracak boş thread kalmaz. Herkes birbirini beklediği için CPU %0'da kalır; buna thread pool starvation deadlock denir. Dört garsonlu bir restoranda dört garsonun da mutfaktan yemek beklediğini, aşçılığı da yine bu dört garsonun yapması gerektiğini düşün: kimse mutfağa girmediği için yemek hiç çıkmaz.",
+    "others": {
+     "A": "Race condition yanlış sonuca ya da tutarsız veriye yol açar; tüm thread'lerin sonsuza kadar beklemesini ve %0 CPU'yu açıklamaz.",
+     "C": "Yavaş işleme CPU'yu meşgul ederdi; %0 CPU ile tam donma, iş yapılmadığını, herkesin beklediğini gösterir.",
+     "D": "Kodda kilit yok; buradaki döngü kilitler üzerinden değil, pool'daki boş thread kaynağı üzerinden kuruluyor.",
+     "E": "Dış servis reddetse hata ya da zaman aşımı alınırdı; asıl sorun, alt görevin hiç çalıştırılamaması ve dış servise istek bile gitmemesi."
+    },
+    "tip": "Bir pool'daki görev aynı pool'a iş gönderip onu bekliyorsa, ya alt işleri ayrı bir pool'a ver ya da beklemeyi async yap; pool'u büyütmek sorunu yalnızca daha yüksek yüke erteler.",
+    "clues": [
+     "aynı pool'a",
+     "f.wait()",
+     "CPU kullanımı %0'a düşüyor"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-12",
+   "n": 12,
+   "section": "conc",
+   "level": 301,
+   "passage": null,
+   "stem": "Priya'nın tek thread'li event loop'ta çalışan async servisinde aşağıdaki işleyici var. `http_get_sync` senkron bir HTTP kütüphanesinin çağrısıdır ve yaklaşık 500 ms sürer; `render` 1 ms'den kısadır. Uzak servis aynı anda binlerce isteği 500 ms'de yanıtlayabiliyor. Aynı anda 100 istek gelince sonuncusu yaklaşık 50 sn sonra yanıt alıyor. Sebep hangisidir?",
+   "code": "async handle(req):\n  data = http_get_sync(req.url)\n  return render(data)",
+   "options": {
+    "A": "İçinde `await` olmayan `async` fonksiyon hiç çalıştırılmaz, istekler zaman aşımıyla tekrar deneniyor",
+    "B": "Event loop her istek için bir thread açıyor ve 100 thread aynı çekirdeği paylaşıyor",
+    "C": "Event loop'un varsayılan eşzamanlılık sınırı 1'dir ve yapılandırmada artırılmalıdır",
+    "D": "Senkron çağrı loop'un tek thread'ini 500 ms tutuyor, istekler tek tek işleniyor",
+    "E": "`render` CPU-bound olduğu için her istek loop'u uzun süre meşgul ediyor"
+   },
+   "answer": "D",
+   "tags": [
+    "conc.async"
+   ],
+   "explain": {
+    "short": "Senkron HTTP çağrısı event loop'un tek thread'ini 500 ms bloklar; o sürede başka hiçbir işleyici çalışamaz ve 100 istek 100 × 0,5 = 50 sn'de sırayla biter.",
+    "why": "Fonksiyonun `async` olması içindeki çağrıları kendiliğinden bloklamaz hale getirmez. `http_get_sync` loop'a kontrolü geri vermediği için yanıt gelene kadar thread kimseye bırakılmaz; istekler eşzamanlı değil sırayla ilerler. Çözüm, async bir HTTP client'ı `await` ile kullanmak ya da senkron çağrıyı ayrı bir thread pool'a taşımaktır. Tek telefonlu bir çağrı merkezinde operatörün her aramada müşteriyi hatta tutup başka hattı açamaması gibi: 100 arayan varsa sonuncusu hepsinin bitmesini bekler.",
+    "others": {
+     "A": "`await` içermeyen async fonksiyon da çağrıldığında çalışır; sadece hiç kontrol bırakmadan baştan sona yürür.",
+     "B": "Event loop istek başına thread açmaz; tek thread'de çalışır ve sorun tam olarak bu thread'in bloklanmasıdır.",
+     "C": "Loop'un böyle bir sınırı yoktur; aynı anda binlerce görevi ancak görevler `await` ile kontrol bıraktığında yürütebilir.",
+     "E": "Kökte `render`'ın 1 ms'den kısa sürdüğü verilmiş; 50 sn'yi 500 ms'lik senkron ağ çağrısı açıklar."
+    },
+    "tip": "Async bir kod tabanında tek bir senkron I/O çağrısı bütün servisi tek kuyruğa çevirir; kod incelemesinde async fonksiyonların içindeki senkron kütüphane çağrılarını özellikle ara.",
+    "clues": [
+     "http_get_sync",
+     "100 istek",
+     "50 sn"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-13",
+   "n": 13,
+   "section": "conc",
+   "level": 301,
+   "passage": null,
+   "stem": "Ayşe'nin simülasyonu tek çekirdekte 100 dakika sürüyor: 10 dakikası sabit bir hazırlık (seri), 90 dakikası paralelleştirilebilir. Amdahl yasasına göre bu iş için hız kazancı 10 katı geçemez. Ekip sonra 64 çekirdekli makinede ızgarayı 64 kat büyüttü: hazırlık yine 10 dakika sürdü, paralel iş 64 katına çıktı ve çekirdeklere kusursuz bölündü. Büyük işin tek çekirdekte süreceği zamana göre yaklaşık 58 kat hızlanma ölçtüler. Bu sonucu en iyi açıklayan hangisidir?",
+   "options": {
+    "A": "Amdahl sınırı sabit boyutlu iş içindir; iş büyürken seri kısım sabit kaldı, seri pay küçüldü",
+    "B": "64 çekirdek seri hazırlığı da kendi aralarında bölüp paralel çalıştırdı",
+    "C": "Ölçüm hatalı olmalı; Amdahl'ın verdiği 10 kat sınırını hiçbir düzenek aşamaz",
+    "D": "Amdahl yasası yalnızca 16 çekirdeğe kadar geçerlidir, sonrasında ölçeklenme doğrusaldır",
+    "E": "Hız kazancı her zaman çekirdek sayısına eşittir; 64'ten eksik kalan kısım yalnızca ek yüktür"
+   },
+   "answer": "A",
+   "tags": [
+    "conc.parallel"
+   ],
+   "explain": {
+    "short": "10 kat sınırı 100 dakikalık sabit iş içindir; büyük işte seri kısım toplam 5770 dakikanın yalnızca 10 dakikası olduğundan hız kazancı 5770 / 100 ≈ 58 olur.",
+    "why": "Amdahl yasası problemin boyutunu sabit tutar ve \"aynı işi kaç kat hızlı bitiririm\" diye sorar. Burada iş büyütüldü: tek çekirdekte 10 + 64 × 90 = 5770 dakika sürecek iş, 64 çekirdekte 10 + 90 = 100 dakikada bitti. Seri payı %10'dan %0,2'nin altına düştüğü için kazanç da büyüdü; bu bakış açısına Gustafson yasası denir. Düğün yemeği gibi: masaları kurmak 10 dakika sabit sürer, ama misafir sayısı 64 katına çıkıp 64 aşçı gelince o 10 dakika toplam işin içinde önemsizleşir.",
+    "others": {
+     "B": "Kökte hazırlığın yine 10 dakika sürdüğü verilmiş; seri kısım kısalmadı, yalnızca payı küçüldü.",
+     "C": "Ölçüm doğru; 10 kat sınırı küçük iş için geçerliydi, büyütülmüş işin seri payı farklı olduğu için sınırı da farklıdır.",
+     "D": "Amdahl yasasında çekirdek sayısı için bir eşik yoktur; sınırı seri pay belirler.",
+     "E": "64'ten eksik kalan kısım ek yük değil, sabit 10 dakikalık seri hazırlıktır; kökte bölme kusursuz verilmiş."
+    },
+    "tip": "Daha çok çekirdek almadan önce sor: aynı işi daha hızlı mı bitirmek istiyorum (Amdahl), yoksa aynı sürede daha büyük iş mi (Gustafson)? İkinci durumda seri kısım çok daha az can yakar.",
+    "clues": [
+     "64 kat büyüttü",
+     "hazırlık yine 10 dakika sürdü"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-14",
+   "n": 14,
+   "section": "conc",
+   "level": 301,
+   "passage": null,
+   "stem": "John, büyük bir listedeki her eleman için pahalı bir `f(x)` hesaplayıp sonuçları toplayan kodu 8 çekirdekli makinede 8 thread'e böldü. Sonuç doğru çıkıyor, ama 1 thread ile 10 sn süren iş 8 thread ile 11 sn sürüyor. En olası sebep ve çözüm hangisidir?",
+   "code": "total = 0\nlock = mutex()\nher x için paralel (8 thread):\n  lock.acquire()\n  total = total + f(x)\n  lock.release()",
+   "options": {
+    "A": "Thread'ler `total` üzerinde race condition yaşıyor; hatalı sonuçlar yeniden hesaplanıyor",
+    "B": "Amdahl yasası gereği 8 çekirdekte kazanç en fazla 2 kat olabilir; kod zaten sınırda",
+    "C": "`f(x)` kilidin içinde, iş fiilen seri; her thread yerel toplam tutup sonda birleştirmeli",
+    "D": "Mutex sık sık deadlock'a giriyor ve her seferinde zaman aşımıyla çözülüyor",
+    "E": "Thread sayısı çekirdek sayısını aştığı için context switch maliyeti kazancı yiyor"
+   },
+   "answer": "C",
+   "tags": [
+    "conc.parallel"
+   ],
+   "explain": {
+    "short": "Pahalı `f(x)` kilidin içinde çalıştığı için aynı anda yalnızca bir thread ilerler; iş seri kalır, üstüne kilit maliyeti eklenir.",
+    "why": "Kilidin içindeki her şey sırayla çalışır; burada işin neredeyse tamamı olan `f(x)` kilidin içinde olduğu için seri pay %100'e yakındır. 8 thread aynı kilit için sıraya girer, ek olarak kilit alma ve bırakma maliyeti öder; bu yüzden 1 thread'den bile yavaştır. Çözüm, her thread'in kendi yerel toplamını kilitsiz hesaplayıp sonda tek seferde birleştirmektir. Sekiz kasiyerin tek bir kasa çekmecesini sırayla kullanması gibi: kasiyer sayısı artar ama çekmece başında sıra beklenir.",
+    "others": {
+     "A": "Kilit `total` güncellemesini koruduğu için race condition yok; kökte sonucun doğru çıktığı da verilmiş.",
+     "B": "Amdahl sınırı seri paydan gelir; doğru yazılmış bu iş neredeyse tamamen paralel olurdu, sorun kodun işi kilitle seri hale getirmesi.",
+     "D": "Tek bir kilit ve tek bir alma sırası varken deadlock oluşmaz; deadlock için en az iki kaynak ve döngüsel bekleme gerekir.",
+     "E": "Kökte 8 thread ve 8 çekirdek var; thread sayısı çekirdek sayısını aşmıyor."
+    },
+    "tip": "Paralel kodda kilidin içine yalnızca paylaşılan durumu değiştiren en kısa adımı koy; hesap kilidin dışında, birleştirme sonda olsun.",
+    "clues": [
+     "lock.acquire()",
+     "total = total + f(x)"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-15",
+   "n": 15,
+   "section": "conc",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir sohbet sunucusu 50 000 açık bağlantı tutuyor ve bağlantıların çoğu zamanın büyük bölümünde boşta. Her bağlantıya bir thread açan sürüm bellek yetmediği için çöküyor; aynı makinede tek thread'li event loop sürümü rahat çalışıyor. Temel neden hangisidir?",
+   "options": {
+    "A": "Event loop bağlantıları çekirdeklere dağıtıp paralel işlediği için daha verimli",
+    "B": "Event loop boşta bekleyen bağlantıları kapatıp gerektiğinde yeniden açıyor",
+    "C": "Thread'ler arasındaki race condition'lar zamanla bellek sızıntısına yol açıyor",
+    "D": "Event loop gelen mesajları bellekte değil, doğrudan diske yazarak saklıyor",
+    "E": "Boştaki bağlantı loop'ta küçük bir nesnedir, thread ise kendi stack'ini tutar"
+   },
+   "answer": "E",
+   "tags": [
+    "conc.async"
+   ],
+   "explain": {
+    "short": "Thread-per-connection'da her boş bağlantı stack'iyle birlikte bir thread tutar; event loop'ta ise yalnızca birkaç yüz baytlık durum ve kayıtlı bir callback kalır.",
+    "why": "Her thread kendi stack'i ve çekirdek veri yapılarıyla gelir; 50 000 thread, hiçbiri iş yapmasa bile gigabaytlarca bellek ayırır. Event loop'ta bağlantı başına yalnızca soket, küçük bir durum nesnesi ve \"veri gelince şunu çağır\" kaydı tutulur; işletim sistemi hangi soketin hazır olduğunu bildirir. Otel resepsiyonu gibi: her misafire kapısında bekleyen bir görevli atamak yerine tek resepsiyonist, misafirler zili çaldıkça ilgilenir.",
+    "others": {
+     "A": "Tek thread'li event loop bağlantıları çekirdeklere dağıtmaz; kazancı paralellikten değil, bekleyen bağlantının ucuz olmasından gelir.",
+     "B": "Bağlantılar açık kalır; event loop onları kapatmaz, yalnızca hazır olana kadar hiçbir thread ayırmaz.",
+     "C": "Race condition yanlış sonuca yol açar ama bellek tüketiminin asıl sebebi bağlantı başına ayrılan thread stack'leridir.",
+     "D": "Mesajlar yine bellekte işlenir; fark, mesaj değil bekleyen bağlantı başına tutulan yapının boyutundadır."
+    },
+    "tip": "Çok sayıda, çoğu boşta bekleyen bağlantı (WebSocket, long polling, sohbet) event loop'un en güçlü olduğu yerdir; bağlantı başına ağır CPU işi varsa avantaj kaybolur.",
+    "clues": [
+     "50 000 açık bağlantı",
+     "çoğu zamanın büyük bölümünde boşta"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-16",
+   "n": 16,
+   "section": "conc",
+   "level": 401,
+   "passage": null,
+   "stem": "Emre'nin e-ticaret servisi bütün istekleri 50 thread'lik tek bir pool'da işliyor. Ürün sayfası istekleri 10 ms sürüyor. Ödeme istekleri saniyede yaklaşık 20 tane geliyor ve dış ödeme sağlayıcısını çağırıyor; çağrı normalde 300 ms sürüyor ama sağlayıcı takıldığında 30 sn'lik timeout'a kadar bekliyor. Geçen hafta sağlayıcı takılınca ürün sayfaları da tamamen yanıt veremez oldu. Kısıt: sağlayıcı takılsa bile ürün sayfaları çalışmaya devam etmeli. En uygun karar hangisidir?",
+   "options": {
+    "A": "Ortak pool'u 500 thread'e çıkarıp takılma anında da boş thread kalmasını sağlamak",
+    "B": "Ödeme çağrısının timeout'unu 60 sn'ye çıkarıp yavaş yanıtların da tamamlanmasını sağlamak",
+    "C": "Ödeme çağrılarını sınırlı kuyruklu, kendine ait küçük bir thread pool'a ayırmak",
+    "D": "Ortak pool'un kuyruğunda ürün sayfası isteklerine ödeme isteklerinden yüksek öncelik vermek",
+    "E": "Başarısız ödeme çağrılarını beklemeden hemen yeniden denemek"
+   },
+   "answer": "C",
+   "tags": [
+    "conc.patterns"
+   ],
+   "explain": {
+    "short": "Ödeme çağrılarına ayrı ve sınırlı bir pool vermek (bulkhead), takılan sağlayıcının yalnızca kendi thread'lerini tüketmesini sağlar; ürün sayfalarının pool'una dokunamaz.",
+    "why": "Sağlayıcı takılınca saniyede 20 ödeme isteğinin her biri 30 sn thread tutar; birkaç saniyede 50 thread'in hepsi dolar ve 10 ms'lik ürün sayfası istekleri boş thread bulamaz. Ödeme çağrılarını kendi küçük pool'una ve sınırlı kuyruğuna ayırırsan sağlayıcı takıldığında o pool dolar, fazla ödeme istekleri hızlıca hata alır, ürün sayfası pool'u ise etkilenmez. Gemideki su geçirmez bölmeler gibi: bir bölme su alsa da kapılar kapalı olduğu için gemi batmaz.",
+    "others": {
+     "A": "Takılma anında 20 istek × 30 sn = 600 thread gerekir; 500 thread de dolar, yalnızca çöküş birkaç saniye gecikir ve bellek yükü artar.",
+     "B": "Timeout'u uzatmak her takılan isteğin thread'i daha uzun tutması demektir; pool daha da hızlı tükenir.",
+     "D": "Öncelik kuyruktaki sırayı değiştirir ama boş thread yaratmaz; bütün thread'ler ödeme çağrısında takılıyken ürün isteği yine çalışamaz.",
+     "E": "Hemen yeniden denemek takılmış sağlayıcıya daha çok istek göndererek daha çok thread'i bağlar; sorunu büyütür."
+    },
+    "tip": "Yavaşlayabilen her dış bağımlılığa ayrı ve sınırlı bir pool ver; ortak pool'da en yavaş bağımlılık herkesin kapasitesini belirler.",
+    "clues": [
+     "30 sn'lik timeout",
+     "tek bir pool",
+     "ürün sayfaları çalışmaya devam etmeli"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-17",
+   "n": 17,
+   "section": "conc",
+   "level": 401,
+   "passage": null,
+   "stem": "Mehmet bir fotoğraf servisinde küçük resim (thumbnail) üretimini tasarlıyor. Kısıtlar: 16 çekirdekli tek sunucu; her resim 40 ms saf CPU işi, yani sunucu en fazla saniyede yaklaşık 400 resim işleyebilir; ortalama yük saniyede 50 yükleme, günde birkaç kez 2 dakika boyunca saniyede 600'e çıkıyor; hiçbir yükleme reddedilmemeli; küçük resmin 5 dakika içinde hazır olması yeterli; bekleyen bir iş yalnızca dosyanın yolunu tutuyor, birkaç yüz bayt. En uygun tasarım hangisidir?",
+   "options": {
+    "A": "Yüklemeleri kuyruğa yazıp 16 worker'lı sabit bir pool'la tüketmek",
+    "B": "Her yükleme için yeni bir thread açıp resmi hemen işlemeye başlamak",
+    "C": "Pool'u 600 thread'e çıkarıp tepe anında hiçbir işin beklememesini sağlamak",
+    "D": "Tek thread'li bir event loop'a geçip resimleri async/await ile üretmek",
+    "E": "Saniyede 400'ü aşan yüklemeleri 429 ile reddedip istemciye tekrar denetmek"
+   },
+   "answer": "A",
+   "tags": [
+    "conc.patterns",
+    "conc.parallel"
+   ],
+   "explain": {
+    "short": "İş CPU-bound olduğu için çekirdek sayısı kadar worker en yüksek throughput'u verir; tepe anındaki fazla iş ucuz bir kuyrukta birikir ve 5 dakikalık süre içinde erir.",
+    "why": "Tepe anında saniyede 600 − 400 = 200 iş birikir; 2 dakikada yaklaşık 24 000 iş eder ve her biri birkaç yüz bayt olduğundan kuyruk birkaç megabaytı geçmez. En son bekleyen iş, önündekiler bitince yani 24 000 / 400 ≈ 60 sn içinde işlenir; bu 5 dakikalık sınırın çok altındadır. 16 worker 16 çekirdeği tam kullanır; daha fazla thread çekirdek eklemez. Bayram öncesi fırın gibi: siparişler deftere yazılır, fırın kapasitesi kadar tepsi pişer, kuyruk akşama doğru erir ve hiçbir müşteri geri çevrilmez.",
+    "others": {
+     "B": "CPU-bound işte istek başına thread, tepe anında yüzlerce thread'in 16 çekirdeği paylaşması demektir; kapasite artmaz, context switch ve bellek yükü artar.",
+     "C": "Thread sayısı işlem gücü değildir; 600 thread de saniyede en fazla 400 resim işler, fark kuyruğun sunucunun içinde thread olarak beklemesidir.",
+     "D": "Event loop beklemeyi örtüştürür, CPU işini paralelleştirmez; tek thread 16 çekirdeğin yalnızca birini kullanır ve kapasite saniyede 25 resme düşer.",
+     "E": "Kökte hiçbir yüklemenin reddedilmemesi isteniyor; 5 dakikalık tolerans tepe yükünü kuyrukta biriktirmeye zaten izin veriyor."
+    },
+    "tip": "Yük ani tepe yapıyor ama ortalaması kapasitenin altındaysa, sabit worker pool ile kuyruk en sade ve en sağlam çözümdür; kuyruğa bir üst sınır ve doluluk alarmı koymayı unutma.",
+    "clues": [
+     "40 ms saf CPU işi",
+     "hiçbir yükleme reddedilmemeli",
+     "5 dakika içinde"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-18",
+   "n": 18,
+   "section": "conc",
+   "level": 401,
+   "passage": null,
+   "stem": "Elif'in ekibinin tek thread'li event loop ile çalışan API servisine PDF rapor uç noktası eklenecek. Kısıtlar: her rapor yaklaşık 3 sn saf CPU hesabı; dakikada en fazla 10 rapor isteniyor; raporlar kullanıcıya ve tarih aralığına özel, önceden üretilemiyor; diğer uç noktaların p99 gecikmesi 100 ms altında kalmalı; sunucuda 8 çekirdek var ve çoğu boşta. En uygun karar hangisidir?",
+   "options": {
+    "A": "PDF üretimini ayrı bir worker pool'da yapıp sonucu loop'a mesajla döndürmek",
+    "B": "PDF fonksiyonunu `async` yapıp ana işleyicide `await` ile beklemek",
+    "C": "Servisin 8 kopyasını açıp tüm istekleri load balancer ile dağıtmak",
+    "D": "PDF isteklerine öncelik verip event loop'ta önce onları işlemek",
+    "E": "Raporları ilk istendiğinde üretip sonraki istekler için cache'lemek"
+   },
+   "answer": "A",
+   "tags": [
+    "conc.async"
+   ],
+   "explain": {
+    "short": "3 saniyelik CPU işi event loop'ta kaldığı sürece diğer bütün istekleri bekletir; worker thread ya da process'lerden oluşan ayrı bir pool'a taşınınca loop serbest kalır ve boştaki çekirdekler kullanılır.",
+    "why": "Event loop tek thread olduğu için loop'ta çalışan her CPU saniyesi, o sırada gelen bütün isteklere aynı gecikmeyi ekler; 3 sn'lik rapor 100 ms bütçesini otuz kat aşar. Hesabı ayrı bir worker pool'a vermek loop'a yalnızca \"başlat\" ve \"sonuç geldi\" adımlarını bırakır; dakikada 10 rapor × 3 sn = 30 çekirdek-saniye, boştaki 7 çekirdeğin dakikada 420 çekirdek-saniyelik kapasitesinin çok altındadır. Resepsiyondaki Zeynep gibi: uzun bir evrak işi geldiğinde masasında oturup doldurmaz, arka ofise verir ve sıradaki misafirle ilgilenmeye devam eder.",
+    "others": {
+     "B": "Fonksiyonu `async` yapmak içindeki CPU hesabını loop dışına taşımaz; `await` noktası olmayan 3 saniyelik hesap yine loop'u kilitler.",
+     "C": "Kopya sayısını artırmak sorunu dağıtır ama çözmez; rapor işleyen kopyaya o 3 saniyede düşen her istek yine bekler ve p99 bütçesi aşılır.",
+     "D": "PDF'e öncelik vermek diğer isteklerin bekleme süresini kısaltmaz, uzatır; sorun sıra değil, loop'un 3 sn boyunca tutulmasıdır.",
+     "E": "Kökte raporların kullanıcıya ve tarih aralığına özel olduğu, önceden üretilemediği verilmiş; cache isabeti olmayacağı için her istek yine loop'ta 3 sn hesaplanır."
+    },
+    "tip": "Event loop'lu bir serviste 10-50 ms'yi aşan her CPU işi bir uyarı işaretidir; ölç, sonra worker thread, process pool ya da ayrı bir iş kuyruğuna taşı.",
+    "clues": [
+     "3 sn saf CPU hesabı",
+     "p99 gecikmesi 100 ms altında",
+     "8 çekirdek"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-19",
+   "n": 19,
+   "section": "conc",
+   "level": 401,
+   "passage": null,
+   "stem": "Can'ın gece çalışan batch işi tek çekirdekte 60 dakika sürüyor. Bunun 6 dakikası tek bir sıkıştırılmış dosyanın baştan sona okunması; bu adım seri ve değiştirilemiyor. Kalan 54 dakika birbirinden bağımsız kayıtların işlenmesi ve çekirdeklere ek yük olmadan kusursuz bölünebiliyor. İş 10 dakikada bitmeli. Bulut sağlayıcısı 8, 16, 32 ve 64 çekirdekli makineler sunuyor; fiyat çekirdek sayısıyla orantılı. Hangi karar en uygundur?",
+   "options": {
+    "A": "8 çekirdek: 60 / 8 = 7,5 dakika ile hedefin altında kalır",
+    "B": "16 çekirdek: 6 + 54 / 16 ≈ 9,4 dakika, hedefi tutturan en ucuz makine",
+    "C": "32 çekirdek: 16 çekirdekte seri kısım yüzünden süre 12 dakikayı aşar",
+    "D": "64 çekirdek: Amdahl yasası yüzünden her zaman en büyük makine gerekir",
+    "E": "Makine büyütmek yetmez; seri kısım varken süre 10 dakikanın altına inmez"
+   },
+   "answer": "B",
+   "tags": [
+    "conc.parallel"
+   ],
+   "explain": {
+    "short": "n çekirdekte süre 6 + 54 / n'dir; 10 dakikanın altı için n ≥ 13,5 gerekir ve bunu sağlayan en ucuz seçenek 16 çekirdektir.",
+    "why": "Amdahl'a göre seri 6 dakika hiç kısalmaz, yalnızca 54 dakika çekirdeklere bölünür. 8 çekirdekte 6 + 6,75 = 12,75 dakika ile hedef kaçar; 16 çekirdekte 6 + 3,375 ≈ 9,4 dakika ile tutar. 32 ya da 64 çekirdek süreyi yalnızca 7,7 ve 6,8 dakikaya indirir ama fiyatı iki ve dört katına çıkarır. Uzun yol gibi: gişede beklenen 6 dakikayı kimse kısaltamaz, ama yolun kalanında daha hızlı araç seçerek 10 dakikaya sığabilirsiniz; gerekenden pahalı araca da gerek yoktur.",
+    "others": {
+     "A": "60 / 8 hesabı işin tamamını paralel sayar; seri 6 dakika eklenince 8 çekirdekte süre 12,75 dakikadır.",
+     "C": "16 çekirdekte süre 6 + 54 / 16 ≈ 9,4 dakikadır; 12 dakikayı aşma hesabı yanlıştır ve 32 çekirdek gereksiz maliyettir.",
+     "D": "Amdahl yasası \"en büyüğünü al\" demez; aksine çekirdek ekledikçe kazancın azaldığını gösterir, 64 çekirdek parayı en verimsiz kullanan seçenektir.",
+     "E": "Seri kısım 6 dakika, hedef 10 dakika; seri süre hedeften kısa olduğu sürece yeterince çekirdekle hedefe ulaşılabilir."
+    },
+    "tip": "Kapasite kararında önce \"seri kısım + paralel kısım / n\" ile hedefi tutturan en küçük n'yi bul; seri kısım hedeften uzunsa hiçbir makine kurtarmaz, o zaman seri adımı yeniden tasarlamak gerekir.",
+    "clues": [
+     "6 dakikası",
+     "54 dakika",
+     "10 dakikada bitmeli"
+    ]
+   }
+  },
+  {
+   "id": "conc-b-20",
+   "n": 20,
+   "section": "conc",
+   "level": 401,
+   "passage": null,
+   "stem": "Zeynep'in gece çalışan aracı bir iş ortağının API'sine 10 000 HTTP isteği atacak. Kısıtlar: iş ortağı aynı anda en fazla 50 açık isteğe izin veriyor, fazlasında hesabı bir gün engelliyor; her istek yaklaşık 200 ms ağ beklemesi, CPU işi ihmal edilebilir; iş 2 dakikada bitmeli; araç tek thread'li event loop üzerinde async/await ile yazılmış ve sunucuda 8 çekirdek var. En uygun yaklaşım hangisidir?",
+   "options": {
+    "A": "Her isteği sıralı bir döngüde tek tek `await` ile göndermek",
+    "B": "10 000 isteğin hepsini aynı anda başlatıp birlikte beklemek",
+    "C": "8 process'lik bir pool açıp her process'te istekleri sırayla göndermek",
+    "D": "Her istek için ayrı bir thread açıp hepsini aynı anda başlatmak",
+    "E": "Görevleri 50 izinli bir semaphore ile sarıp eşzamanlı göndermek"
+   },
+   "answer": "E",
+   "tags": [
+    "conc.async",
+    "conc.patterns"
+   ],
+   "explain": {
+    "short": "50 izinli semaphore aynı anda en fazla 50 isteği uçuşta tutar; 10 000 / 50 × 0,2 sn ≈ 40 sn ile hem sınıra uyar hem 2 dakikanın altında kalır.",
+    "why": "İş tamamen ağ beklemesi olduğu için tek thread'li event loop binlerce isteği rahatça eşzamanlı bekleyebilir; sorun hız değil, iş ortağının 50'lik sınırına uymaktır. Semaphore her istekten önce bir izin alır, yanıt gelince bırakır; böylece hep 50 istek açık kalır ve iş yaklaşık 200 turda, yani 40 sn'de biter. Otopark girişindeki bariyer gibi: içeride 50 araç varken yeni araç ancak biri çıkınca girer, otopark hiç taşmaz ama hep dolu çalışır.",
+    "others": {
+     "A": "Sıralı gönderim 10 000 × 0,2 sn = 2000 sn, yani 33 dakikadan fazla sürer; 2 dakikalık hedefi kaçırır.",
+     "B": "Hepsini birden başlatmak aynı anda 10 000 açık istek demektir; 50'lik sınır aşılır ve hesap engellenir.",
+     "C": "8 process, aynı anda yalnızca 8 istek demektir; 10 000 / 8 × 0,2 sn = 250 sn ile hedef kaçar ve CPU olmayan bir iş için process açılmış olur.",
+     "D": "10 000 thread hem büyük bellek ve zamanlama yükü getirir hem de aynı anda 10 000 istek açarak 50'lik sınırı aşar."
+    },
+    "tip": "Dış bir servise toplu istek atarken eşzamanlılığı bir semaphore ya da sınırlı worker sayısıyla kısıtla; \"hepsini başlat\" kodu yerel testte hızlı görünür, gerçek sınırda hesabı kapattırır.",
+    "clues": [
+     "en fazla 50 açık isteğe",
+     "200 ms ağ beklemesi",
+     "2 dakikada"
+    ]
+   }
+  }
+ ]
+}

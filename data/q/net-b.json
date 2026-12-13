@@ -1,0 +1,762 @@
+{
+  "id": "net-b",
+  "title": "Ağlar ve web · B",
+  "passages": [],
+  "questions": [
+    {
+      "id": "net-b-01",
+      "n": 1,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir HTTP metodunun idempotent olması ne anlama gelir?",
+      "options": {
+        "A": "Sunucudaki hiçbir veriyi değiştirmez, yalnızca okuma yapar",
+        "B": "Her çağrıda istemciye birebir aynı yanıt gövdesini döndürür",
+        "C": "Aynı request'i bir ya da birçok kez göndermek aynı son durumu bırakır",
+        "D": "Yanıtı tarayıcı ve proxy'ler tarafından her zaman cache'lenebilir",
+        "E": "Sunucu aynı request ikinci kez gelirse onu reddedip hata döner"
+      },
+      "answer": "C",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "Idempotency, request'in tekrarlanmasının sunucudaki son durumu değiştirmemesidir; kaç kez gönderildiği fark etmez.",
+        "why": "`DELETE /orders/42` bir kez de gönderilse beş kez de gönderilse sonunda 42 numaralı sipariş silinmiş olur; bu yüzden idempotenttir. `POST /orders` ise her seferinde yeni sipariş açabildiği için değildir. Asansör düğmesi gibi düşün: Mehmet düğmeye bir kez de bassa on kez de bassa asansör bir kez çağrılır. Yanıtın aynı olması gerekmez; ikinci `DELETE` 404 dönebilir, önemli olan sunucudaki son durumdur.",
+        "others": {
+          "A": "Bu tanım safe metot içindir; `PUT` ve `DELETE` veriyi değiştirir ama yine de idempotenttir.",
+          "B": "Idempotency yanıtla değil sunucu durumuyla ilgilidir; ikinci `DELETE` farklı bir status code dönebilir.",
+          "D": "Cache'lenebilirlik ayrı bir özelliktir; `PUT` ve `DELETE` idempotent olsa da yanıtları cache'lenmez.",
+          "E": "Idempotent metot tekrarı reddetmez, kabul eder; tekrarın zararsız olması sunucunun aynı son duruma varmasından gelir."
+        },
+        "tip": "Ağ koptuğunda otomatik tekrar deneme yapan her istemci, tekrar ettiği request'in idempotent olup olmadığını bilmek zorundadır."
+      }
+    },
+    {
+      "id": "net-b-02",
+      "n": 2,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir site HTTP'den HTTPS'e geçti. TLS, tarayıcı ile sunucu arasındaki bağlantıya ne kazandırır?",
+      "options": {
+        "A": "Verileri sıkıştırarak sayfaların daha hızlı yüklenmesini sağlar",
+        "B": "Trafiği gizli ve değiştirilemez kılar, sunucunun kimliğini doğrular",
+        "C": "Kullanıcının hangi sunucuya bağlandığını ağdaki herkesten gizler",
+        "D": "Sunucuya ulaşan verinin sunucuda da şifreli saklanmasını garanti eder",
+        "E": "Paketlerin kaybolmadan ve sırayla teslim edilmesini garanti eder"
+      },
+      "answer": "B",
+      "tags": [
+        "net.tls"
+      ],
+      "explain": {
+        "short": "TLS üç şey sağlar: gizlilik (şifreleme), bütünlük (değişiklik fark edilir) ve sunucunun kimliğinin doğrulanması.",
+        "why": "Kafedeki Wi-Fi'ye bağlanan Ayşe'nin trafiği HTTPS ile giderken aradaki biri paketleri görse de içeriği okuyamaz, değiştirirse bağlantı bunu fark eder. Sertifika sayesinde tarayıcı, konuştuğu sunucunun gerçekten o domain'e ait olduğunu doğrular. Kapalı ve mühürlü bir zarf gibi: postacı zarfı taşır ama açamaz, açarsa mühür bozulur. Zarfın üzerindeki adres ise hâlâ görünür.",
+        "others": {
+          "A": "Günümüzde TLS sıkıştırma yapmaz; aksine handshake yüzünden bağlantı kurulumuna ek tur ekler; hız kazancı HTTP/2 gibi başka özelliklerden gelir.",
+          "C": "IP adresleri ve çoğu zaman SNI ile domain adı görünür kalır; gizlenen, request'in içeriğidir.",
+          "D": "TLS yalnızca yoldaki veriyi korur; sunucuya ulaşan veri çözülür, nasıl saklanacağı uygulamanın işidir.",
+          "E": "Sıralı ve kayıpsız teslim TCP'nin işidir; TLS bunun üstünde çalışır."
+        },
+        "tip": "HTTPS'in kilidi 'bu siteye güvenli bağlandın' der, 'bu site güvenilir' demez; kötü niyetli bir site de geçerli sertifika alabilir."
+      }
+    },
+    {
+      "id": "net-b-03",
+      "n": 3,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir haber sitesi önüne CDN koyuyor. CDN'in çözdüğü temel sorun hangisidir?",
+      "options": {
+        "A": "İçeriği kullanıcıya yakın edge sunuculardan verip gecikmeyi ve origin yükünü azaltmak",
+        "B": "Veritabanına yapılan yazma işlemlerini birden çok bölgeye eşzamanlı dağıtmak",
+        "C": "Kullanıcı ile sunucu arasındaki trafiği ilk kez şifreli hale getirmek",
+        "D": "Uygulama kodunun ürettiği hatalı yanıtları origin'e gitmeden otomatik düzeltmek",
+        "E": "Her kullanıcıya kişiye özel yanıtı origin'e sormadan en güncel haliyle üretmek"
+      },
+      "answer": "A",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "CDN içeriğin kopyalarını dünyaya dağılmış edge sunucularında tutar; kullanıcı yakındaki kopyayı alır, origin daha az request görür.",
+        "why": "İstanbul'daki sunucudan Sidney'deki okura her resim için okyanus ötesine gidip gelmek yüzlerce milisaniye sürer. CDN aynı resmi Sidney'e yakın bir edge'de saklar; ilk request'ten sonra o bölgedeki herkes oradan alır. Kitapçı zincirinin her semtte şubesi olması gibi: John kitabı merkez depodan değil, mahalledeki şubeden alır.",
+        "others": {
+          "B": "CDN okuma tarafını, özellikle cache'lenebilir içeriği hızlandırır; veritabanı yazmalarının dağıtımı replication konusudur.",
+          "C": "Şifreleme TLS'in işidir; CDN TLS'i edge'de sonlandırabilir ama şifrelemenin kaynağı CDN değildir.",
+          "D": "CDN origin'den gelen yanıtı olduğu gibi saklar ve dağıtır; hatalı yanıtı da aynen çoğaltır.",
+          "E": "Kişiye özel ve anlık üretilmesi gereken yanıtlar origin'e gitmek zorundadır; CDN'in güçlü olduğu yer herkese aynı olan içeriktir."
+        },
+        "tip": "CDN'in faydası cache hit oranıyla ölçülür; herkes için aynı olan statik dosyalar en çok kazandıran içeriktir."
+      }
+    },
+    {
+      "id": "net-b-04",
+      "n": 4,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir API'den 4xx sınıfında bir status code geldi. Bu sınıf istemciye genel olarak ne söyler?",
+      "options": {
+        "A": "Sunucu geçici bir arıza yaşıyor; aynı request biraz sonra büyük olasılıkla başarılı olur",
+        "B": "Hata istemci tarafında; request düzeltilmeden tekrar denemek genellikle işe yaramaz",
+        "C": "Kaynak başka bir adrese taşınmış; istemci yanıtta verilen adrese gitmelidir",
+        "D": "İşlem başarıyla tamamlandı, yalnızca yanıtın gövdesi boş bırakıldı",
+        "E": "Request alındı ve hâlâ işleniyor; sonuç daha sonra ayrıca bildirilecek"
+      },
+      "answer": "B",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "4xx sorunun request'te olduğunu söyler: hatalı biçim, yetki eksikliği, olmayan kaynak gibi.",
+        "why": "Status code'un ilk hanesi sorunun kimde olduğunu söyler: 4xx istemci, 5xx sunucu. Can yanlış biçimli JSON gönderdiyse (400) ya da yetkisi yoksa (403), aynı request'i yüz kez gönderse de aynı yanıtı alır. Postaneye eksik adresli mektup götürmek gibi: gişe mektubu geri verir, adres düzeltilmeden tekrar götürmenin anlamı yoktur. 429 gibi istisnalarda bile istemcinin davranışını, yani hızını değiştirmesi beklenir.",
+        "others": {
+          "A": "Bu 5xx'in anlamıdır: sorun sunucudadır ve geçici olabilir, bu yüzden tekrar denemek mantıklıdır.",
+          "C": "Kaynağın başka adrese taşındığını 3xx sınıfı söyler.",
+          "D": "Başarı 2xx sınıfıdır; gövdesiz başarı da (ör. 204) bu sınıfa girer.",
+          "E": "'Alındı, işleniyor' bilgisi 202 gibi 2xx yanıtlarla verilir; 4xx bir hatadır."
+        },
+        "tip": "Otomatik retry mantığını 5xx ve ağ hatalarına kur; 4xx'te retry çoğu zaman yalnızca yükü artırır."
+      }
+    },
+    {
+      "id": "net-b-05",
+      "n": 5,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Ayşe'nin tarayıcısı `/logo.png` dosyasını `Cache-Control: max-age=3600` ve `ETag: \"v7\"` header'larıyla almış. İki saat sonra aynı sayfayı açıyor; dosya sunucuda değişmemiş. Ne olur?",
+      "options": {
+        "A": "Tarayıcı cache'teki kopyayı sunucuya hiç sormadan kullanır",
+        "B": "Tarayıcı dosyayı koşulsuz bir request ile baştan, tam boyutuyla indirir",
+        "C": "Tarayıcı süresi dolan kopyayı siler ve logo o sayfada boş görünür",
+        "D": "Sunucu dosyayı 200 ile yeniden gönderir, tarayıcı ETag'leri karşılaştırır",
+        "E": "Tarayıcı `If-None-Match` ile sorar, sunucu gövdesiz bir 304 döner"
+      },
+      "answer": "E",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "max-age dolduğu için kopya bayat sayılır; tarayıcı ETag ile koşullu request atar, dosya değişmediyse sunucu gövdesiz 304 ile yetinir.",
+        "why": "3600 saniye boyunca tarayıcı sunucuya hiç sormadan cache'i kullanır; bu süre dolunca kopya atılmaz, doğrulanması gerekir. Tarayıcı elindeki ETag'i `If-None-Match` header'ıyla gönderir; değer aynıysa sunucu 304 Not Modified döner ve tarayıcı eldeki kopyayı kullanmaya devam eder. Tarihi geçmiş ama kapağı açılmamış bir kavanoz gibi: Zeynep atmadan önce üreticiye parti numarasını sorar, 'hâlâ iyi' cevabı yeni kavanoz almaktan çok daha ucuzdur.",
+        "others": {
+          "A": "Sormadan kullanmak yalnızca max-age süresi içindeyken geçerlidir; iki saat 3600 saniyeyi aşar.",
+          "B": "ETag tam indirmeyi önlemek için vardır; tarayıcı elindeki değeri göndermeden koşulsuz istemez.",
+          "C": "Süresi dolan kopya silinmez, bayat kabul edilip doğrulanır; doğrulanınca yeniden kullanılır.",
+          "D": "Karşılaştırmayı sunucu yapar; değer eşleşirse gövdeyi hiç göndermez, bant genişliği kazancı buradan gelir."
+        },
+        "tip": "Network panelinde 304 görüyorsan cache doğrulaması çalışıyor demektir; hiç request görünmüyorsa max-age süresi içindesindir.",
+        "clues": [
+          "max-age=3600",
+          "İki saat sonra"
+        ]
+      }
+    },
+    {
+      "id": "net-b-06",
+      "n": 6,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Mobil uygulama `POST /orders` gönderdi; yanıt gelmeden bağlantı zaman aşımına uğradı ve uygulama aynı request'i otomatik olarak tekrar gönderdi. Sunucuda hangi sonuç mümkündür?",
+      "options": {
+        "A": "İlk request kesinlikle işlenmemiştir, çünkü yanıt istemciye ulaşmadı",
+        "B": "İlk request işlenmiş olabilir; aynı sipariş iki kez oluşabilir",
+        "C": "TCP tekrar gönderilen request'i fark edip sunucuya hiç iletmez",
+        "D": "Sunucu aynı gövdeyi gördüğü için ikinci request'i kendiliğinden yok sayar",
+        "E": "HTTP POST'u idempotent tanımladığı için ikinci request zararsızdır"
+      },
+      "answer": "B",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "Zaman aşımı yalnızca yanıtın gelmediğini söyler; sunucu siparişi oluşturmuş ve yanıt yolda kaybolmuş olabilir, POST idempotent olmadığı için tekrar ikinci siparişi açar.",
+        "why": "İstemci 'yanıt gelmedi' ile 'request işlenmedi' arasındaki farkı göremez: request sunucuya ulaşıp işlenmiş, yanıt dönerken bağlantı kopmuş olabilir. POST her çağrıda yeni kaynak oluşturabildiği için tekrar, ikinci bir sipariş demektir. John'un kargo şirketini arayıp hat kesilince tekrar araması gibi: ilk aramada kurye çoktan çağrıldıysa kapıya iki kurye gelir.",
+        "others": {
+          "A": "Yanıtın gelmemesi request'in işlenmediğini göstermez; yanıt dönüş yolunda da kaybolabilir.",
+          "C": "TCP'nin tekrar göndermesi aynı bağlantıdaki kayıp paketler içindir; uygulamanın yeniden gönderdiği yeni request'i ayırt etmez.",
+          "D": "Açıkça böyle bir kontrol yazılmadıkça sunucu aynı gövdeyi yeni bir sipariş olarak işler; aynı içerikle iki gerçek sipariş de verilebilir.",
+          "E": "HTTP POST'u idempotent saymaz; idempotent metotlar GET, PUT, DELETE gibi olanlardır."
+        },
+        "tip": "Bir request'i otomatik tekrar denemeden önce 'bu iki kez işlenirse ne olur?' diye sor; cevap 'çift sipariş' ise tekrar mekanizmasına ek bir koruma gerekir."
+      }
+    },
+    {
+      "id": "net-b-07",
+      "n": 7,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Emre tek bir domain altında `/api/` ile başlayan request'leri bir sunucu grubuna, `/images/` ile başlayanları başka bir gruba göndermek istiyor. Bu yönlendirmeyi hangi bileşen yapabilir?",
+      "options": {
+        "A": "Yalnızca IP adresi ve port'a bakan bir L4 load balancer",
+        "B": "Her path için ayrı kayıt döndüren bir DNS yapılandırması",
+        "C": "HTTP request'ini çözüp path'i okuyan bir L7 load balancer",
+        "D": "İstemcinin IP adresinin hash'ine göre sunucu seçen bir dağıtıcı",
+        "E": "TCP bağlantısını sunucuya olduğu gibi aktaran bir NAT geçidi"
+      },
+      "answer": "C",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Path HTTP request'inin içindedir; onu görüp karar verebilen, HTTP'yi çözen bir L7 load balancer ya da reverse proxy'dir.",
+        "why": "L4 bir load balancer bağlantının yalnızca IP ve port bilgisini görür; `/api/` ya da `/images/` yazısı TCP akışının içindeki HTTP verisindedir. L7 load balancer request'i okur ve path'e, host'a ya da header'a göre karar verir. Apartman kapıcısı gibi düşün: zarfı açmadan yalnızca kapı numarasına bakan kapıcı, mektubun konusuna göre dağıtım yapamaz.",
+        "others": {
+          "A": "L4 seviyesinde bağlantının içeriği okunmaz; trafik TLS ile şifreliyse path zaten hiç görünmez.",
+          "B": "DNS yalnızca alan adını çözer; tarayıcı DNS'e path göndermez, aynı domain'in bütün path'leri aynı adrese gider.",
+          "D": "IP hash aynı istemciyi hep aynı sunucuya götürür ama istemcinin hangi path'i istediğinden habersizdir.",
+          "E": "NAT adresleri çevirir, request içeriğine bakmaz; bütün path'ler aynı hedefe gider."
+        },
+        "tip": "Path, header ya da cookie'ye göre yönlendirme, canary deploy ve A/B testi gibi işlerin de temelidir; hepsi L7 gerektirir."
+      }
+    },
+    {
+      "id": "net-b-08",
+      "n": 8,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Ayşe tarayıcıya daha önce hiç bağlanmadığı bir `https://` adresi yazıyor. DNS yanıtı önbellekte, istemci ile sunucu arasındaki RTT 100 ms; sunucunun işleme süresi ve paket kaybı yok sayılıyor. Bağlantı TCP üzerinde TLS 1.3 ile kuruluyor; 0-RTT ve TCP Fast Open kullanılmıyor. Sayfanın HTML'inin ilk baytı en erken ne zaman gelir?",
+      "options": {
+        "A": "200 ms",
+        "B": "300 ms",
+        "C": "400 ms",
+        "D": "100 ms",
+        "E": "500 ms"
+      },
+      "answer": "B",
+      "tags": [
+        "net.tls"
+      ],
+      "explain": {
+        "short": "Bir tur TCP handshake'i, bir tur TLS 1.3 handshake'i, bir tur da HTTP request ve yanıtı: 3 × 100 ms = 300 ms.",
+        "why": "Önce TCP üçlü el sıkışması bir RTT sürer; istemci son ACK ile birlikte TLS ClientHello'yu gönderebilir. TLS 1.3'te sunucu ilk yanıtında anahtar paylaşımını ve sertifikasını gönderir, böylece handshake bir RTT'de biter ve istemci Finished mesajıyla birlikte HTTP request'ini yollar. Son RTT, request'in gidip yanıtın gelmesidir. Can'ın yabancı bir ofise girişi gibi: önce kapıdan izin (TCP), sonra resepsiyonda kimlik kontrolü (TLS), ancak ondan sonra asıl soruyu sorabilir (HTTP).",
+        "others": {
+          "A": "200 ms, TCP ya da TLS handshake'lerinden birini atlamaktır; ikisi de ayrı birer tur ister.",
+          "C": "400 ms TLS 1.2 için doğru olurdu; 1.2'de handshake iki RTT sürer.",
+          "D": "100 ms yalnızca request ve yanıtın süresidir; bağlantı kurulumu yok sayılmış.",
+          "E": "500 ms handshake'lerden birini iki tur saymaktır; TCP de TLS 1.3 de veri gönderilebilir hale gelene kadar birer tur sürer."
+        },
+        "tip": "Tarayıcının network panelindeki bağlantı ve SSL sürelerinde bu turları ayrı ayrı görebilirsin; uzak kullanıcıda her biri bir RTT kadar uzar.",
+        "clues": [
+          "TLS 1.3",
+          "RTT 100 ms"
+        ]
+      }
+    },
+    {
+      "id": "net-b-09",
+      "n": 9,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "`https://app.example.com` üzerindeki sayfa, `fetch` ile `https://api.example.com/notes` adresine `Content-Type: application/json` gövdeli bir POST gönderiyor. Tarayıcının önce gönderdiği OPTIONS request'ine API, `Access-Control-Allow-Origin` header'ı olmadan 200 dönüyor. Sonuç ne olur?",
+      "options": {
+        "A": "API, CORS kuralı gereği POST'u 403 ile reddeder ve veri kaydedilmez",
+        "B": "POST gönderilir ve işlenir; yalnızca yanıtın sayfaya okunması engellenir",
+        "C": "POST gönderilir ama tarayıcı cookie'leri çıkararak yollar",
+        "D": "Tarayıcı asıl POST'u hiç göndermez ve `fetch` hata ile sonuçlanır",
+        "E": "İki adres aynı ana domain altında olduğu için CORS devreye girmez"
+      },
+      "answer": "D",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "JSON gövdeli POST preflight gerektirir; preflight izin vermezse tarayıcı asıl request'i hiç göndermez.",
+        "why": "`application/json` gövdeli bir POST 'basit request' sayılmaz, bu yüzden tarayıcı önce OPTIONS ile 'bu origin'den böyle bir request kabul ediyor musun?' diye sorar. Yanıtta izin veren header yoksa tarayıcı asıl POST'u göndermeden `fetch`'i hata ile bitirir. CORS'u uygulayan sunucu değil tarayıcıdır; aynı request `curl` ile sorunsuz çalışır. Zeynep'in kargo göndermeden önce apartman görevlisine 'bu paketi kabul eder misin' diye sorması gibi: onay gelmezse paketi hiç yollamaz.",
+        "others": {
+          "A": "CORS kararını sunucu değil tarayıcı verir; sunucu yalnızca izin header'larını ekler ya da eklemez.",
+          "B": "Bu, preflight gerektirmeyen basit request'lerde olur; JSON gövdeli POST ancak preflight başarılı olursa gönderilir.",
+          "C": "Cookie gönderimi `credentials` ayarıyla ilgilidir; preflight başarısızsa ortada gönderilecek request kalmaz.",
+          "E": "Origin şema, host ve port'un tamamıdır; `app.` ve `api.` alt domain'leri farklı origin sayılır."
+        },
+        "tip": "Konsolda CORS hatası görüp sunucu loglarında POST'u hiç bulamıyorsan, önce OPTIONS yanıtının header'larına bak.",
+        "clues": [
+          "application/json",
+          "OPTIONS"
+        ]
+      }
+    },
+    {
+      "id": "net-b-10",
+      "n": 10,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Can'ın uygulaması bir reverse proxy'nin arkasına alındı. O günden beri uygulama loglarında bütün kullanıcıların IP adresi `10.0.0.5` görünüyor; bu, proxy'nin iç ağdaki adresi. Sebep nedir?",
+      "options": {
+        "A": "Kullanıcıların ev router'ları NAT yaptığı için hepsi aynı adresle görünüyor",
+        "B": "TLS şifrelemesi kaynak IP adresini de gizlediği için gerçek adres okunamıyor",
+        "C": "HTTP/2 multiplexing farklı kullanıcıların request'lerini tek pakette birleştiriyor",
+        "D": "Bağlantıyı proxy açıyor; gerçek IP ancak onun eklediği header'dan okunur",
+        "E": "Tarayıcılar gizlilik için kaynak IP'yi request'ten çıkarıp sabit adres koyuyor"
+      },
+      "answer": "D",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Reverse proxy istemci bağlantısını kendinde sonlandırıp uygulamaya yeni bir bağlantı açar; uygulama bağlantının karşısında proxy'yi görür.",
+        "why": "TCP bağlantısının kaynak adresi, bağlantıyı kim açtıysa odur; artık uygulamaya bağlanan kullanıcı değil proxy'dir. Proxy gerçek adresi kaybetmemek için genellikle `X-Forwarded-For` gibi bir header ekler ve uygulama IP'yi oradan okumalıdır. Şirket santrali gibi: dışarıdan gelen her aramayı santral sana aktarır, telefonunda hep santralin numarası görünür, arayanı ancak santralin notundan öğrenirsin.",
+        "others": {
+          "A": "Farklı evlerin NAT'ı farklı public adresler üretir; hepsinin proxy'nin iç adresinde birleşmesini açıklamaz.",
+          "B": "TLS IP başlığını şifrelemez; kaynak adres yolda her zaman görünür.",
+          "C": "Multiplexing tek bağlantı içindeki stream'lerle ilgilidir; farklı kullanıcılar farklı bağlantılardan gelir.",
+          "E": "Tarayıcının IP başlığını değiştirme imkânı yoktur; kaynak adres ağ katmanında belirlenir."
+        },
+        "tip": "`X-Forwarded-For` istemci tarafından da yazılabilir; yalnızca güvendiğin proxy'nin eklediği değeri kullan, yoksa IP'ye dayalı rate limit kolayca atlatılır.",
+        "clues": [
+          "reverse proxy"
+        ]
+      }
+    },
+    {
+      "id": "net-b-11",
+      "n": 11,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Zeynep TLS'i load balancer'da sonlandırıyor: istemciler LB'ye HTTPS ile bağlanıyor, LB uygulama sunucularına düz HTTP ile gidiyor. Bu yapıda hangisi doğrudur?",
+      "options": {
+        "A": "Sertifika ve private key uygulama sunucularında da bulunmak zorundadır",
+        "B": "İstemci ile LB arasındaki trafik de artık şifresiz dolaşır",
+        "C": "LB şifreli trafiği göremediği için yalnızca L4 kararları verebilir",
+        "D": "LB path ve header'ları görür; LB ile sunucular arası şifresizdir",
+        "E": "Uygulama, request'in HTTPS ile geldiğini kendiliğinden anlayabilir"
+      },
+      "answer": "D",
+      "tags": [
+        "net.tls",
+        "net.infra"
+      ],
+      "explain": {
+        "short": "TLS LB'de çözüldüğü için LB request'i açık haliyle okur ve L7 kararları verebilir; şifre yalnızca istemci ile LB arasında kalır.",
+        "why": "TLS termination, şifreli tünelin LB'de bittiği anlamına gelir: LB trafiği çözer, HTTP request'ini okur, sonra sunucuya düz HTTP ile iletir. Bu sayede path'e ya da cookie'ye göre yönlendirme yapabilir ve sertifika tek yerde yönetilir. Bedeli, LB ile sunucular arasındaki iç ağ trafiğinin şifresiz olmasıdır. Binanın girişindeki güvenlik kontrolü gibi: çantalar kapıda açılıp bakılır, içeride açık taşınır.",
+        "others": {
+          "A": "Termination'ın amacı sertifikayı ve private key'i LB'de toplamaktır; düz HTTP konuşan sunucuların bunlara ihtiyacı yoktur.",
+          "B": "İstemci ile LB arasında TLS sürer; şifresiz olan yalnızca LB'nin arkasındaki bölümdür.",
+          "C": "Durum tersidir: TLS'i çözen LB içeriği görür; L4'te kalmak zorunda olan, TLS'i olduğu gibi geçiren (passthrough) LB'dir.",
+          "E": "Sunucuya gelen bağlantı düz HTTP'dir; orijinal şemayı ancak LB'nin eklediği `X-Forwarded-Proto` gibi bir header söyler."
+        },
+        "tip": "TLS termination arkasındaki uygulama kendini HTTP sanıp sonsuz HTTPS yönlendirme döngüsüne girebilir; çözüm LB'nin eklediği şema header'ına bakmaktır."
+      }
+    },
+    {
+      "id": "net-b-12",
+      "n": 12,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Aynı sayfa, paket kaybının yüksek olduğu bir mobil ağda HTTP/2 ile HTTP/3'e göre belirgin biçimde daha yavaş yükleniyor. Kayıpsız ofis ağında ise ikisi neredeyse aynı. En olası sebep nedir?",
+      "options": {
+        "A": "HTTP/2'de bütün stream'ler tek TCP bağlantısında; kaybolan bir paket hepsini bekletir",
+        "B": "HTTP/2 her dosya için ayrı bir TCP bağlantısı açtığı için kayıpta daha çok handshake yapar",
+        "C": "HTTP/2 header'ları sıkıştırmadığı için kayıplı ağda daha çok veri tekrar gönderilir",
+        "D": "HTTP/3 UDP kullandığı için kaybolan paketleri hiç tekrar göndermeden yoluna devam eder",
+        "E": "HTTP/2 metin tabanlı olduğu için paket kaybında request'ler baştan ayrıştırılır"
+      },
+      "answer": "A",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "TCP veriyi sırayla teslim eder; tek bağlantıdaki bir kayıp, ilgisiz stream'lerin verisini de bekletir. QUIC kaybı yalnızca ilgili stream'e yansıtır.",
+        "why": "HTTP/2 birçok request'i tek TCP bağlantısında stream'ler halinde taşır. TCP baytları uygulamaya yalnızca sırayla verebildiği için bir paket kaybolunca, ondan sonra gelen ve başka stream'lere ait veriler de kayıp paket yeniden gelene kadar bekler (head-of-line blocking). HTTP/3'ün kullandığı QUIC sıralamayı stream başına yapar; bir resmin paketi kaybolursa CSS dosyası beklemez. Tek şeritli bir köprü gibi: öndeki araç durunca arkadaki herkes durur; QUIC her araca ayrı şerit verir.",
+        "others": {
+          "B": "Her dosya için ayrı bağlantı HTTP/1.1 dönemindeki yöntemdir; HTTP/2 tek bağlantıda multiplexing yapar.",
+          "C": "HTTP/2 header'ları HPACK ile sıkıştırır; fark sıkıştırmadan gelmez.",
+          "D": "QUIC kaybolan veriyi tekrar gönderir; farkı, kaybın yalnızca ilgili stream'i bekletmesidir.",
+          "E": "HTTP/2 binary bir protokoldür; paket kaybı request'lerin yeniden ayrıştırılmasına yol açmaz."
+        },
+        "tip": "HTTP/3'ün kazancı en çok kayıplı ve değişken ağlarda, yani mobilde görünür; veri merkezi içinde fark çoğu zaman küçüktür.",
+        "clues": [
+          "paket kaybının yüksek olduğu",
+          "Kayıpsız ofis ağında"
+        ]
+      }
+    },
+    {
+      "id": "net-b-13",
+      "n": 13,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "TLS 1.3'te daha önce bağlanılmış bir sunucuya 0-RTT ile, handshake bitmeden uygulama verisi gönderilebiliyor. Güvenlik rehberleri bu erken veriyi yalnızca GET gibi idempotent request'lerde kabul etmeyi öneriyor. Sebep nedir?",
+      "options": {
+        "A": "0-RTT verisi şifrelenmeden gittiği için ağdaki herkes onu okuyabilir",
+        "B": "Sunucunun kimliği bu bağlantıda doğrulanmadığı için araya biri girebilir",
+        "C": "Erken veri yakalanıp tekrar oynatılabilir, sunucu bunu fark edemeyebilir",
+        "D": "0-RTT verisi UDP üzerinden gittiği için kaybolursa tekrar gönderilmez",
+        "E": "Sunucu 0-RTT verisini handshake bitene kadar işlemez, kazanç olmaz"
+      },
+      "answer": "C",
+      "tags": [
+        "net.tls"
+      ],
+      "explain": {
+        "short": "0-RTT verisi önceki oturumdan türeyen anahtarla şifrelenir ama tazelik kanıtı taşımaz; saldırgan onu kopyalayıp yeniden gönderebilir (replay).",
+        "why": "Normal handshake'te iki taraf da o bağlantıya özel taze rastgele değerlerle anahtar üretir, bu yüzden kaydedilmiş eski bir trafiği yeniden oynatmak işe yaramaz. 0-RTT'de istemci veriyi önceki oturumdan kalan anahtarla, sunucudan taze bir değer beklemeden gönderir; aradaki biri bu şifreli paketi kopyalayıp tekrar yollarsa sunucu onu yeni bir request sanabilir. GET'in iki kez işlenmesi zararsızdır, `POST /transfer`'in iki kez işlenmesi iki havale demektir. Tarihsiz, imzalı bir ödeme talimatı gibi: kimse içeriğini değiştiremez ama aynısı bankaya ikinci kez verilebilir.",
+        "others": {
+          "A": "0-RTT verisi şifrelidir; önceki oturumdan türetilen anahtarla korunur.",
+          "B": "Anahtar, sunucunun kimliğinin doğrulandığı önceki oturumdan gelir; araya girenin bu anahtarı yoktur.",
+          "D": "0-RTT TCP üzerindeki TLS 1.3'te de vardır; kaybolan veri her iki taşıma yönteminde de tekrar gönderilir.",
+          "E": "Sunucu erken veriyi handshake bitmeden işleyebilir; hem kazanç hem risk buradan gelir."
+        },
+        "tip": "0-RTT'yi destekleyen proxy'ler erken veriyle gelen request'i genellikle işaretler; uygulama yan etkili işlemlerde bu işarete bakıp request'i reddedebilir.",
+        "clues": [
+          "0-RTT",
+          "idempotent"
+        ]
+      }
+    },
+    {
+      "id": "net-b-14",
+      "n": 14,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir e-ticaret uygulaması oturum bilgisini her sunucunun kendi belleğinde tutuyor. Trafik artınca sunucu sayısı birden üçe çıkarıldı ve önlerine round-robin çalışan bir load balancer kondu. Kullanıcılar artık sayfalar arasında gezinirken rastgele login ekranına düşüyor. Sebep nedir?",
+      "options": {
+        "A": "Load balancer request'leri iletirken cookie header'ını siliyor",
+        "B": "LB'nin health check'leri sunucuları yeniden başlatıp oturumları siliyor",
+        "C": "Request'ler farklı sunuculara düşüyor; oturum tek bir sunucuda",
+        "D": "Her request'te yeni TLS handshake yapıldığı için cookie'ler sıfırlanıyor",
+        "E": "LB her request'i yeni bir TCP bağlantısıyla ilettiği için oturum düşüyor"
+      },
+      "answer": "C",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Round-robin ardışık request'leri farklı sunuculara dağıtır; oturumu bilmeyen sunucu kullanıcıyı tanımaz ve login'e yollar.",
+        "why": "Kullanıcı login olduğunda oturum yalnızca o request'i işleyen sunucunun belleğine yazılır. Sonraki request round-robin yüzünden başka sunucuya giderse, cookie'deki oturum kimliğinin orada karşılığı yoktur. Üç şubeli bir bankada hesap defterinin yalnızca bir şubede durması gibi: Elif başka şubeye gittiğinde kimse onu tanımaz. Kalıcı çözüm oturumu bütün sunucuların eriştiği ortak bir store'a taşımaktır; sticky session geçici bir yamadır.",
+        "others": {
+          "A": "Load balancer'lar cookie'leri varsayılan olarak olduğu gibi iletir; cookie gelse de diğer sunucuda karşılığı yoktur.",
+          "B": "Health check yalnızca sunucunun ayakta olup olmadığına bakar; sunucuyu yeniden başlatmaz.",
+          "D": "Cookie'ler TLS bağlantısına bağlı değildir; tarayıcıda saklanır ve her bağlantıda yeniden gönderilir.",
+          "E": "HTTP oturumu TCP bağlantısına bağlı değildir; tek sunucuda da farklı bağlantılar aynı oturumu taşır."
+        },
+        "tip": "Sunucuları stateless tutmak, yani oturumu ortak bir store'da saklamak, yatay ölçeklemenin ön koşuludur; bir sunucu düştüğünde kullanıcıların oturumu da kaybolmaz.",
+        "clues": [
+          "kendi belleğinde",
+          "round-robin"
+        ]
+      }
+    },
+    {
+      "id": "net-b-15",
+      "n": 15,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Mehmet'in sohbet uygulamasında 50.000 istemci her 2 saniyede bir `GET /messages?since=...` ile yeni mesaj soruyor; yanıtların %95'i boş dönüyor ve mesajlar ortalama 1 saniye gecikmeyle görünüyor. WebSocket'e geçmenin bu iki sorunu birden çözmesinin sebebi nedir?",
+      "options": {
+        "A": "WebSocket UDP üzerinde çalıştığı için TCP'nin el sıkışma maliyeti ortadan kalkar",
+        "B": "WebSocket bağlantısızdır; sunucu istemci başına hiçbir kaynak tutmak zorunda kalmaz",
+        "C": "WebSocket mesajların istemci çevrimdışıyken de teslim edilmesini garanti eder",
+        "D": "Açık kalan bağlantıdan sunucu mesajı geldiği anda iter; boş yanıtlı sorgular biter",
+        "E": "WebSocket yanıtları cache'lenebildiği için boş yanıtları CDN karşılar"
+      },
+      "answer": "D",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "WebSocket kalıcı, iki yönlü bir bağlantıdır; sunucu yeni mesajı beklemeden iter, istemcinin boşuna sorması gerekmez.",
+        "why": "Polling'de istemci 'yeni bir şey var mı' diye sürekli sorar; cevapların çoğu 'yok' olur ve yeni mesaj ancak bir sonraki soruda fark edilir, bu da ortalama yarım aralık, yani 1 saniye gecikme demektir. WebSocket'te bağlantı bir kez kurulur ve açık kalır; mesaj geldiğinde sunucu onu hemen o bağlantıdan gönderir. Kargoyu beklerken iki dakikada bir kapıya bakmak yerine zilin çalmasını beklemek gibi.",
+        "others": {
+          "A": "WebSocket TCP üzerinde çalışır ve HTTP Upgrade ile başlar; kazanç UDP'den değil bağlantının açık kalmasından gelir.",
+          "B": "Tersine, WebSocket her istemci için açık bir bağlantı tutar; sunucu tarafında bağlantı başına bellek ve dosya tanıtıcısı gerekir.",
+          "C": "Bağlantı koptuğunda gönderilemeyen mesajlar kaybolur; çevrimdışı teslim için uygulamanın kendi kuyruğu gerekir.",
+          "E": "WebSocket mesajları HTTP yanıtları gibi cache'lenmez; CDN bu akışı saklamaz."
+        },
+        "tip": "Binlerce açık WebSocket bağlantısı, load balancer'da uzun idle timeout ve sunucuda dosya tanıtıcısı limiti gibi ayarlar ister; polling'den çıkarken bunları da planla.",
+        "clues": [
+          "%95'i boş",
+          "her 2 saniyede bir"
+        ]
+      }
+    },
+    {
+      "id": "net-b-16",
+      "n": 16,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir sitenin `/hesabim` sayfası, CDN'e eklenen 'HTML sayfalarını 5 dakika cache'le' kuralından sonra bazı kullanıcılara başka birinin adını ve siparişlerini göstermeye başladı. Sayfa, kullanıcıyı session cookie'sinden tanıyor. Sebep nedir?",
+      "options": {
+        "A": "Cache key cookie'yi içermediğinden ilk üretilen kopya o URL'yi isteyen herkese verildi",
+        "B": "Tarayıcı cache'i aynı ağdaki kullanıcılar arasında paylaşıldığı için başkasının sayfası göründü",
+        "C": "TLS session resumption farklı kullanıcıların oturum anahtarlarını birbirine karıştırdı",
+        "D": "CDN origin'e giden bağlantıları yeniden kullandığı için origin kullanıcıları birbirine karıştırdı",
+        "E": "Sayfanın ETag değeri iki kullanıcı için aynı çıktığı için CDN yanlış kopyayı seçti"
+      },
+      "answer": "A",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "CDN yanıtı yalnızca URL'ye göre sakladı; Ayşe için üretilen sayfa, cookie'si farklı olan herkese aynı kopya olarak gitti.",
+        "why": "CDN cache'te bir yanıtı bulmak için bir anahtar kullanır ve bu anahtar varsayılan olarak URL'dir. `/hesabim` her kullanıcıya farklı içerik üretse de URL aynıdır; ilk gelen Ayşe'nin sayfası cache'e girer ve beş dakika boyunca o URL'yi isteyen John'a da o verilir. Fotokopi makinesinin yanındaki 'herkes bir tane alsın' yığını gibi: kişiye özel mektubu da o yığına koyarsan herkes ondan alır. Kişiye özel yanıtlar `Cache-Control: private` ya da `no-store` ile işaretlenmeli, CDN kuralları da bu header'lara uymalıdır.",
+        "others": {
+          "B": "Tarayıcı cache'i kişinin kendi cihazındadır; farklı cihazlardaki kullanıcılar birbirinin cache'ini göremez.",
+          "C": "TLS oturumları bağlantıya ve şifreleme anahtarlarına aittir; sayfa içeriğinin kime gideceğini belirlemez.",
+          "D": "Bağlantı yeniden kullanımında her request kendi cookie'siyle gider ve origin her birini doğru kullanıcıya göre üretir; sorun origin'e hiç ulaşmayan request'lerdedir.",
+          "E": "ETag doğrulama içindir; CDN hangi kopyayı vereceğini cache key ile seçer, farklı içerik de farklı ETag üretir."
+        },
+        "tip": "CDN'e geniş bir 'hepsini cache'le' kuralı eklemeden önce kişiye özel sayfaları listele; bu hata veri sızıntısı olarak yaşanır ve geri alınamaz.",
+        "clues": [
+          "session cookie"
+        ]
+      }
+    },
+    {
+      "id": "net-b-17",
+      "n": 17,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Can'ın ekibi iki serviste TLS 1.2'den 1.3'e geçti. X servisinde istemciler her işlem için yeni bağlantı açıp tek request gönderiyor ve ortalama yanıt süresi belirgin düştü. Y servisinde istemciler bağlantıyı saatlerce açık tutup binlerce request gönderiyor ve fark ölçülemedi. Sebep nedir?",
+      "options": {
+        "A": "1.3'ün kazancı handshake'teki bir turdur; bu maliyet bağlantı başına bir kez ödenir",
+        "B": "Y'nin request'leri büyük olduğu için 1.3'ün daha yavaş şifrelemesi kazancı siliyor",
+        "C": "Y'de TLS 1.3 her request'te yeniden handshake yapıp kazancı geri veriyor",
+        "D": "1.3'ün kazancı veri sıkıştırmasından gelir; Y zaten sıkıştırılmış veri gönderiyor",
+        "E": "1.3'ün kazancı yalnızca paket kaybı olan ağlarda görülür; Y'nin ağı kayıpsız"
+      },
+      "answer": "A",
+      "tags": [
+        "net.tls"
+      ],
+      "explain": {
+        "short": "TLS 1.3 handshake'i iki turdan bire indirir; bu kazanç her bağlantıda bir kez gelir, binlerce request'e bölününce görünmez olur.",
+        "why": "TLS'in gecikmeye en büyük etkisi bağlantı kurulumundadır: 1.2'de handshake iki RTT, 1.3'te bir RTT sürer. Bağlantı kurulduktan sonra request'ler simetrik şifrelemeyle gider ve iki sürümde de ek tur yoktur. X'te her işlem bir handshake ödediği için bir RTT'lik kazanç her işlemde hissedilir; Y'de tek handshake'in kazancı binlerce request'e paylaştırılır. Emre'nin işe her gün yeni giriş kartı çıkartarak girmesiyle yılda bir kez kart alması gibi: kart çıkarma hızlansa da ikincisinde fark edilmez.",
+        "others": {
+          "B": "TLS 1.3 şifreleme maliyetini artırmaz; kurulumdan sonraki veri aktarımında iki sürüm benzer hızdadır.",
+          "C": "Açık bir bağlantıda her request için yeni handshake yapılmaz; kurulan oturum bağlantı boyunca kullanılır.",
+          "D": "TLS 1.3 sıkıştırmayı tamamen kaldırmıştır; kazanç handshake'ten gelir.",
+          "E": "Kayıplı ağdaki kazanç QUIC'in özelliğidir; TLS 1.3'ün kazancı kayıpsız ağda da bir RTT'dir."
+        },
+        "tip": "Bağlantı başına sabit bir maliyeti düşüren her iyileştirme kısa ömürlü bağlantılarda büyük, uzun ömürlülerde küçük görünür; ölçüm yaparken bağlantı desenini de kaydet.",
+        "clues": [
+          "yeni bağlantı açıp tek request",
+          "saatlerce açık tutup"
+        ]
+      }
+    },
+    {
+      "id": "net-b-18",
+      "n": 18,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Daha önce hiç bağlanılmamış bir sunucuya, aynı ağ koşullarında, HTTP/2 (TCP + TLS 1.3) ve HTTP/3 ile ilk request gönderiliyor. HTTP/3'te ilk yanıt bir RTT daha erken geliyor. Sebep nedir?",
+      "options": {
+        "A": "HTTP/3 şifreleme kullanmadığı için TLS handshake'ini tamamen atlar",
+        "B": "HTTP/3 sunucusu sertifikasını önceden tarayıcıya gömülü olarak dağıtır",
+        "C": "UDP paketleri internette TCP paketlerinden daha hızlı yönlendirilir",
+        "D": "HTTP/3 ilk bağlantıda da her zaman 0-RTT ile veri gönderir",
+        "E": "QUIC bağlantı kurulumunu ve TLS el sıkışmasını tek turda birleştirir"
+      },
+      "answer": "E",
+      "tags": [
+        "net.tls",
+        "net.http"
+      ],
+      "explain": {
+        "short": "QUIC'te ayrı bir TCP handshake'i yoktur; bağlantı kurulumu ve TLS 1.3 anahtar değişimi aynı turda yapılır.",
+        "why": "HTTP/2'de önce TCP'nin üçlü el sıkışması (bir RTT), sonra TLS 1.3 handshake'i (bir RTT) gelir. QUIC, TLS 1.3'ü kendi içine almıştır: ilk paket hem bağlantı kurma isteğini hem de TLS ClientHello'yu taşır, böylece iki iş tek turda biter. Önce kapıdan izin alıp sonra resepsiyonda kimlik göstermek yerine, kapıdaki görevlinin kimliği de aynı anda kontrol etmesi gibi.",
+        "others": {
+          "A": "HTTP/3 şifrelemeyi zorunlu kılar; TLS 1.3 QUIC'in parçasıdır.",
+          "B": "Sertifika HTTP/3'te de handshake sırasında sunucudan gelir; tarayıcıya önceden dağıtılmaz.",
+          "C": "Yönlendiriciler UDP'ye TCP'den daha hızlı davranmaz; fark tur sayısından gelir.",
+          "D": "0-RTT yalnızca daha önce bağlanılmış bir sunucuya, oturum devam ettirilirken mümkündür; ilk bağlantıda kullanılamaz."
+        },
+        "tip": "Bazı kurum ağları UDP'yi engellediği için tarayıcılar HTTP/3 kurulamazsa HTTP/2'ye düşer; HTTP/3'ü açmak HTTP/2'yi kapatmak anlamına gelmemeli.",
+        "clues": [
+          "hiç bağlanılmamış"
+        ]
+      }
+    },
+    {
+      "id": "net-b-19",
+      "n": 19,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Elif'in ekibi çok oyunculu bir oyun için sunucu kümesi kuruyor. Kısıtlar: istemciler HTTP değil, TCP üzerinde kendi binary protokolleriyle konuşuyor; bağlantılar saatlerce açık kalıyor; 200.000 eşzamanlı bağlantı bekleniyor; bir sunucu düştüğünde yeni bağlantılar saniyeler içinde sağlam sunuculara gitmeli; araya giren katman gecikmeyi olabildiğince az artırmalı. Bağlantıları dağıtmak için en uygun seçenek hangisidir?",
+      "options": {
+        "A": "Path ve header'a göre yönlendirme yapan bir L7 HTTP load balancer",
+        "B": "Sunucu IP'lerini sırayla döndüren DNS round-robin, başka katman olmadan",
+        "C": "Health check yapan ve TCP bağlantılarını dağıtan bir L4 load balancer",
+        "D": "Oyun verisini kullanıcıya yakın edge'lerde cache'leyen bir CDN",
+        "E": "Her mesajı ayrı request olarak işleyip rate limit uygulayan bir API gateway"
+      },
+      "answer": "C",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Protokol HTTP olmadığı için içeriği okumak gerekmez; health check yapan bir L4 load balancer bağlantıları en az ek gecikmeyle dağıtır ve düşen sunucuyu hemen devreden çıkarır.",
+        "why": "L4 load balancer yalnızca IP ve port'a bakarak bağlantıyı bir sunucuya bağlar, sonra baytları olduğu gibi aktarır; protokolü anlaması gerekmez ve araya kattığı gecikme çok küçüktür. Health check sayesinde düşen sunucu saniyeler içinde listeden çıkar ve yeni bağlantılar sağlam sunuculara gider. L7 seçenekleri HTTP'yi çözmek için tasarlanmıştır; burada çözülecek HTTP yoktur. Otoparktaki görevli gibi: arabanın içinde ne olduğuna bakmadan boş kata yönlendirir, kapanan katı da hemen listeden çıkarır.",
+        "others": {
+          "A": "Path ve header kararları HTTP olmayan bir binary protokolde işe yaramaz; request'i çözmeye çalışmak da gecikme ekler.",
+          "B": "İstemciler ve ara çözücüler DNS yanıtını TTL boyunca cache'ler; düşen sunucunun IP'si dakikalarca dağıtılmaya devam eder ve saniyeler içinde geçiş kısıtı karşılanmaz.",
+          "D": "CDN cache'lenebilir içerik içindir; anlık oyun durumu cache'lenemez ve CDN bu özel protokolü taşımaz.",
+          "E": "API gateway HTTP request'leri için tasarlanmıştır; uzun ömürlü binary akışı mesaj mesaj işlemek gereksiz gecikme ekler."
+        },
+        "tip": "Load balancer seçiminde ilk soru 'içeriği okumam gerekiyor mu?' olmalı; gerekmiyorsa L4 hem daha basit hem daha hızlıdır.",
+        "clues": [
+          "HTTP değil",
+          "saniyeler içinde"
+        ]
+      }
+    },
+    {
+      "id": "net-b-20",
+      "n": 20,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Priya'nın ekibi bir ödeme API'si tasarlıyor. Kısıtlar: mobil istemciler zayıf ağda çalışıyor ve zaman aşımında tekrar denemek zorunlu; bir ödemenin iki kez çekilmesi hiçbir koşulda kabul edilmez; aynı kullanıcının aynı tutarda iki ayrı gerçek ödeme yapabilmesi de gerekiyor. `POST /payments` için en uygun karar hangisidir?",
+      "options": {
+        "A": "Metodu POST yerine PUT yapmak; HTTP standardı PUT'u zaten idempotent kılar",
+        "B": "İstemcide otomatik tekrar denemeyi kapatıp hatayı kullanıcıya göstermek",
+        "C": "Aynı kart ve tutarla 60 saniye içinde gelen ikinci ödemeyi reddetmek",
+        "D": "Zaman aşımını 60 saniyeye çıkarıp yanıtın kaybolma olasılığını azaltmak",
+        "E": "İstemcinin her ödeme için ürettiği key'le ilk sonucu saklayıp tekrarda dönmek"
+      },
+      "answer": "E",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "İstemcinin her ödeme için ürettiği benzersiz idempotency key, tekrarları aynı işlem olarak tanıtır: sunucu ilk sonucu döner, ikinci çekim yapmaz; ayrı ödemeler farklı key taşıdığı için engellenmez.",
+        "why": "Sunucu gelen key'i ve o key'le yapılan işlemin sonucunu saklar; aynı key tekrar gelirse ödemeyi yeniden çekmek yerine kayıtlı sonucu döner. Böylece istemci zaman aşımında güvenle tekrar deneyebilir, aynı tutardaki ikinci gerçek ödeme ise yeni bir key taşıdığı için normal işlenir. Restoranda sipariş fişine numara yazmak gibi: garson aynı numaralı fişi iki kez mutfağa verse de aşçı bir kez pişirir, yeni numara yeni yemek demektir.",
+        "others": {
+          "A": "Idempotency metot adından değil sunucunun davranışından gelir; PUT ile gelen her çağrıda yeni ödeme çeken bir sunucu yine çift çekim yapar.",
+          "B": "Tekrar denemek kısıtlarda zorunludur; ayrıca yanıt kaybolduğunda kullanıcı elle tekrar deneyip aynı sorunu yaşar.",
+          "C": "Bu kural aynı tutardaki iki gerçek ödemeyi engeller ve 60 saniyeden geç gelen tekrarı da kaçırır.",
+          "D": "Uzun zaman aşımı yanıt kaybını azaltır ama ortadan kaldırmaz; bağlantı yine kopabilir ve tekrar çift çekime yol açar."
+        },
+        "tip": "Key'ler bir süre saklanır ve aynı key farklı bir gövdeyle gelirse hata dönülür; böylece istemcideki hatalar da yakalanır.",
+        "clues": [
+          "tekrar denemek zorunlu",
+          "aynı tutarda iki ayrı gerçek ödeme"
+        ]
+      }
+    },
+    {
+      "id": "net-b-21",
+      "n": 21,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Zeynep'in uygulaması ve veritabanı yasal sebeple yalnızca Frankfurt'ta çalışmak zorunda; hukuk ekibi, hiçbir veri başka bölgede saklanmadığı sürece trafiğin yakındaki edge noktalarından geçmesini onaylamış. Avustralya'daki kullanıcılarla RTT yaklaşık 300 ms. API yanıtları kişiye özel ve cache'lenemiyor. Ölçümler, ilk sayfa açılışındaki gecikmenin büyük kısmının TCP ve TLS bağlantı kurulumundan geldiğini gösteriyor. En etkili adım hangisidir?",
+      "options": {
+        "A": "Frankfurt'taki sunucuların işlemci ve bellek kapasitesini iki katına çıkarmak",
+        "B": "TCP ve TLS'i yakındaki edge'de sonlandırıp origin'e açık tutulan bağlantılarla gitmek",
+        "C": "Kişiye özel API yanıtlarını Avustralya'daki edge sunucularında bir saat cache'lemek",
+        "D": "Frankfurt'ta sunucu sayısını artırıp önlerine bir L7 load balancer koymak",
+        "E": "Yanıtları daha güçlü bir algoritmayla sıkıştırarak boyutlarını küçültmek"
+      },
+      "answer": "B",
+      "tags": [
+        "net.tls",
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Handshake turları 300 ms'lik yol yerine yakındaki edge'e kısa turlarla yapılır; edge ile Frankfurt arasındaki bağlantılar önceden açık olduğu için her kullanıcı için yeniden kurulmaz.",
+        "why": "TCP ve TLS handshake'i birkaç tur ister ve her tur Avustralya ile Frankfurt arasında 300 ms'dir. Edge proxy kullanıcıya yakın olduğu için bu turlar birkaç milisaniyede biter; edge ile origin arasında sürekli açık tutulan bağlantılar üzerinden uzun yolu yalnızca request'in kendisi bir kez gider. Veri ve uygulama Frankfurt'ta kalır, hiçbir yanıt cache'lenmez. Yurt dışındaki bir ofise her evrakta bizzat gidip kimlik kontrolünden geçmek yerine, ofisle zaten açık hattı olan yakındaki bir acenteye vermek gibi.",
+        "others": {
+          "A": "Gecikme sunucunun hesaplama süresinden değil okyanus ötesi turların sayısından geliyor; daha güçlü sunucu tur sayısını değiştirmez.",
+          "C": "Kişiye özel yanıtları cache'lemek bir kullanıcının verisini başkasına gösterebilir ve kısıta aykırıdır.",
+          "D": "Frankfurt'ta kapasite artırmak kullanıcı ile sunucu arasındaki mesafeyi ve tur sayısını değiştirmez.",
+          "E": "Sıkıştırma aktarılan bayt sayısını azaltır; bağlantı kurulumundaki turların sayısına etkisi yoktur."
+        },
+        "tip": "Uzak kullanıcıda yavaşlığı ölçerken bağlantı kurulum süresini ayrıca ölç; sorun çoğu zaman bant genişliği değil, ışık hızına takılan tur sayısıdır.",
+        "clues": [
+          "300 ms",
+          "cache'lenemiyor"
+        ]
+      }
+    },
+    {
+      "id": "net-b-22",
+      "n": 22,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Emre'nin şirketindeki denetim kuralı şöyle: trafik ağ üzerinde hiçbir noktada şifresiz dolaşmamalı. Aynı zamanda load balancer, `/api/` ve `/admin/` ile başlayan request'leri farklı sunucu gruplarına yönlendirmeli. Load balancer'da TLS için en uygun yapı hangisidir?",
+      "options": {
+        "A": "TLS'i olduğu gibi sunuculara geçiren (passthrough) bir L4 load balancer",
+        "B": "TLS'i load balancer'da sonlandırıp sunuculara düz HTTP ile gitmek",
+        "C": "TLS'i geçirip path'i ClientHello'daki SNI alanından okuyarak yönlendirmek",
+        "D": "Sunuculara düz HTTP ile gidip bu trafiği ayrı bir iç VLAN'da tutmak",
+        "E": "TLS'i LB'de çözüp path'e bakmak, sunucuya yeniden TLS ile bağlanmak"
+      },
+      "answer": "E",
+      "tags": [
+        "net.tls",
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Path'i görebilmek için TLS LB'de çözülmeli; arka tarafın da şifreli kalması için LB sunuculara yeni bir TLS bağlantısı açar (re-encryption).",
+        "why": "Path HTTP request'inin içindedir ve şifre çözülmeden görünmez; bu yüzden LB'nin TLS'i sonlandırması gerekir. Denetim kuralı ağın her bölümünde şifreleme istediği için LB, seçtiği sunucuya düz HTTP yerine ayrı bir TLS bağlantısıyla gider. Kuryenin paketi ana depoda açıp adres etiketini okuması, sonra yeniden mühürlü bir kutuyla şubeye göndermesi gibi: kutu yolda hiç açık durmaz.",
+        "others": {
+          "A": "Passthrough'ta LB yalnızca şifreli baytları görür; path'i okuyamadığı için `/api/` ve `/admin/` ayrımını yapamaz.",
+          "B": "LB ile sunucular arasındaki trafik şifresiz kalır ve denetim kuralını çiğner.",
+          "C": "SNI yalnızca host adını taşır, path'i taşımaz; path şifreli HTTP request'inin içindedir.",
+          "D": "Ayrı VLAN erişimi kısıtlar ama trafiği şifrelemez; kural ağdaki şifresiz trafiğe izin vermiyor."
+        },
+        "tip": "Re-encryption'da LB ile sunucular arasındaki bağlantıları açık tutup yeniden kullanmak, ikinci handshake'in gecikme maliyetini çoğu request için ortadan kaldırır.",
+        "clues": [
+          "hiçbir noktada şifresiz",
+          "/api/"
+        ]
+      }
+    },
+    {
+      "id": "net-b-23",
+      "n": 23,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Ayşe'nin tek sayfalık web uygulaması bir CDN arkasında. Her deploy'da JS ve CSS dosyaları değişiyor ve şu an hepsi `app.js`, `app.css` gibi sabit adlarla yayınlanıyor. Hedefler: tekrar gelen kullanıcı JS/CSS için sunucuya hiç request atmasın; deploy'dan sonra herkes yeni sürümü hemen görsün ve eski JS ile yeni HTML karışmasın. En uygun cache stratejisi hangisidir?",
+      "options": {
+        "A": "JS/CSS adlarına içerik hash'i ekleyip uzun süre cache'lemek, HTML'i her açılışta doğrulatmak",
+        "B": "Bütün dosyaları `Cache-Control: no-store` ile işaretleyip hiçbir yerde cache'letmemek",
+        "C": "HTML dahil her dosyayı bir yıllık `max-age` ile hem CDN'de hem tarayıcıda cache'lemek",
+        "D": "Sabit adları koruyup her deploy'dan sonra CDN'deki bütün cache'i elle temizlemek",
+        "E": "Sabit adları koruyup her dosyayı her açılışta ETag ile sunucuya doğrulatmak"
+      },
+      "answer": "A",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "İçerik değişince adı da değişen dosyalar süresiz cache'lenebilir; yeni sürüme geçişi, her açılışta doğrulanan ve yeni adlara işaret eden HTML sağlar.",
+        "why": "`app.3f9c.js` gibi bir ad yalnızca o içeriğe aittir; içerik hiç değişmeyeceği için tarayıcı onu bir yıl boyunca sormadan kullanabilir. Deploy'da yeni içerik `app.81ab.js` gibi yeni bir ad alır. HTML `no-cache` ile her açılışta doğrulandığı için deploy'dan sonra yeni HTML gelir ve yeni adları ister; eski HTML eski dosyaları, yeni HTML yeni dosyaları istediği için karışma olmaz. Kitap baskıları gibi: 3. baskı hiç değişmez, düzeltmeler 4. baskı olarak çıkar ve kütüphane kataloğu (HTML) hangisinin güncel olduğunu söyler.",
+        "others": {
+          "B": "`no-store` her açılışta her dosyanın baştan indirilmesi demektir; 'hiç request atmasın' hedefine aykırıdır.",
+          "C": "HTML de bir yıl cache'lenirse kullanıcı deploy'dan sonra eski HTML'i görmeye devam eder; yeni sürüm hemen görünmez.",
+          "D": "CDN'i temizlemek tarayıcılardaki kopyalara dokunmaz; sabit adlı dosya tarayıcıda cache'liyse eski JS yeni HTML ile karışabilir.",
+          "E": "ETag her dosya için her açılışta bir doğrulama request'i gerektirir; 'hiç request atmasın' hedefini karşılamaz."
+        },
+        "tip": "Build araçlarının çoğu dosya adına içerik hash'ini kendiliğinden ekler; asıl dikkat edilmesi gereken, HTML'in yanlışlıkla uzun süre cache'lenmemesidir.",
+        "clues": [
+          "sabit adlarla",
+          "hiç request atmasın"
+        ]
+      }
+    }
+  ]
+}

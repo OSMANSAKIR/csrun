@@ -1,0 +1,938 @@
+{
+  "id": "ds-a",
+  "title": "Veri yapıları · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "ds-a-01",
+      "n": 1,
+      "section": "ds",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir array'de `a[i]` elemanına erişim, i ister 3 ister 3 milyon olsun, aynı sürede yapılır. Bunu mümkün kılan nedir?",
+      "options": {
+        "A": "Array elemanları sıralı tutulduğu için i. eleman binary search ile hızla bulunur",
+        "B": "Elemanlar bitişik ve eşit boyutlu; adres, başlangıç + i × boyut ile bulunur",
+        "C": "İşlemci array'in tamamını cache'te tuttuğu için her konuma erişim aynı sürer",
+        "D": "Her eleman bir sonrakinin adresini tuttuğu için zincir çok hızlı izlenebilir",
+        "E": "Derleyici tüm index'leri önceden bir hash table'a koyup oradan adres bulur"
+      },
+      "answer": "B",
+      "tags": [
+        "ds.array_list"
+      ],
+      "explain": {
+        "short": "Array bitişik ve eşit boyutlu hücrelerden oluştuğu için i. elemanın adresi tek bir çarpma ve toplamayla hesaplanır, aramaya gerek kalmaz.",
+        "why": "Array bellekte tek parça bir blok olarak durur ve her hücre aynı boyuttadır. Bu yüzden i. elemanın yeri başlangıç adresi + i × eleman boyutu formülüyle doğrudan bulunur; önceki elemanlara bakmak gerekmez. Ayşe'nin oturduğu sokakta evler eşit aralıklı ve numaralar sırayla gidiyorsa 120 numarayı bulmak için tek tek kapı saymaz, nerede olduğunu hesaplar.",
+        "others": {
+          "A": "Binary search sıralı değerler arasında bir değeri aramak içindir; index ile erişimde değer aranmaz, adres hesaplanır.",
+          "C": "Büyük array'ler cache'e sığmaz; erişimin O(1) olması cache'ten değil adres hesabından gelir.",
+          "D": "Sonrakinin adresini tutmak linked list'in özelliğidir ve orada i. elemana ulaşmak O(n) sürer.",
+          "E": "Array erişiminde hash table yoktur; adres basit aritmetikle bulunur."
+        },
+        "tip": "Index ile erişimin O(1) olması bitişiklikten gelir; aynı bitişiklik ortaya ekleme ve silmeyi pahalı yapar.",
+        "clues": [
+          "aynı sürede"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-02",
+      "n": 2,
+      "section": "ds",
+      "level": 101,
+      "passage": null,
+      "stem": "Stack ile queue'yu birbirinden ayıran temel özellik hangisidir?",
+      "options": {
+        "A": "Stack yalnızca sayı tutabilir, queue ise her türlü veriyi tutabilir",
+        "B": "Stack'te ekleme ve çıkarma farklı uçlardan, queue'da ise aynı uçtan yapılır",
+        "C": "Stack sabit boyutlu olmak zorundadır, queue ise gerektikçe büyüyebilir",
+        "D": "Stack'ten en son eklenen eleman, queue'dan ise en önce eklenen eleman çıkar",
+        "E": "Stack'te ortadaki elemana doğrudan erişilir, queue'da yalnızca uçlara erişilir"
+      },
+      "answer": "D",
+      "tags": [
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "Stack LIFO (son giren ilk çıkar), queue FIFO (ilk giren ilk çıkar) çalışır; fark çıkarılan elemanın hangisi olduğudur.",
+        "why": "Stack'te ekleme ve çıkarma aynı uçtan (üstten) yapılır, bu yüzden en son konan ilk alınır. Queue'da eleman bir uçtan girer, öbür uçtan çıkar, bu yüzden en önce gelen ilk alınır. Mehmet bulaşık yıkarken tabakları üst üste koyar ve en üsttekini alır (stack); fırın önündeki sırada ise ilk gelen ilk ekmeğini alır (queue).",
+        "others": {
+          "A": "İkisi de her türlü veriyi tutabilir; fark tutulan veride değil çıkarma sırasındadır.",
+          "B": "Tam tersi: stack'te iki işlem aynı uçtan, queue'da farklı uçlardan yapılır.",
+          "C": "Her ikisi de sabit boyutlu array ile ya da büyüyebilen yapılarla kurulabilir.",
+          "E": "İki yapı da ortadaki elemana erişim sunmaz; ikisinde de işlem yalnızca uçlarda yapılır."
+        },
+        "tip": "Bir problemde 'en son açılanı önce kapat' görüyorsan stack, 'geliş sırasına saygı' görüyorsan queue düşün."
+      }
+    },
+    {
+      "id": "ds-a-03",
+      "n": 3,
+      "section": "ds",
+      "level": 101,
+      "passage": null,
+      "stem": "Hash table bağlamında collision (çakışma) ne demektir?",
+      "options": {
+        "A": "Aynı key'in tabloya ikinci kez eklenmeye çalışılması",
+        "B": "Tablonun tamamen dolması ve yeni eleman alamaz hale gelmesi",
+        "C": "İki thread'in aynı anda aynı bucket'a yazmaya çalışması",
+        "D": "Hash fonksiyonunun aynı key için farklı zamanlarda farklı değer üretmesi",
+        "E": "Farklı iki key'in hash fonksiyonu sonucunda aynı bucket'a düşmesi"
+      },
+      "answer": "E",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "Collision, farklı key'lerin aynı bucket'a eşlenmesidir; key sayısı bucket sayısından fazla olabileceği için kaçınılmazdır ve yönetilmesi gerekir.",
+        "why": "Hash fonksiyonu sınırsız sayıda olası key'i sınırlı sayıda bucket'a eşler, bu yüzden bazı farklı key'ler aynı yere düşer. Tablo bunu chaining (aynı bucket'ta bir liste) ya da open addressing (başka boş slot arama) ile çözer. 30 kişilik bir sınıfta Can ile Zeynep'in doğum günü aynı güne denk gelebilir; kişiler farklıdır ama 'gün' kutusu aynıdır.",
+        "others": {
+          "A": "Aynı key'i tekrar eklemek collision değil güncellemedir; tablo eski değerin üzerine yazar.",
+          "B": "Tablonun dolması load factor ve resize konusudur; collision tablo boşken bile olabilir.",
+          "C": "Aynı anda yazma bir race condition'dır, hash fonksiyonunun çıktısıyla ilgili değildir.",
+          "D": "Aynı key için farklı değer üreten fonksiyon hatalıdır; hash fonksiyonu deterministik olmalıdır."
+        },
+        "tip": "İyi bir hash fonksiyonu collision'ı yok edemez, yalnızca key'leri bucket'lara eşit yayar; geri kalanı çözme stratejisinin işidir."
+      }
+    },
+    {
+      "id": "ds-a-04",
+      "n": 4,
+      "section": "ds",
+      "level": 101,
+      "passage": null,
+      "stem": "Zeynep'in 200.000 kelimelik bir yasaklı kelime listesi var. Kullanıcı her mesaj gönderdiğinde mesajdaki her kelimenin listede olup olmadığına bakılacak. Kelimelerin sırası önemli değil, liste nadiren değişiyor. Bu kontrol için en uygun yapı hangisidir?",
+      "options": {
+        "A": "Sırasız bir array; her kelime için liste baştan sona taranır",
+        "B": "Linked list; yeni yasaklı kelimeler listenin başına eklenir",
+        "C": "Kelimeleri uzunluğuna göre gruplayan array'ler; grup içinde tarama yapılır",
+        "D": "Hash set; kelimenin kendisi key olarak kullanılır",
+        "E": "Dynamic array; sık eşleşen kelimeler aramadan sonra başa taşınır"
+      },
+      "answer": "D",
+      "tags": [
+        "ds.choice"
+      ],
+      "explain": {
+        "short": "Soru yalnızca 'bu kelime var mı?' olduğu ve sıra önemsiz olduğu için ortalama O(1) üyelik kontrolü veren hash set en uygunudur.",
+        "why": "Her mesajda birçok kelime kontrol edildiği için her kontrolün hızı belirleyicidir. Hash set kelimeyi hash'leyip doğrudan ilgili bucket'a gider, 200.000 kelimeyi taramaz. Kütüphaneci John bir kitabın kütüphanede olup olmadığını rafları tek tek gezerek değil, katalogdaki yerine bakarak anlar.",
+        "others": {
+          "A": "Her kelime için 200.000 elemanı taramak O(n) sürer ve her mesajda tekrarlanır.",
+          "B": "Linked list'te başa ekleme ucuzdur ama arama yine baştan sona yürüyerek O(n) olur.",
+          "C": "Uzunluğa göre gruplamak taramayı biraz kısaltır ama her grup içinde arama hâlâ doğrusaldır.",
+          "E": "Sık kullanılanı başa taşımak bazı aramaları kısaltır, listede olmayan kelime için yine tüm liste taranır."
+        },
+        "tip": "Sorulan tek şey 'üye mi?' ise ve sıralama gerekmiyorsa ilk aday hash set'tir.",
+        "clues": [
+          "olup olmadığına bakılacak",
+          "sırası önemli değil"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-05",
+      "n": 5,
+      "section": "ds",
+      "level": 101,
+      "passage": null,
+      "stem": "Elinde singly linked list'teki bir düğümün referansı varken, o düğümün hemen arkasına yeni bir eleman eklemek, array'in ortasına eleman eklemeye göre neden ucuzdur?",
+      "options": {
+        "A": "Linked list düğümleri bellekte bitişik durduğu için kopyalama hızlı yapılır",
+        "B": "Yalnızca birkaç pointer değişir; arkadaki elemanlar yer değiştirmez",
+        "C": "Linked list her zaman sıralı tutulduğu için eklenecek yer hemen bulunur",
+        "D": "Linked list'te index ile erişim O(1) olduğu için konuma anında gidilir",
+        "E": "Linked list'in kapasitesi baştan ayrıldığı için yeni bellek istemek gerekmez"
+      },
+      "answer": "B",
+      "tags": [
+        "ds.array_list"
+      ],
+      "explain": {
+        "short": "Yeni düğüm, öncekinin next pointer'ı ve kendi next pointer'ı ayarlanarak zincire takılır; array'deki gibi arkadaki elemanları kaydırmak gerekmez.",
+        "why": "Array'de ortaya eleman koymak için o noktadan sonraki tüm elemanlar birer hücre kaydırılır, bu da O(n) iş demektir. Linked list'te düğümler bellekte ayrı ayrı durur ve sırayı pointer'lar belirler; yeni düğümü araya almak sabit sayıda pointer değiştirmektir. Bir trende iki vagon arasına yeni vagon takmak için sadece iki bağlantıyı açıp kapatırsın, diğer vagonları yerinden oynatmazsın.",
+        "others": {
+          "A": "Linked list düğümleri bitişik değildir; bitişiklik array'in özelliğidir.",
+          "C": "Linked list'in sıralı olma zorunluluğu yoktur; ucuzluk sıralılıktan değil pointer bağlantısından gelir.",
+          "D": "Linked list'te index ile erişim O(n)'dir; burada konuma zaten elindeki referansla gelinmiştir.",
+          "E": "Linked list kapasite ayırmaz; tersine her yeni düğüm için ayrı bellek istenir."
+        },
+        "tip": "Linked list'in O(1) ekleme avantajı ancak konum elinde hazırsa geçerlidir; konumu aramak gerekiyorsa o arama O(n) sürer.",
+        "clues": [
+          "referansı varken"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-06",
+      "n": 6,
+      "section": "ds",
+      "level": 101,
+      "passage": null,
+      "stem": "Aşağıdaki durumlardan hangisi doğası gereği queue (FIFO) davranışı gerektirir?",
+      "options": {
+        "A": "Metin editöründe geri al (undo) komutunun son yapılan değişikliği geri alması",
+        "B": "Bir ifadedeki parantezlerin doğru eşleşip eşleşmediğinin kontrol edilmesi",
+        "C": "Bir fonksiyon çağrısı bitince programın çağıran fonksiyona geri dönmesi",
+        "D": "Yazıcıya gönderilen belgelerin gönderiliş sırasıyla basılması",
+        "E": "Tarayıcıda geri tuşunun en son ziyaret edilen sayfaya dönmesi"
+      },
+      "answer": "D",
+      "tags": [
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "Yazıcı kuyruğunda ilk gönderilen belge ilk basılmalıdır; bu ilk giren ilk çıkar yani queue davranışıdır.",
+        "why": "Bir işi doğru yapıyı seçmek, 'sıradaki kim?' sorusunun cevabına bakmaktır. Yazıcıda adil olan, belgeyi önce gönderenin önce almasıdır; bu FIFO'dur. Diğer durumların hepsinde ise en son açılan, yapılan ya da ziyaret edilen şeye önce dönülür. Bankada sıra numarası alan Elif, kendisinden sonra gelen biri önce çağrılırsa haklı olarak itiraz eder.",
+        "others": {
+          "A": "Undo en son değişikliği önce geri alır; bu son giren ilk çıkar, yani stack'tir.",
+          "B": "En son açılan parantez ilk kapanmalıdır; eşleştirme stack ile yapılır.",
+          "C": "En son çağrılan fonksiyon ilk biter; dönüş adresleri call stack'te tutulur.",
+          "E": "Geri tuşu en son sayfaya döner; tarayıcı geçmişi bir stack gibi çalışır."
+        },
+        "tip": "'En son açılanı önce kapat' gördüğünde stack, 'geliş sırasına göre hizmet' gördüğünde queue seç."
+      }
+    },
+    {
+      "id": "ds-a-07",
+      "n": 7,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Boş bir stack'e sırasıyla şu işlemler uygulanıyor: push 1, push 2, pop, push 3, push 4, pop, pop, push 5. Pop'larla çıkan elemanlar hangi sırayla gelir ve sonunda stack'te (alttan üste) ne kalır?",
+      "options": {
+        "A": "Çıkanlar: 2, 4, 3 · Kalan: 1, 5",
+        "B": "Çıkanlar: 1, 2, 3 · Kalan: 4, 5",
+        "C": "Çıkanlar: 2, 3, 4 · Kalan: 1, 5",
+        "D": "Çıkanlar: 2, 4, 3 · Kalan: 5, 1",
+        "E": "Çıkanlar: 4, 3, 2 · Kalan: 1, 5"
+      },
+      "answer": "A",
+      "tags": [
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "Her pop o anki en üstteki elemanı alır: önce 2, sonra 4 ve 3; geriye altta 1, üstte 5 kalır.",
+        "why": "Adım adım izleyince: 1 ve 2 konur, pop 2'yi alır. 3 ve 4 konur, iki pop sırasıyla 4'ü ve 3'ü alır. Sonra 5 konur; stack'te altta 1, onun üstünde 5 vardır. Kitapları üst üste dizen Emre en son koyduğunu ilk alır; arka arkaya iki kitap alırsa önce en üsttekini, sonra altındakini alır.",
+        "others": {
+          "B": "Elemanları geliş sırasıyla çıkarmak queue davranışıdır, stack'te en son konan ilk çıkar.",
+          "C": "Art arda iki pop'ta önce en üstteki 4 çıkar; 3'ün önce çıktığını düşünmek ekleme sırasıyla okumaktır.",
+          "D": "Çıkış sırası doğru ama kalanlar ters okunmuş: 5 en son konduğu için alttan üste listenin sonunda olmalı.",
+          "E": "Pop'lar işlem dizisindeki yerlerinde yapılır; hepsinin push'lardan sonra toplu yapıldığını varsaymak sırayı bozar."
+        },
+        "tip": "Stack sorularında kâğıda dikey bir kutu çizip her adımı işaretlemek, kafadan yürütmekten çok daha az hata yaptırır."
+      }
+    },
+    {
+      "id": "ds-a-08",
+      "n": 8,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Chaining kullanan 5 bucket'lı bir hash table'da `h(k) = k mod 5`. Sırasıyla 12, 7, 20, 17, 3, 15, 9, 26, 31, 44 key'leri ekleniyor. Ardından tabloda olmayan 22 aranıyor. Bu arama, bucket'taki key'lerle toplam kaç karşılaştırma yapar?",
+      "options": {
+        "A": "3",
+        "B": "10",
+        "C": "0",
+        "D": "1",
+        "E": "2"
+      },
+      "answer": "A",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "22 mod 5 = 2 olduğu için yalnızca 2 numaralı bucket'a bakılır; orada 12, 7 ve 17 vardır, üçü de karşılaştırılıp yok denir.",
+        "why": "Bucket'lar: 0'da 20 ve 15, 1'de 26 ve 31, 2'de 12, 7 ve 17, 3'te 3, 4'te 9 ve 44 var. Arama önce hash'le doğru bucket'ı bulur, sonra yalnızca o bucket'ın zincirini dolaşır. Key orada yoksa bunu anlamak için zincirdeki her key'e bakmak gerekir. Posta kutusunda mektup arayan Can sadece kendi dairesinin kutusunu açar ama mektubun olmadığını anlamak için içindeki zarfların hepsine bakar.",
+        "others": {
+          "B": "10 tablodaki tüm key'lerin sayısıdır; tüm key'leri taramak hash table'ın işini boşa çıkarır, arama yalnızca tek bucket'a bakar.",
+          "C": "Hash değeri yalnızca bucket'ı söyler; bucket boş değilse key'in olmadığını anlamak için karşılaştırma gerekir.",
+          "D": "Zincirin ilk elemanı farklı diye durmak yanlıştır; aranan key zincirin ilerisinde olabilir.",
+          "E": "Bucket numarası (2) karşılaştırma sayısı değildir; o bucket'ta üç key vardır."
+        },
+        "tip": "Chaining'de başarısız arama, bucket'ın tüm zincirini dolaşır; bu yüzden zincir uzunluğunu kısa tutan load factor kontrolü önemlidir.",
+        "clues": [
+          "k mod 5",
+          "tabloda olmayan 22"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-09",
+      "n": 9,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir dynamic array kapasite 1 ile başlıyor. Array doluyken yeni eleman gelirse kapasite ikiye katlanıyor ve mevcut elemanlar yeni alana tek tek kopyalanıyor. Boş array'e 17 eleman eklendiğinde toplam kaç eleman kopyalanmış olur? (Yeni gelen elemanın yazılması kopya sayılmaz.)",
+      "options": {
+        "A": "31",
+        "B": "16",
+        "C": "32",
+        "D": "17",
+        "E": "136"
+      },
+      "answer": "A",
+      "tags": [
+        "ds.array_list"
+      ],
+      "explain": {
+        "short": "Büyütmeler 2., 3., 5., 9. ve 17. eklemelerde olur ve sırasıyla 1, 2, 4, 8, 16 eleman kopyalanır; toplam 31.",
+        "why": "Kapasite 1 → 2 → 4 → 8 → 16 → 32 diye büyür; her büyütmede o an dolu olan tüm elemanlar taşınır: 1 + 2 + 4 + 8 + 16 = 31. Kopya sayısı eleman sayısını geçmez, bu yüzden sona ekleme amortize O(1)'dir. Ayşe kitaplığı dolunca iki katı büyüklükte yeni raf alıp kitapları taşır; taşımalar giderek büyür ama seyrekleşir ve toplamda kitap sayısının iki katını aşmaz.",
+        "others": {
+          "B": "Yalnızca son büyütmedeki 16 kopyayı saymak, önceki büyütmeleri atlamaktır.",
+          "C": "32 son kapasitedir; kopya sayısı değil ayrılan alanın boyutudur.",
+          "D": "17 eklenen eleman sayısıdır; yeni elemanın yazılması zaten kopya sayılmıyor.",
+          "E": "136, her eklemede tüm array'in kopyalandığı varsayımıdır (0 + 1 + ... + 16); katlama bunu önler."
+        },
+        "tip": "Katlamalı büyümede toplam kopya n'in sabit bir katını geçmez; 'sona ekleme amortize O(1)' sözünün gerekçesi budur.",
+        "clues": [
+          "kapasite ikiye katlanıyor"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-10",
+      "n": 10,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "7 slotluk bir hash table linear probing kullanıyor: `h(k) = k mod 7`; slot doluysa bir sonraki slota bakılıyor, sona gelince başa dönülüyor. Boş tabloya sırasıyla 10, 17, 24 ve 3 ekleniyor. 3 hangi slota yerleşir?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "6",
+        "D": "5",
+        "E": "0"
+      },
+      "answer": "C",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "Dört key'in hepsi 3 numaralı slota hash'lenir; 10 slot 3'e, 17 slot 4'e, 24 slot 5'e yerleşir, 3 de ilk boş yer olan slot 6'ya gider.",
+        "why": "10, 17, 24 ve 3'ün 7'ye bölümünden kalan hep 3'tür. Linear probing her çakışmada bir sonraki slota bakar: 17 için 3 dolu, 4 boş; 24 için 3 ve 4 dolu, 5 boş; 3 için 3, 4, 5 dolu, 6 boş. Sinemada bilet numarası aynı koltuğu gösteren dört kişiden her biri, dolu koltuğu görünce sağdaki ilk boş koltuğa oturur.",
+        "others": {
+          "A": "Slot 3 ilk eklenen 10 ile dolu; linear probing dolu slotun üzerine yazmaz.",
+          "B": "Tek adım ilerlemek yetmez; slot 4'ü daha önce 17 almıştır.",
+          "D": "Slot 5'i 24 almıştır; önceki key'lerin de kaydığını hesaba katmamak bir slot eksik sayar.",
+          "E": "Başa dönmek ancak sona kadar her slot doluysa gerekir; slot 6 boştur."
+        },
+        "tip": "Aynı yere yığılan key'ler linear probing'de uzun dolu bloklar (primary clustering) oluşturur; aramalar bu bloklar boyunca yürür.",
+        "clues": [
+          "k mod 7"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-11",
+      "n": 11,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir titreşim sensörü saniyede 10.000 ölçüm gönderiyor. Ekran her an son 100.000 ölçümü eskiden yeniye çiziyor; yeni ölçüm gelince en eskisi atılıyor. Cihazın belleği küçük ve her ölçümde bellek ayırıp bırakmak istenmiyor. Ölçümleri tutmak için en uygun yapı hangisidir?",
+      "options": {
+        "A": "Her ölçümde başına düğüm eklenen ve 100.000'i geçince sonu kesilen bir linked list",
+        "B": "100.000 slotluk sabit bir array; yazma konumu her ölçümde ilerler, sonda başa döner",
+        "C": "Ölçümleri sona ekleyen, 100.000'i geçince ilk elemanı silip kalanları kaydıran bir array",
+        "D": "Yeni ölçümün üste konduğu, en eski ölçümün en altta kaldığı bir stack",
+        "E": "Zaman damgasını key yapan, eski kayıtları her saniye tarayıp silen bir hash table"
+      },
+      "answer": "B",
+      "tags": [
+        "ds.choice",
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "Sabit boyutlu bir ring buffer (circular buffer) her ölçümü O(1)'de yazar, en eskisini kendiliğinden ezer ve hiç bellek ayırmaz.",
+        "why": "İhtiyaç sabit uzunlukta bir FIFO pencere: sona ekle, baştan at. Ring buffer bunu tek bir array ve dönen bir yazma index'i ile yapar; dolunca yeni ölçüm en eskisinin yerine yazılır, hiçbir eleman kaydırılmaz. Saatin yelkovanı gibi düşün: 60. dakikadan sonra yeni bir kadran istemez, 0'ın üzerinden geçip devam eder.",
+        "others": {
+          "A": "Her ölçümde bir düğüm ayırmak ve bırakmak tam da kaçınılmak istenen bellek yönetimi yükünü getirir.",
+          "C": "Her ölçümde 99.999 elemanı kaydırmak saniyede yaklaşık bir milyar kopya demektir.",
+          "D": "Stack yalnızca üstten çıkarır; en alttaki en eski ölçümü atmak doğal bir işlem değildir.",
+          "E": "Hash table sırayı korumaz ve eskileri bulmak için tüm tabloyu taramak her saniye 100.000 elemanlık iş demektir."
+        },
+        "tip": "Log'un son N satırı, ses tamponları, ağ kartı kuyrukları: sabit boyutlu pencere gördüğünde ring buffer düşün.",
+        "clues": [
+          "son 100.000 ölçümü",
+          "bellek ayırıp bırakmak istenmiyor"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-12",
+      "n": 12,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Singly linked list şu anda `1 → 2 → 3`; `p` değeri 2 olan düğümü gösteriyor. Can, 2'nin arkasına 9 eklemek için aşağıdaki üç satırı yazıyor. Bu satırlardan sonra liste baştan dolaşılırsa ne görülür?",
+      "code": "node = yeni_düğüm(9)\np.next = node\nnode.next = p.next",
+      "options": {
+        "A": "1 → 2 → 9 → 3",
+        "B": "1 → 9 → 2 → 3",
+        "C": "1 → 2 → 3 → 9",
+        "D": "1 → 2 → 9 ve liste burada sona erer, 3 kaybolur",
+        "E": "1 → 2 → 9 → 9 → … sonsuza dek; 3'e ulaşılamaz"
+      },
+      "answer": "E",
+      "tags": [
+        "ds.array_list"
+      ],
+      "explain": {
+        "short": "İkinci satır p.next'i yeni düğüme çevirdiği için üçüncü satırdaki p.next artık 3'ü değil yeni düğümü gösterir; node.next = node olur ve döngü oluşur.",
+        "why": "Doğru sıra önce node.next = p.next (3'ü kaydet), sonra p.next = node'dur. Ters sırada 3'ün adresi ilk atamada kaybolur; ardından node.next, p.next'in yeni değeri olan node'un kendisine bağlanır. Liste 9'da kendi üzerine döner, 3'e giden tek bağlantı silinmiştir. John elindeki tek ipi bırakıp yenisini bağlarsa eski ucu bir daha bulamaz; önce yeni ipi eski uca bağlamalıdır.",
+        "others": {
+          "A": "Bu, amaçlanan sonuçtur; satırlar ters sırada olduğu için 3'ün adresi kaybolur.",
+          "B": "p, değeri 2 olan düğümdür; ekleme 2'nin önüne değil arkasına yapılmaktadır.",
+          "C": "Kod listenin sonuna gitmez; doğrudan p'nin next'ini değiştirir.",
+          "D": "node.next null olmaz; o anda p.next'in değeri olan node'un kendisine atanır."
+        },
+        "tip": "Pointer güncellemelerinde önce kaybedeceğin bağlantıyı kaydet, sonra üzerine yaz; kâğıda kutu-ok çizmek bu hatayı hemen gösterir.",
+        "clues": [
+          "p.next = node",
+          "node.next = p.next"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-13",
+      "n": 13,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir queue iki stack ile kurulmuş: enqueue her zaman `giriş` stack'ine push yapar. Dequeue, `çıkış` stack'i boşsa önce `giriş`teki tüm elemanları tek tek pop edip `çıkış`a push eder, sonra `çıkış`tan pop yapar; `çıkış` boş değilse doğrudan oradan pop yapar. Boş queue'ya sırasıyla enqueue 1, enqueue 2, enqueue 3, dequeue, enqueue 4, dequeue uygulanıyor. Sonunda stack'lerde ne vardır?",
+      "options": {
+        "A": "giriş: boş · çıkış: 3 ve 2",
+        "B": "giriş: 1 ve 2 · çıkış: boş",
+        "C": "giriş: 3 ve 4 · çıkış: boş",
+        "D": "giriş: 4 · çıkış: 3",
+        "E": "giriş: 4 · çıkış: 1"
+      },
+      "answer": "D",
+      "tags": [
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "İlk dequeue 1, 2, 3'ü çıkış'a ters sırayla taşıyıp 1'i verir; 4 giriş'e gider; ikinci dequeue çıkış doluyken doğrudan 2'yi verir, geriye çıkış'ta 3, giriş'te 4 kalır.",
+        "why": "Giriş'ten çıkış'a taşırken sıra ters döner, bu yüzden en eski eleman (1) çıkış'ın üstüne gelir ve FIFO korunur. 4, çıkış boşalmadan oraya taşınmaz; taşınsaydı 2 ve 3'ün önüne geçerdi. Mehmet bir kutudaki tabakları ikinci bir kutuya tek tek aktarınca en alttaki tabak en üste gelir; yeni tabakları ise ikinci kutu boşalana kadar ilk kutuda biriktirir.",
+        "others": {
+          "A": "Çıkış doluyken taşıma yapmak 4'ü 2 ve 3'ün üstüne koyar ve ikinci dequeue 4'ü vererek FIFO'yu bozar.",
+          "B": "Bu, yapıyı tek bir stack gibi çalıştırmaktır; o zaman dequeue 3'ü ve 4'ü verirdi.",
+          "C": "Bu, sıradan bir queue'nun mantıksal içeriğidir; iki stack'teki fiziksel yerleşimi değil.",
+          "E": "Taşımanın sırayı koruduğunu varsaymak yanlıştır; pop-push sırayı ters çevirir, bu yüzden üstte 1 olur."
+        },
+        "tip": "İki stack'li queue'da her eleman en fazla bir kez taşındığı için dequeue amortize O(1)'dir; kural, çıkış boşalmadan taşıma yapmamaktır."
+      }
+    },
+    {
+      "id": "ds-a-14",
+      "n": 14,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir hash table 8 bucket ile başlıyor. Her eklemeden sonra eleman sayısı / bucket sayısı 0,75'i aşarsa bucket sayısı ikiye katlanıp tüm elemanlar yeniden yerleştiriliyor. Boş tabloya 13 farklı key eklendikten sonra bucket sayısı kaçtır?",
+      "options": {
+        "A": "13",
+        "B": "16",
+        "C": "32",
+        "D": "18",
+        "E": "24"
+      },
+      "answer": "C",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "7. eklemede 7/8 > 0,75 olduğu için 16'ya, 13. eklemede 13/16 ≈ 0,81 > 0,75 olduğu için 32'ye çıkılır.",
+        "why": "Eşik her eklemeden sonra kontrol edilir. 8 bucket'ta 6 eleman 0,75'i aşmaz, 7. eleman aşar ve tablo 16 olur. 16 bucket'ta 12 eleman tam 0,75'tir, aşmaz; 13. eleman aşar ve tablo 32 olur. Otopark dolulukta yüzde 75'i geçince Zeynep'in şirketi iki katı büyüklükte otoparka taşınıyor gibi düşün: her yeni arabadan sonra oran yeniden kontrol edilir.",
+        "others": {
+          "A": "Bucket sayısının eleman sayısına eşit olacağını sanmak; katlama hep 2'nin kuvvetlerini üretir.",
+          "B": "Yalnızca ilk büyütmeyi sayıp 13. eklemedeki 13/16 kontrolünü atlamak.",
+          "D": "13 / 0,75 ≈ 17,3'ten gereken en az bucket sayısını hesaplayıp katlama kuralını unutmak.",
+          "E": "Büyüme katsayısını 1,5 sanmak; burada kural ikiye katlamak."
+        },
+        "tip": "Kaç eleman geleceğini biliyorsan tabloyu baştan uygun boyutla açmak, aradaki tüm yeniden yerleştirmeleri ortadan kaldırır.",
+        "clues": [
+          "0,75'i aşarsa",
+          "ikiye katlanıp"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-15",
+      "n": 15,
+      "section": "ds",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir destek sisteminde talepler geldiği sırayla işlenecek. Ek kural: aynı müşterinin kuyrukta bekleyen bir talebi varsa yeni talebi kuyruğa eklenmeyecek. Kuyrukta aynı anda 1 milyon talep olabiliyor; hem 'bu müşterinin bekleyen talebi var mı?' kontrolü hem de sıradakini alma sabit sürede yapılmalı. En uygun yapı hangisidir?",
+      "options": {
+        "A": "Yalnızca bir queue; yeni talep gelince kuyruk baştan sona taranıp müşteri aranır",
+        "B": "Bir queue ile bekleyen müşteri ID'lerinin hash set'i; ikisi birlikte güncellenir",
+        "C": "Müşteri ID'sini key yapan bir hash table; sıradaki talep için tablo baştan sona dolaşılır",
+        "D": "Bir stack ve bekleyen müşteri ID'lerini tutan bir hash set; yeni talep üste konur",
+        "E": "Müşteri ID'sine göre sıralı bir array; ekleme yeri binary search ile bulunur"
+      },
+      "answer": "B",
+      "tags": [
+        "ds.choice",
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "Geliş sırasını queue, 'bekleyen talebi var mı?' sorusunu hash set sabit sürede cevaplar; iki yapı birlikte iki gereksinimi de karşılar.",
+        "why": "Tek bir yapı iki farklı soruya iyi cevap vermiyor: sıra için FIFO, üyelik için hash gerekir. Talep eklenirken önce sete bakılır, yoksa hem kuyruğa hem sete konur; işlenince setten çıkarılır. Bir kafede Elif sıradakileri bir deftere yazar, ayrıca isimleri bir kutuya atar; yeni gelen biri kutuda varsa tekrar yazılmaz.",
+        "others": {
+          "A": "Kuyruğu her eklemede taramak 1 milyon talepte O(n) sürer ve sabit süre şartını bozar.",
+          "C": "Hash table geliş sırasını tutmaz; sıradakini bulmak için tabloyu dolaşmak hem O(n) hem sırasızdır.",
+          "D": "Stack son geleni önce işler; 'geldiği sırayla' kuralı FIFO ister.",
+          "E": "Müşteri ID'sine göre sıralamak geliş sırasını kaybettirir ve araya ekleme O(n) kaydırma ister."
+        },
+        "tip": "Gerçek sistemlerde bir yapının yetmediği yerde iki yapıyı birlikte tutmak sık görülür; asıl iş, ikisini her işlemde tutarlı güncellemektir.",
+        "clues": [
+          "geldiği sırayla",
+          "sabit sürede"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-16",
+      "n": 16,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Emre nesneleri bellek adreslerine göre chaining kullanan bir hash table'da tutuyor. Adresler sayfa hizalı olduğu için hepsi 4096'nın katı. Fonksiyon `h(k) = k mod m` ve bucket sayısı m her zaman 2'nin kuvveti; tablo load factor 0,75'i aşınca ikiye katlanıyor. 100.000 nesnede aramalar beklenenden yüzlerce kat yavaş. Asıl sebep nedir?",
+      "options": {
+        "A": "m 2'nin kuvveti olunca `k mod m` yalnızca alt bitlere bakar; alt 12 bit hep sıfır, key'ler birkaç bucket'a yığılır",
+        "B": "Load factor çok yüksek; tablo yeterince sık büyütülmediği için bütün bucket'lardaki zincirler eşit biçimde uzamış",
+        "C": "Adresler çok büyük sayılar olduğu için `k mod m` işlemi pahalı ve her aramada ciddi zaman harcıyor",
+        "D": "Chaining doğası gereği yavaştır; open addressing'e geçilince aynı fonksiyonla sorun ortadan kalkar",
+        "E": "100.000 elemanda bu kadar collision olağandır; hash table'lar büyük veride kaçınılmaz olarak O(n)'e yaklaşır"
+      },
+      "answer": "A",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "2'nin kuvvetine göre mod almak key'in alt bitlerini seçer; tüm adreslerin alt 12 biti sıfır olduğu için key'ler bucket'ların yalnızca 1/4096'sına düşer.",
+        "why": "100.000 nesnede m = 262.144 olur; k = 4096·j için `k mod m` yalnızca 64 farklı değer alır, yani 100.000 nesne 64 bucket'a paylaşılır ve her zincir 1.500 civarı eleman olur. Load factor kâğıt üzerinde düşük görünür ama bucket'ların neredeyse hepsi boştur. Bir okulda öğrencileri numaralarının son hanesine göre sınıflara dağıtırsan ve herkesin numarası 0 ile bitiyorsa, bütün okul tek sınıfa doluşur. Çözüm, key'in tüm bitlerini karıştıran bir hash fonksiyonu kullanmaktır.",
+        "others": {
+          "B": "Load factor 0,75'in altında tutuluyor; sorun ortalama doluluk değil dağılımın çarpık olması.",
+          "C": "Mod işlemi tek bir işlemci komutu mertebesindedir; yüzlerce kat yavaşlığı açıklamaz.",
+          "D": "Aynı fonksiyonla open addressing de aynı slotlara yığılır, hatta clustering yüzünden daha kötü olur.",
+          "E": "İyi dağıtan bir fonksiyonla beklenen arama O(1) kalır; yavaşlık key'lerin örüntüsünden gelir."
+        },
+        "tip": "Key'lerde bir örüntü varsa (adresler, 10'un katı ID'ler) basit mod yerine bitleri karıştıran bir hash kullan ya da bucket sayısını asal seç.",
+        "clues": [
+          "hepsi 4096'nın katı",
+          "her zaman 2'nin kuvveti"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-17",
+      "n": 17,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Mehmet 10 milyon tamsayıyı toplayan iki döngüyü ölçüyor: biri array üzerinde, diğeri her düğümü ayrı ayrı bellekten ayrılmış bir linked list'i next pointer'larını izleyerek dolaşıyor. İkisi de O(n) olduğu halde linked list sürümü birkaç kat yavaş. En önemli sebep hangisidir?",
+      "options": {
+        "A": "Array bitişik olduğu için cache ve prefetch tam kullanılır; dağınık düğümler sık cache miss yaratır",
+        "B": "Linked list'te her adımda baştan i. düğüme yürünür, döngü aslında O(n²) olur",
+        "C": "Pointer okumak tamsayı okumaktan çok daha fazla işlemci komutu gerektirir",
+        "D": "Garbage collector, linked list dolaşılırken her düğümü kontrol edip döngüyü durdurur",
+        "E": "Array üzerindeki toplama, çalışma anında runtime tarafından otomatik olarak birden çok thread'e dağıtılır"
+      },
+      "answer": "A",
+      "tags": [
+        "ds.array_list"
+      ],
+      "explain": {
+        "short": "Array'de bir cache satırı birden çok elemanı getirir ve işlemci sonrakini önceden yükler; dağınık düğümlerde ise neredeyse her adım bellekten bekleme demektir.",
+        "why": "Big-O adım sayısını sayar, bir adımın kaç nanosaniye sürdüğünü saymaz. Bellekten okuma cache'ten okumaya göre yüz kat kadar yavaştır. Array'de ardışık okumada cache satırları dolu dolu kullanılır ve donanım sıradaki adresleri tahmin edip önceden getirir; linked list'te sonraki adres ancak mevcut düğüm okununca öğrenilir. Market alışverişini tek reyondan yapan Ayşe ile her ürün için ayrı bir dükkâna giden John aynı sayıda ürün alır ama aynı sürede bitirmez.",
+        "others": {
+          "B": "Next pointer'ı izleyerek dolaşmak her düğüme bir kez uğrar; O(n²) ancak her elemana index ile baştan yürünürse olur.",
+          "C": "Bir pointer okumak bir tamsayı okumakla aynı mertebede tek bir bellek okumasıdır; fark kaç komut olduğunda değil, verinin nereden geldiğindedir.",
+          "D": "GC dolaşma sırasında her düğümü kontrol etmez; üstelik GC olmayan dillerde de aynı fark görülür.",
+          "E": "Basit bir döngü kendiliğinden thread'lere dağıtılmaz; fark tek thread'de de ölçülür."
+        },
+        "tip": "Aynı karmaşıklıktaki iki yapıdan bitişik olanı çoğu zaman pratikte birkaç kat hızlıdır; ölçmeden linked list'i 'daha esnek' diye seçme.",
+        "clues": [
+          "ayrı ayrı bellekten ayrılmış"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-18",
+      "n": 18,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Zeynep linear probing kullanan bir hash table'da silme işlemini, key'in durduğu slotu doğrudan 'boş' işaretleyerek yazmış. Bir süre sonra tabloda olduğu kesin olan bazı key'ler aramada 'yok' dönmeye başlıyor. Sebep nedir?",
+      "options": {
+        "A": "Silme sonrası tablo küçülmediği için load factor yanlış hesaplanıyor ve aramalar bozuluyor",
+        "B": "Silinen key ile aynı hash değerine sahip diğer key'ler de silme sırasında tablodan çıkarılıyor",
+        "C": "Arama ilk boş slotta durur; boşaltılan slot, aynı probe dizisinde sonra yerleşen key'lerin yolunu keser",
+        "D": "Linear probing'de bir key silinince tablodaki diğer key'lerin hash değerleri yeniden hesaplanıp değişmiş oluyor",
+        "E": "Clustering yüzünden aramalar çok uzuyor ve belli bir adımdan sonra 'yok' kabul ediliyor"
+      },
+      "answer": "C",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "Linear probing'de arama boş slot görünce 'key yok' der; çakışma yüzünden ileri kaymış bir key'in önündeki slot boşaltılırsa ona hiç ulaşılamaz.",
+        "why": "X, Y ve Z aynı slota hash'lenip sırayla 3, 4 ve 5'e yerleştiyse, Z aranırken 3 ve 4'ten geçilir. 4'teki Y silinip slot boş işaretlenirse arama 4'te durur ve Z'yi bulamaz. Çözüm silinen slota 'silindi' (tombstone) işareti koymaktır: arama bu işaretin üzerinden geçer, ekleme ise oraya yazabilir. Bir yürüyüş rotasında aradaki bir işaret levhasını sökersen, sonraki levhalar yerinde dursa da yolcular oraya kadar ulaşamaz.",
+        "others": {
+          "A": "Load factor hesabı aramanın doğruluğunu bozmaz, en fazla ne zaman resize yapılacağını etkiler.",
+          "B": "Silme yalnızca tek bir slotu değiştirir; diğer key'ler yerinde durur, sorun onlara giden yolun kesilmesidir.",
+          "D": "Hash değeri yalnızca key'e bağlıdır; başka bir key'in silinmesi onu değiştirmez.",
+          "E": "Aramaya adım sınırı konmamıştır; 'yok' cevabı boş görünen slotta durmaktan gelir."
+        },
+        "tip": "Open addressing'de silme her zaman tombstone ya da arkadaki key'leri geri kaydırma ister; çok tombstone birikince tabloyu yeniden kurmak gerekir.",
+        "clues": [
+          "doğrudan 'boş' işaretleyerek"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-19",
+      "n": 19,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir davet sisteminde her kullanıcının onu davet eden bir üst kullanıcısı var ve zincir 1 milyon kişi derinliğe ulaşabiliyor. Can zinciri özyinelemeli bir fonksiyonla dolaşınca program stack overflow ile çöküyor. Aynı dolaşmayı bir döngü ve kendi yönettiği bir stack yapısıyla (push/pop) yazınca sorun kalkıyor. Neden?",
+      "options": {
+        "A": "Elle tutulan stack yalnızca zincirin son elemanlarını sakladığı için özyinelemeye göre çok daha az eleman tutar",
+        "B": "Döngüyle yazılan sürüm aynı işi O(log n) ek bellekle yapar, özyinelemeli sürüm O(n) ister",
+        "C": "Özyinelemeli sürüm her çağrıda tüm zinciri kopyalar, döngülü sürüm kopyalamaz",
+        "D": "Call stack'in boyutu sabittir ve her çağrı bir frame harcar; elle tutulan stack heap'te durup büyüyebilir",
+        "E": "Derleyici döngülü sürümü tail call'a çevirir ve stack kullanımını tamamen sıfırlar"
+      },
+      "answer": "D",
+      "tags": [
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "İki sürüm de O(n) bellek kullanır; fark, call stack'in thread başına birkaç MB ile sınırlı olması, heap'teki bir veri yapısının ise belleğin geri kalanını kullanabilmesidir.",
+        "why": "Her özyinelemeli çağrı call stack'e dönüş adresi ve yerel değişkenleri içeren bir frame koyar; 1 milyon iç içe çağrı, thread'e ayrılan sabit alanı aşar. Kendi stack'ini bir dynamic array olarak heap'te tutunca aynı 1 milyon kaydı saklamak sorun olmaz çünkü o alan gerektikçe büyür. Bir rafa sığmayan dosyaları depoya taşıyan Emre aynı sayıda dosya saklar; değişen, rafın sabit boyutlu olması ile deponun genişleyebilmesidir.",
+        "others": {
+          "A": "Elle tutulan stack, özyinelemenin saklayacağı aynı bilgiyi saklar; eleman sayısı azalmaz.",
+          "B": "Her iki sürüm de zincir derinliği kadar kayıt tutar; ek bellek ikisinde de O(n)'dir.",
+          "C": "Özyinelemeli çağrı zinciri kopyalamaz, yalnızca bir referans ve dönüş bilgisi saklar.",
+          "E": "Tail call optimizasyonu özyinelemeli çağrılara uygulanan bir şeydir ve her dil yapmaz; döngü zaten frame açmaz."
+        },
+        "tip": "Derinliği girdiyle büyüyen özyineleme (uzun zincir, dengesiz ağaç, büyük graf üzerinde DFS) üretimde stack overflow riskidir; açık bir stack ile döngüye çevir.",
+        "clues": [
+          "1 milyon kişi derinliğe",
+          "stack overflow"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-20",
+      "n": 20,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Elif bir LRU cache yazıyor: hash map key'i listedeki bir düğüme götürüyor; liste en son kullanılandan en eskiye sıralı. Bir key okununca düğümü listenin başına taşıyor, cache dolunca listenin sonundaki düğümü atıyor. Listeyi singly linked yaptığında okuma O(n)'e çıkıyor, doubly linked yapınca O(1)'e iniyor. Neden?",
+      "options": {
+        "A": "Doubly linked list düğümleri bellekte bitişik tuttuğu için düğümü bulmak hızlanır",
+        "B": "Doubly linked list'te index ile erişim O(1) olduğu için düğüme doğrudan gidilir",
+        "C": "Düğümü koparmak için öncekinin next'i değişmeli; prev yoksa önceki düğüm baştan yürüyerek bulunur",
+        "D": "Hash map, singly linked list düğümlerine referans tutamaz; yalnızca düğümlerdeki değerleri saklayabilir",
+        "E": "Singly linked list'te başa ekleme O(n)'dir, doubly linked list'te ise O(1)'dir"
+      },
+      "answer": "C",
+      "tags": [
+        "ds.array_list",
+        "ds.choice"
+      ],
+      "explain": {
+        "short": "Hash map düğümü O(1)'de verir ama düğümü listeden çıkarmak öncekinin next'ini güncellemeyi gerektirir; prev pointer'ı bu önceki düğümü O(1)'de verir.",
+        "why": "Okumada üç iş var: düğümü bul (hash map, O(1)), bulunduğu yerden çıkar, başa ekle (O(1)). Çıkarma için önceki düğüme ulaşmak gerekir; singly linked list'te bunu bilmenin tek yolu baştan yürümektir. Doubly linked list'te her düğüm öncekini bildiği için kopma sabit sürede olur. Sırada beklerken araya kaynak yapan birini çıkarmak için önündeki kişiye 'arkan artık şu' demek gerekir; önündekini bilmiyorsan sıranın başından saymaya başlarsın.",
+        "others": {
+          "A": "Doubly linked list de bitişik değildir; düğümü bulma işi zaten hash map'te O(1)'dir.",
+          "B": "Linked list'in hiçbir türünde index ile erişim O(1) değildir.",
+          "D": "Hash map değer olarak düğüm referansı da saklayabilir; sorun bulmada değil çıkarmadadır.",
+          "E": "Head pointer'ı olan singly linked list'te başa ekleme de O(1)'dir."
+        },
+        "tip": "LRU cache'in klasik hali hash map + doubly linked list'tir; birçok dilin standart kütüphanesinde ekleme sırasını koruyan map'ler de bu fikirle çalışır.",
+        "clues": [
+          "singly linked yaptığında",
+          "doubly linked yapınca"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-21",
+      "n": 21,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Priya, bellek israfını azaltmak için dynamic array'i dolunca kapasiteyi ikiye katlamak yerine 1.000 eleman artırıyor. 10 milyon elemanı tek tek sona eklemek eskisine göre çok yavaşladı. Sebep nedir?",
+      "options": {
+        "A": "Sabit artış bellek ayırma çağrılarını sıklaştırır ama toplam kopya aynı kalır; yavaşlık allocator'dan gelir",
+        "B": "Sabit artışla her ekleme O(log n) olur çünkü kapasite artık logaritmik büyür",
+        "C": "Sabit artışla array bitişikliğini kaybeder ve elemanlar bellekte parçalara dağılır",
+        "D": "İkiye katlamada eski elemanlar kopyalanmaz, yeni alan mevcut alanın arkasına eklenir",
+        "E": "Her 1.000 eklemede tüm array kopyalanır; toplam kopya n² ile büyür, amortize maliyet O(n) olur"
+      },
+      "answer": "E",
+      "tags": [
+        "ds.array_list"
+      ],
+      "explain": {
+        "short": "Sabit artışta n eleman için yaklaşık n/1.000 kez büyütme olur ve her biri o anki tüm elemanları kopyalar; toplam kopya n²/2.000 mertebesine çıkar.",
+        "why": "10 milyon elemanda 10.000 büyütme olur; ortalama 5 milyon elemanlık kopyayla toplam yaklaşık 50 milyar kopya eder. İkiye katlamada büyütme sayısı log n'dir ve toplam kopya 2n'i geçmez, bu yüzden ekleme amortize O(1) kalır. Her hafta evine bir oda ekleyip tüm eşyayı yeni eve taşıyan Mehmet yorulur; evi her seferinde iki katına çıkaran Ayşe çok daha seyrek taşınır.",
+        "others": {
+          "A": "Toplam kopya aynı kalmaz; büyütme sayısı log n'den n/1.000'e çıktığı için kopyalar kat kat artar.",
+          "B": "Sabit artışta kapasite doğrusal büyür ve ekleme başına amortize maliyet O(log n) değil O(n) olur.",
+          "C": "Array büyütülünce yine tek parça yeni bir bloğa taşınır; bitişiklik korunur.",
+          "D": "Yeni blok genelde başka bir adreste ayrılır ve eskiler kopyalanır; katlamanın avantajı kopyayı seyrekleştirmesidir."
+        },
+        "tip": "Bellek israfı endişesi varsa çözüm sabit artış değil daha küçük bir çarpandır (1,5 gibi); çarpan 1'den büyük kaldıkça amortize O(1) korunur.",
+        "clues": [
+          "1.000 eleman artırıyor"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-22",
+      "n": 22,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Zeynep 8 slotluk bir ring buffer ile queue yazdı. Yalnızca `head` (okunacak konum) ve `tail` (yazılacak konum) tutuyor; ikisi de sona gelince başa dönüyor ve `head == tail` ise kuyruğu boş sayıyor. Boş kuyruğa art arda 8 eleman yazılınca kuyruk boş görünüyor. Sebep nedir?",
+      "options": {
+        "A": "Başa dönerken modülo işlemi negatif sonuç verdiği için tail geriye kayıyor",
+        "B": "Ring buffer'da 8 eleman tutabilmek için en az 16 slot gerekir",
+        "C": "Ring buffer LIFO çalıştığı için son yazılan eleman ilk okunuyor ve head ile tail sayımı karışıyor",
+        "D": "8. yazma, kuyruktaki ilk elemanın üzerine yazıp onu siliyor",
+        "E": "8 yazmadan sonra tail sarılıp head'e eşit olur; iki index doluyu boştan ayıramaz"
+      },
+      "answer": "E",
+      "tags": [
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "Tam dolulukta tail bir tur atıp head'e geri döner; head == tail hem boş hem dolu durumda doğru olduğu için iki durum karışır.",
+        "why": "8 slotlu kuyrukta 0'dan 8'e kadar 9 farklı doluluk durumu var ama head ile tail arasındaki fark yalnızca 8 farklı değer alabilir; bir durum mutlaka diğeriyle çakışır. Yaygın çözümler ayrı bir eleman sayacı tutmak ya da bir slotu hep boş bırakıp 'tail'in bir sonrası head ise dolu' demektir. Yuvarlak bir pistte koşan John ile hakemin yan yana olması, John'un hiç başlamadığı anlamına da gelebilir, tam bir tur attığı anlamına da.",
+        "others": {
+          "A": "Yazmada index yalnızca artar ve modülo pozitif sayıya uygulanır; negatif değer oluşmaz.",
+          "B": "8 slot 8 elemanı fiziksel olarak tutar; sorun yer değil durumu ayırt etmektir.",
+          "C": "Ring buffer tail'e yazıp head'den okuduğu için FIFO'dur.",
+          "D": "8. yazma son boş slota yapılır; üzerine yazma ancak 9. elemanda olurdu."
+        },
+        "tip": "Ring buffer yazarken dolu/boş ayrımını baştan tasarla: sayaç, boş bırakılan bir slot ya da sarılmayan sayaçlar kullanmak en yaygın yollardır.",
+        "clues": [
+          "head == tail",
+          "art arda 8 eleman"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-23",
+      "n": 23,
+      "section": "ds",
+      "level": 301,
+      "passage": null,
+      "stem": "Ayşe 1 milyon ürünü fiyatlarına göre bir hash table'da tutuyor (key: fiyat, değer: o fiyattaki ürünler). Veri günde bir kez toplu yükleniyor ve gün boyu değişmiyor. Sorguların neredeyse hepsi 'fiyatı 100 ile 200 TL arasındaki ürünler' türünde ve her sorgu yavaş. Sebep ve daha iyi seçim hangisidir?",
+      "options": {
+        "A": "Tabloda çok fazla collision var; daha iyi dağıtan bir hash fonksiyonu sorguları belirgin biçimde hızlandırır",
+        "B": "Load factor yüksek kalmış; tabloyu iki katına büyütmek sorguları hızlandırır",
+        "C": "Hash sırasız dağıtır, aralık için tüm tablo taranır; fiyata göre sıralı array'de aralık başı binary search ile bulunur",
+        "D": "Ondalıklı fiyatlar doğru hash'lenemez; fiyatları kuruşa çevirip tamsayı key yapmak sorguları tek başına hızlandırır",
+        "E": "Linked list'e geçmek gerekir; ardışık dolaşmada linked list hash table'dan daha hızlıdır"
+      },
+      "answer": "C",
+      "tags": [
+        "ds.choice"
+      ],
+      "explain": {
+        "short": "Hash table yakın key'leri yakın yerlere koymaz, bu yüzden aralık sorgusu için her şeye bakmak gerekir; veri değişmediği için fiyata göre sıralı bir array bu iş için idealdir.",
+        "why": "Hash fonksiyonu 100 ile 101'i tablonun alakasız yerlerine yollar; 'arada ne var' sorusu tüm bucket'ları gezmeyi gerektirir. Sıralı array'de 100'ün başladığı yer O(log n)'de bulunur ve oradan 200'ü geçene kadar ardışık okunur; veri gün içinde değişmediği için sıralı tutmanın ekleme maliyeti de yoktur. Telefon rehberi alfabetik olduğu için 'M ile başlayanlar' sayfalarını hemen açarsın; isimler rastgele dağıtılmış bir kutuda olsalardı her kartı tek tek çekerdin.",
+        "others": {
+          "A": "Mükemmel dağıtan bir hash bile aralık sorgusunu hızlandırmaz; sorun dağılım değil sıranın yokluğu.",
+          "B": "Büyütmek tek key aramalarını biraz kısaltır ama aralık sorgusu yine tüm tabloyu tarar.",
+          "D": "Ondalıklı sayılar da hash'lenebilir; key türünü değiştirmek sırasızlığı gidermez.",
+          "E": "Sırasız bir linked list yine tümüyle taranır; hızlandıran şey yapının türü değil sıralı olmasıdır."
+        },
+        "tip": "'Eşit mi?' soruları hash'e, 'arasında mı, en yakın hangisi, ilk 10 hangisi?' soruları sıralı yapılara (sıralı array, B-tree, dengeli ağaç) yakışır.",
+        "clues": [
+          "100 ile 200 TL arasındaki",
+          "gün boyu değişmiyor"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-24",
+      "n": 24,
+      "section": "ds",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir web framework'ü gelen request'lerin form ve JSON alanlarını chaining kullanan hash table'lara koyuyor. Hash fonksiyonu sabit ve kaynak kodu herkese açık. Güvenlik ekibi, tek bir request'te aynı bucket'a düşen 100.000 alan adı gönderilerek bir işlemci çekirdeğinin dakikalarca meşgul edilebildiğini gösterdi. Kısıtlar: bazı meşru müşteriler toplu yüklemelerde tek request'te yüz binlerce alan gönderiyor, bu yüzden alan sayısı sınırlanamaz; framework'ün dışa açık API'si değişmemeli. En uygun karar hangisidir?",
+      "options": {
+        "A": "Bucket sayısını 10 kat artırıp gelen alanları daha fazla bucket'a yayarak zincirleri kısaltmak",
+        "B": "Hash'i, süreç başlarken rastgele seçilen gizli bir anahtarla çalışan keyed hash'e çevirmek",
+        "C": "Chaining yerine linear probing'e geçip uzun zincirleri tamamen ortadan kaldırmak",
+        "D": "Hash fonksiyonunu, aynı işi daha az işlemci komutuyla yapan daha hızlı bir fonksiyonla değiştirmek",
+        "E": "Load factor eşiğini 0,75'ten 0,5'e düşürüp tabloyu daha erken ve daha sık büyütmek"
+      },
+      "answer": "B",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "Saldırı, hash fonksiyonu tahmin edilebildiği için çalışıyor; saldırganın bilmediği rastgele bir anahtar, hangi key'lerin çakışacağını önceden hesaplamayı imkânsız kılar.",
+        "why": "Saldırgan kaynak koduna bakıp aynı hash değerini üreten binlerce key'i önceden hesaplıyor; bu key'ler tablo ne kadar büyük olursa olsun aynı bucket'a düşüyor ve her ekleme zinciri baştan tarıyor. Keyed hash'te anahtar süreç başlarken rastgele seçilir ve dışarı sızmaz, bu yüzden çakışan key listesi hazırlanamaz; meşru request'ler etkilenmez, API değişmez. Can'ın dolabının şifresi fabrika ayarında kalmışsa herkes açar; şifreyi değiştirmek dolabı büyütmekten daha etkili koruma sağlar.",
+        "others": {
+          "A": "Aynı tam hash değerini üreten key'ler bucket sayısı ne olursa olsun yine aynı bucket'a düşer.",
+          "C": "Çakışan key'ler linear probing'de uzun dolu bloklar oluşturur; saldırı aynen, hatta daha kötü işler.",
+          "D": "Hızlı ama tahmin edilebilir bir fonksiyon, saldırganın çakışma üretmesini kolaylaştırır.",
+          "E": "Tablonun büyümesi tam hash değeri aynı olan key'leri ayırmaz; zincir aynı uzunlukta kalır."
+        },
+        "tip": "Dışarıdan gelen key'leri hash table'a koyan her sistem hash flooding'e açıktır; güncel dil runtime'larının çoğu bu yüzden rastgele tohumlu hash kullanır.",
+        "clues": [
+          "sabit ve kaynak kodu herkese açık",
+          "alan sayısı sınırlanamaz"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-25",
+      "n": 25,
+      "section": "ds",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir API, her kullanıcı için 'son 60 saniyede en fazla 100 request' kuralını tam kayan pencereyle uygulayacak; dakikanın başında sayaç sıfırlamak gibi yaklaşık yöntemler kabul edilmiyor. 2 milyon aktif kullanıcı var ve saniyede 50.000 request geliyor. Her kontrol sabit amortize sürede bitmeli, kullanıcı başına bellek en fazla 100 zaman damgasıyla sınırlı kalmalı. En uygun yapı hangisidir?",
+      "options": {
+        "A": "Tek bir global queue; her request zaman damgasıyla sona eklenir, kontrolde kuyruk taranıp kullanıcının kayıtları sayılır",
+        "B": "Kullanıcı ID'sinden sayaca giden bir hash map; sayaçlar her dakikanın başında sıfırlanır",
+        "C": "Kullanıcı ID'sinden zaman damgası stack'ine giden bir hash map; yeni kayıt üste konur, eskiler üstten atılır",
+        "D": "Kullanıcı ID'sinden tüm geçmiş zaman damgalarını tutan bir dynamic array'e giden hash map; kontrolde son 60 sn sayılır",
+        "E": "Kullanıcı ID'sinden zaman damgası queue'suna hash map; 60 sn'den eskiler baştan atılır, kalan 100'le kıyaslanır"
+      },
+      "answer": "E",
+      "tags": [
+        "ds.choice",
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "Hash map kullanıcının kaydını O(1)'de bulur; zaman damgaları geliş sırasıyla queue'ya girdiği için en eskiler hep baştadır ve baştan atılarak pencere O(1) amortize sürede güncel tutulur.",
+        "why": "Kayan pencerede 'süresi dolan' kayıtlar her zaman en eski olanlardır, yani FIFO sırasıyla çıkarlar. Kullanıcı başına bir queue'da yeni request sona eklenir, kontrolden önce 60 saniyeden eskiler baştan atılır; kabul edilmeyen request eklenmediği için kuyruk 100'ü geçmez. Her zaman damgası bir kez girip bir kez çıktığı için maliyet amortize sabittir. Otoparkta 1 saatlik ücretsiz süreyi takip eden görevli Elif, giriş fişlerini sırayla dizer; süresi dolanlar hep destenin başındadır.",
+        "others": {
+          "A": "Global kuyrukta bir kullanıcının kayıtlarını saymak tüm kuyruğu taramak demektir; saniyede 50.000 request'te bu O(n) iş taşınamaz.",
+          "B": "Dakika başında sıfırlanan sayaç sabit penceredir; iki dakikanın sınırında 200 request'e izin verebilir ve şart bunu yasaklıyor.",
+          "C": "Stack'te en yeni kayıt üsttedir; süresi dolan en eski kayıtlar altta kaldığı için üstten atılamaz.",
+          "D": "Eski kayıtları hiç silmemek kullanıcı başına bellek sınırını aşar ve sayım her seferinde uzar."
+        },
+        "tip": "Kayan pencere sayımı (rate limit, son 5 dakikanın ortalaması) gördüğünde 'sona ekle, baştan at' yapan bir queue ya da deque düşün.",
+        "clues": [
+          "tam kayan pencereyle",
+          "en fazla 100 zaman damgasıyla"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-26",
+      "n": 26,
+      "section": "ds",
+      "level": 401,
+      "passage": null,
+      "stem": "64-bit bir sunucuda çalışan izleme ajanı her metrik için ölçümleri bellekte tutuyor. Her ölçüm 16 bayt (zaman + değer); ölçümler yalnızca sona ekleniyor ve ortadan hiç silinmiyor; metrik başına günlük ölçüm sayısı yaklaşık 1 milyon ve önceden tahmin edilebiliyor. Sorgular 'son N ölçümün ortalaması' gibi ardışık okumalar. Ajanın bellek bütçesi dar. Bir ekip arkadaşı 'sona ekleme O(1) olsun' diye doubly linked list öneriyor. En doğru değerlendirme hangisidir?",
+      "options": {
+        "A": "Linked list doğru seçim; dynamic array'de büyütme kopyaları sona eklemeyi O(n) yapar",
+        "B": "Kapasitesi baştan ayrılmış dynamic array: ekleme O(1), pointer yükü yok, ardışık okuma cache dostu",
+        "C": "Linked list doğru seçim; düğümler küçük parçalar halinde ayrıldığı için bellek parçalanması azalır",
+        "D": "Hash table daha iyi; zaman damgası key olunca her ölçüme O(1) erişilir ve ortalama hızlanır",
+        "E": "İkisi arasında fark yok; ikisi de O(1) ekleme ve O(n) okuma yaptığı için bellek ve hız aynıdır"
+      },
+      "answer": "B",
+      "tags": [
+        "ds.array_list",
+        "ds.choice"
+      ],
+      "explain": {
+        "short": "Boyut önceden bilindiği için array'de büyütme kopyası bile olmaz; linked list ise 16 baytlık veriye iki pointer (16 bayt) ve allocator ek yükü ekler, okumada da cache miss üretir.",
+        "why": "Doubly linked list'te her düğüm verinin yanında prev ve next (64-bit'te 16 bayt) taşır, üstüne her ayrı bellek ayırma için allocator kendi başlığını ekler; 16 baytlık bir ölçüm için bu en az iki kat bellek demektir. Dağınık düğümleri ardışık okumak da her adımda cache miss riskidir. Önceden ayrılmış bir array'de ise ölçümler yan yana durur, ekleme bir index artırmaktır. Fotoğraflarını tek bir albüme sırayla dizen Zeynep, her fotoğrafı ayrı bir zarfa koyup zarfları iple birbirine bağlayan John'dan hem az yer kaplar hem albümü daha hızlı karıştırır.",
+        "others": {
+          "A": "Katlamalı büyüyen dynamic array'de sona ekleme amortize O(1)'dir; burada kapasite baştan ayrıldığı için kopya da yoktur.",
+          "C": "Tersine, milyonlarca küçük düğüm ayırmak parçalanmayı ve allocator yükünü artırır.",
+          "D": "Hash table sırayı tutmaz; 'son N ölçüm' gibi ardışık sorgular için uygun değildir ve ek bellek ister.",
+          "E": "Aynı Big-O, aynı bellek ve hız demek değildir; pointer ek yükü ve cache davranışı büyük fark yaratır."
+        },
+        "tip": "Yalnızca sona ekleme ve sırayla okuma varsa varsayılan seçim array'dir; linked list'i ancak elinde düğüm referansıyla ortadan sık ekleme-silme yapıyorsan düşün.",
+        "clues": [
+          "yalnızca sona ekleniyor",
+          "önceden tahmin edilebiliyor"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-27",
+      "n": 27,
+      "section": "ds",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir sipariş servisi gelen olayları bellekteki sınırsız bir queue'ya koyuyor; arkadaki işçiler bunları veritabanına yazıyor. Normalde saniyede 2.000 olay geliyor, işçiler saniyede 3.000 olay işleyebiliyor. Kampanya günlerinde gelen olay sayısı 2 saat boyunca saniyede 5.000'e çıkıyor. Her olay bellekte yaklaşık 2 KB, servise ayrılan bellek 16 GB. Bu tasarımdaki en büyük risk hangisidir?",
+      "options": {
+        "A": "Queue FIFO olduğu için yoğunlukta olayların işlenme sırası karışır",
+        "B": "Kuyruk uzadıkça enqueue işlemi O(n)'e çıkar ve yeni olay eklemek yavaşlar",
+        "C": "Kuyruk saniyede 2.000 olay büyür; bir saati biraz geçince bellek biter, kuyruktaki olaylar kaybolur",
+        "D": "İşçiler kuyruğun başından okurken yeni olaylar sona yazılamaz ve iki taraf arasında deadlock oluşur",
+        "E": "Kampanya bittikten sonra işçiler hep geride kaldığı için kuyruk bir daha hiçbir zaman tamamen boşalmaz"
+      },
+      "answer": "C",
+      "tags": [
+        "ds.stack_queue"
+      ],
+      "explain": {
+        "short": "Fazla gelen saniyede 2.000 olay × 2 KB = saniyede 4 MB birikir; 16 GB yaklaşık 4.000 saniyede (67 dakika) dolar, 2 saatlik kampanya bitmeden süreç bellek yetersizliğinden çöker.",
+        "why": "Kampanya boyunca kuyruğa giren 5.000, çıkan 3.000'dir; fark birikir. 2 saatin sonunda 14,4 milyon olay, yani yaklaşık 29 GB gerekir, ama bellek 16 GB. Kuyruk bellekte olduğu için çökme anında içindeki milyonlarca sipariş olayı da kaybolur. Çözüm kuyruğu sınırlamak (dolunca üreticiyi yavaşlatmak ya da 'sonra dene' demek) veya kalıcı bir kuyruğa geçmektir. Lavabonun musluğu giderden hızlı akıyorsa sorun suyun sırası değil, lavabonun ne zaman taşacağıdır.",
+        "others": {
+          "A": "FIFO tam olarak geliş sırasını korur; yoğunluk sırayı bozmaz.",
+          "B": "Linked list ya da ring buffer tabanlı queue'da enqueue uzunluktan bağımsız O(1)'dir.",
+          "D": "Baş ve sondaki işlemler doğru yazılmış bir queue'da birbirini kalıcı olarak bekletmez; burada sorun kilit değil kapasite.",
+          "E": "Kampanyadan sonra gelen 2.000'e karşı işlenen 3.000 olduğu için kuyruk saniyede 1.000 olay erir."
+        },
+        "tip": "Sınırsız kuyruk, üretici tüketiciden hızlı olduğu anda bir zaman bombasıdır; kapasite sınırı ve backpressure tasarımın baştan parçası olmalı.",
+        "clues": [
+          "sınırsız bir queue'ya",
+          "16 GB"
+        ]
+      }
+    },
+    {
+      "id": "ds-a-28",
+      "n": 28,
+      "section": "ds",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir oturum servisi tüm oturumları tek bir bellek içi hash table'da tutuyor. Kayıt sayısı gün içinde 5 milyondan 80 milyona çıkıyor, bazı günler daha da fazla; ne kadar büyüyeceği önceden bilinmiyor. Tablo dolunca ikiye katlanıyor ve tüm kayıtlar tek seferde yeni tabloya taşınıyor; 40 milyon kayıtta bu taşıma yaklaşık 3 saniye sürüyor ve bu sürede tüm request'ler bekliyor. Request'lerin p99 gecikmesi 5 ms'yi geçmemeli. En uygun karar hangisidir?",
+      "options": {
+        "A": "Taşımayı artımlı yapmak: iki tabloyu bir süre birlikte tutup her işlemde birkaç bucket taşımak",
+        "B": "Tabloyu baştan 80 milyon kayda göre ayırıp büyütmeyi gün içinde hiç gerektirmeyecek hale getirmek",
+        "C": "Büyüme katsayısını 2'den 4'e çıkarıp tablonun daha seyrek yeniden boyutlanmasını sağlamak",
+        "D": "Load factor eşiğini 0,75'ten 3'e çıkarıp büyütmeyi daha uzun süre ertelemek",
+        "E": "Taşımayı ayrı bir thread'de yapıp bu sırada request'lerin eski tabloya kilitsiz yazmaya devam etmesine izin vermek"
+      },
+      "answer": "A",
+      "tags": [
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "Artımlı rehash, tek seferlik 3 saniyelik taşımayı milyonlarca küçük adıma böler; her request yalnızca birkaç bucket taşıdığı için gecikme sınırı korunur.",
+        "why": "Sorun toplam taşıma maliyeti değil, hepsinin tek bir anda ödenmesi. Artımlı yöntemde yeni tablo ayrılır, her ekleme ya da aramada eski tablodan birkaç bucket yeniye aktarılır; geçiş bitene kadar aramalar iki tabloya bakar, eklemeler yeni tabloya gider. Böylece hiçbir request 3 saniye beklemez. Evini taşıyan Mehmet tek bir gün işe gitmeyip her şeyi taşıyabilir ya da her akşam birkaç koli götürüp hayatını aksatmadan taşınabilir.",
+        "others": {
+          "B": "Büyüme önceden bilinmiyor ve bazı günler 80 milyonu aşıyor; o günlerde aynı uzun taşıma yine yaşanır.",
+          "C": "Daha seyrek büyütme, her büyütmede daha fazla kaydı tek seferde taşır; duraklama kısalmaz, uzar.",
+          "D": "Eşiği yükseltmek zincirleri uzatıp her aramayı yavaşlatır ve sonunda gelen büyütme yine tek seferde olur.",
+          "E": "Taşıma sürerken eski tabloya yapılan yazmalar yeni tabloya geçmeyebilir; koordinasyonsuz arka plan kopyası kayıt kaybettirir."
+        },
+        "tip": "Gecikmeye duyarlı sistemlerde amortize O(1) yetmez, en kötü tek işlemin süresi de önemlidir; bellek içi veri depoları bu yüzden artımlı rehash kullanır.",
+        "clues": [
+          "tek seferde yeni tabloya",
+          "p99 gecikmesi 5 ms"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+{
+ "id": "ds-b",
+ "title": "Veri yapıları · B",
+ "passages": [],
+ "questions": [
+  {
+   "id": "ds-b-01",
+   "n": 1,
+   "section": "ds",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir binary search tree (BST) in-order (sol, kök, sağ) sırayla dolaşıldığında key'ler hangi sırayla gelir?",
+   "options": {
+    "A": "Küçükten büyüğe sıralı",
+    "B": "Ağaca eklendikleri sırayla",
+    "C": "Seviye seviye, kökten yapraklara doğru",
+    "D": "Büyükten küçüğe sıralı",
+    "E": "Ağacın şekline göre değişir, belirli bir sıra yok"
+   },
+   "answer": "A",
+   "tags": [
+    "ds.tree"
+   ],
+   "explain": {
+    "short": "BST'de her düğümün solundakiler küçük, sağındakiler büyük olduğu için sol-kök-sağ dolaşma key'leri küçükten büyüğe verir.",
+    "why": "BST kuralı her düğümde geçerlidir: sol alt ağaçtaki tüm key'ler düğümden küçük, sağdakiler büyüktür. In-order dolaşma bir düğümü yazmadan önce bütün küçüklerini, sonra da bütün büyüklerini yazar; bu her seviyede tekrarlandığı için çıktı sıralı olur. Ayşe'nin kitaplığında her rafın solunda kendinden önce, sağında kendinden sonra gelen kitaplar dursa, soldan sağa okuyunca alfabetik sırayı görür.",
+    "others": {
+     "B": "Ekleme sırası yalnızca ağacın şeklini belirler; dolaşma sırasını değil.",
+     "C": "Seviye seviye dolaşma level-order'dır; in-order ile karıştırılmış.",
+     "D": "Büyükten küçüğe sıra, sağ-kök-sol (ters in-order) dolaşmada çıkar.",
+     "E": "Dengesiz bir ağaç derinliği değiştirir ama in-order çıktısı yine sıralıdır."
+    },
+    "tip": "BST'nin sıralı çıktı vermesi aralık sorgularını ve 'bir sonraki büyük key' gibi işlemleri ucuzlatır; hash table bunu veremez.",
+    "clues": [
+     "in-order (sol, kök, sağ)"
+    ]
+   }
+  },
+  {
+   "id": "ds-b-02",
+   "n": 2,
+   "section": "ds",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir min-heap için aşağıdakilerden hangisi her zaman doğrudur?",
+   "options": {
+    "A": "Heap'i tutan dizi baştan sona küçükten büyüğe sıralıdır",
+    "B": "Her düğüm çocuklarından küçük ya da onlara eşittir",
+    "C": "Her düğümün sol çocuğu sağ çocuğundan küçüktür",
+    "D": "En büyük eleman her zaman dizinin son konumundadır",
+    "E": "Sol alt ağaçtaki her eleman sağdakilerden küçüktür"
+   },
+   "answer": "B",
+   "tags": [
+    "ds.heap"
+   ],
+   "explain": {
+    "short": "Heap yalnızca ebeveyn ile çocuk arasında sıra garanti eder; bu yüzden en küçük eleman kökte olur.",
+    "why": "Min-heap kuralı tek bir ilişkiyi korur: ebeveyn, çocuklarından büyük olamaz. Bu kural zincirleme olarak kökün en küçük eleman olmasını sağlar ama kardeşler ya da farklı dallar arasında hiçbir sıra vermez. Bir şirkette her yönetici kendi ekibinden daha kıdemliyse en kıdemli kişi tepededir; ama iki farklı ekipteki çalışanların kıdemleri hakkında hiçbir şey söylenemez.",
+    "others": {
+     "A": "Heap kısmi sıralıdır; `[1, 5, 2]` geçerli bir min-heap'tir ama sıralı değildir.",
+     "C": "Kardeşler arasında sıra kuralı yoktur; sol çocuk sağdakinden büyük olabilir.",
+     "D": "En büyük eleman yapraklardan birindedir ama son konumda olması gerekmez.",
+     "E": "Bu sol-sağ ayrımı BST kuralıdır; heap ile karıştırılmış."
+    },
+    "tip": "Heap 'en küçüğü hemen ver' işi için tasarlanmıştır; sıralı dolaşma ya da belirli bir elemanı arama için uygun değildir."
+   }
+  },
+  {
+   "id": "ds-b-03",
+   "n": 3,
+   "section": "ds",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir grafı adjacency list yerine adjacency matrix ile tutmanın asıl avantajı nedir?",
+   "options": {
+    "A": "Az kenarlı (sparse) graflarda daha az bellek kullanır",
+    "B": "(u, v) kenarı var mı sorusunu sabit zamanda cevaplar",
+    "C": "Bir düğümün komşularını derecesiyle orantılı sürede listeler",
+    "D": "Grafa yeni bir düğüm eklemeyi ucuz hale getirir",
+    "E": "Kenar ağırlıklarını saklayabilen tek gösterimdir"
+   },
+   "answer": "B",
+   "tags": [
+    "ds.graph"
+   ],
+   "explain": {
+    "short": "Matriste u ile v arasındaki kenar tek bir hücreye bakılarak O(1) sürede bulunur.",
+    "why": "Matrix her düğüm çifti için bir hücre ayırır, bu yüzden 'u ile v bağlı mı?' sorusu doğrudan `matrix[u][v]` okumasıdır. Bedeli, kenar sayısından bağımsız olarak V² hücre ayırmaktır. Sinema salonunun oturma planı gibi: 'B7 dolu mu?' sorusuna tek bakışta cevap verirsin, ama salonda üç kişi bile olsa planın tamamı kâğıtta yer kaplar.",
+    "others": {
+     "A": "Ters yönde bir yanılgı; matrix her zaman V² yer tutar, seyrek grafta list çok daha az bellek kullanır.",
+     "C": "Derece kadar sürede komşu listelemek list'in avantajıdır; matriste tüm satırın (V hücre) taranması gerekir.",
+     "D": "Matrise düğüm eklemek yeni bir satır ve sütun, çoğu zaman da tüm matrisi yeniden ayırmak demektir.",
+     "E": "List de her komşunun yanında ağırlık saklayabilir; ağırlık matrise özgü değildir."
+    },
+    "tip": "Yoğun (dense) ve 'kenar var mı?' sorusunun çok sorulduğu graflarda matrix, seyrek graflarda list varsayılan seçimdir."
+   }
+  },
+  {
+   "id": "ds-b-04",
+   "n": 4,
+   "section": "ds",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir Bloom filter'a bir elemanın kümede olup olmadığı sorulduğunda verdiği cevaplar için hangisi doğrudur?",
+   "options": {
+    "A": "'Var' derse eleman kesin vardır, 'yok' derse belki yoktur",
+    "B": "İki cevap da kesindir; filtre yalnızca bellek tasarrufu sağlar",
+    "C": "İki cevap da olasılıklıdır; hata her iki yönde de olabilir",
+    "D": "'Yok' cevabı kesindir ama filtre zamanla eski elemanları unutur",
+    "E": "'Yok' derse eleman kesin yoktur, 'var' derse belki vardır"
+   },
+   "answer": "E",
+   "tags": [
+    "ds.special"
+   ],
+   "explain": {
+    "short": "Bloom filter'da false negative olmaz, false positive olabilir.",
+    "why": "Eklenen her eleman birkaç hash fonksiyonunun gösterdiği bitleri 1 yapar ve bu bitler hiç sıfırlanmaz. Sorulan elemanın bitlerinden biri bile 0 ise eleman kesin eklenmemiştir; hepsi 1 ise bu bitleri başka elemanlar da yakmış olabilir. Mehmet misafir listesinde isim yerine yalnızca baş harfleri işaretlese, kapıdaki kişinin harfi işaretli değilse kesin davetli değildir; işaretliyse başka biriyle aynı harfleri paylaşıyor olabilir.",
+    "others": {
+     "A": "Yön ters çevrilmiş; 'var' cevabı başka elemanların yaktığı bitlerden kaynaklanabilir.",
+     "B": "Hash çakışmaları unutulmuş; aynı bitleri farklı elemanlar paylaşabildiği için 'var' cevabı kesin değildir.",
+     "C": "Eklenen elemanın bitleri hiç sıfırlanmadığından filtre o eleman için asla 'yok' demez.",
+     "D": "Standart Bloom filter bit silmez, eski elemanları unutmaz; bu davranış LRU cache ile karıştırılmış."
+    },
+    "tip": "Bloom filter'ı pahalı bir sorgunun önüne koy: 'yok' cevabı diske ya da ağa gitmeyi tamamen atlatır."
+   }
+  },
+  {
+   "id": "ds-b-05",
+   "n": 5,
+   "section": "ds",
+   "level": 101,
+   "passage": null,
+   "stem": "Union-find (disjoint set) yapısı en doğal olarak hangi soruyu hızlı cevaplamak için kullanılır?",
+   "options": {
+    "A": "İki düğüm arasındaki en kısa yol kaç adımdır?",
+    "B": "Bir kümedeki en küçük eleman hangisidir?",
+    "C": "İki eleman, birleştirmelerden sonra aynı grupta mı?",
+    "D": "Bir kelime verilen önekle başlıyor mu?",
+    "E": "Bir eleman kümeye daha önce eklenmiş mi?"
+   },
+   "answer": "C",
+   "tags": [
+    "ds.special"
+   ],
+   "explain": {
+    "short": "Union-find, zamanla birleşen gruplarda 'bu ikisi aynı grupta mı?' sorusunu neredeyse sabit sürede cevaplar.",
+    "why": "Yapı elemanları ayrık gruplara böler: union iki grubu birleştirir, find bir elemanın grubunun temsilcisini döndürür. İki elemanın temsilcisi aynıysa aynı gruptadırlar. Okulda öğrenciler takımlara katılıp takımlar zaman zaman birleşiyorsa, 'Zeynep ile Can aynı takımda mı?' sorusuna ikisinin kaptanına bakarak cevap verirsin.",
+    "others": {
+     "A": "Union-find yalnızca aynı grupta olup olmadıklarını bilir; aradaki yolu ya da uzunluğunu tutmaz.",
+     "B": "Bir kümenin en küçüğünü hızlı vermek heap'in işidir.",
+     "D": "Önek sorgusu trie'nin işidir.",
+     "E": "Üyelik kontrolü hash set'in işidir; union-find elemanlar arasındaki gruplanmayla ilgilenir."
+    },
+    "tip": "Ağdaki bağlı parçalar, arkadaş grupları, bir grafa kenar eklerken döngü kontrolü: 'zamanla birleşen gruplar' gördüğünde union-find'ı düşün."
+   }
+  },
+  {
+   "id": "ds-b-06",
+   "n": 6,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Boş bir BST'ye sırasıyla 50, 30, 70, 20, 40, 60, 80, 65 ekleniyor (dengeleme yok). Ardından kök (50) siliniyor; iki çocuklu bir düğüm silinirken yerine in-order successor konuyor. Yeni kök hangisidir?",
+   "options": {
+    "A": "40",
+    "B": "65",
+    "C": "70",
+    "D": "60",
+    "E": "80"
+   },
+   "answer": "D",
+   "tags": [
+    "ds.tree"
+   ],
+   "explain": {
+    "short": "50'nin in-order successor'ı sağ alt ağacın en solundaki düğümdür: 70'ten sola inilince 60.",
+    "why": "Ağaçta 50'nin sağında 70, 70'in solunda 60, 60'ın sağında 65 vardır. 50'den büyük en küçük key, sağ alt ağaçta sola gidilebildiği kadar gidilerek bulunur ve bu 60'tır; 60 köke çıkar, 65 de 70'in sol çocuğu olur. Sırada 50 numaralı kişi ayrıldığında yerine kendisinden hemen sonra gelen numara geçerse, öncekiler yine solda, sonrakiler yine sağda kalır.",
+    "others": {
+     "A": "40, sol alt ağacın en büyüğü yani in-order predecessor'dır; soru successor kuralını veriyor.",
+     "B": "65 son eklenen ve 60'tan büyük bir key'dir; successor en derindeki değil, sağ alt ağacın en küçüğüdür.",
+     "C": "Sağ çocuğu doğrudan yukarı taşımak tek çocuklu düğüm silmenin kuralıdır; iki çocuklu düğümde successor, 50'den hemen büyük key olan 60'tır.",
+     "E": "Sağ alt ağacın en küçüğü yerine en büyüğü alınmış; o zaman 60, 65 ve 70 kökten küçük olduğu halde sağda kalırdı."
+    },
+    "tip": "Successor'ın sol çocuğu olamaz, en fazla bir sağ çocuğu olur; bu yüzden onu yerinden almak basit silme durumlarından birine indirgenir.",
+    "clues": [
+     "in-order successor"
+    ]
+   }
+  },
+  {
+   "id": "ds-b-07",
+   "n": 7,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Dizi olarak tutulan bir min-heap: `[2, 5, 3, 9, 6, 4, 8]` (i. konumdaki düğümün çocukları 2i+1 ve 2i+2, sayım 0'dan). Bir extract-min (en küçüğü çıkar) işleminden sonra dizi ne olur?",
+   "options": {
+    "A": "`[3, 5, 4, 9, 6, 8]`",
+    "B": "`[3, 5, 8, 9, 6, 4]`",
+    "C": "`[3, 4, 5, 6, 8, 9]`",
+    "D": "`[8, 5, 3, 9, 6, 4]`",
+    "E": "`[5, 8, 3, 9, 6, 4]`"
+   },
+   "answer": "A",
+   "tags": [
+    "ds.heap"
+   ],
+   "explain": {
+    "short": "Son eleman 8 köke taşınır ve küçük çocukla yer değiştirerek aşağı iner: önce 3 ile, sonra 4 ile.",
+    "why": "2 çıkarılınca son eleman 8 köke konur: `[8, 5, 3, 9, 6, 4]`. Kökün çocukları 5 ve 3'tür, küçük olan 3 ile yer değiştirir; 8 artık 2. konumdadır ve tek çocuğu 4'tür, 8 > 4 olduğu için bir kez daha yer değiştirir. Kuyrukta en öndeki ayrılınca en arkadakini öne alıp, kendinden küçük biri arkasında kalmayana kadar geri itmek gibidir.",
+    "others": {
+     "B": "Sift-down bir adımda bırakılmış; 8 hâlâ çocuğu 4'ten büyük.",
+     "C": "Heap'in tamamen sıralı olduğu yanılgısı; extract-min yalnızca tek bir yolu düzeltir.",
+     "D": "Son eleman köke taşınmış ama sift-down hiç yapılmamış.",
+     "E": "Küçük çocuk yerine sol çocukla yer değiştirilmiş; kökte 5 var ama çocuğu 3 ondan küçük."
+    },
+    "tip": "Extract-min O(log n)'dir çünkü yalnızca kökten bir yaprağa giden tek bir yol düzeltilir; her adımda iki çocuğun küçüğü seçilir."
+   }
+  },
+  {
+   "id": "ds-b-08",
+   "n": 8,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Yönsüz, 5 düğümlü ve 7 kenarlı bir grafta self-loop (bir düğümden kendisine kenar) yok. Graf 5×5'lik bir adjacency matrix ile tutuluyor; kenar varsa hücre 1, yoksa 0. Matriste kaç hücre 1'dir?",
+   "options": {
+    "A": "7",
+    "B": "14",
+    "C": "12",
+    "D": "19",
+    "E": "25"
+   },
+   "answer": "B",
+   "tags": [
+    "ds.graph"
+   ],
+   "explain": {
+    "short": "Yönsüz grafta her kenar iki hücreye yazılır: 7 × 2 = 14; self-loop olmadığı için köşegen sıfırdır.",
+    "why": "u ile v arasındaki yönsüz kenar hem `[u][v]` hem `[v][u]` hücresinde 1 olur, bu yüzden matris köşegene göre simetriktir. Self-loop olmadığından köşegendeki 5 hücre 0 kalır. Ayşe ile John arkadaşsa tabloda hem 'Ayşe'nin satırında John' hem 'John'un satırında Ayşe' işaretlenir.",
+    "others": {
+     "A": "Her kenarın yalnızca bir kez yazıldığı sanılmış; yönsüz grafta simetri unutulmuş.",
+     "C": "Kenarlar bir kez sayılıp köşegen 1'lerle doldurulmuş; iki varsayım da yanlış.",
+     "D": "Simetri doğru ama her düğümün kendisine bağlı olduğu varsayılmış; self-loop yok.",
+     "E": "Matrisin toplam hücre sayısı; 1'lerin sayısı kenarlara bağlıdır."
+    },
+    "tip": "Yönsüz graf matrisi simetrik olduğundan bazı sistemler yalnızca üst üçgeni saklayıp belleği yarıya indirir.",
+    "clues": [
+     "yönsüz",
+     "self-loop"
+    ]
+   }
+  },
+  {
+   "id": "ds-b-09",
+   "n": 9,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Boş bir trie'ye `car`, `cart`, `cat` ve `dog` kelimeleri ekleniyor. Her düğüm tek bir harfi temsil ediyor ve kelime sonları düğüm üzerinde işaretle tutuluyor. Kök hariç trie'de kaç düğüm vardır?",
+   "options": {
+    "A": "7",
+    "B": "8",
+    "C": "9",
+    "D": "13",
+    "E": "10"
+   },
+   "answer": "B",
+   "tags": [
+    "ds.special"
+   ],
+   "explain": {
+    "short": "Ortak önekler bir kez tutulur: c-a-r-t, a'dan ayrılan t ve d-o-g, toplam 8 düğüm.",
+    "why": "`car` üç düğüm açar (c, a, r); `cart` yalnızca r'nin altına t ekler; `cat` c-a önekini paylaşır ve a'nın altına yeni bir t ekler; `dog` hiçbir önek paylaşmadığı için üç düğüm açar: 3 + 1 + 1 + 3 = 8. `car` için ek düğüm gerekmez, r düğümü 'kelime sonu' olarak işaretlenir. Telefon rehberindeki sekmeler gibi: 'ca' ile başlayan herkes aynı sekmeyi paylaşır, sonra dallanır.",
+    "others": {
+     "A": "`cart` ve `cat` içindeki iki t birleştirilmiş; farklı öneklerin (car- ve ca-) altındaki aynı harf ayrı düğümdür.",
+     "C": "Kök de sayılmış; soru kök hariç düğümleri soruyor.",
+     "D": "Hiç önek paylaşılmadığı varsayılmış: 3 + 4 + 3 + 3.",
+     "E": "Yalnızca tam bir kelime (car) önek olarak paylaşılmış, `cat` ile ortak olan 'ca' paylaşılmamış."
+    },
+    "tip": "Trie'nin bellek kazancı ortak öneklerden gelir; önekleri az ortak olan verilerde düğüm sayısı ve pointer yükü hızla büyür."
+   }
+  },
+  {
+   "id": "ds-b-10",
+   "n": 10,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Boş bir AVL ağacına sırasıyla 10, 20, 30 ekleniyor. Son eklemeden sonra ağaç kendini dengeliyor. Sonuçta ağacın şekli nedir?",
+   "options": {
+    "A": "Kök 10; 20 onun sağ çocuğu, 30 da 20'nin sağ çocuğu",
+    "B": "Kök 30; 20 onun sol çocuğu, 10 da 20'nin sol çocuğu",
+    "C": "Kök 20; 10 sol çocuğu, 30 sağ çocuğu",
+    "D": "Kök 20; 30 sol çocuğu, 10 sağ çocuğu",
+    "E": "Kök 10; 30 sağ çocuğu, 20 de 30'un sol çocuğu"
+   },
+   "answer": "C",
+   "tags": [
+    "ds.tree"
+   ],
+   "explain": {
+    "short": "30 eklenince 10'un sağ tarafı iki seviye ağırlaşır; 10 üzerinde tek bir sola rotation 20'yi köke çıkarır.",
+    "why": "Düz BST'de 10, 20, 30 sağa doğru bir zincir oluşturur ve 10'un denge farkı 2'ye çıkar (sağ-sağ durumu). AVL bunu 10 üzerinde sola rotation ile düzeltir: ortanca key 20 kök olur, 10 soluna, 30 sağına geçer. Tek sıra halinde dizilmiş üç kişilik bir ekipte ortadakini lider yapıp diğerlerini iki yanına almak gibidir; sıra bozulmaz, derinlik azalır.",
+    "others": {
+     "A": "Bu dengesiz düz BST'nin şeklidir; AVL'nin rotation adımı atlanmış.",
+     "B": "Zincir ters yöne çevrilmiş; hem denge sağlanmamış hem de büyükler solda kalmış.",
+     "D": "Kök doğru ama çocuklar yer değiştirmiş; 30 solda olduğu için BST sırası bozulur.",
+     "E": "Rotation dengesiz düğüm 10 yerine onun çocuğu 20 üzerinde yapılmış; 10'un denge farkı hâlâ 2'dir."
+    },
+    "tip": "Sıralı gelen veri dengesiz BST'yi zincire çevirir; AVL ve red-black ağaçları rotation ile yüksekliği O(log n) tutar."
+   }
+  },
+  {
+   "id": "ds-b-11",
+   "n": 11,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Mehmet, 1 milyon sayılık bir akıştan en büyük 10 sayıyı tek geçişte bulmak istiyor ve bellekte yalnızca 10 elemanlık bir heap tutacak. İlk 10 sayıyla heap dolduktan sonra her yeni sayı için ne yapmalı?",
+   "options": {
+    "A": "Min-heap tut; yeni sayı kökten büyükse kökü çıkar, yeni sayıyı ekle",
+    "B": "Max-heap tut; yeni sayı kökten büyükse kökü çıkar, yeni sayıyı ekle",
+    "C": "Min-heap tut; yeni sayı kökten küçükse kökü çıkar, yeni sayıyı ekle",
+    "D": "Max-heap tut; yeni sayı kökten küçükse kökü çıkar, yeni sayıyı ekle",
+    "E": "Min-heap tut; yeni sayı kökten büyükse son elemanı çıkar, yeni sayıyı ekle"
+   },
+   "answer": "A",
+   "tags": [
+    "ds.heap"
+   ],
+   "explain": {
+    "short": "Min-heap'in kökü, o ana kadarki ilk 10'un en zayıfıdır; yeni sayı ancak onu geçerse listeye girer.",
+    "why": "En büyük 10'u ararken asıl soru 'yeni sayı listedeki en küçüğü geçiyor mu?' sorusudur; min-heap bu en küçüğü kökte O(1) sürede gösterir. Geçiyorsa kök atılır, yeni sayı O(log 10) sürede eklenir. Bir yarışmada ilk 10'a giren listesi gibi: yeni yarışmacı ancak listedeki en düşük puanlıyı geçerse girer ve o kişi listeden düşer.",
+    "others": {
+     "B": "Max-heap'in kökü ilk 10'un en büyüğüdür; onu atmak en değerli sayıyı kaybetmek demektir.",
+     "C": "Karşılaştırma yönü ters; küçük sayıları içeri alarak liste giderek kötüleşir.",
+     "D": "Bu yöntem en küçük 10 sayıyı bulur; hedef ters çevrilmiş.",
+     "E": "Min-heap dizisinin son elemanı en küçük olmak zorunda değildir; ilk 10'dan biri yanlışlıkla atılabilir."
+    },
+    "tip": "Top-k'da ters heap kullanılır: en büyük k için min-heap, en küçük k için max-heap; toplam maliyet O(n log k) ve bellek O(k)."
+   }
+  },
+  {
+   "id": "ds-b-12",
+   "n": 12,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Yönsüz bir sosyal ağda 100.000 kullanıcı var ve her kullanıcının ortalama 50 arkadaşı var. Graf, hücre başına 1 bit kullanan bir adjacency matrix ile tutulursa yaklaşık ne kadar bellek gerekir?",
+   "options": {
+    "A": "5 MB",
+    "B": "20 MB",
+    "C": "125 MB",
+    "D": "1,25 GB",
+    "E": "10 GB"
+   },
+   "answer": "D",
+   "tags": [
+    "ds.graph"
+   ],
+   "explain": {
+    "short": "Matris V² hücredir: 100.000² = 10¹⁰ bit = 1,25 × 10⁹ bayt ≈ 1,25 GB; arkadaş sayısı sonucu değiştirmez.",
+    "why": "Adjacency matrix'in boyutu yalnızca düğüm sayısına bağlıdır; kenar olsa da olmasa da her çift için bir hücre ayrılır. 10¹⁰ bit, 8'e bölününce 1,25 milyar bayt eder. Apartmandaki her daire için diğer bütün dairelerle 'tanışıyor mu?' kutusu olan bir form basılsa, formun boyutunu kaç kişinin tanıştığı değil daire sayısı belirler.",
+    "others": {
+     "A": "Arkadaşlık sayısı (100.000 × 50 = 5 milyon) üzerinden hesaplanmış; matris boyutu kenarlara bağlı değildir.",
+     "B": "Bu yaklaşık adjacency list boyutudur (5 milyon kayıt × 4 bayt); iki gösterim karıştırılmış.",
+     "C": "100.000² bir sıfır eksik (10⁹) hesaplanmış.",
+     "E": "Hücre başına 1 bit yerine 1 bayt kullanılmış; bit-bayt dönüşümü atlanmış."
+    },
+    "tip": "Önce 'neye bağlı?' diye sor: matrix V², list V + E. Ortalama derece 50 iken bu matrisin %99,95'i sıfırdır."
+   }
+  },
+  {
+   "id": "ds-b-13",
+   "n": 13,
+   "section": "ds",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir veritabanı index'i B-tree ile tutuluyor; her düğüm en fazla 100 çocuğa (99 key'e) sahip. Tüm düğümlerin tamamen dolu olduğunu varsay. 50 milyon key'i tutmak için kök dahil kaç seviye yeter?",
+   "options": {
+    "A": "3",
+    "B": "26",
+    "C": "8",
+    "D": "5",
+    "E": "4"
+   },
+   "answer": "E",
+   "tags": [
+    "ds.tree"
+   ],
+   "explain": {
+    "short": "Tam dolu L seviye 100^L − 1 key tutar: 3 seviye yaklaşık 1 milyon, 4 seviye yaklaşık 100 milyon; 50 milyon için 4 yeter.",
+    "why": "Her seviye düğüm sayısını 100 ile çarpar ve her düğüm 99 key tutar, bu yüzden L seviyede toplam 100^L − 1 key olur. 100³ − 1 ≈ 1 milyon yetmez, 100⁴ − 1 ≈ 100 milyon yeter. Ayşe'nin arşivinde her dolapta 100 çekmece, her çekmecede 100 klasör olsa birkaç adımda milyonlarca belgeye iner; ikili bir ağaç aynı işi 26 adımda yapardı.",
+    "others": {
+     "A": "100³ yaklaşık 1 milyondur; 50 milyon için bir seviye daha gerekir.",
+     "B": "log₂(50 milyon) ≈ 26; bu ikili ağacın yüksekliğidir, B-tree'nin 100'lük fanout'u yok sayılmış.",
+     "C": "Logaritma 100 tabanı yerine 10 tabanında alınmış: log₁₀(50 milyon) ≈ 7,7.",
+     "D": "Soruda verilen 'tam dolu' varsayımı yerine düğümlerin yarı dolu olduğu en kötü durum (yaklaşık 50 çocuk) kullanılmış."
+    },
+    "tip": "Yüksek fanout'un anlamı budur: yüz milyonlarca satırlık bir index'te bile arama 3-4 sayfa okur, üst seviyeler de çoğu zaman bellektedir."
+   }
+  },
+  {
+   "id": "ds-b-14",
+   "n": 14,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Zeynep n elemanlı bir diziden heap kurmanın iki yolunu karşılaştırıyor: (1) elemanları boş bir heap'e tek tek eklemek, (2) diziyi yerinde, son iç düğümden köke doğru her düğüme sift-down uygulayarak düzenlemek (bottom-up heapify). İkinci yolun en kötü durumda O(n), birincinin O(n log n) olmasının sebebi nedir?",
+   "options": {
+    "A": "Bottom-up heapify diziyi önce sıralar; sıralı dizi zaten bir heap'tir",
+    "B": "Sift-down her düğümde sabit sayıda karşılaştırma yapar",
+    "C": "Sift-down adımları birbirinden bağımsız olduğu için paralel çalışır",
+    "D": "Düğümlerin çoğu yapraklara yakındır ve sift-down altlarındaki yükseklik kadar sürer",
+    "E": "Bottom-up heapify heap özelliğini yalnızca kökte sağlar, alt ağaçları düzensiz bırakır"
+   },
+   "answer": "D",
+   "tags": [
+    "ds.heap"
+   ],
+   "explain": {
+    "short": "Sift-down maliyeti düğümün altındaki yükseklikle sınırlıdır ve düğümlerin büyük kısmı alçaktadır; toplam O(n)'e iner.",
+    "why": "Düğümlerin yarısı yapraktır ve hiç iş gerektirmez, dörtte biri en fazla 1 adım, sekizde biri en fazla 2 adım iner; bu toplam n'nin sabit katıdır. Tek tek eklemede ise sift-up maliyeti derinlikle orantılıdır ve düğümlerin çoğu derindedir, bu yüzden toplam n log n olur. Bir şirkette düzeni tabandan kurmak gibi: çalışanların yarısı kimseyi yönetmez, onlara bakmak gerekmez; uzun zincirleri yalnızca sayıca az olan üst yöneticiler kontrol eder.",
+    "others": {
+     "A": "Sıralamak O(n log n) sürerdi; heapify sıralamaz, yalnızca kısmi sırayı kurar.",
+     "B": "Kökteki sift-down log n adım sürebilir; maliyet sabit değil, yüksekliğe bağlıdır.",
+     "C": "Algoritma sıralı çalışır ve O(n) sınırı tek iş parçacığında geçerlidir; kazanç paralellikten gelmez.",
+     "E": "Aşağıdan yukarı ilerlendiği için her alt ağaç işlendiğinde zaten heap'tir; sonuç tamamen geçerli bir heap'tir."
+    },
+    "tip": "Verinin tamamı baştan elindeyse heap'i eklemeyle değil heapify ile kur; çoğu standart kütüphanenin 'diziden heap' fonksiyonu bunu yapar.",
+    "clues": [
+     "son iç düğümden köke doğru"
+    ]
+   }
+  },
+  {
+   "id": "ds-b-15",
+   "n": 15,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Can, sipariş kayıtlarını sipariş numarasına göre bir BST'de tutuyor (dengeleme yok). Sipariş numaraları sisteme 1, 2, 3, ... diye artarak geliyor. 100.000 siparişten sonra tek bir arama bile belirgin şekilde yavaşlıyor. En olası sebep nedir?",
+   "options": {
+    "A": "Artan numaralar hash collision'a yol açıyor ve kayıtlar aynı yere yığılıyor",
+    "B": "BST'de arama her zaman O(n)'dir; eleman arttıkça yavaşlaması normaldir",
+    "C": "Her yeni key bir öncekinin sağına eklendiği için ağaç n boyunda bir zincire dönmüş",
+    "D": "Ağaç belirli bir boyuttan sonra kendini yeniden kuruyor ve yavaşlık buradan geliyor",
+    "E": "Sıralı key'ler ağacı tam dengelemiş, her arama bütün seviyeleri gezmek zorunda"
+   },
+   "answer": "C",
+   "tags": [
+    "ds.tree"
+   ],
+   "explain": {
+    "short": "Artan sırayla eklenen key'ler dengesiz BST'yi bağlı listeye çevirir; arama O(log n) yerine O(n) olur.",
+    "why": "Her yeni numara öncekilerin hepsinden büyük olduğu için hep en sağdaki düğümün sağına eklenir ve ağaç tek kollu bir zincir olur. 100.000 elemanlı dengeli bir ağaçta arama yaklaşık 17 karşılaştırma sürerken bu zincirde 100.000'e kadar çıkar. Kütüphaneye kitaplar alfabetik sırayla gelince hepsini tek bir uzun rafa dizmek gibidir; aradığın kitap için rafı baştan taramak zorunda kalırsın.",
+    "others": {
+     "A": "BST hash kullanmaz; collision kavramı burada yoktur.",
+     "B": "BST'de arama ağacın yüksekliği kadar sürer; dengeli ağaçta bu O(log n)'dir, O(n) yalnızca dejenere durumdadır.",
+     "D": "Dengelemesiz bir BST kendini hiç yeniden kurmaz.",
+     "E": "Tam tersi: dengeli olsaydı yaklaşık 17 seviye olurdu ve aramalar hızlı kalırdı."
+    },
+    "tip": "Gerçek sistemlerde key'ler çoğu zaman sıralı gelir (otomatik artan id, zaman damgası); bu yüzden üretimde dengeli ağaçlar (red-black, AVL, B-tree) kullanılır.",
+    "clues": [
+     "dengeleme yok",
+     "1, 2, 3, ... diye artarak"
+    ]
+   }
+  },
+  {
+   "id": "ds-b-16",
+   "n": 16,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir paket yöneticisi bağımlılıkları yönlü bir graf olarak adjacency list ile tutuyor: her paketin listesinde yalnızca kendi bağımlı olduğu paketler var (kenar: paket → bağımlılık). 'Bu kütüphaneye hangi paketler bağımlı?' sorgusu çok yavaş çalışıyor. Sebebi nedir?",
+   "options": {
+    "A": "Adjacency list yönlü kenarları iki kez saklar, bu yüzden her kenar iki kez okunuyor",
+    "B": "Tek bir paketin listesi çok uzun olduğu için o listeyi okumak pahalı",
+    "C": "Graf döngü içerdiği için sorgu aynı paketlerin üzerinden tekrar tekrar geçiyor",
+    "D": "Liste kenar ağırlığı tutmadığı için her kenarın yönü yeniden hesaplanıyor",
+    "E": "Liste yalnızca giden kenarları tutuyor; gelenler için tüm listeler taranıyor"
+   },
+   "answer": "E",
+   "tags": [
+    "ds.graph"
+   ],
+   "explain": {
+    "short": "Gelen kenarlar başka düğümlerin listelerine dağılmıştır; tek bir düğüm için bile O(V + E) tarama gerekir.",
+    "why": "Bir paketin bağımlılıkları kendi listesinde hazırdır, ama ona bağımlı olanlar ancak bütün paketlerin listeleri okunarak bulunur. Çözüm ters yönde ikinci bir adjacency list tutmaktır. Herkesin telefonunda kimi aradığının listesi varsa 'Ayşe'yi kim aradı?' diye sormak için herkesin telefonuna bakman gerekir; Ayşe gelen aramalar listesini tutsa tek bakış yeterdi.",
+    "others": {
+     "A": "Yönlü grafta her kenar bir kez, kaynağın listesinde saklanır.",
+     "B": "Tek bir listeyi okumak derece kadar sürer ve ucuzdur; sorun hedefin bilgisinin tek bir listede olmaması.",
+     "C": "Doğrudan bağımlıları bulmak dolaşma değil, tarama işidir; döngüsüz grafta da aynı yavaşlık olur.",
+     "D": "Ağırlık ile yön ilgisizdir; kenarın yönü listede hangi düğümün altında durduğuyla zaten bellidir."
+    },
+    "tip": "İki yönde de sorgu varsa ters listeyi de tut; bellek ikiye katlanır ama gelen kenarlar da derece kadar sürede okunur."
+   }
+  },
+  {
+   "id": "ds-b-17",
+   "n": 17,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Emre union-find'ı aşağıdaki gibi yazmış; path compression ve rank/size yok, başlangıçta her eleman kendi parent'ı. Bu döngü n büyüdükçe neden çok yavaşlıyor?",
+   "code": "find(x):\n  while parent[x] != x: x = parent[x]\n  return x\nunion(a, b):\n  parent[find(a)] = find(b)\nfor i in 2..n:\n  union(1, i)",
+   "options": {
+    "A": "Her union yeni bir küme yaratıyor ve küme sayısı n²'ye doğru büyüyor",
+    "B": "parent dizisi her union çağrısında baştan kopyalanıyor",
+    "C": "Union-find her işlemde zaten O(n) sürer; yapının doğası budur",
+    "D": "Zincir her union'da uzuyor; find(1) her seferinde tüm zinciri yürüyor",
+    "E": "find özyinelemeli yazılmadığı için kökü bulamıyor, sonsuz döngüde dönüp duruyor"
+   },
+   "answer": "D",
+   "tags": [
+    "ds.special"
+   ],
+   "explain": {
+    "short": "Eski kök her seferinde yeni elemanın altına bağlanır; 1 → 2 → 3 → ... zinciri büyür ve toplam maliyet O(n²) olur.",
+    "why": "union(1, 2) zinciri 1 → 2 yapar; union(1, 3)'te find(1) 2'yi bulur ve 2'nin parent'ı 3 olur; her adımda find(1) bir öncekinden bir uzun yol yürür. Union by size küçük ağacı büyüğün altına bağlayıp yüksekliği O(log n)'de tutar, path compression ise yürünen yolu köke düzleştirir. Her yeni gelen çalışanı en üstteki patronun da patronu yapmak gibidir: en eski çalışan 'en büyük patron kim?' diye sorduğunda her seferinde daha uzun bir merdiven tırmanır.",
+    "others": {
+     "A": "Union kümeleri birleştirir; küme sayısı artmaz, her union'da bir azalır.",
+     "B": "Kodda kopyalama yok; her union yalnızca tek bir parent değerini değiştirir.",
+     "C": "Rank/size ve path compression ile işlem başına maliyet pratikte sabittir; O(n) yalnızca bu dengesiz uygulamanın sonucudur.",
+     "E": "Kökün parent'ı kendisi olduğu için döngü her zaman durur; sorun sonsuzluk değil, yolun uzunluğu."
+    },
+    "tip": "Union by rank/size ve path compression birlikte işlem başına maliyeti neredeyse sabite indirir; ikisinden biri bile bu döngüdeki zinciri sorun olmaktan çıkarır.",
+    "clues": [
+     "parent[find(a)] = find(b)"
+    ]
+   }
+  },
+  {
+   "id": "ds-b-18",
+   "n": 18,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir görev kuyruğu binary heap tabanlı bir priority queue kullanıyor. Kullanıcı bir görevin önceliğini değiştirince Elif görevi heap'te bulup yukarı (sift-up) ya da aşağı (sift-down) taşıyor, ama bu işlem beklenenden çok yavaş. Asıl darboğaz ve tipik çözüm nedir?",
+   "options": {
+    "A": "Öncelik değişince heap baştan kurulmalıdır; çözüm değişiklikleri biriktirip toplu kurmaktır",
+    "B": "Heap elemanın konumunu bilmez, bulmak O(n) sürer; çözüm görev → konum map'i tutmaktır",
+    "C": "Sift-up ve sift-down O(n) sürer; çözüm heap yerine sıralı bir dizi kullanmaktır",
+    "D": "Dizi tabanlı heap'te eleman yukarı taşınamaz; çözüm görevi silip yeniden eklemektir",
+    "E": "Yalnızca kökteki önceliği değişebilir; çözüm görevi önce köke taşımaktır"
+   },
+   "answer": "B",
+   "tags": [
+    "ds.heap"
+   ],
+   "explain": {
+    "short": "Taşıma O(log n) sürer ama görevi heap dizisinde bulmak O(n)'dir; her swap'ta güncellenen bir konum map'i bunu O(1)'e indirir.",
+    "why": "Heap kısmi sıralı olduğu için binary search yapılamaz; belirli bir görevi bulmanın tek yolu diziyi taramaktır. Her yer değiştirmede güncellenen bir 'görev id → dizideki konum' map'i tutulursa görev anında bulunur ve sift-up ya da sift-down O(log n)'de biter. Acil serviste 'Mehmet'in durumu ağırlaştı' dendiğinde görevlinin elinde kimin hangi sandalyede oturduğu listesi yoksa önce bütün salonu dolaşması gerekir.",
+    "others": {
+     "A": "Öncelik değişikliği yalnızca tek bir yolu bozar; heap'i baştan kurmak gereksizdir.",
+     "C": "Sift işlemleri O(log n)'dir; sıralı diziye ekleme ise O(n) kaydırma ister ve durumu kötüleştirir.",
+     "D": "Sift-up tam olarak elemanı yukarı taşımaktır; silmek de önce elemanı bulmayı gerektirdiği için aynı darboğaza takılır.",
+     "E": "Herhangi bir konumdaki eleman yerinde düzeltilebilir; köke taşımak hem gereksiz hem heap'i bozar."
+    },
+    "tip": "Decrease-key yapan uygulamalar ya bu konum map'ini tutar ya da eski kaydı geçersiz sayıp yenisini ekler (lazy deletion)."
+   }
+  },
+  {
+   "id": "ds-b-19",
+   "n": 19,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir veritabanı index'i B+ tree olarak tutuluyor: tüm kayıt işaretçileri yapraklarda ve her yaprak bir sonraki yaprağa bağlı. `WHERE fiyat BETWEEN 100 AND 200` sorgusunda bu yapı neyi mümkün kılar?",
+   "options": {
+    "A": "Aralıktaki her değer için kökten ayrı bir arama yapmayı",
+    "B": "Aralığın hash'ini alıp tek adımda doğru sayfaya gitmeyi",
+    "C": "100'ü bir kez bulup yan yapraklarda sırayla ilerlemeyi",
+    "D": "Index'e girmeden tablonun tamamını sıralı okumayı",
+    "E": "Aralığın ortasından başlayıp iki yöne birden taramayı"
+   },
+   "answer": "C",
+   "tags": [
+    "ds.tree"
+   ],
+   "explain": {
+    "short": "Başlangıç yaprağı O(log n) sürede bulunur, sonra bağlı yapraklar boyunca sırayla ilerlenir: toplam O(log n + k).",
+    "why": "Yapraklar key sırasıyla birbirine bağlı olduğu için ağaçta yalnızca bir kez, 100'ün bulunduğu yaprağa kadar inilir. Oradan sonra 200'ü geçene kadar yandaki yapraklara geçilir; ağaçta bir daha yukarı çıkılmaz. Ayşe telefon rehberinde 'Ka' ile başlayan herkesi ararken ilk 'Ka'yı bir kez bulur ve sayfaları sırayla çevirir; her isim için rehberi baştan açmaz.",
+    "others": {
+     "A": "Yaprak bağlantıları tam da bunu gereksiz kılar; her değer için ayrı arama O(k log n) tutar.",
+     "B": "Hash sırayı yok eder; aralık sorgusu hash ile yapılamaz.",
+     "D": "Bu full table scan'dir; index'in sağladığı kazancı tamamen yok sayar.",
+     "E": "Ortayı bulmak ayrı bir arama ister ve kazandırmaz; yapı bir uçtan başlayıp tek yönde ilerlemeye göre kurulmuştur."
+    },
+    "tip": "Bu yüzden B+ tree index'leri eşitlik kadar aralık ve ORDER BY sorgularında da işe yarar; hash index yalnızca eşitlikte işe yarar."
+   }
+  },
+  {
+   "id": "ds-b-20",
+   "n": 20,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Elif 500.000 kelimelik bir sözlükte otomatik tamamlama yapıyor: kullanıcı `kar` yazınca bu önekle başlayan kelimeler listelenmeli. Kelimeleri bir hash set'te tutmak bu iş için trie'ye göre neden kötü bir seçimdir?",
+   "options": {
+    "A": "Hash benzer önekli kelimeleri dağıtır; önek için tüm küme taranmalı",
+    "B": "Hash set'te tek bir kelimeyi aramak O(n), trie'de ise O(1) sürer",
+    "C": "Aynı harfle başlayan kelimeler aynı bucket'a düşer ve collision patlar",
+    "D": "Hash set Türkçe karakterli string'leri güvenle saklayamaz",
+    "E": "Hash set kelimeleri sıralı tutar ama önek bilgisini kaybeder"
+   },
+   "answer": "A",
+   "tags": [
+    "ds.special"
+   ],
+   "explain": {
+    "short": "İyi bir hash, `kar` ile başlayan kelimeleri birbirinden bağımsız bucket'lara saçar; önek sorgusu 500.000 kelimeyi taramaya döner.",
+    "why": "Hash set'in gücü tam eşleşmede: kelimeyi hash'leyip doğrudan bucket'a gider. Ama hash değeri benzer kelimeler arasında hiçbir yakınlık korumaz, bu yüzden 'şununla başlayanlar' sorusunun bir adresi yoktur. Trie'de k-a-r yolunda üç adım inilir ve altındaki alt ağaç tam olarak cevaptır. Kelimeleri harf harf klasörlemek ile kura çekip rastgele kutulara atmak arasındaki fark budur.",
+    "others": {
+     "B": "Tam eşleşme araması hash set'te ortalama O(1)'dir (kelime uzunluğu kadar hash maliyetiyle); trie'de de kelime uzunluğu kadar sürer.",
+     "C": "İyi bir hash fonksiyonu aynı harfle başlayan kelimeleri de dağıtır; sorun yığılma değil, tam tersine dağılmadır.",
+     "D": "String'ler bayt dizisi olarak hash'lenir; karakter seti burada belirleyici değildir.",
+     "E": "Hash set hiçbir sıra tutmaz; sıra tutsaydı önek araması kolay olurdu."
+    },
+    "tip": "Önek, aralık ya da sıra gerektiren her sorguda hash'in 'dağıtma' özelliği aleyhine çalışır; sıralı dizi üzerinde binary search de önek için iyi bir alternatiftir."
+   }
+  },
+  {
+   "id": "ds-b-21",
+   "n": 21,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir sosyal ağ takip ilişkisini adjacency list ile tutuyor; her hesabın takipçileri sırasız bir dizide duruyor. Çoğu hesabın birkaç yüz takipçisi var, ama 5 milyon takipçili bir hesap için 'X bu hesabı takip ediyor mu?' kontrolü çok yavaş. Sebebi nedir?",
+   "options": {
+    "A": "Adjacency list'te kenar kontrolü her zaman O(V) sürer, derece önemsizdir",
+    "B": "Takipçi sayısı arttıkça listede hash collision'lar artıyor",
+    "C": "Yönlü ilişkiler adjacency list ile verimli tutulamaz",
+    "D": "Sorgu her seferinde bütün hesapların listelerini dolaşıyor",
+    "E": "Kontrol sırasız diziyi taramaktır; maliyet derece kadar, yani 5 milyon"
+   },
+   "answer": "E",
+   "tags": [
+    "ds.graph"
+   ],
+   "explain": {
+    "short": "Sırasız komşu dizisinde kenar kontrolü O(derece) sürer; az takipçili hesapta ucuz, 5 milyonluk hesapta pahalıdır.",
+    "why": "Hesabın takipçi listesi zaten elde ama X'in orada olup olmadığını öğrenmek için dizinin baştan sona okunması gerekir. Yüksek dereceli düğümler için komşuları hash set'te ya da sıralı dizide tutmak kontrolü O(1) ya da O(log d)'ye indirir. Ünlü bir konserin kapısında 5 milyon isimlik karışık bir kâğıt listede isim aramak gibidir; liste alfabetik olsa saniyeler sürerdi.",
+    "others": {
+     "A": "Maliyet O(V) değil O(derece)'dir; bu yüzden az takipçili hesaplarda sorun yok.",
+     "B": "Sırasız bir dizide hash kullanılmaz; yavaşlık doğrusal taramadan gelir.",
+     "C": "Adjacency list yönlü grafları sorunsuz tutar; sorun tek bir listenin büyüklüğü.",
+     "D": "Takipçiler hesabın kendi listesinde duruyor; yalnızca o liste okunuyor. Tüm listeleri tarama, gelen kenarları ayrı tutmayan bir yapının sorunudur."
+    },
+    "tip": "Gerçek graflarda derece dağılımı çarpıktır; birkaç 'ünlü' düğüm performansı belirler. Bu düğümlerin komşularını hash set ya da sıralı dizi olarak tutmak yaygın çözümdür."
+   }
+  },
+  {
+   "id": "ds-b-22",
+   "n": 22,
+   "section": "ds",
+   "level": 301,
+   "passage": null,
+   "stem": "Can sürekli gelen sayıların medyanını anlık vermek için iki heap tutuyor: küçük yarı için bir max-heap, büyük yarı için bir min-heap. Her eklemeden sonra iki heap'in boyut farkını en fazla 1 olacak şekilde dengeliyor. Bu dengeleme neden şart?",
+   "options": {
+    "A": "Dengelenmezse heap özelliği bozulur ve kökler yanlış elemanı gösterir",
+    "B": "Medyan ancak yarılar dengeliyse köklerden okunabilir",
+    "C": "Dengelenmezse büyüyen heap'te ekleme maliyeti O(n)'e çıkar",
+    "D": "Dengeleme aynı sayının iki heap'e birden girmesini engeller",
+    "E": "Boyutları farklı bir max-heap ile min-heap birleştirilemez"
+   },
+   "answer": "B",
+   "tags": [
+    "ds.heap"
+   ],
+   "explain": {
+    "short": "Kökler yalnızca iki yarı eşit ya da 1 farklıyken tam ortadaki elemanları gösterir; dengesizlikte medyan bir heap'in derinlerine gömülür.",
+    "why": "Max-heap'in kökü küçük yarının en büyüğü, min-heap'in kökü büyük yarının en küçüğüdür; yarılar dengeliyse medyan bunlardan biri ya da ortalamasıdır. Küçük yarıda 7, büyük yarıda 3 eleman olsa 10 sayının medyanı 5. ve 6. küçüğüdür, yani küçük yarının 3. ve 2. büyüğüdür ve kökten okunamaz. Bir sırada ortadaki kişiyi bulmak için iki yanda eşit kişi olmalıdır; bir taraf kalabalıklaşırsa orta o tarafın içine kayar.",
+    "others": {
+     "A": "Her heap kendi içinde geçerli kalır; boyut farkı heap özelliğini bozmaz, yalnızca köklerin anlamını değiştirir.",
+     "C": "Heap'e ekleme boyuttan bağımsız olarak O(log n)'dir.",
+     "D": "Tekrarlanan sayılar sorun değildir ve dengelemenin amacı tekrarları önlemek değildir.",
+     "E": "Bu yöntemde heap'ler hiç birleştirilmez; yalnızca kökler okunur ve gerekirse bir kök diğer heap'e taşınır."
+    },
+    "tip": "Kural: yeni sayıyı doğru yarıya koy, fark 1'i geçerse bir kökü diğer heap'e taşı; her adım O(log n), medyan okumak O(1)."
+   }
+  },
+  {
+   "id": "ds-b-23",
+   "n": 23,
+   "section": "ds",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir zamanlanmış görev servisinin belleğinde 2 milyon bekleyen görev var. Saniyede 50.000 yeni görev ekleniyor ve bunların yaklaşık %30'u çalışma zamanı gelmeden iptal ediliyor. Her 10 ms'de bir, zamanı gelmiş tüm görevler çekilip çalıştırılıyor. İptal hızlı olmalı; iptal edilen bir görevin çalışma zamanına kadar bellekte durması sorun değil. Hangi tasarım en uygundur?",
+   "options": {
+    "A": "Çalışma zamanına göre sıralı dizi; ekleme ve iptalde binary search ile yeri bulup kaydırmak",
+    "B": "Görev id → görev hash map'i; her 10 ms'de tüm map'i tarayıp zamanı gelenleri seçmek",
+    "C": "Çalışma zamanına göre max-heap; her 10 ms'de kökten zamanı gelenleri çekmek",
+    "D": "Çalışma zamanına göre min-heap; iptalde görevi heap dizisinde arayıp çıkarmak",
+    "E": "Min-heap ve id → görev map'i; iptalde görevi işaretlemek, kökten çıkınca atlamak"
+   },
+   "answer": "E",
+   "tags": [
+    "ds.heap"
+   ],
+   "explain": {
+    "short": "Ekleme ve çekme O(log n), iptal map üzerinden O(1); iptal edilenler sırası gelince atlanır (lazy deletion).",
+    "why": "Min-heap en erken görevi kökte tutar, bu yüzden her 10 ms'de yalnızca zamanı gelenler çekilir. Saniyede 15.000 iptal için görevi heap'te aramak yerine map'ten bulup 'iptal' diye işaretlemek yeterlidir; işaretli görev kökten çıktığında çalıştırılmadan atılır. Kısıt, iptal edilenin bir süre bellekte kalmasına izin verdiği için bu tasarımın tek bedeli kabul edilmiş durumda. Ayşe ajandasında iptal olan randevuyu silmeye uğraşmaz, üstünü çizer; sırası gelince çizili olduğunu görüp geçer.",
+    "others": {
+     "A": "Sıralı dizide yer bulmak hızlıdır ama 2 milyonluk diziyi kaydırmak O(n) sürer; saniyede on binlerce işlemde çöker.",
+     "B": "Her 10 ms'de 2 milyon kaydı taramak saniyede 200 milyon gereksiz kontrol demektir.",
+     "C": "Max-heap'in kökü en geç görevdir; zamanı gelenleri çekmek için yanlış uç.",
+     "D": "Heap'te arama O(n)'dir; saniyede 15.000 iptal × 2 milyon eleman kaldırılamaz bir yüktür."
+    },
+    "tip": "Lazy deletion, heap'ten ortadan silme ihtiyacının en yaygın çözümüdür; işaretli kayıtların oranı çok artarsa heap arada temizlenip yeniden kurulur."
+   }
+  },
+  {
+   "id": "ds-b-24",
+   "n": 24,
+   "section": "ds",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir rota servisi 20 milyon kavşak ve 100 milyon yönlü yol parçasından oluşan bir yol ağını bellekte tutacak. Graf her gece bir kez oluşturuluyor, gün içinde hiç değişmiyor. Rota hesapları bir kavşağın tüm komşularını saniyede milyonlarca kez dolaşıyor; 'u ile v arasında doğrudan yol var mı?' sorgusu hiç yapılmıyor. Sunucuda 8 GB bellek var. Hangi gösterim en uygundur?",
+   "options": {
+    "A": "Bit tabanlı adjacency matrix; her kavşak çifti için tek bit",
+    "B": "Her kavşak için komşularını tutan ayrı bir hash set",
+    "C": "Komşular tek dizide bitişik, her kavşak için başlangıç konumu",
+    "D": "Sırasız tek bir kenar dizisi; her eleman (kaynak, hedef, uzunluk)",
+    "E": "Her kavşak için komşulara giden pointer'lı bir linked list"
+   },
+   "answer": "C",
+   "tags": [
+    "ds.graph"
+   ],
+   "explain": {
+    "short": "Değişmeyen seyrek bir grafta komşuları tek dizide bitişik tutmak (CSR) en az belleği ve en hızlı komşu dolaşmayı verir.",
+    "why": "Komşular hedef ve uzunluk olarak 100 milyon × 8 bayt ≈ 800 MB, başlangıç konumları 20 milyon × 8 bayt ≈ 160 MB tutar; toplam yaklaşık 1 GB. Bir kavşağın komşuları bellekte yan yana olduğu için dolaşmak cache dostu, tek bir ardışık okumadır. Grafın gün içinde değişmemesi, bu yapının tek zayıf yanı olan pahalı eklemeyi önemsiz kılar. Bir kitabın içindekiler sayfası gibi: her bölümün başladığı sayfa bir listede, metin kesintisiz basılı.",
+    "others": {
+     "A": "20 milyon² bit yaklaşık 50 TB eder; seyrek grafta matrix imkânsız.",
+     "B": "Hash set'in O(1) kenar kontrolüne hiç ihtiyaç yok; kayıt başına ek yük ve dağınık bellek hem yer hem dolaşma hızı kaybettirir.",
+     "D": "Bir kavşağın komşularını bulmak için 100 milyon kenarın hepsini taramak gerekir.",
+     "E": "Her düğüm ayrı ayrılan bellek ve fazladan pointer demektir; dolaşırken her adım cache miss'e yol açar, ucuz ekleme avantajı ise burada gereksiz."
+    },
+    "tip": "Değişmeyen büyük graflarda CSR (compressed sparse row) standart seçimdir; gün içi değişiklik gerekseydi farklar küçük ayrı bir yapıda tutulup gece birleştirilirdi."
+   }
+  },
+  {
+   "id": "ds-b-25",
+   "n": 25,
+   "section": "ds",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir kayıt servisi kullanıcı adı yazılırken 'bu ad müsait mi?' diye anlık kontrol yapıyor. 500 milyon ad alınmış ve adlar hiçbir zaman serbest bırakılmıyor. Her kontrolde veritabanına gitmek pahalı; uygulama sunucusunda bu iş için 1 GB bellek ayrılabiliyor. Ara sıra gereksiz yere veritabanına gitmek kabul edilebilir, ama kullanıcıya yanlış cevap vermek (alınmış ada 'müsait', müsait ada 'alınmış' demek) kabul edilemez. Hangi tasarım en uygundur?",
+   "options": {
+    "A": "Bellekte Bloom filter; 'yok' derse ad müsait, 'var' derse veritabanında teyit",
+    "B": "Bellekte Bloom filter; 'var' derse ad alınmış, 'yok' derse veritabanında teyit",
+    "C": "Alınmış adların tamamını bellekte bir hash set'te tutmak",
+    "D": "Son sorgulanan adları tutan bir LRU cache, ıskalarda veritabanı",
+    "E": "Alınmış adların tamamını bellekte bir trie'de tutmak"
+   },
+   "answer": "A",
+   "tags": [
+    "ds.special"
+   ],
+   "explain": {
+    "short": "Bloom filter'ın 'yok' cevabı kesindir ve müsait adlar için veritabanını tamamen atlatır; 'var' cevabı ise teyit edilir.",
+    "why": "Yüzde 1 false positive oranı için eleman başına yaklaşık 10 bit yeter: 500 milyon × 10 bit ≈ 625 MB, 1 GB'a sığar. Kullanıcıların denediği adların çoğu yeni olduğundan filtre çoğu kontrolü veritabanına gitmeden cevaplar; yalnızca 'var' cevabında, ki bunun küçük bir kısmı yanlış alarmdır, veritabanına sorulur. Adlar hiç silinmediği için Bloom filter'ın silme desteklememesi sorun yaratmaz. Mehmet'in elinde 'bu koltuk kesin boş' diyebilen kaba bir plan olsa, plan boş diyorsa satışı yapar, dolu olabilir diyorsa gişeye sorar.",
+    "others": {
+     "B": "Yön ters: 'var' cevabı false positive olabilir ve müsait bir ada 'alınmış' denir; ayrıca yeni adların hepsi veritabanına gider.",
+     "C": "500 milyon ad yalnızca karakterleriyle birkaç GB eder; hash tablosu ve string yüküyle 1 GB'ın çok üstüne çıkar.",
+     "D": "Kullanıcılar çoğunlukla daha önce sorulmamış adlar denediği için cache sürekli ıskalar ve yük azalmaz.",
+     "E": "Trie ortak önekleri paylaşsa da 500 milyon ad için düğüm ve pointer yükü gigabaytlarca tutar."
+    },
+    "tip": "Bloom filter'da silme olmadığı için 'adlar asla serbest bırakılmıyor' kısıtı önemlidir; silme gerekseydi counting Bloom filter ya da cuckoo filter düşünülürdü."
+   }
+  },
+  {
+   "id": "ds-b-26",
+   "n": 26,
+   "section": "ds",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir oyunun liderlik tablosunda 5 milyon oyuncu var ve saniyede 20.000 skor güncellemesi geliyor. İki sorgu anlık cevaplanmalı: 'bu oyuncu kaçıncı sırada?' ve '1000. ile 1100. sıradaki oyuncular kimler?'. Her şey tek bir sunucunun belleğinde tutuluyor. Hangi yapı en uygundur?",
+   "options": {
+    "A": "Skora göre sıralı dizi; güncellemede elemanı silip doğru yere yeniden yerleştirmek",
+    "B": "Skora göre max-heap; sıra sorgusunda kökten başlayıp daha yüksek skorları saymak",
+    "C": "Oyuncu → skor hash map'i; her sorguda tüm skorları baştan sıralamak",
+    "D": "(skor, oyuncu id) key'li, her düğümde alt ağaç boyutunu tutan dengeli BST",
+    "E": "Oyuncu → skor hash map'i; sıra sorgusunda daha yüksek skorları saymak"
+   },
+   "answer": "D",
+   "tags": [
+    "ds.tree"
+   ],
+   "explain": {
+    "short": "Alt ağaç boyutlu dengeli BST'de güncelleme, sıra bulma ve k. elemanı bulma işlemlerinin hepsi O(log n) sürer.",
+    "why": "Güncelleme eski (skor, id) kaydını silip yenisini eklemektir, ikisi de O(log n). Bir oyuncunun sırası kökten ona inerken kendisinden önde kalan alt ağaçların boyutları toplanarak, 1000. oyuncu da boyutlara bakarak sola ya da sağa inilerek O(log n)'de bulunur; ardından 100 komşu sırayla okunur. Apartmanın her katında 'bu katın altında kaç kişi oturuyor' tabelası olsa, Zeynep'in kaçıncı sırada olduğunu daireleri tek tek saymadan, inerken tabelaları toplayarak bulursun.",
+    "others": {
+     "A": "Sıra sorguları hızlıdır ama her güncelleme 5 milyonluk dizide O(n) kaydırma ister; saniyede 20.000 kez kaldırılamaz.",
+     "B": "Heap yalnızca en büyüğü hızlı verir; sıra sorgusu için heap'in büyük kısmını gezmek gerekir.",
+     "C": "Her sorguda 5 milyon skoru sıralamak O(n log n) sürer; anlık cevap mümkün değil.",
+     "E": "Güncelleme ucuzdur ama her sıra sorgusu 5 milyon kaydı tarar; aralık sorgusu ise yine sıralama ister."
+    },
+    "tip": "Bu yapıya order-statistic tree denir; pratikte aynı işi skip list tabanlı sıralı küme yapıları da görür."
+   }
+  },
+  {
+   "id": "ds-b-27",
+   "n": 27,
+   "section": "ds",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir ağ izleme sistemi 2 milyon cihazı izliyor. Cihazlar arasındaki bağlantılar yalnızca ekleniyor, hiç kopmuyor; saniyede 10.000 yeni bağlantı geliyor. Aynı anda saniyede 100.000 kez 'A ve B cihazı birbirine dolaylı ya da doğrudan bağlı mı?' sorusu soruluyor. Hangi tasarım en uygundur?",
+   "options": {
+    "A": "Path compression ve union by rank içeren union-find; her yeni bağlantı bir union",
+    "B": "Adjacency list; her sorguda A'dan başlayıp grafı dolaşarak B'yi aramak",
+    "C": "Bit tabanlı adjacency matrix; sorguda A ile B'nin hücresine bakmak",
+    "D": "Adjacency list; her yeni bağlantıdan sonra tüm parça etiketlerini baştan hesaplamak",
+    "E": "Her cihaz için ulaşabildiği tüm cihazların kümesini tutup bağlantıda birleştirmek"
+   },
+   "answer": "A",
+   "tags": [
+    "ds.special",
+    "ds.graph"
+   ],
+   "explain": {
+    "short": "Kenarlar yalnızca ekleniyor ve soru 'aynı bağlı parçada mı?'; union-find iki işlemi de neredeyse sabit sürede yapar.",
+    "why": "Her bağlantı iki cihazın parçasını birleştiren bir union, her sorgu da iki find'ın sonucunu karşılaştırmaktır; rank ve path compression ile işlem başına maliyet pratikte sabittir ve bellek yalnızca cihaz sayısı kadardır. Köyler arasına yollar yapıldığını düşün: her bölgenin bir muhtarı var, iki köyün aynı bölgede olup olmadığını muhtarlarına bakarak anlarsın; iki bölge yolla bağlanınca birinin muhtarı diğerine bağlanır.",
+    "others": {
+     "B": "Her sorgu grafın büyük bir kısmını dolaşabilir; saniyede 100.000 kez O(V + E) kaldırılamaz.",
+     "C": "Matrix yalnızca doğrudan bağlantıyı gösterir, dolaylı bağlılığı değil; üstelik 2 milyon² bit yaklaşık 500 GB eder.",
+     "D": "Her bağlantıdan sonra tüm grafı yeniden etiketlemek saniyede 10.000 kez O(V + E) iş demektir.",
+     "E": "Büyük bir parçada her cihazın kümesi milyonlarca eleman tutar; bellek V²'ye, birleştirmeler de aynı ölçüde pahalılığa gider."
+    },
+    "tip": "Kısıttaki 'hiç kopmuyor' kritiktir: union-find ayırma desteklemez; kopmalar olsaydı çok daha karmaşık dinamik bağlılık yapıları gerekirdi."
+   }
+  }
+ ]
+}

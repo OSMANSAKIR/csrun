@@ -1,0 +1,860 @@
+{
+  "id": "se-b",
+  "title": "Yazılım mühendisliği · B",
+  "passages": [],
+  "questions": [
+    {
+      "id": "se-b-01",
+      "n": 1,
+      "section": "se",
+      "level": 101,
+      "passage": null,
+      "stem": "Test piramidi, bir projede çok sayıda unit test, daha az integration test ve az sayıda e2e test bulunmasını önerir. Bu dağılımın temel gerekçesi hangisidir?",
+      "options": {
+        "A": "Alttaki testler hızlı ve ucuzdur, hatanın yerini dar bir alanda gösterir; üsttekiler yavaş ve kırılgandır",
+        "B": "E2E testler gerçek kullanıcı akışını taklit ettiği için güvenilmezdir ve mümkünse projede hiç yazılmamalıdır",
+        "C": "Unit testler integration testlerin bulabileceği bütün hataları da bulur; üst katmanlar yalnızca yedek görevi görür",
+        "D": "Unit testler kodun her satırını çalıştırdığı için yüzde yüz coverage'a yalnızca onlar sayesinde ulaşılabilir",
+        "E": "Piramit testlerin yazılış sırasını gösterir: önce bütün unit testler bitirilir, ancak sonra üst katmana geçilir"
+      },
+      "answer": "A",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Alt katmandaki testler hızlı, ucuz ve kırıldığında suçluyu dar bir alanda gösterdiği için davranışın çoğu orada sınanır.",
+        "why": "Bir unit test milisaniyede biter ve kırıldığında hangi fonksiyonun bozulduğunu söyler; bir e2e test tarayıcı, ağ ve veritabanıyla dakikalar sürer ve kırıldığında suçlu birçok katmandan biri olabilir. Bu yüzden davranışın büyük kısmı ucuz testlerle, birleşme noktaları ve kritik akışlar pahalı testlerle sınanır. Mehmet arabasının parçalarını tezgâhta tek tek dener, yine de birkaç kez gerçek yolda sürer; ama her küçük ayar için yola çıkmaz.",
+        "others": {
+          "B": "Piramit e2e testleri azaltmayı önerir, kaldırmayı değil; birkaç kritik akışın uçtan uca doğrulanması yine gerekir.",
+          "C": "Unit testler parçaları yalıtarak dener; modüller birbirine bağlanırken çıkan hataları (yanlış SQL, uyumsuz veri formatı) göremez.",
+          "D": "Coverage her katmandan gelebilir; ayrıca yüksek coverage tek başına doğru davranışın kanıtı değildir.",
+          "E": "Piramit bir oran önerisidir, iş sırası değil; farklı katmandaki testler genellikle özellikle birlikte yazılır."
+        },
+        "tip": "Bir e2e testin yakaladığı hatayı daha alt bir katmanda yakalayabiliyorsan testi oraya taşı; e2e'yi parçaların birlikte çalıştığını görmek için sakla."
+      }
+    },
+    {
+      "id": "se-b-02",
+      "n": 2,
+      "section": "se",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir feature branch'i güncel `main` üzerine rebase etmek ne yapar?",
+      "options": {
+        "A": "`main`'deki yeni commit'leri feature branch'in sonuna kopyalar, feature commit'lerine ise hiç dokunmaz",
+        "B": "İki branch'in son hâllerini birleştiren, iki ebeveynli yeni bir merge commit oluşturur",
+        "C": "Feature commit'lerini `main`'in ucundan başlayarak yeniden uygular; bu commit'ler yeni kimlik alır",
+        "D": "Feature branch'teki bütün commit'leri tek bir commit'te toplayıp onu `main`'e ekler",
+        "E": "Feature branch'i siler ve değişikliklerini `main` üzerinde commit edilmemiş hâlde bırakır"
+      },
+      "answer": "C",
+      "tags": [
+        "se.vcs"
+      ],
+      "explain": {
+        "short": "Rebase, feature commit'lerini `main`'in en son commit'inin üzerine sırayla yeniden uygular ve böylece yeni commit'ler oluşur.",
+        "why": "Rebase branch'in başladığı noktayı değiştirir: Git feature commit'lerini sırayla alır ve `main`'in en son commit'inin üzerine tekrar uygular. Değişiklikler aynı kalsa da her commit'in ebeveyni değiştiği için yeni commit'ler oluşur ve geçmiş düz bir çizgi gibi görünür. Ayşe'nin taslak notlarını, hocanın güncellediği ders notlarının son sayfasından sonra yeniden yazması gibi: notlar aynı, ama artık yeni sürümün devamı.",
+        "others": {
+          "A": "Yönü tersine çevirir; rebase `main`'in commit'lerini değil, feature commit'lerini taşır.",
+          "B": "Bu merge'ün tanımıdır; rebase merge commit oluşturmaz, geçmişi doğrusal hâle getirir.",
+          "D": "Commit'leri tek commit'te toplamak squash işlemidir; düz bir rebase commit sayısını korur.",
+          "E": "Rebase branch'i silmez ve değişiklikleri commit'lenmiş hâlde tutar."
+        },
+        "tip": "Rebase geçmişi yeniden yazar; başkalarının üzerine iş kurduğu, paylaşılmış bir branch'te yapılmaz."
+      }
+    },
+    {
+      "id": "se-b-03",
+      "n": 3,
+      "section": "se",
+      "level": 101,
+      "passage": null,
+      "stem": "Aynı sunucuda çalışan container'ları sanal makinelerden (VM) ayıran temel fark hangisidir?",
+      "options": {
+        "A": "Container'lar donanımı emüle eden bir hypervisor üzerinde, her biri kendi çekirdeğiyle çalışır",
+        "B": "Container'lar uygulamayı kaynak koddan derleyerek çalıştırdığı için hiçbir bağımlılığa ihtiyaç duymaz",
+        "C": "Container'lar dosya sistemi açısından yalıtılmaz; her container host'un bütün dosyalarını görür",
+        "D": "Container'lar host'un işletim sistemi çekirdeğini paylaşır; her VM ise kendi çekirdeğini çalıştırır",
+        "E": "Bir container içinde aynı anda yalnızca tek bir process çalışabilir; VM'de böyle bir sınır yoktur"
+      },
+      "answer": "D",
+      "tags": [
+        "se.delivery"
+      ],
+      "explain": {
+        "short": "Container'lar host çekirdeğini paylaşan yalıtılmış process'lerdir; VM'ler ise her biri kendi çekirdeğiyle tam bir işletim sistemi çalıştırır.",
+        "why": "VM, hypervisor üzerinde tam bir işletim sistemini çekirdeğiyle birlikte açar; container ise host çekirdeğinin namespace ve cgroup gibi özellikleriyle yalıtılmış bir process grubudur. Bu yüzden container saniyeler içinde açılır, megabaytlarla ölçülür ve aynı makineye çok daha fazlası sığar. Apartman daireleri gibi düşün: her dairenin kapısı ve kilidi ayrı ama temel ve su tesisatı ortak; VM'ler ise aynı arsadaki ayrı müstakil evlerdir.",
+        "others": {
+          "A": "Bu tarif VM'e aittir; container hypervisor ya da ayrı çekirdek kullanmaz.",
+          "B": "Container image, derlenmiş uygulamayı bağımlılıklarıyla birlikte paketler; bağımlılık ortadan kalkmaz, image'ın içine girer.",
+          "C": "Container'lar namespace'lerle yalıtılır; her biri yalnızca kendi dosya sistemi görünümünü görür.",
+          "E": "Container başına tek process bir tasarım alışkanlığıdır, teknik bir sınır değildir."
+        },
+        "tip": "Ortak çekirdek hem hızın hem de yalıtım sınırının kaynağıdır: çekirdekteki bir açık aynı makinedeki bütün container'ları etkileyebilir."
+      }
+    },
+    {
+      "id": "se-b-04",
+      "n": 4,
+      "section": "se",
+      "level": 101,
+      "passage": null,
+      "stem": "Yazılımda 'teknik borç' kavramını en iyi anlatan ifade hangisidir?",
+      "options": {
+        "A": "Bugün hızlı ya da kolay yolu seçmenin, sonraki her değişikliği yavaşlatan ve zamanla büyüyen bedeli",
+        "B": "Projenin dış kütüphanelere ve yazılım lisanslarına ödediği, bütçede ayrı izlenen yıllık maliyet",
+        "C": "Sprint sonunda bitmemiş kalıp bir sonraki sprinte devreden kullanıcı hikâyelerinin toplamı",
+        "D": "Kod tabanındaki bilinen bug'ların listesi; bug sayısı sıfıra indiğinde borç da kapanmış olur",
+        "E": "Eski bir programlama dilinde yazılmış her kod; borç ancak modern bir dile geçildiğinde ödenir"
+      },
+      "answer": "A",
+      "tags": [
+        "se.process"
+      ],
+      "explain": {
+        "short": "Teknik borç, bugünkü kısayolun ileride her değişiklikte fazladan ödenen ve büyüyen bedelidir.",
+        "why": "Kopyala-yapıştır bir çözüm, testi yazılmadan geçilen bir modül ya da koda gömülmüş bir ayar bugün zaman kazandırır; ama o koda her dokunuşta fazladan zaman harcanır. Bu fazladan harcama borcun faizidir ve kod büyüdükçe artar; borcu ödemek ise refactor etmektir. Can kredi kartıyla tatile çıkar: tatil hemen gelir, ama ana para ödenmedikçe her ay faiz kesilir.",
+        "others": {
+          "B": "Lisans ve kütüphane ücretleri finansal maliyettir; teknik borç kodun ve tasarımın yapısıyla ilgilidir.",
+          "C": "Devreden iş bir planlama sonucudur; kodun değiştirilmesini zorlaştıran bir yapı değildir.",
+          "D": "Bug yanlış davranıştır; borçlu kod hatasız çalışabilir ama değiştirilmesi zordur.",
+          "E": "Dilin yaşı tek başına borç değildir; eski bir dilde yazılmış temiz ve test edilmiş kod az borçlu olabilir."
+        },
+        "tip": "Bilerek alınan borç (son tarih için kısayol) kayıt altına alınır ve geri ödeme planıyla birlikte gelirse sağlıklı bir karardır; tehlikeli olan farkında olunmayan ve hiç ödenmeyen borçtur."
+      }
+    },
+    {
+      "id": "se-b-05",
+      "n": 5,
+      "section": "se",
+      "level": 101,
+      "passage": null,
+      "stem": "Unit testlerde kullanılan stub ile mock arasındaki fark hangisinde doğru anlatılmıştır?",
+      "options": {
+        "A": "Stub gerçek bağımlılığın hafif bir kopyasıdır ve gerçek veritabanına bağlanır; mock ise bağlanmaz",
+        "B": "Mock yalnızca nesne yönelimli dillerde, stub ise yalnızca fonksiyonel dillerde kullanılabilir",
+        "C": "Stub testin sonunda hangi metodun kaç kez çağrıldığını doğrular; mock yalnızca sabit değer döner",
+        "D": "Stub teste hazır cevaplar verir; mock ise kendisine hangi çağrıların yapıldığını da doğrular",
+        "E": "İkisi aynı şeydir; aradaki fark yalnızca kullanılan test kütüphanesinin adlandırma tercihidir"
+      },
+      "answer": "D",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Stub test edilen koda hazır veri sağlar, mock ise beklenen çağrıların yapılıp yapılmadığını da denetler.",
+        "why": "Stub, kodun ihtiyaç duyduğu veriyi sağlar ('kur servisi sorulursa 32,5 dön' gibi) ve test sonucu kodun çıktısına bakarak kontrol edilir. Mock ise beklentiyi kendisi taşır: 'e-posta servisi tam bir kez, bu adresle çağrılmalı' der ve çağrı olmazsa test kırılır. Bir tiyatroda stub oyuncuya repliğini fısıldayan suflördür; mock ise kimin ne zaman konuştuğunu not edip sahne sonunda kontrol eden yönetmendir.",
+        "others": {
+          "A": "Stub gerçek sisteme bağlanmaz; gerçekten çalışan hafif bir uygulama (bellekte çalışan veritabanı gibi) genellikle fake diye anılır.",
+          "B": "Bu ayrımın dil paradigmasıyla ilgisi yoktur; ikisi de her dilde kullanılır.",
+          "C": "Rolleri tersine çevirir; çağrıları doğrulayan mock'tur, sabit değer döndüren stub'dır.",
+          "E": "Kütüphaneler adları bazen karıştırsa da kavramsal fark gerçektir: sonucu doğrulamak ile etkileşimi doğrulamak."
+        },
+        "tip": "Sonucu bir dönüş değerinden kontrol edebiliyorsan stub yeter; dışarıya giden bir yan etkiyi (e-posta, ödeme isteği) doğrulaman gerekiyorsa mock kullan."
+      }
+    },
+    {
+      "id": "se-b-06",
+      "n": 6,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir ekip blue-green deploy kullanıyor: v1 'blue' ortamında çalışırken v2 'green' ortamına kuruldu, testlerden geçti ve load balancer trafiği green'e çevirdi. Blue ortamı kapatılmadan bekletiliyor. 15 dakika sonra v2'de bir ödeme hatası fark ediliyor; veritabanı şeması iki sürümde de aynı. En hızlı ve doğru geri dönüş hangisidir?",
+      "options": {
+        "A": "v1'in kaynak kodunu yeniden derleyip green ortamına deploy etmek ve trafiği orada tutmak",
+        "B": "Hatayı düzelten bir v2.1 yazıp pipeline'dan geçirdikten sonra green ortamına kurmak",
+        "C": "Green ortamındaki sunucuları tek tek yeniden başlatıp hatanın kendiliğinden geçmesini beklemek",
+        "D": "Trafiğin yalnızca yüzde 5'ini blue'ya yönlendirip hatanın azalıp azalmadığını izlemek",
+        "E": "Load balancer'ı yeniden blue'ya çevirip trafiği hazır bekleyen v1'e döndürmek"
+      },
+      "answer": "E",
+      "tags": [
+        "se.delivery"
+      ],
+      "explain": {
+        "short": "Blue-green'de geri dönüş, trafiği hâlâ çalışan eski ortama geri çevirmekten ibarettir.",
+        "why": "Blue-green'in asıl değeri, eski sürümün çalışır hâlde beklemesidir; geri dönüş bir yönlendirme değişikliğidir ve saniyeler sürer. Şema iki sürümde aynı olduğu için v1 veriyi sorunsuz okuyabilir. Konserde yeni mikrofon bozulunca teknisyen Elif'i hemen yedekteki eski mikrofona geçirir; yeni mikrofonu konser bitince tamir eder.",
+        "others": {
+          "A": "Derleme ve deploy dakikalar sürer; blue ortamı v1'i zaten çalışır hâlde tutuyor.",
+          "B": "Düzeltme doğru bir sonraki adımdır ama hata sürerken saatler alabilir; önce geri dönülür.",
+          "C": "Kod hatası yeniden başlatmayla geçmez; kullanıcılar etkilenmeye devam eder.",
+          "D": "Canary mantığını yanlış yöne uygular; kullanıcıların yüzde 95'i hatalı sürümde kalır."
+        },
+        "tip": "Önce kanamayı durdur, sonra düzelt. Blue-green'de rollback'i hızlı tutan şey eski ortamı hemen kapatmamaktır; şema değişikliği varsa bu güvence zayıflar.",
+        "clues": [
+          "Blue ortamı kapatılmadan bekletiliyor"
+        ]
+      }
+    },
+    {
+      "id": "se-b-07",
+      "n": 7,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Can `main`'den `feature/login` branch'ini açtı ve üç commit attı. Bu sürede `main`'e hiç yeni commit gelmedi. `feature/login` yerel olarak, varsayılan ayarlarla `main`'e merge edildiğinde ne olur?",
+      "options": {
+        "A": "Üç commit tek bir commit'te birleştirilip `main`'e yeni bir commit olarak eklenir",
+        "B": "İki ebeveynli bir merge commit oluşturulur ve geçmişte bir dallanma görünür",
+        "C": "`main` işaretçisi feature'ın son commit'ine ilerletilir; yeni bir commit oluşmaz",
+        "D": "Üç commit `main`'in üzerine yeniden uygulanır ve her biri yeni bir kimlik alır",
+        "E": "İki branch'in ucu farklı olduğu için merge bir çakışma vererek durur"
+      },
+      "answer": "C",
+      "tags": [
+        "se.vcs"
+      ],
+      "explain": {
+        "short": "`main` hiç ilerlemediği için Git fast-forward yapar: `main`'i feature'ın ucuna kaydırır, yeni commit yazmaz.",
+        "why": "`main` yerinde saydığı için feature'ın commit'leri zaten `main`'in doğrudan devamıdır; Git'in birleştirecek bir şeyi yoktur ve `main` etiketini yalnızca ileri kaydırır. Buna fast-forward denir. Zeynep kitap ayracını 40. sayfadan 55. sayfaya taşır; yeni sayfa yazmaz, yalnızca ayracın yeri değişir.",
+        "others": {
+          "A": "Bu squash merge'dür ve varsayılan davranış değildir.",
+          "B": "Merge commit iki taraf da ilerlediğinde gerekir; burada `main` değişmediği için gerekmez (ancak özel bir ayarla zorlanabilir).",
+          "D": "Commit'leri yeniden uygulayıp yeni kimlik vermek rebase'in işidir.",
+          "E": "Çakışma iki tarafın aynı satırı farklı değiştirmesiyle olur; `main` hiç değişmediği için çakışacak bir şey yoktur."
+        },
+        "tip": "Geçmişte bir özelliğin ayrı branch'te geliştirildiğini görünür tutmak isteyen ekipler fast-forward yerine her seferinde merge commit oluşturmayı seçebilir.",
+        "clues": [
+          "hiç yeni commit gelmedi"
+        ]
+      }
+    },
+    {
+      "id": "se-b-08",
+      "n": 8,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir test, oluşturulan siparişin `createdDate` alanının bugünün tarihi olduğunu doğruluyor: sipariş kodun içinde `now()` ile oluşturuluyor, test de beklenen tarihi ayrıca `now()` ile hesaplıyor. Test haftalarca geçiyor ama arada bir, gece yarısına yakın çalışan CI işlerinde kırılıyor. En doğru düzeltme hangisidir?",
+      "options": {
+        "A": "CI'daki gece işlerinin saatini öğlene alıp testin yalnızca gündüz saatlerinde çalışmasını sağlamak",
+        "B": "Saati koda dışarıdan verilen bir bağımlılık yapıp testte sabit, bilinen bir zaman vermek",
+        "C": "Test kırıldığında CI'ın onu otomatik olarak üç kez yeniden çalıştırmasını ayarlamak",
+        "D": "Testi silip tarih alanını yalnızca e2e testlerde ve elle yapılan kontrollerde doğrulamak",
+        "E": "Beklenen tarihi testin başında değil sonunda hesaplayıp iki çağrıyı birbirine yaklaştırmak"
+      },
+      "answer": "B",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Kod ile test saati ayrı anlarda okuduğu için gece yarısında farklı günler çıkıyor; saati enjekte edilebilir yapmak yarışı tamamen kaldırır.",
+        "why": "Kod ile test `now()`'ı ayrı anlarda çağırıyor; biri 23:59:59.998'de, diğeri 00:00:00.001'de çalışırsa iki farklı gün çıkar. Saat (clock) dışarıdan verilen bir bağımlılık olunca test 'şu an 14 Mart 10:00' diye sabitler ve sonuç her çalıştırmada aynı olur. Bir maçta hakem ve yedek hakem kendi saatlerine bakarsa son saniyede anlaşmazlık çıkar; herkes aynı kronometreye bakınca tartışma kalmaz.",
+        "others": {
+          "A": "Belirtiyi saklar; bir geliştirici testi gece çalıştırınca ya da farklı saat dilimindeki bir makinede yine kırılır.",
+          "C": "Retry flaky testi gizler; kök neden kalır ve gerçek aralıklı hatalar da retry arkasında kaybolabilir.",
+          "D": "Güvenceyi azaltır; e2e test daha yavaştır ve aynı zaman bağımlılığını taşır.",
+          "E": "Aralığı daraltır ama iki çağrı arasında gece yarısı geçerse yine farklı gün döner; yarış ortadan kalkmaz."
+        },
+        "tip": "Zaman, rastgele sayı ve ağ gibi kontrol etmediğin girdiler flaky testlerin en sık sebebidir; bunları dışarıdan verilebilir yap.",
+        "clues": [
+          "gece yarısına yakın"
+        ]
+      }
+    },
+    {
+      "id": "se-b-09",
+      "n": 9,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Yeni bir ekipte Emre, 'Agile'a geçtik, artık dokümantasyon yazmıyoruz' diyerek API sözleşmelerini ve kurulum notlarını yazmayı bırakıyor. Agile Manifesto'daki 'kapsamlı dokümantasyon yerine çalışan yazılım' ifadesine göre bu yorum için hangisi doğrudur?",
+      "options": {
+        "A": "Doğrudur; manifesto dokümantasyonu israf sayar ve tamamen kaldırılmasını ister",
+        "B": "Doğrudur; Agile'da bilgi yalnızca daily standup'larda sözlü olarak aktarılmalıdır",
+        "C": "Yanlıştır; manifesto her sprintte bütün modüller için ayrıntılı tasarım belgesi ister",
+        "D": "Yanlıştır; ifade bir öncelik sırası belirtir, işe yarayan dokümantasyonu kaldırmaz",
+        "E": "Yanlıştır; Agile'da dokümantasyon yalnızca proje sonunda topluca yazılmalıdır"
+      },
+      "answer": "D",
+      "tags": [
+        "se.process"
+      ],
+      "explain": {
+        "short": "Manifesto iki tarafı da değerli sayar ve yalnızca çatıştıklarında çalışan yazılıma öncelik verir; gerekli belgeyi kaldırmaz.",
+        "why": "Manifesto 'X yerine Y' derken sağdaki maddelerin de değerli olduğunu, ama çatıştıklarında soldakine öncelik verildiğini açıkça söyler. API sözleşmesi ve kurulum notu, başkalarının işini doğrudan kolaylaştıran belgelerdir; kaldırılmaları ekibi yavaşlatır. Ayşe yemek tarifini 40 sayfalık bir kitap yerine tek bir karta yazar, ama kartı yırtıp atmaz.",
+        "others": {
+          "A": "Manifesto sağdaki maddelerin de değerli olduğunu açıkça belirtir; kaldırma değil önceliklendirme söz konusudur.",
+          "B": "Yüz yüze iletişim önemsenir ama yeni katılan birinin kurulum ihtiyacı ya da başka bir ekibin API bilgisi sözlü aktarımla karşılanamaz.",
+          "C": "Ters yönde aşırıya kaçar; manifesto ağır belge süreçlerini azaltmayı önerir, artırmayı değil.",
+          "E": "Belgeyi sona bırakmak şelale alışkanlığıdır; işe yarayan belge yazılımla birlikte güncel tutulur."
+        },
+        "tip": "Bir belgeyi yazmadan önce 'bunu kim, ne zaman okuyacak?' diye sor; cevabı olan belgeyi kısa tut ama yaz."
+      }
+    },
+    {
+      "id": "se-b-10",
+      "n": 10,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir ekipte `main`'e giren her değişiklik otomatik olarak build ediliyor, testlerden geçiyor ve staging ortamına kuruluyor. Her sürüm üretime çıkmaya hazır bekliyor, ama ürün sorumlusu ne zaman çıkılacağına karar verip bir butona basıyor. Bu süreç en doğru hangi kavramla tanımlanır?",
+      "options": {
+        "A": "Continuous deployment",
+        "B": "Continuous delivery",
+        "C": "Yalnızca continuous integration",
+        "D": "Blue-green deployment",
+        "E": "Canary release"
+      },
+      "answer": "B",
+      "tags": [
+        "se.delivery"
+      ],
+      "explain": {
+        "short": "Her sürüm üretime hazır tutuluyor ama son adım bilinçli bir insan kararıyla atılıyor; bu continuous delivery'dir.",
+        "why": "Continuous delivery'de her değişiklik her an üretime çıkabilecek durumdadır; çıkış anı bir insan kararıdır. Continuous deployment ise o son butonu da kaldırır ve testlerden geçen her değişiklik kendiliğinden üretime gider. Bir fırında delivery, ekmeklerin pişmiş ve paketlenmiş hâlde rafın arkasında beklemesi ve vitrine koyma anını müdürün seçmesidir; deployment'ta ekmek fırından çıkar çıkmaz vitrine gider.",
+        "others": {
+          "A": "Continuous deployment'ta testlerden geçen değişiklik insan onayı olmadan üretime çıkar; burada bir buton var.",
+          "C": "CI sık birleştirme ve otomatik build/test ile sınırlıdır; burada sürüm üretime hazır hâle de getiriliyor.",
+          "D": "Blue-green üretime nasıl geçildiğini anlatan bir deploy stratejisidir; ne zaman ve kimin kararıyla çıkıldığını anlatmaz.",
+          "E": "Canary de trafiği kademeli açan bir deploy stratejisidir; kökte kademeli trafik bilgisi yok."
+        },
+        "tip": "Çıkış kararını iş tarafının vermesi gereken ürünlerde (duyuru günü, yasal onay) continuous delivery yaygındır; iki yaklaşım aynı otomatik hattı kullanır, fark son adımdadır.",
+        "clues": [
+          "bir butona basıyor"
+        ]
+      }
+    },
+    {
+      "id": "se-b-11",
+      "n": 11,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Zeynep'in yazdığı test, `OrderRepository`'nin `findOverdue` metodunu test sırasında açılan gerçek bir PostgreSQL container'ına karşı çalıştırıyor: tabloya örnek satırlar ekliyor, metodu çağırıyor ve dönen listeyi kontrol ediyor. Uygulamanın geri kalanı (HTTP katmanı, arayüz) teste dahil değil. Bu test en doğru hangi türe girer?",
+      "options": {
+        "A": "Unit test, çünkü yalnızca tek bir sınıfın tek bir metodu test ediliyor",
+        "B": "E2E test, çünkü test sırasında gerçek bir veritabanı kullanılıyor",
+        "C": "Contract test, çünkü iki servis arasındaki API sözleşmesi doğrulanıyor",
+        "D": "Smoke test, çünkü yalnızca uygulamanın ayağa kalkıp kalkmadığına bakılıyor",
+        "E": "Integration test, çünkü kod gerçek bir dış bileşenle birlikte deneniyor"
+      },
+      "answer": "E",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Test, sorgu kodunun gerçek bir veritabanıyla birlikte doğru çalıştığını kanıtlıyor; bu bir integration testtir.",
+        "why": "Testi sınıflandıran şey kaç sınıfın çağrıldığı değil, gerçek dünyanın ne kadarının işin içinde olduğudur. Bu test SQL'in, şemanın ve sürücünün birlikte doğru çalıştığını kanıtlıyor; bir mock bunu gösteremezdi. Elektrikçi John prizi önce tezgâhta test cihazıyla dener (unit), sonra binanın gerçek hattına bağlayıp akım geliyor mu diye bakar (integration); bütün evin ışıklarını yakıp evde yaşamak ise e2e'dir.",
+        "others": {
+          "A": "Unit test dış bileşenleri devre dışı bırakır; burada gerçek veritabanı testin ayrılmaz parçası.",
+          "B": "E2E test sistemi kullanıcının gördüğü uçtan veritabanına kadar baştan sona dener; burada HTTP katmanı ve arayüz yok.",
+          "C": "Ortada iki servis ve aralarında bir API yok; test bir sorgunun sonucunu doğruluyor.",
+          "D": "Smoke test sistemin genel olarak ayakta olduğunu yüzeysel kontrol eder; burada belirli bir sorgunun doğru satırları döndürmesi denetleniyor."
+        },
+        "tip": "Veritabanıyla konuşan repository katmanını mock'la test etmek, en çok hata çıkan yeri (sorguyu) test dışında bırakır; bunları gerçek bir veritabanıyla dene.",
+        "clues": [
+          "gerçek bir PostgreSQL container'ına karşı"
+        ]
+      }
+    },
+    {
+      "id": "se-b-12",
+      "n": 12,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Altı kişilik bir web ekibinde her özellik `main`'den ayrılan bir branch'te üç-dört hafta geliştiriliyor. Merge günleri saatlerce süren çakışma çözümüyle geçiyor ve iki özellik birlikte çalışınca çıkan hatalar ancak o gün görülüyor. Sorunun kök nedenini hedefleyen değişiklik hangisidir?",
+      "options": {
+        "A": "Feature branch'leri merge yerine rebase ile birleştirerek proje geçmişini düz ve okunur tutmak",
+        "B": "Çakışmaların hepsini tek bir kişinin çözmesi için her ay dönüşümlü bir merge sorumlusu atamak",
+        "C": "Branch'leri birkaç günü geçmeyecek kadar kısa tutup bitmemiş işi feature flag ile gizlemek",
+        "D": "Her özellik için ayrı bir test ortamı açıp branch'leri merge öncesi orada uzun süre denemek",
+        "E": "`main`'e doğrudan commit'i yasaklayıp bütün branch'leri haftada bir toplu olarak merge etmek"
+      },
+      "answer": "C",
+      "tags": [
+        "se.vcs"
+      ],
+      "explain": {
+        "short": "Çakışma ve entegrasyon hatası branch'in `main`'den uzak kaldığı süreyle büyür; çözüm sık ve küçük birleştirmektir.",
+        "why": "Branch `main`'den ne kadar uzun ayrı kalırsa iki tarafın aynı kodu farklı değiştirme ihtimali o kadar artar. Her gün birleştirilen küçük değişiklikler küçük çakışmalar üretir ve birbiriyle uyuşmayan iki özellik ertesi gün fark edilir. Bitmemiş özelliği kullanıcıdan saklamak için uzun yaşayan branch yerine feature flag kullanılır. Ayşe ile Can ortak bir yazıyı ay sonunda birleştirmek yerine her akşam birleştirirse aynı paragrafı iki farklı biçimde yazmış olma ihtimalleri azalır.",
+        "others": {
+          "A": "Rebase de aynı çakışmaları, hatta commit commit çözdürür; sorun birleştirmenin biçimi değil gecikmesidir.",
+          "B": "Acıyı tek kişiye toplar; birleştirme hâlâ geç yapıldığı için çakışmaların boyutu değişmez.",
+          "D": "Branch'leri daha da uzun yaşatır; özellikler birbirini yine ancak merge günü görür.",
+          "E": "Toplu merge birleştirmeyi geciktirip yığar; sorunu küçültmek yerine büyütür."
+        },
+        "tip": "Bu yaklaşım trunk-based development olarak bilinir; ekipte 'merge günü' diye bir kavram oluştuysa branch'ler fazla uzun yaşıyordur."
+      }
+    },
+    {
+      "id": "se-b-13",
+      "n": 13,
+      "section": "se",
+      "level": 201,
+      "passage": null,
+      "stem": "Emre 2.400 satırlık, hem geniş bir yeniden adlandırma hem yeni bir ödeme akışı hem de birkaç bug düzeltmesi içeren tek bir pull request açtı. İki reviewer 20 dakika içinde 'LGTM' yazıp onayladı; bir hafta sonra ödeme akışındaki bariz bir hata üretimde çıktı. Bundan sonrası için en etkili değişiklik hangisidir?",
+      "options": {
+        "A": "Değişiklikleri amacına göre ayrı, küçük PR'lara bölmek; refactor ile yeni davranışı ayırmak",
+        "B": "Her PR'a en az dört reviewer atayıp merge için gereken onay sayısını iki katına çıkarmak",
+        "C": "İnsan review'unu kaldırıp yerine yalnızca otomatik linter ve format kontrolüne güvenmek",
+        "D": "Reviewer'ların her PR'ı boyutundan bağımsız olarak en az iki saat incelemesini zorunlu tutmak",
+        "E": "Hatayı kaçıran reviewer'ların performans değerlendirmesine bu olayla ilgili bir not düşmek"
+      },
+      "answer": "A",
+      "tags": [
+        "se.process",
+        "se.vcs"
+      ],
+      "explain": {
+        "short": "Büyük ve karışık PR'lar yüzeysel incelenir; değişikliği amaca göre küçük parçalara bölmek review'un dikkatini geri getirir.",
+        "why": "İnsanlar küçük bir değişikliği dikkatle okur, ama yüzlerce satırı geçince inceleme yüzeyselleşir ve 'herhalde doğrudur' onayı başlar. Yeniden adlandırma gibi mekanik değişiklikler gerçek davranış değişikliğini gürültüye boğar. Ayrı PR'larda ödeme akışı tek başına ve odaklanarak okunur. Zeynep'in editörü 300 sayfalık kitabı tek oturuşta okursa yazım hatalarını görür ama olay örgüsündeki çelişkiyi kaçırır.",
+        "others": {
+          "B": "Büyük bir PR'ı dört kişinin yüzeysel okuması ikisinin okumasından iyi değildir; herkes diğerinin dikkatli baktığını varsayar.",
+          "C": "Linter stil ve basit kalıp hatalarını bulur; iş mantığındaki hatayı ya da eksik senaryoyu bulamaz.",
+          "D": "Süre zorlamak dikkat üretmez; binlerce satırda yorulan göz yine kaçırır ve küçük PR'lar boşuna bekler.",
+          "E": "Suçlamak sorunu süreçten kişiye kaydırır; insanlar dürüst geri bildirim yerine savunmacı davranmaya başlar."
+        },
+        "tip": "Bir PR'ın açıklamasını tek cümleyle yazamıyorsan muhtemelen birden fazla PR'dır."
+      }
+    },
+    {
+      "id": "se-b-14",
+      "n": 14,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ekip `CheckoutService` için her bağımlılığı mock'lamış; testler 'önce `inventory.reserve`, sonra `pricing.calculate`, sonra `repo.save` tam bu sırayla birer kez çağrıldı mı?' diye doğruluyor. Bir geliştirici sonucu değiştirmeyen bir refactor ile fiyatı rezervasyondan önce hesaplatınca 30 test kırılıyor; uygulama ise doğru çalışıyor. Bu durumun sebebi nedir?",
+      "options": {
+        "A": "Mock kütüphanesi çağrı sırasını yanlış kaydediyor; kütüphane güncellenince testler düzelir",
+        "B": "Refactor kodun davranışını değiştirmiştir; testler kırıldığına göre gerçek bir regresyon vardır",
+        "C": "Testler sonuca değil iç ayrıntıya, yani çağrı sırasına bağlanmış; zararsız değişiklikte de kırılıyor",
+        "D": "Testler fazla az senaryo kapsıyor; daha çok test yazılmış olsaydı refactor'ın etkisi küçük kalırdı",
+        "E": "Unit testler doğası gereği her refactor'da kırılır; bu yüzden refactor'dan önce silinmeleri gerekir"
+      },
+      "answer": "C",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Testler 'ne oldu' yerine 'hangi sırayla çağrıldı' sorusunu kilitlediği için davranışı koruyan bir değişiklikte de kırılıyor.",
+        "why": "İyi bir test 'ne oldu?' sorusunu sorar: sipariş kaydedildi mi, doğru tutar hesaplandı mı. Bu testler ise 'nasıl oldu?' sorusunu, yani iç metotların çağrılma sırasını kilitlemiş; böylece zararsız değişiklikte alarm verirler ve ekip testlere güvenmemeye başlar. Bir aşçı yemeğin lezzetine göre değil 'soğanı salçadan önce mi doğradı?' diye denetlenirse, aynı yemeği farklı sırayla yapan her aşçı başarısız sayılır.",
+        "others": {
+          "A": "Kütüphane tam olarak istenen şeyi kaydediyor; sorun neyin doğrulandığı.",
+          "B": "Uygulama doğru çalışıyor ve sonuç değişmemiş; kırılma testlerin yanlış alarmıdır.",
+          "D": "Aynı tarzda daha çok test daha çok kırılma demektir; sorun sayı değil testlerin neye bağlandığı.",
+          "E": "Davranışı test eden unit testler refactor'da kırılmaz; refactor'ı güvenle yapmanın aracı tam da onlardır."
+        },
+        "tip": "Etkileşim doğrulamasını yalnızca sistemin dışına giden önemli yan etkiler için kullan (ödeme isteği, e-posta); iç işbirlikçilerin çağrı sırasını test etme.",
+        "clues": [
+          "tam bu sırayla birer kez çağrıldı mı"
+        ]
+      }
+    },
+    {
+      "id": "se-b-15",
+      "n": 15,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "John feature branch'ini güncel `main` üzerine rebase etti. Hiç çakışma çıkmadı ve commit'lerin getirdiği değişiklikler birebir aynı kaldı; yine de her commit'in kimliği (hash) değişti. Bunun sebebi nedir?",
+      "options": {
+        "A": "Commit kimliği, ebeveyn commit'in kimliğini de içeren bilgilerden hesaplanır; ebeveyn değişince kimlik de değişir",
+        "B": "Git her rebase işleminde commit'leri rastgele üretilen yeni kimliklerle yeniden numaralandırır",
+        "C": "Rebase commit'leri sondan başa, ters sırayla uyguladığı için her commit'in kimliği de ister istemez değişmek zorunda kalır",
+        "D": "Kimlik yalnızca commit mesajından hesaplanır ve rebase her mesajın sonuna otomatik bir not ekler",
+        "E": "Kimlikler uzak sunucu tarafından atanır; henüz push edilmemiş commit'lerin kimliği geçicidir"
+      },
+      "answer": "A",
+      "tags": [
+        "se.vcs"
+      ],
+      "explain": {
+        "short": "Commit kimliği ebeveyn bilgisini de kapsayan kaydın hash'idir; rebase ebeveyni değiştirdiği için kimlikler de değişir.",
+        "why": "Bir commit; dosya ağacının anlık görüntüsünü, ebeveyn commit'in kimliğini, yazar ve commit'leyen bilgisini, tarihleri ve mesajı içeren bir kayıttır ve kimliği bu kaydın hash'idir. Rebase her commit'e yeni bir ebeveyn verir; kayıt değişince kimlik değişir ve ilk commit değişince ona bağlı bütün zincir de değişir. Bir soy kaydında dedenin adını değiştirirsen torunların 'baba adı, dede adı' satırları da değişir.",
+        "others": {
+          "B": "Hash rastgele değildir; aynı kayıttan her zaman aynı kimlik, içerikten deterministik olarak hesaplanır.",
+          "C": "Rebase commit'leri orijinal sırasıyla uygular; kimliğin değişmesi sırayla ilgili değildir.",
+          "D": "Mesaj kimliğe giren bilgilerden yalnızca biridir ve rebase mesaja not eklemez.",
+          "E": "Kimlik yerelde, commit oluşturulurken hesaplanır; push onu değiştirmez."
+        },
+        "tip": "Bu yüzden rebase edilmiş commit'ler, eski hâllerini çekmiş biri için tamamen yeni commit'lerdir; paylaşılmış bir branch'i rebase etmek bu nedenle sorun çıkarır."
+      }
+    },
+    {
+      "id": "se-b-16",
+      "n": 16,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir servisin Dockerfile'ı `node:latest` imajından başlıyor ve bağımlılıklar sürüm aralıklarıyla (ör. `^4.2.0`) kuruluyor, lock dosyası yok. Kodda tek satır değişmeden, geçen hafta sorunsuz geçen pipeline bugün yeniden çalıştırıldığında üretilen imaj testlerde hata veriyor. En olası sebep nedir?",
+      "options": {
+        "A": "Container'lar host çekirdeğini paylaştığı için CI makinesindeki bir çekirdek güncellemesi koda yansımıştır",
+        "B": "Docker imaj katmanları zamanla bozulur; bu yüzden eski imajların belirli aralıklarla yeniden build edilmesi gerekir",
+        "C": "CI sunucusunun saat dilimi değiştiği için testlerdeki bütün tarih karşılaştırmaları birden kırılmıştır",
+        "D": "Pipeline önceki build'in cache'ini kullandığı için güncel kod imajın içine hiç girmemiştir",
+        "E": "Değişebilen etiket ve sürüm aralıkları her build'de farklı bir taban imaj ya da kütüphane çekebilir"
+      },
+      "answer": "E",
+      "tags": [
+        "se.delivery"
+      ],
+      "explain": {
+        "short": "`latest` etiketi ve `^` aralıkları sabit değildir; aynı Dockerfile bir hafta sonra başka sürümler çekmiş olabilir.",
+        "why": "`latest` yalnızca bir etikettir ve yayıncı her yeni sürümde onu başka bir imaja taşır; `^4.2.0` de 4.x içindeki en yeni sürümü kabul eder. Lock dosyası olmadığı için aynı Dockerfile bir hafta sonra yeni bir Node sürümü ve yeni kütüphane sürümleri çekebilir; yani build tekrarlanabilir değildir. Mehmet fırına her hafta 'elinizdeki en taze unu gönderin' diye sipariş verirse, ekmeğin tadı değiştiğinde neyin değiştiğini bulmakta zorlanır.",
+        "others": {
+          "A": "Çekirdek değişikliği uygulama davranışını nadiren değiştirir; burada build'in kendi girdileri açıkça sabit değil.",
+          "B": "İmaj katmanları içerik hash'iyle adreslenir ve zamanla bozulmaz; sorun yeniden build'in farklı girdiler çekmesi.",
+          "C": "Saat dilimi flaky test sebebi olabilir ama kökte buna dair bir ipucu yok; değişebilen bağımlılıklar ise açıkça görünüyor.",
+          "D": "Kod değişmediği için cache kullanılması sonucu değiştirmez; cache aynı girdiden aynı çıktıyı verir."
+        },
+        "tip": "Taban imajı belirli bir sürüme (hatta digest'e) sabitle ve lock dosyası kullan; güncellemeleri bilinçli, ayrı commit'lerle yap.",
+        "clues": [
+          "`node:latest`",
+          "`^4.2.0`"
+        ]
+      }
+    },
+    {
+      "id": "se-b-17",
+      "n": 17,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir e2e test, 'Kaydet'e tıkladıktan sonra `sleep(2 saniye)` bekleyip ekranda 'Kaydedildi' mesajını arıyor. Test kendi verisini kendisi oluşturuyor ve başka testlerle veri paylaşmıyor. Geliştiricilerin bilgisayarında hep geçiyor, yoğun CI makinelerinde ise çalıştırmaların yaklaşık yüzde 5'inde mesajı bulamayıp kırılıyor; elle denendiğinde özellik her seferinde çalışıyor. En olası sebep ve doğru düzeltme hangisidir?",
+      "options": {
+        "A": "Sabit bekleme, CI'da yanıt geciktiğinde yetmiyor; mesaj görünene kadar üst sınırlı beklemek gerekir",
+        "B": "CI'daki tarayıcı sürümü farklı; test yalnızca geliştirici makinelerinde çalıştırılmalı ve CI'dan çıkarılmalı",
+        "C": "Özellikte gerçek bir bug var; yüzde 5'lik kırılma kullanıcıların da yüzde 5'inin kayıt yapamadığını gösterir",
+        "D": "Bekleme süresi gereğinden uzun; `sleep` 0,5 saniyeye indirilirse test daha kararlı çalışacaktır",
+        "E": "Testler rastgele sırayla çalıştığı için başka bir test veriyi siliyor; testleri tek thread'de koşmak çözer"
+      },
+      "answer": "A",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Sabit `sleep`, yanıtın hep 2 saniyeden önce geleceğini varsayar; yavaş CI'da bu varsayım bozulur ve koşulu beklemek gerekir.",
+        "why": "2 saniye, yanıtın her zaman 2 saniyeden önce geleceği varsayımıdır; paylaşılan ve yoğun CI makinelerinde yanıt bazen 2,3 saniye sürer ve test mesajı bulamaz. Bir koşulu beklemek ('mesaj görünene kadar, en fazla 10 saniye') hızlı makinede hemen devam eder, yavaş makinede sabırlı davranır. Can arkadaşını durakta tam 5 dakika bekleyip giderse bazen ıskalar; 'otobüs gelene kadar, en fazla yarım saat' beklerse hem erken buluşur hem de kaçırmaz.",
+        "others": {
+          "B": "Sorunu saklar; CI'da çalışmayan test merge öncesi koruma sağlamaz, ayrıca sürüm farkı aralıklı değil sürekli hata üretirdi.",
+          "C": "Elle her denemede çalışıyor ve kırılma yalnızca zamanlamaya bağlı; yavaş yanıt bir bug değil.",
+          "D": "Süreyi kısaltmak yarışı kötüleştirir; yanıtın gelmesi için daha az zaman tanınmış olur.",
+          "E": "Test kendi verisini kuruyor ve paylaşmıyor; kökteki ipuçları sırayı değil sabit beklemeyi gösteriyor."
+        },
+        "tip": "Testte sabit bir `sleep` gördüğünde bir yarış ara; yerine durumu sorgulayan, zaman aşımı olan bir bekleme koy.",
+        "clues": [
+          "`sleep(2 saniye)`"
+        ]
+      }
+    },
+    {
+      "id": "se-b-18",
+      "n": 18,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ekip yeni bir öneri algoritmasını üretime almak istiyor. Algoritma hata vermeyebilir ama tıklama oranını düşürebilir; bu ancak gerçek kullanıcı trafiğinde ölçülebilir. Blue-green ile canary deploy'u bu açıdan karşılaştıran ifadelerden hangisi doğrudur?",
+      "options": {
+        "A": "Blue-green yeni sürümü önce kullanıcıların küçük bir kısmına açar, canary ise trafiği tek seferde çevirir",
+        "B": "Canary iki tam üretim ortamı gerektirir; blue-green tek ortamda çalıştığı için çok daha ucuzdur",
+        "C": "İkisi de yeni sürümü üretim trafiği görmeden test eder; kullanıcıya etkisi açısından aralarında fark yoktur",
+        "D": "Canary sorunu küçük bir kullanıcı dilimiyle sınırlar ve ölçtürür; blue-green herkesi birden taşır",
+        "E": "Blue-green geri dönüşü imkânsız kılar; canary ise yeni sürümden geri dönmenin tek güvenli yoludur"
+      },
+      "answer": "D",
+      "tags": [
+        "se.delivery"
+      ],
+      "explain": {
+        "short": "Canary yeni sürümü önce küçük bir kullanıcı dilimine açıp ölçmeyi sağlar; blue-green ise trafiği bir anda çevirir.",
+        "why": "Blue-green'de trafik bir anda yeni ortama geçer; geri dönüş hızlıdır ama sorun fark edilene kadar herkes etkilenir. Canary'de yeni sürüm önce trafiğin örneğin yüzde 5'ini alır, iki grubun metrikleri karşılaştırılır ve sorun yoksa pay kademeli artırılır. Tıklama oranı gibi yalnızca gerçek kullanıcıda ölçülen bir risk için bu sınırlama değerlidir. Yeni bir tarifi önce birkaç masaya ikram eden şef, bütün salona servis etmeden tepkileri görür.",
+        "others": {
+          "A": "Tanımları tersine çevirir; küçük dilimle başlayan canary'dir.",
+          "B": "İki tam ortamı tutan blue-green'dir; canary aynı ortamda az sayıda yeni sürüm örneğiyle çalışabilir.",
+          "C": "İkisi de gerçek üretim trafiği alır; fark aynı anda kaç kullanıcının etkilendiğidir.",
+          "E": "Blue-green'in en güçlü yanı tam da trafiği eski ortama çevirerek hızlı geri dönebilmesidir."
+        },
+        "tip": "Canary'nin işe yaraması için iki grubu karşılaştıran metrik ve otomatik durdurma eşiği gerekir; ölçmeden yapılan canary yalnızca yavaş bir deploy'dur.",
+        "clues": [
+          "gerçek kullanıcı trafiğinde ölçülebilir"
+        ]
+      }
+    },
+    {
+      "id": "se-b-19",
+      "n": 19,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir yönetici iki ekibin sprint velocity'lerini karşılaştırıyor: A ekibi sprint başına ortalama 80, B ekibi 25 story point tamamlıyor. Yönetici 'A ekibi üç kat verimli' sonucuna varıp B'den hızlanmasını istiyor. Bu çıkarımın temel hatası nedir?",
+      "options": {
+        "A": "Story point her ekibin kendine göre kalibre ettiği göreli bir ölçek; iki ekibin puanı aynı birim değil",
+        "B": "Velocity yalnızca sprintte bitmeyen işleri sayar; tamamlanan işler bu ölçüme hiç girmez",
+        "C": "Story point doğrudan çalışılan saati gösterir; demek ki B ekibi daha az saat çalışıyordur",
+        "D": "Karşılaştırma doğrudur ama ortalama yerine yalnızca son sprintin verisine dayanmalıydı",
+        "E": "Velocity ekip büyüklüğüne göre otomatik normalize edildiği için fark gerçek verimliliği gösterir"
+      },
+      "answer": "A",
+      "tags": [
+        "se.process"
+      ],
+      "explain": {
+        "short": "Story point ekipten ekibe farklı kalibre edilen göreli bir ölçek olduğu için iki ekibin velocity'si karşılaştırılamaz.",
+        "why": "Bir ekip referans aldığı küçük bir işe 1 der, diğeri aynı büyüklükteki işe 3 der; puanlar yalnızca bir ekibin kendi işlerini birbirine göre tahmin etmesi ve kendi kapasitesini planlaması içindir. Puan üzerinden baskı kurulursa ekipler tahminleri şişirir ve ölçü işe yaramaz hâle gelir. Ayşe'nin evinde bir bardak 200 ml, Can'ınkinde 250 ml olabilir; 'ben 4 bardak un koydum, sen 3' demek kimin daha çok koyduğunu söylemez.",
+        "others": {
+          "B": "Velocity tam tersine sprintte tamamlanan işlerin puanını toplar.",
+          "C": "Story point süre değil göreli büyüklük tahminidir; saat olsaydı ayrı bir birime gerek kalmazdı.",
+          "D": "Tek sprintlik veri daha gürültülüdür; asıl sorun iki ekibin biriminin farklı olması.",
+          "E": "Velocity'de böyle bir normalizasyon yoktur; olsa bile puan ölçeği ekipten ekibe farklıdır."
+        },
+        "tip": "Velocity bir planlama aracıdır, performans ölçütü değil; ekipler arası karşılaştırma gerekiyorsa teslim süresi gibi ortak birimli ölçümlere bak."
+      }
+    },
+    {
+      "id": "se-b-20",
+      "n": 20,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "Ayşe `feature/report` branch'indeki 12 commit'i, kod barındırma aracındaki squash merge seçeneğiyle `main`'e tek commit olarak aldırdı. Ardından aynı branch'te çalışmaya devam edip iki yeni commit attı ve yeni bir PR açtı. Yeni PR, ilk PR'da zaten `main`'e girmiş kendi değişikliklerinde çakışmalar gösteriyor. Sebep nedir?",
+      "options": {
+        "A": "Squash merge `main`'deki eski commit'leri sildiği için Git ilk PR'daki değişiklikleri kaybetmiştir",
+        "B": "Squash commit'i 12 commit'ten bağımsız yeni bir commit; Git onların `main`'e girdiğini bilmez",
+        "C": "Yeni iki commit `main`'e ait dosyaları değiştirdiği için Git bu durumda her zaman çakışma verir",
+        "D": "Aynı branch ikinci kez merge edilemez; Git bir branch'i `main`'e yalnızca bir kez kabul eder",
+        "E": "Squash merge `main`'i fast-forward ettiği için branch'in bütün geçmişi `main`'e iki kez eklenmiştir"
+      },
+      "answer": "B",
+      "tags": [
+        "se.vcs"
+      ],
+      "explain": {
+        "short": "Squash aynı değişiklikleri yeni kimlikli tek bir commit olarak yazar; branch'in asıl commit'leri `main`'in geçmişine hiç girmediği için Git onları yeniden birleştirmeye çalışır.",
+        "why": "Normal merge'de branch'in commit'leri `main`'in geçmişine girer; bir sonraki merge'de Git ortak atayı bu noktada bulur ve yalnızca yeni commit'leri karşılaştırır. Squash ise aynı değişiklikleri içeren ama yeni kimlikli tek bir commit yazar; Git açısından branch'in 12 commit'i hiç merge edilmemiştir ve ortak ata eskide kalır. Aynı satırlar bir tarafta squash commit'iyle, diğer tarafta 12 commit ve üstüne gelen yeni düzenlemelerle değiştiği için çakışma çıkar. Elif düzeltmelerini editöre tek sayfalık bir özet olarak verirse, editör sonraki teslimatta hangi düzeltmelerin zaten işlendiğini bilemez.",
+        "others": {
+          "A": "Squash hiçbir şeyi silmez; değişiklikler `main`'de tek bir commit olarak durur.",
+          "C": "Çakışma iki tarafın aynı satırları farklı değiştirmesiyle olur; bir dosyayı değiştirmek tek başına çakışma doğurmaz.",
+          "D": "Böyle bir kural yoktur; normal merge'den sonra aynı branch tekrar merge edilebilir ve yalnızca yeni commit'ler gelir.",
+          "E": "Squash fast-forward yapmaz ve branch geçmişini `main`'e eklemez; sorun tam da eklenmemesidir."
+        },
+        "tip": "Squash merge kullanan ekiplerde merge edilen branch kapatılır; devam eden iş güncel `main`'den açılan yeni bir branch'te yapılır.",
+        "clues": [
+          "squash merge"
+        ]
+      }
+    },
+    {
+      "id": "se-b-21",
+      "n": 21,
+      "section": "se",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir üründe yeni özellikler feature flag arkasında açılıyor ve açılan flag'ler koddan hiç kaldırılmıyor. İki yılda 140 flag birikti; çoğu yüzde 100 açık. Son olayda, yıllardır kapalı duran eski bir flag'in yanlışlıkla açılması unutulmuş bir kod yolunu canlandırıp hatalı fiyatlar gösterdi. Biriken flag'lerin teknik borç olmasının asıl sebebi hangisidir?",
+      "options": {
+        "A": "Her flag kontrolü istek başına ölçülebilir bir gecikme eklediği için birikince performans borcuna dönüşür",
+        "B": "Her flag kodda test edilmesi gereken bir dal açar; eski dallar bakımsız kalır ve kombinasyonlar çoğalır",
+        "C": "Flag'ler yalnızca test ortamında kullanılmalıdır; üretim kodunda bulunmaları kendi başına bir kural ihlalidir",
+        "D": "Flag değerleri sürüm kontrolüne girmediği için kimin neyi değiştirdiği hiçbir zaman bilinemez",
+        "E": "Flag sayısı arttıkça build ve deploy süresi doğrusal olarak uzar ve bütün pipeline yavaşlar"
+      },
+      "answer": "B",
+      "tags": [
+        "se.delivery",
+        "se.process"
+      ],
+      "explain": {
+        "short": "Her flag bakımı ve testi gereken bir kod dalıdır; kaldırılmayan flag'ler hiç çalıştırılmayan ama hâlâ canlanabilen kod yolları biriktirir.",
+        "why": "Her flag bir `if` ile iki yol yaratır; 10 bağımsız flag teorik olarak 1.024 farklı davranış kombinasyonu demektir ve kimse hepsini test etmez. Yüzde 100 açık bir flag'in kapalı dalı artık hiç çalıştırılmayan, ama bir ayar değişikliğiyle hâlâ canlanabilen ölü koddur. Mehmet evdeki her eski kabloyu 'belki lazım olur' diye duvarda bırakırsa, bir gün yanlış şalteri kaldırdığında hangi odanın elektriğinin gideceğini kimse bilemez.",
+        "others": {
+          "A": "Bir flag kontrolü genellikle bellekte bir okumadır; olayın sebebi gecikme değil bakımsız kod yolu.",
+          "C": "Release ile deploy'u ayırmak için flag'ler tam da üretimde kullanılır; sorun kalıcı hâle gelmeleri.",
+          "D": "Flag yönetim araçlarının çoğu değişiklik kaydı tutar; sorun kayıt eksikliği değil kodda kalan dallar.",
+          "E": "Flag sayısı build ve deploy süresini anlamlı biçimde etkilemez."
+        },
+        "tip": "Bir release flag'i eklerken kaldırma işini de aynı anda sahibi ve tarihiyle kaydet; flag tamamen açıldıktan sonra kapalı dalı silmek işin parçasıdır.",
+        "clues": [
+          "koddan hiç kaldırılmıyor"
+        ]
+      }
+    },
+    {
+      "id": "se-b-22",
+      "n": 22,
+      "section": "se",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ödeme servisinin CI hattında 400 e2e test var; hepsi gerçek ödeme sağlayıcısının sandbox ortamına bağlanıyor. Hat 90 dakika sürüyor ve sandbox kesintileri yüzünden çalıştırmaların yaklaşık yüzde 8'i koddan bağımsız kırılıyor. Hedef: her PR'a 10 dakika içinde güvenilir geri bildirim vermek; sağlayıcıyla entegrasyonun bozulması ise yine de kısa sürede yakalanmalı. En uygun karar hangisidir?",
+      "options": {
+        "A": "E2E testleri on paralel makineye bölüp sandbox'a bağlı hâlde her PR'da çalıştırmaya devam etmek",
+        "B": "Bütün e2e testleri silip yalnızca mock'lanmış sağlayıcıya karşı yazılmış unit testlerle ilerlemek",
+        "C": "Kırılan e2e testleri PR'da otomatik olarak beş kez yeniden çalıştırıp biri geçerse PR'ı onaylamak",
+        "D": "E2E testleri PR hattından çıkarıp yalnızca ayda bir yapılan manuel regresyon turunda çalıştırmak",
+        "E": "Kontrollerin çoğunu stub'lı alt katman testlerine taşıyıp sandbox'ta birkaç kritik akışı ayrıca koşmak"
+      },
+      "answer": "E",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Hızlı ve kararlı PR geri bildirimi stub'a karşı alt katman testlerinden, entegrasyon güvencesi ise sandbox'ta ayrı koşan birkaç kritik akıştan gelir.",
+        "why": "İki hedef iki ayrı katmanla karşılanır: iş kurallarının ve hata durumlarının çoğu sağlayıcıyı taklit eden bir stub'a karşı saniyeler içinde ve dış sisteme bağlı olmadan test edilir; bu PR geri bildirimini hızlı ve kararlı yapar. Gerçek bağlantı ise birkaç kritik akışla (ödeme al, iade et) ayrı bir işte, örneğin saatte bir ve sürüm öncesinde denenir; kırılması entegrasyon sinyali olarak izlenir ama PR'ları bloklamaz. Bir pilot prosedürlerin çoğunu simülatörde çalışır, ama gerçek uçakla da düzenli kısa uçuşlar yapar.",
+        "others": {
+          "A": "Paralellik süreyi kısaltır ama sandbox kaynaklı yüzde 8'lik kırılma aynen kalır; geri bildirim güvenilir olmaz.",
+          "B": "Sağlayıcıyla gerçek entegrasyonun bozulması hiç yakalanmaz; kısıtlardan biri doğrudan ihlal edilir.",
+          "C": "Retry hattı daha da uzatır ve gerçek aralıklı hataları da 'biri geçti' diye gizler.",
+          "D": "Entegrasyon bozulması ay sonuna kadar fark edilmez; 'kısa sürede yakala' kısıtı ihlal edilir."
+        },
+        "tip": "Kontrol etmediğin bir dış sisteme bağlı testleri PR'ı bloklayan hatta koyma; onları ayrı izle ve stub ile gerçek davranış arasındaki farkı contract testlerle küçült."
+      }
+    },
+    {
+      "id": "se-b-23",
+      "n": 23,
+      "section": "se",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ekip `users` tablosundaki `name` sütununu `first_name` ve `last_name` olarak ikiye ayıracak. Deploy'lar rolling yapılıyor: birkaç dakika boyunca eski ve yeni uygulama sürümü aynı veritabanına aynı anda istek atıyor. Kısıtlar: kesinti olmayacak ve sorun çıkarsa uygulama 5 dakika içinde önceki sürüme geri alınabilecek. En uygun plan hangisidir?",
+      "options": {
+        "A": "Sütunu dönüştüren migration'ı ve yeni sütunları kullanan kodu tek bir deploy'da birlikte çıkarmak",
+        "B": "Gece bakım penceresinde uygulamayı durdurup migration'ı çalıştırmak, ardından yeni sürümü açmak",
+        "C": "Yeni sütunları ekleyip bir süre iki yere yazmak, veriyi doldurmak; eski sütunu en son ayrı deploy'da silmek",
+        "D": "Önce eski `name` sütununu silen migration'ı çıkarmak, ardından yeni sütunları kullanan kodu deploy etmek",
+        "E": "Yeni sürümü ayrı bir veritabanı kopyasına bağlayıp iki veritabanını her gece toplu olarak eşitlemek"
+      },
+      "answer": "C",
+      "tags": [
+        "se.delivery"
+      ],
+      "explain": {
+        "short": "Expand-contract ile her adımda şema hem eski hem yeni sürümle uyumlu kalır; böylece rolling deploy ve hızlı geri dönüş güvende olur.",
+        "why": "Önce şema genişletilir (yeni sütunlar eklenir, eskisi kalır), uygulama bir süre her iki yere de yazar, eski satırlar doldurulur ve okumalar yeni sütunlara çevrilir; herkes yeni sütunları kullanınca eski sütun ayrı bir deploy'da kaldırılır. Her adımda hem önceki hem sonraki uygulama sürümü şemayla çalışabildiği için rolling deploy sırasında hata çıkmaz ve 5 dakikalık geri dönüş mümkündür. Bir köprü yenilenirken yanına yenisi yapılır, trafik oraya alınır, eskisi en son yıkılır; önce eskisi yıkılmaz.",
+        "others": {
+          "A": "Migration biter bitmez hâlâ çalışan eski sürüm `name` sütununu bulamaz; geri alınan eski kod da çalışmaz.",
+          "B": "Uygulamayı durdurmak kesinti demektir; 'kesinti olmayacak' kısıtını doğrudan ihlal eder.",
+          "D": "Sütun silindiği anda eski sürüm hata vermeye başlar ve önceki sürüme geri dönüş de imkânsızlaşır.",
+          "E": "Gün boyunca iki sürüm farklı veri görür; eşitleme sırasında tutarsızlık ve çakışan yazmalar oluşur."
+        },
+        "tip": "Şema değişikliğinde kural: her deploy bir önceki uygulama sürümüyle de çalışan bir şema bırakmalı; yıkıcı adım hep en sona ve ayrı bir deploy'a kalır.",
+        "clues": [
+          "eski ve yeni uygulama sürümü aynı veritabanına aynı anda istek atıyor"
+        ]
+      }
+    },
+    {
+      "id": "se-b-24",
+      "n": 24,
+      "section": "se",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir mobil uygulama ekibi iki haftada bir mağazaya sürüm gönderiyor; mağaza incelemesi 1-3 gün sürüyor ve kullanıcıların bir kısmı eski sürümde kalıyor. `main`'de 3.5 için yarım kalmış özellikler varken mağazadaki 3.4'te kritik bir çökme bulundu ve 3.4.1 hemen gönderilmeli. Düzeltme 3.5'te de bulunmalı. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "Düzeltmeyi `main`'e yapıp 3.5'i yarım özellikleriyle birlikte hemen mağazaya göndermek",
+        "B": "Düzeltmeyi yalnızca 3.4 için açılan branch'e yapıp oradan göndermek, `main`'e ise hiç taşımamak",
+        "C": "`main`'i 3.4 etiketine geri sarıp düzeltmeyi yapmak, ardından 3.5 işlerini yeniden uygulamak",
+        "D": "3.4 etiketinden açılan bir release branch'inden 3.4.1'i çıkarmak; düzeltmeyi `main`'e de taşımak",
+        "E": "Düzeltme için uzun ömürlü bir `hotfix` branch'i açıp 3.5 bitene kadar merge etmeden bekletmek"
+      },
+      "answer": "D",
+      "tags": [
+        "se.vcs"
+      ],
+      "explain": {
+        "short": "Release branch mağazadaki kodu yarım işlerden ayrı tutar; düzeltmenin `main`'e de taşınması hatanın 3.5'te geri gelmesini önler.",
+        "why": "3.4 etiketinden açılan release branch, mağazadaki sürümün tam kodunu yaşatır; yarım kalmış 3.5 işleri ona karışmaz ve 3.4.1 yalnızca düzeltmeyi içerir. Düzeltmenin `main`'e de alınması (cherry-pick ya da merge ile) bir sonraki sürümde çökmenin geri gelmesini önler. Bir kitabın basılmış baskısında bulunan hata, okurlara düzeltme sayfası olarak gönderilir ve yazılmakta olan yeni baskıya da işlenir.",
+        "others": {
+          "A": "Kullanıcıya bitmemiş özellikler gider; yeni hatalar ve inceleme reddi riski doğar.",
+          "B": "3.5 çıktığında aynı çökme geri gelir; düzeltme yalnızca eski sürümde kalmış olur.",
+          "C": "Paylaşılan `main`'in geçmişini yeniden yazmak herkesin yerel çalışmasını bozar ve gereksiz risk yaratır.",
+          "E": "3.4.1 gecikir ve düzeltme haftalarca `main`'den uzak kalarak yeni çakışmalar biriktirir."
+        },
+        "tip": "Kullanıcıların eski sürümde kalabildiği ürünlerde (mobil, masaüstü, kurulumlu yazılım) yayınlanan her sürümün kaynağı bir etiketle korunur; trunk-based çalışan ekipler bile gerektiğinde kısa ömürlü bir release branch keser."
+      }
+    },
+    {
+      "id": "se-b-25",
+      "n": 25,
+      "section": "se",
+      "level": 401,
+      "passage": null,
+      "stem": "Altı kişilik bir ekipte 8 yıllık faturalama modülünde hiç test yok; son altı ayda üretimdeki hataların yüzde 40'ı buradan çıktı ve bu modüldeki bir değişiklik diğer modüllere göre üç kat uzun sürüyor. İş tarafı yeni özellik akışının durmasını kabul etmiyor, yeni kişi alımı yok ve modülde neredeyse her sprint değişiklik yapılıyor. En uygun karar hangisidir?",
+      "options": {
+        "A": "Yeni özellik geliştirmeyi üç ay dondurup faturalama modülünü sıfırdan yeniden yazmak",
+        "B": "Her sprint kapasitenin bir kısmıyla, dokunulan yerlere önce test ekleyip modülü adım adım iyileştirmek",
+        "C": "Modüle yalnızca zorunlu olduğunda dokunup borcu iş tarafı açıkça izin verene kadar bilinçli olarak ertelemek",
+        "D": "Önce testsiz biçimde kapsamlı bir refactor yapıp testleri modül temizlendikten sonra yazmak",
+        "E": "Modülü başka bir dile taşıyacak ayrı bir ekip kurup mevcut ekibin özelliklere devam etmesini sağlamak"
+      },
+      "answer": "B",
+      "tags": [
+        "se.process"
+      ],
+      "explain": {
+        "short": "Borcun faizi her sprint ödeniyor; dokunulan yerlere önce test ekleyip sabit bir payla adım adım iyileştirmek hem özellik akışını hem güvenliği korur.",
+        "why": "Modülde neredeyse her sprint çalışılıyor; yani borcun faizi (üç kat süre, hataların yüzde 40'ı) her sprint ödeniyor. Dokunulan her parçaya önce mevcut davranışı kilitleyen testler (characterization test) ekleyip sonra temizlemek, özellik akışını durdurmadan en çok değişen yerleri ilk iyileştirir. Mehmet evini taşınmadan yeniler: her hafta bir odayı boşaltıp düzeltir, ev hiç boş kalmaz ve en çok kullanılan odadan başlar.",
+        "others": {
+          "A": "İş tarafının kısıtını ihlal eder; ayrıca testsiz eski davranışı sıfırdan yazmak koda gömülü kuralları kaybettirir.",
+          "C": "Faiz zaten her sprint ödeniyor; ertelemek borcu ve hata oranını büyütmekten başka bir şey yapmaz.",
+          "D": "Test olmadan yapılan büyük refactor, davranışı bozup bozmadığını gösteremez ve yeni hatalar üretir.",
+          "E": "Yeni kişi alımı yok ve altı kişiden ayrı ekip kurmak özellik akışını keser; dil değiştirmek de borcu kendiliğinden çözmez."
+        },
+        "tip": "Borcu ödemenin en ucuz anı o koda zaten dokunduğun andır; 'bulduğundan temiz bırak' alışkanlığını sabit bir sprint payıyla destekle."
+      }
+    },
+    {
+      "id": "se-b-26",
+      "n": 26,
+      "section": "se",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir eğitim platformu öğrencilerin yüklediği rastgele kodu sunucularında çalıştırıp sonucunu gösteriyor; aynı fiziksel makinede farklı müşterilerin kodları aynı anda çalışacak. Güvenlik ekibinin şartı: işletim sistemi çekirdeğindeki bilinmeyen bir açık bile bir müşterinin kodunun diğerine ulaşmasına izin vermemeli. Her çalıştırmanın en fazla birkaç saniyede başlaması da isteniyor. En uygun yalıtım hangisidir?",
+      "options": {
+        "A": "Her kodu standart bir container'da, root yetkisi olmayan bir kullanıcıyla çalıştırmak",
+        "B": "Bütün müşterilerin kodlarını tek bir container'da ayrı process'ler olarak çalıştırmak",
+        "C": "Container'lara CPU ve bellek limitleri koyarak her müşterinin kaynak tüketimini sınırlamak",
+        "D": "Kodu çalıştırmadan önce statik analizle tarayıp tehlikeli sistem çağrılarını engellemek",
+        "E": "Her çalıştırmayı kendi çekirdeği olan hafif bir sanal makinede (microVM) başlatmak"
+      },
+      "answer": "E",
+      "tags": [
+        "se.delivery"
+      ],
+      "explain": {
+        "short": "Şart çekirdek açığına karşı da yalıtım istediği için her müşteriye ayrı çekirdek gerekir; microVM bunu hızlı açılışla sağlar.",
+        "why": "Container'lar host çekirdeğini paylaşır; çekirdekteki bir açık bir container'dan çıkıp aynı makinedeki diğerlerine ulaşmayı mümkün kılar. Şart 'çekirdek açığı bile' dediği için her müşterinin kendi çekirdeği olmalıdır; bu da sanal makine sınırıdır. MicroVM'ler gereksiz donanım emülasyonunu atarak bu sınırı saniyenin altındaki açılış süreleriyle sunar. Bir yurtta odaların kilidi ne kadar sağlam olursa olsun ortak koridor vardır; gerçekten ayrı kalmak isteyen ayrı bir eve ihtiyaç duyar.",
+        "others": {
+          "A": "Root olmamak saldırı yüzeyini küçültür ama bütün container'lar aynı çekirdeği paylaştığı için çekirdek açığı yine geçiş sağlar.",
+          "B": "Aynı container'daki process'ler arasında yalıtım daha da azdır; müşteriler birbirinin dosyalarına kolayca ulaşabilir.",
+          "C": "Kaynak limiti gürültülü komşu sorununu çözer; bir güvenlik sınırı değildir.",
+          "D": "Rastgele kodda statik analiz kesin olamaz ve bilinmeyen çekirdek açıklarını hiç göremez."
+        },
+        "tip": "Kendi yazdığın, güvendiğin kod için container yalıtımı genellikle yeter; güvenmediğin başkasının kodunu çalıştırıyorsan çekirdek sınırını da hesaba kat.",
+        "clues": [
+          "çekirdeğindeki bilinmeyen bir açık bile"
+        ]
+      }
+    },
+    {
+      "id": "se-b-27",
+      "n": 27,
+      "section": "se",
+      "level": 401,
+      "passage": null,
+      "stem": "1.200 testlik bir CI hattında yaklaşık 15 test ara sıra koddan bağımsız kırılıyor. Geliştiriciler kırmızı hattı alışkanlıkla üç kez yeniden başlatıyor; merge'ler gecikiyor ve geçen ay gerçek bir hata 'yine flaky' denip görmezden gelindi. Ekibin bu testlere ayıracak zamanı var ama hepsini bu hafta düzeltemez. En uygun karar hangisidir?",
+      "options": {
+        "A": "Flaky testleri hemen silip zamanı olunca ilgili özellikler için onları baştan yazmak",
+        "B": "Flaky testleri bloklamayan ayrı bir gruba alıp her birini sahibi ve tarihi belli bir kayıtla düzeltmek",
+        "C": "Hattı, kırılan her testi otomatik olarak beş kez yeniden çalıştıracak biçimde ayarlamak",
+        "D": "Flaky testlerin bulunduğu modüllerdeki integration testleri e2e testlerle değiştirmek",
+        "E": "Kırmızı hatta rağmen merge'e izin verip kararı her seferinde o anki geliştiricinin yorumuna bırakmak"
+      },
+      "answer": "B",
+      "tags": [
+        "se.testing",
+        "se.process"
+      ],
+      "explain": {
+        "short": "Karantina güvenilmeyen testleri ana hattan ayırıp hattı yeniden güvenilir kılar; sahip ve tarih ise testlerin unutulmamasını sağlar.",
+        "why": "Asıl zarar güvenin kaybolmasıdır: hat sık sık boşuna kırmızı oldukça insanlar gerçek kırmızıyı da görmezden gelir. Karantina, 15 testi ana hattan çıkarıp hattı yeniden anlamlı yapar; testler yine çalışır ve sonuçları izlenir ama merge'ü bloklamaz. Sahip ve tarih ise karantinanın bir çöplüğe dönüşmesini önler. Apartmanda üç dedektör sürekli boşuna ötüyorsa sakinler sonunda gerçek yangın alarmını da duymazdan gelir; o üçü ayrı bir panele alınıp tamire gönderilir, diğerleri binayı korumaya devam eder.",
+        "others": {
+          "A": "O testlerin koruduğu davranış korumasız kalır ve 'zamanı olunca' çoğu zaman hiç gelmez.",
+          "C": "Retry hattı yeşile boyar ama kök nedenler kalır; race condition gibi gerçek aralıklı hatalar da gizlenir.",
+          "D": "E2E testler daha çok hareketli parça içerdiği için genellikle daha da flaky'dir.",
+          "E": "Hattın anlamını tamamen kaldırır ve gerçek hatayı kaçırma sorununu büyütür."
+        },
+        "tip": "Karantinadaki test sayısını görünür bir metrik olarak izle; belirlenen süreyi aşan test ya düzeltilir ya da bilinçli bir kararla silinir."
+      }
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "id": "conc-a",
+  "title": "Eşzamanlılık · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "conc-a-01",
+      "n": 1,
+      "section": "conc",
+      "level": 101,
+      "passage": null,
+      "stem": "İki thread aynı paylaşılan değişkene hiçbir senkronizasyon olmadan erişiyor. Bu durumu bir race condition yapan temel özellik hangisidir?",
+      "options": {
+        "A": "Sonuç, en az biri yazan bu erişimlerin hangi sırayla iç içe geçtiğine bağlı olabiliyor",
+        "B": "İki thread'in aynı anda iki farklı işlemci çekirdeğinde fiziksel olarak çalışıyor olması",
+        "C": "Thread'lerden birinin, diğerinin tuttuğu bir kaynağı sonsuza kadar beklemesi",
+        "D": "Değişkene çok sık erişildiği için programın gözle görülür biçimde yavaşlaması",
+        "E": "İki thread'in de değişkeni aynı anda yalnızca okuması"
+      },
+      "answer": "A",
+      "tags": [
+        "conc.race"
+      ],
+      "explain": {
+        "short": "Race condition, sonucun zamanlamaya bağlı olmasıdır: en az biri yazan, korumasız erişimler farklı sırayla iç içe geçtiğinde farklı sonuçlar çıkar.",
+        "why": "Ayşe ile John ortak bir alışveriş listesine aynı anda bakıp ikisi de süt eksik diye markete giderse eve iki şişe süt gelir; aynı iş bir gün tek, bir gün çift süt üretir. Belirleyici olan, sonucun kimin önce bakıp kimin önce yazdığına bağlı olmasıdır. Bunun için iki çekirdek bile gerekmez: tek çekirdekte işletim sisteminin thread'i yarıda kesmesi aynı iç içe geçmeyi yaratır.",
+        "others": {
+          "B": "Race için gerçek paralellik şart sanılır; tek çekirdekte de preemption, okuma ile yazma arasına başka thread'i sokabilir.",
+          "C": "Bu deadlock ya da starvation tarifidir; race condition'da kimse beklemez, tam tersine herkes korumasız ilerler.",
+          "D": "Yavaşlık contention belirtisidir; race condition hızdan değil yanlış sonuçtan söz eder.",
+          "E": "Yalnızca okuyan erişimler veriyi değiştirmediği için sıraları sonucu etkilemez; race için en az bir yazan gerekir."
+        },
+        "tip": "Bir kod parçası için şu soruyu sor: iki thread'in adımlarını farklı sırayla dizersem sonuç değişir mi? Değişiyorsa ve paylaşılan veri korunmuyorsa race var demektir.",
+        "clues": [
+          "hiçbir senkronizasyon olmadan"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-02",
+      "n": 2,
+      "section": "conc",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir mutex ile korunan kritik bölge için mutex'in sağladığı temel garanti hangisidir?",
+      "options": {
+        "A": "Aynı mutex'i alan thread'lerden aynı anda en fazla biri kritik bölgenin içinde olur",
+        "B": "Bekleyen thread'ler kritik bölgeye kesinlikle geliş sırasına (FIFO) göre girer",
+        "C": "Kilidi tutan thread, kilidi bırakana kadar işletim sistemi tarafından kesintiye uğratılmaz",
+        "D": "Korunan değişkene kilit almadan erişen başka kod parçaları da otomatik olarak engellenir",
+        "E": "Mutex kullanan bir programda deadlock oluşması imkânsız hale gelir"
+      },
+      "answer": "A",
+      "tags": [
+        "conc.sync"
+      ],
+      "explain": {
+        "short": "Mutex karşılıklı dışlama (mutual exclusion) sağlar: aynı kilidi kullanan thread'lerden yalnızca biri o anda kritik bölgededir.",
+        "why": "Tek anahtarı olan bir ofis tuvaleti gibi düşün: anahtarı alan girer, diğerleri anahtar geri gelene kadar bekler. Anahtar kimin önce sıraya girdiğini, içerideki kişinin ne kadar kalacağını ya da anahtarsız birinin pencereden girip girmeyeceğini garanti etmez. Mutex da yalnızca aynı kilidi alan kodlar arasında sırayla geçişi garanti eder.",
+        "others": {
+          "B": "Adalet (fairness) varsayılır; çoğu mutex sırayı garanti etmez, yeni gelen bir thread bekleyenin önüne geçebilir.",
+          "C": "Kilit tutmak preemption'ı kapatmaz; thread kilit elindeyken de işlemciden atılabilir, diğerleri yalnızca kilitte bekler.",
+          "D": "Mutex gönüllü bir anlaşmadır; kilidi almadan değişkene dokunan kod hiçbir şekilde engellenmez.",
+          "E": "Tam tersine, birden fazla mutex yanlış sırayla alınırsa deadlock'un ön koşulu oluşur."
+        },
+        "tip": "Bir değişkeni korumak, ona dokunan her yolun aynı kilidi almasıyla olur; tek bir unutulmuş erişim tüm korumayı boşa çıkarır."
+      }
+    },
+    {
+      "id": "conc-a-03",
+      "n": 3,
+      "section": "conc",
+      "level": 101,
+      "passage": null,
+      "stem": "T1 thread'i kilit A'yı tutuyor ve kilit B'yi bekliyor; T2 thread'i kilit B'yi tutuyor ve kilit A'yı bekliyor. İkisi de bloklanmış durumda, işlemci kullanmıyor ve hiçbiri kendiliğinden kilidini bırakmayacak. Bu durumun adı nedir?",
+      "options": {
+        "A": "Livelock",
+        "B": "Deadlock",
+        "C": "Starvation",
+        "D": "Race condition",
+        "E": "Priority inversion"
+      },
+      "answer": "B",
+      "tags": [
+        "conc.deadlock"
+      ],
+      "explain": {
+        "short": "Her thread diğerinin tuttuğu kaynağı bekliyor ve bu bekleme döngüsel; hiçbiri ilerleyemiyor: bu deadlock'tur.",
+        "why": "Dar bir köprüye iki ucundan iki araba girip ortada burun buruna gelirse ve ikisi de geri gitmeyi reddederse sonsuza kadar orada kalırlar. Deadlock'ta da her taraf bir kaynağı tutup diğerininkini bekler (circular wait) ve kimse elindekini bırakmaz. Önemli ayrıntı: thread'ler bloklanmıştır, yani işlemci harcamazlar.",
+        "others": {
+          "A": "Livelock'ta thread'ler bloklanmaz, sürekli tepki verip durum değiştirir ve işlemci harcar; burada ikisi de hareketsiz bekliyor.",
+          "C": "Starvation'da sistem ilerler ama bir thread sürekli geri planda kalır; burada hiçbir thread ilerlemiyor.",
+          "D": "Race condition sonucun zamanlamaya bağlı olmasıdır; burada sorun yanlış sonuç değil, hiç sonuç olmaması.",
+          "E": "Priority inversion, yüksek öncelikli bir thread'in düşük öncelikli birinin tuttuğu kilidi beklerken araya orta öncelikli işlerin girmesidir; burada öncelik farkı yok, karşılıklı bekleme var."
+        },
+        "tip": "Donmuş bir serviste thread dump alıp thread'lerin BLOCKED durumda birbirinin kilidini beklediğini görürsen deadlock; RUNNABLE ve işlemci yakıyorlarsa livelock ya da sonsuz döngü ara.",
+        "clues": [
+          "kilit A'yı tutuyor ve kilit B'yi bekliyor",
+          "işlemci kullanmıyor"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-04",
+      "n": 4,
+      "section": "conc",
+      "level": 101,
+      "passage": null,
+      "stem": "Eşzamanlı programlamada bir işlemin atomic olması ne anlama gelir?",
+      "options": {
+        "A": "İşlem derlendiğinde tek bir makine komutuna dönüşür",
+        "B": "İşlem o kadar kısa sürer ki araya başka bir thread giremez",
+        "C": "Diğer thread'ler işlemi ya hiç başlamamış ya da bitmiş görür, ara hâlini göremez",
+        "D": "İşlemin sonucu kalıcı olarak saklanır ve program çökse bile kaybolmaz",
+        "E": "Kaynak kodda tek satırda yazılan bir ifade, örneğin `x = x + 1`, bölünmeden çalışır"
+      },
+      "answer": "C",
+      "tags": [
+        "conc.atomic"
+      ],
+      "explain": {
+        "short": "Atomiklik bölünmezliktir: başka hiçbir thread işlemin ara durumunu gözlemleyemez ya da araya giremez.",
+        "why": "Mehmet bankada kendi iki hesabı arasında para aktarırken, Zeynep bakiye sorgulasa paranın bir hesaptan çıkıp diğerine henüz girmediği anı görmemeli; ya aktarım öncesini ya sonrasını görmeli. Atomic işlem bu garantiyi verir. Ne kadar kısa sürdüğü ya da kaç satırda yazıldığı değil, ara hâlin dışarıdan görünmemesi önemlidir.",
+        "others": {
+          "A": "Tek komut olmak yetmez; örneğin çok çekirdekte bellekteki bir değeri artıran tek komut bile özel bir kilit öneki olmadan atomik olmayabilir.",
+          "B": "Süre garanti değildir; işletim sistemi bir thread'i en kısa işlemin ortasında bile kesebilir.",
+          "D": "Bu kalıcılık (durability) özelliğidir; atomiklik görünürlükle ve bölünmezlikle ilgilidir, diske yazmakla değil.",
+          "E": "`x = x + 1` tek satır olsa da oku, artır, yaz adımlarına ayrılır ve aralarına başka thread girebilir."
+        },
+        "tip": "Bir işlemin atomik olduğunu satır sayısından değil, kullandığın kilit ya da atomic API'nin verdiği garantiden çıkar."
+      }
+    },
+    {
+      "id": "conc-a-05",
+      "n": 5,
+      "section": "conc",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki kodda iki thread aynı anda çalışıyor ve hiçbir senkronizasyon kullanılmıyor. Program bittiğinde `count` için hangisi kesin olarak doğrudur?",
+      "code": "shared count = 0\n\nthread T1:\n  repeat 1000 times: count = count + 1\n\nthread T2:\n  repeat 1000 times: count = count + 1",
+      "options": {
+        "A": "Her zaman 2000 olur, çünkü `count = count + 1` tek satır olduğu için bölünmez",
+        "B": "1000 ile 2000 arasında olur, çünkü bir thread'in kendi artışları hiç kaybolmaz",
+        "C": "2000'i aşabilir, çünkü iki thread aynı artışı iki kez yazabilir",
+        "D": "2000'den küçük çıkabilir, ama hiçbir koşulda 2000'i aşamaz",
+        "E": "Tek çekirdekli işlemcide her zaman 2000 olur, sorun yalnızca çok çekirdekte görülür"
+      },
+      "answer": "D",
+      "tags": [
+        "conc.race"
+      ],
+      "explain": {
+        "short": "Artışlar oku-artır-yaz adımlarından oluştuğu için bazıları kaybolabilir (lost update), ama yazılan her değer okunan bir değerin bir fazlası olduğu için toplam 2000'i geçemez.",
+        "why": "Ayşe ve John ortak bir sayaç kağıdına bakıp sayıyı akıllarında bir artırıp geri yazıyor. İkisi de 5'i görüp 6 yazarsa bir artış kaybolur; ama hiçbir zaman gerçekte yapılandan fazla artış görünmez, çünkü her yazı en fazla bir artış taşır. Kayıplar o kadar kötü dizilebilir ki sonuç 1000'in bile altına inebilir; kuramsal olarak 2'ye kadar düşer.",
+        "others": {
+          "A": "Kaynak koddaki tek satır makinede okuma, toplama ve yazma olarak ayrılır; araya giren thread artışı ezebilir.",
+          "B": "Bir thread uzun süre bayat bir değer tutup sonra yazarsa diğerinin yüzlerce artışını birden siler, bu yüzden sonuç 1000'in de altına inebilir.",
+          "C": "Her yazma tek bir okumanın bir fazlasıdır; kaybolan artış olabilir ama yoktan fazladan artış doğmaz.",
+          "E": "Tek çekirdekte de işletim sistemi thread'i okuma ile yazma arasında kesip diğerini çalıştırabilir, aynı kayıp yaşanır."
+        },
+        "tip": "Testte hep 2000 görmek kodun doğru olduğunu kanıtlamaz; paylaşılan sayaçları atomic artırma ya da kilitle güncelle.",
+        "clues": [
+          "hiçbir senkronizasyon kullanılmıyor"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-06",
+      "n": 6,
+      "section": "conc",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir e-ticaret servisinde son ürün için iki thread aynı kodu aynı anda çalıştırıyor. `stock` bir atomic değişken; `get()` ve `decrement()` tek tek atomik. `stock` değerinin -1'e düşmesi mümkün müdür?",
+      "code": "shared atomic stock = 1\n\n// T1 ve T2 aynı anda çalıştırır\nif stock.get() > 0:\n  stock.decrement()\n  ship_order()",
+      "options": {
+        "A": "Hayır; `stock` atomic olduğu için onu kullanan `if` bloğu da bölünmeden çalışır",
+        "B": "Evet; iki thread de `get()` ile 1 okuyup kontrolü geçebilir, sonra iki azaltma -1 yapar",
+        "C": "Hayır; iki azaltma çakışırsa biri kaybolur ve `stock` en kötü ihtimalle 0'da kalır",
+        "D": "Evet; ama tek sebep `get()`'in bayat değer okuması, okuma kilitle korunursa sorun biter",
+        "E": "Hayır; atomic bir değişken, değerini sıfırın altına indirecek bir işlemi reddeder"
+      },
+      "answer": "B",
+      "tags": [
+        "conc.atomic",
+        "conc.race"
+      ],
+      "explain": {
+        "short": "Her işlem tek başına atomik ama kontrol ile azaltma ayrı işlemler; ikisinin arasına diğer thread girebilir (check-then-act).",
+        "why": "Sinemada son koltuğa iki gişe görevlisi aynı anda bakıyor: ikisi de ekranda boş görüyor, ikisi de bilet kesiyor. Ekrana bakmak da bilet kesmek de tek tek sağlam işlemler, ama bakmak ile kesmek arasında boşluk var. Çözüm, kontrol ve azaltmayı tek atomik adıma çevirmektir: örneğin değer hâlâ 1 ise 0 yap diyen bir compare-and-swap ya da ikisini birlikte saran bir kilit.",
+        "others": {
+          "A": "Atomiklik yalnızca tek tek çağrılar için geçerlidir; değişkeni kullanan kod bloğu kendiliğinden bölünmez olmaz.",
+          "C": "Atomic `decrement()` artışları ya da azaltmaları kaybetmez; iki azaltma da uygulanır ve sonuç -1 olur.",
+          "D": "Okuma tamamen güncel olsa bile ikisi aynı anda 1 görebilir; sorun okuma ile azaltma arasındaki boşluktadır.",
+          "E": "Atomic tipler alt sınır denetimi yapmaz; sıradan bir tamsayı gibi negatif değere iner."
+        },
+        "tip": "Atomic değişken kullanmak, onu içeren her algoritmayı thread-safe yapmaz; önce kontrol, sonra işlem kalıbını gördüğün yerde boşluğu ara.",
+        "clues": [
+          "if stock.get() > 0:"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-07",
+      "n": 7,
+      "section": "conc",
+      "level": 201,
+      "passage": null,
+      "stem": "İki thread aşağıdaki kodu aynı anda çalıştırıyor ve sistem ara sıra tamamen donuyor. Hangi değişiklik deadlock'u kesin olarak önler?",
+      "code": "thread T1:          thread T2:\n  lock(A)             lock(B)\n  lock(B)             lock(A)\n  transfer()          transfer()\n  unlock(B)           unlock(A)\n  unlock(A)           unlock(B)",
+      "options": {
+        "A": "T1'in kilitleri bırakma sırasını ters çevirip önce A'yı, sonra B'yi bırakmasını sağlamak",
+        "B": "Her iki thread'de de ilk kilidi aldıktan hemen sonra kısa bir `sleep` eklemek",
+        "C": "İki thread'in de kilitleri aynı sırayla, önce A sonra B olarak almasını sağlamak",
+        "D": "İki kilidi de aynı thread'in tekrar alabildiği reentrant (recursive) mutex'lere çevirmek",
+        "E": "T2'nin işletim sistemi önceliğini T1'den yüksek yapıp önce onun bitmesini sağlamak"
+      },
+      "answer": "C",
+      "tags": [
+        "conc.deadlock"
+      ],
+      "explain": {
+        "short": "Herkes kilitleri aynı global sırayla alırsa döngüsel bekleme (circular wait) oluşamaz ve deadlock imkânsızlaşır.",
+        "why": "İki aşçı aynı tavayı ve aynı bıçağı istiyor: biri önce tavayı, diğeri önce bıçağı kaparsa ikisi de ötekinin aletini bekler. Mutfakta önce tava, sonra bıçak kuralı konursa tavayı alamayan bıçağa hiç uzanmaz, bekleme döngüsü kurulamaz. T1 ve T2 aynı sırayla kilitlenince, A'yı alamayan thread B'yi de tutmadığı için diğeri işini bitirip ikisini de bırakır.",
+        "others": {
+          "A": "Bırakma sırası deadlock'u etkilemez; sorun kilitleri alırken oluşan döngüsel beklemededir.",
+          "B": "Uyku yalnızca zamanlamayı değiştirir; hatta iki thread'in de ilk kilidi alıp beklemesini kolaylaştırarak deadlock'u sıklaştırır.",
+          "D": "Reentrant mutex yalnızca aynı thread'in aynı kilidi tekrar almasına izin verir; iki farklı thread arasındaki döngüyü kırmaz.",
+          "E": "Öncelik zamanlamayı etkiler ama sırayı garanti etmez; T1 önce A'yı almışsa T2 yine B'yi tutup A'yı bekler."
+        },
+        "tip": "Birden fazla kilit alan her kod yolunda sabit bir sıra belirle (örneğin nesne kimliğine göre) ve bunu kod incelemesinde kural olarak denetle.",
+        "clues": [
+          "lock(A)             lock(B)"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-08",
+      "n": 8,
+      "section": "conc",
+      "level": 201,
+      "passage": null,
+      "stem": "Veritabanına aynı anda en fazla 3 bağlantı açılabiliyor. Ekip bunu bir counting semaphore ile sınırlıyor ve 5 thread aşağıdaki kodu aynı anda çalıştırmaya başlıyor. Ne olur?",
+      "code": "shared S = semaphore(3)\n\n// 5 thread aynı anda çalıştırır\nwait(S)\nuse_db_connection()\nsignal(S)",
+      "options": {
+        "A": "Yalnızca bir thread girer; semaphore da mutex gibi tek thread'e izin verir",
+        "B": "Beş thread de girer; semaphore yalnızca sayaç tutar, kimseyi bekletmez",
+        "C": "Üç thread girer; diğer ikisi hata alır ve veritabanı işini atlar",
+        "D": "Üç thread girer; diğer ikisi, içeridekilerden biri `signal` çağırana kadar bekler",
+        "E": "Üç thread girer; diğer ikisi ancak ilk üçünün hepsi çıktıktan sonra birlikte girer"
+      },
+      "answer": "D",
+      "tags": [
+        "conc.sync"
+      ],
+      "explain": {
+        "short": "Başlangıç değeri 3 olan semaphore üç `wait`'e izin verir, dördüncü ve beşinci `wait` sayaç sıfırda olduğu için bloklanır; her `signal` bir bekleyeni serbest bırakır.",
+        "why": "Üç kabini olan bir soyunma odası düşün: görevli Elif'in elinde üç jeton var. İlk üç kişi jeton alıp girer, dördüncü ve beşinci kapıda bekler. İçeriden biri çıkıp jetonunu bırakınca bekleyenlerden biri hemen girer; herkesin çıkmasını beklemek gerekmez.",
+        "others": {
+          "A": "Bu ikili (binary) semaphore ya da mutex davranışıdır; sayacı 3 ile başlayan semaphore üç geçişe izin verir.",
+          "B": "`wait` sayaç sıfırdayken thread'i bloklar; semaphore'u bekletmeyen bir sayaç sanmak onun bütün amacını kaçırmaktır.",
+          "C": "Hata döndürme `try_wait` gibi beklemeyen bir çağrının davranışıdır; düz `wait` hata vermez, bekler.",
+          "E": "Semaphore toplu geçiş yapmaz; her `signal` sayacı bir artırır ve tek bir bekleyeni hemen uyandırabilir."
+        },
+        "tip": "Bağlantı havuzları ve dış API'lere eşzamanlı istek sınırı gibi N kaynaklı durumlarda counting semaphore doğal araçtır; `signal`'ı hata yollarında da çağırmayı unutma.",
+        "clues": [
+          "semaphore(3)"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-09",
+      "n": 9,
+      "section": "conc",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki iki thread sıradan (atomic ya da volatile olmayan) değişkenler kullanıyor, kilit yok. Derleyici ve işlemci, bellek modelinin izin verdiği yeniden sıralama ve optimizasyonları yapabiliyor. Hangisi doğrudur?",
+      "code": "shared ready = false\nshared data = 0\n\nthread T1:            thread T2:\n  data = 42             while not ready: (bekle)\n  ready = true          print(data)",
+      "options": {
+        "A": "Her zaman 42 yazar, çünkü T1 `data`'yı `ready`'den önce yazıyor ve bu sıra korunur",
+        "B": "Her zaman 42 yazar; tek sorun bekleme döngüsünün işlemciyi boşa harcamasıdır",
+        "C": "0 yazdırabilir ama döngü mutlaka biter, çünkü yazılan değer eninde sonunda görünür",
+        "D": "T2 döngüden hiç çıkmayabilir ya da `ready`'yi true görüp `data` için 0 yazdırabilir",
+        "E": "Sorun yalnızca `data` için vardır; `ready` tek bir boolean olduğu için hep doğru görünür"
+      },
+      "answer": "D",
+      "tags": [
+        "conc.atomic"
+      ],
+      "explain": {
+        "short": "Senkronizasyon olmadan ne yazma sırası ne de görünürlük garantidir: T2 `ready`'yi hiç güncel göremeyebilir ya da yazmaları ters sırada görebilir.",
+        "why": "Can ofisten Emre'ye önce dosyayı masaya bırakır, sonra hazır diye not yapıştırır; ama kargo şirketi notu dosyadan önce teslim edebilir ya da Emre notu hiç yeniden okumayıp eski bilgiyle bekleyebilir. Derleyici T2'nin döngüsünde `ready`'yi bir kez okuyup register'da tutabilir; işlemci de T1'in iki yazmasını diğer çekirdeğe ters sırada gösterebilir. `ready`'yi atomic yapmak hem görünürlüğü hem de öncesindeki yazmaların sırasını garanti eder.",
+        "others": {
+          "A": "Program sırası yalnızca aynı thread içinden bakınca korunur; başka thread'e görünme sırası senkronizasyon olmadan garanti değildir.",
+          "B": "Sorun yalnızca verim değil doğruluktur; hem sonsuz döngü hem de yanlış değer mümkündür.",
+          "C": "Derleyici döngüdeki okumayı döngü dışına taşıyabilir; o zaman yeni değer hiç okunmaz ve döngü bitmez.",
+          "E": "Boolean'ın tek parça yazılması yırtılmayı (tearing) önler ama görünürlüğü ve sıralamayı garanti etmez."
+        },
+        "tip": "Thread'ler arası bayrak, durdurma sinyali ya da hazır işareti için sıradan değişken değil, dilin bellek modelinde görünürlük ve sıra garantisi veren atomic tipini kullan; testte çalışması üretimde çalışacağı anlamına gelmez.",
+        "clues": [
+          "atomic ya da volatile olmayan",
+          "kilit yok"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-10",
+      "n": 10,
+      "section": "conc",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir servis paylaşılan `Config` nesnesini ilk ihtiyaç anında oluşturuyor (lazy initialization). Henüz `instance` boşken iki thread `get_config()`'i aynı anda çağırırsa ne olabilir?",
+      "code": "get_config():\n  if instance == null:\n    lock(m)\n    instance = new Config()\n    unlock(m)\n  return instance",
+      "options": {
+        "A": "Yazma işlemi kilitle korunduğu için `Config` her durumda yalnızca bir kez oluşturulur",
+        "B": "İki thread de `null` görüp sırayla kilidi alabilir ve `Config` iki kez oluşturulur",
+        "C": "İkinci thread kilidi sonsuza kadar bekler, çünkü ilk thread kilidi hiç bırakmaz",
+        "D": "İki thread `new Config()` satırını kilide rağmen aynı anda çalıştırıp nesneyi yarım bırakır",
+        "E": "İkinci thread kilidi aldığında `instance`'ın dolu olduğunu görür ve oluşturmayı atlar"
+      },
+      "answer": "B",
+      "tags": [
+        "conc.sync",
+        "conc.race"
+      ],
+      "explain": {
+        "short": "Kontrol kilidin dışında yapıldığı için iki thread de boş görüp kontrolü geçer; kilit yalnızca oluşturmaları sıraya sokar, ikisini birden engellemez.",
+        "why": "Ofiste kahve makinesinin boş olduğunu gören Priya ve John, mutfak kapısında sırayla girip ikisi de kahve demler: kapı içeride aynı anda iki kişi olmasını önler ama dışarıda verilmiş kararı değiştirmez. Kontrol de kilidin içine alınmalı ya da kilit aldıktan sonra tekrar yapılmalıdır. Aksi halde iki ayrı `Config` oluşur ve bazı thread'ler farklı nesneyi kullanır.",
+        "others": {
+          "A": "Kilit yalnızca kendi içindeki satırı korur; kararı veren `if` kontrolü kilidin dışında kaldığı için iki thread de içeri girebilir.",
+          "C": "İlk thread `unlock(m)` ile kilidi bırakır; burada döngüsel bekleme olmadığı için deadlock oluşmaz.",
+          "D": "Mutex aynı anda tek thread'in kritik bölgede olmasını garanti eder; oluşturmalar üst üste değil art arda olur.",
+          "E": "Kilidin içinde ikinci bir kontrol yok; ikinci thread kilidi aldığında doğrudan yeni nesne oluşturur."
+        },
+        "tip": "Karar ile eylem aynı kilidin içinde olmalı; dilin sunduğu lazy/once yardımcılarını kullanmak bu hatayı kendin yazmaktan daha güvenlidir.",
+        "clues": [
+          "if instance == null:"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-11",
+      "n": 11,
+      "section": "conc",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ödeme servisindeki transfer fonksiyonu aylarca sorunsuz çalıştı. Bir gün iki thread kalıcı olarak takılıp kaldı; loglar o anda Ayşe'den John'a ve John'dan Ayşe'ye iki transferin aynı anda geldiğini gösteriyor. Kök neden nedir?",
+      "code": "transfer(from, to, amount):\n  lock(from.m)\n  lock(to.m)\n  from.bal = from.bal - amount\n  to.bal = to.bal + amount\n  unlock(to.m)\n  unlock(from.m)",
+      "options": {
+        "A": "Kilit sırası parametre sırasından geliyor; ters yönlü iki transfer birbirinin kilidini bekliyor",
+        "B": "İki transfer aynı anda `from.bal` değerini okuduğu için bakiye güncellemelerinden biri kayboluyor",
+        "C": "Kilitler alındıkları sıranın tersiyle bırakıldığı için ikinci kilit hiçbir zaman serbest kalmıyor",
+        "D": "Mutex reentrant olmadığı için thread aynı hesabın kilidini ikinci kez almaya çalışıp kendini bekliyor",
+        "E": "İşletim sistemi bu iki thread'e uzun süre işlemci vermediği için starvation yaşanıyor"
+      },
+      "answer": "A",
+      "tags": [
+        "conc.deadlock"
+      ],
+      "explain": {
+        "short": "Kod hep from sonra to diye kilitlediği için Ayşe→John önce Ayşe'yi, John→Ayşe önce John'u kilitler; sonra her biri diğerinin tuttuğu kilidi bekler.",
+        "why": "Kodda sıra tutarlı görünür ama sıra veriden gelir: parametrelerin yeri değişince kilit sırası da tersine döner. Bu, iki kişinin kapıyı hep kendi tarafından açmaya çalışması gibidir; karşılıklı gelince ikisi de diğerinin bırakmasını bekler. Hata ancak ters yönlü iki transfer tam aynı anda geldiğinde ortaya çıktığı için aylarca görünmemiştir; düzeltme, kilitleri parametre sırasına değil sabit bir ölçüte (örneğin hesap numarasına) göre almaktır.",
+        "others": {
+          "B": "İki işlem de bakiyeyi kilit altında değiştiriyor; ayrıca kayıp güncelleme yanlış bakiye üretir, thread'lerin takılmasına yol açmaz.",
+          "C": "Kilitleri ters sırada bırakmak alışılmış ve zararsızdır; bırakma sırası beklemeye yol açmaz.",
+          "D": "Kendi kendini kilitleme yalnızca kaynak ve hedef aynı hesapsa olur; burada iki farklı hesap var.",
+          "E": "Starvation'da sistem ilerlemeye devam eder; burada iki thread birbirini beklediği için kalıcı olarak duruyor."
+        },
+        "tip": "Kilit sırası parametrelerden, istek yönünden ya da kullanıcı girdisinden geliyorsa gizli bir deadlock olabilir; kilitleri kimlik ya da adres gibi sabit bir ölçüte göre sırala.",
+        "clues": [
+          "Ayşe'den John'a ve John'dan Ayşe'ye",
+          "lock(from.m)"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-12",
+      "n": 12,
+      "section": "conc",
+      "level": 301,
+      "passage": null,
+      "stem": "Paylaşılan bir sayacı kilitsiz biçimde iki katına çıkarmak için aşağıdaki kod kullanılıyor ve birçok thread bunu aynı anda çalıştırıyor. Bu kodun hiçbir güncellemeyi kaybetmemesini sağlayan nedir?",
+      "code": "do:\n  old = counter.load()\n  new = old * 2\nwhile not counter.compare_and_swap(old, new)",
+      "options": {
+        "A": "CAS yalnızca değer hâlâ `old` ise yazar; değilse başarısız olur ve hesap güncel değerle tekrarlanır",
+        "B": "`load` ile `compare_and_swap` birlikte bir kilit gibi çalışır; döngü sürdükçe başka thread `counter`'a yazamaz",
+        "C": "Döngü yalnızca donanımın CAS'ı nadiren boşuna başarısız saymasına karşı bir sigortadır, mantıksal bir işlevi yoktur",
+        "D": "`old * 2` hesabı atomik olduğundan iki thread aynı `old` değeriyle hiçbir zaman hesap yapamaz",
+        "E": "CAS başarısız olursa diğer thread'in yazdığı değer geri alınır, ardından bu thread'in değeri yazılır"
+      },
+      "answer": "A",
+      "tags": [
+        "conc.atomic"
+      ],
+      "explain": {
+        "short": "Compare-and-swap, oku-hesapla-yaz zincirindeki boşluğu yakalar: okunduğundan beri değer değiştiyse yazmayı reddeder ve döngü güncel değerle yeniden dener.",
+        "why": "Elif ortak bir dokümanda bir sayıyı güncellemeden önce, bunu 10 olarak gördüm, hâlâ 10 ise 20 yap der; arada biri 15 yazmışsa sistem reddeder, Elif 15'i görüp yeniden hesaplar. Böylece hiç kilit tutulmaz ama kimsenin değişikliği ezilmez. Bedeli, çakışma çoksa birkaç kez yeniden denemektir.",
+        "others": {
+          "B": "CAS kimseyi bekletmez; diğer thread'ler döngü boyunca serbestçe yazar, yalnızca bayat bir yazma reddedilir.",
+          "C": "Zayıf CAS'ın nadir boşuna başarısızlıkları gerçek olsa da döngünün asıl görevi başka thread'lerin araya giren yazmalarını yakalamaktır.",
+          "D": "Çarpma yerel bir hesaptır; iki thread aynı `old` değerini görebilir, sadece ikincisinin CAS'ı başarısız olur.",
+          "E": "CAS kimsenin yazmasını geri almaz; başarısız olan thread diğerinin sonucunu kabul edip onun üzerine yeniden hesaplar."
+        },
+        "tip": "CAS döngüsü kısa ve yan etkisiz hesaplar için idealdir; döngü içinde ağ çağrısı ya da dosya yazma gibi tekrarlanması zararlı işler yapma.",
+        "clues": [
+          "compare_and_swap(old, new)"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-13",
+      "n": 13,
+      "section": "conc",
+      "level": 301,
+      "passage": null,
+      "stem": "Mehmet'in servisinde iki thread aynı anda sipariş numarası üretiyor ve sipariş tablosunda ara sıra iki siparişin aynı numarayı aldığı görülüyor. Mehmet hatayı bulmak için işaretli log satırını ekleyince tablodaki çift numaralar saatte bir değil dakikada birkaç kez görülmeye başlıyor. Bunun en doğru açıklaması nedir?",
+      "code": "shared last_id = 1000\n\nnext_id():          // iki thread aynı anda çağırır\n  id = last_id\n  log(\"okundu: \" + id)   // yeni eklenen satır\n  last_id = id + 1\n  return id",
+      "options": {
+        "A": "Log çağrısı `id` değişkenini paylaşılan hâle getirdi; iki thread artık aynı `id`'yi kullanıyor",
+        "B": "Hatanın asıl kaynağı yeni log satırı; log kaldırılırsa çift numara tamamen ortadan kalkar",
+        "C": "Log yazarken yapılan disk I/O `last_id`'nin işlemci önbelleğinde bayatlamasına yol açıyor",
+        "D": "Hata sıklığı aslında değişmedi; log eklenince yalnızca daha fazla çift numara fark ediliyor",
+        "E": "Log, okuma ile yazma arasındaki pencereyi uzattı; diğer thread'in araya girmesi kolaylaştı"
+      },
+      "answer": "E",
+      "tags": [
+        "conc.race"
+      ],
+      "explain": {
+        "short": "Race penceresi `id = last_id` ile `last_id = id + 1` arasındaki süredir; araya yavaş bir log çağrısı girince pencere büyür ve çakışma çok daha sık yakalanır.",
+        "why": "Zeynep ile Can aynı sıra numarası defterine bakıp numarayı yazıyor. Zeynep numarayı okuduktan sonra telefona bakmak için duraklarsa Can'ın aynı numarayı okuma şansı çok artar. Hata zaten vardı; log yalnızca okuma ile yazma arasındaki boşluğu uzattı. Kalıcı çözüm, okuma ve yazmayı tek atomik artırmaya ya da kilitli bir bölgeye almaktır.",
+        "others": {
+          "A": "`id` her çağrıya özel yerel bir değişkendir; log onu okumakla paylaşılan hâle getirmez.",
+          "B": "Log eklenmeden önce de çift numara görülüyordu; log hatayı yaratmadı, yalnızca sıklaştırdı.",
+          "C": "Sorun görünürlük değil bölünmezlik; iki thread güncel değeri doğru okusa bile ikisi de aynı değeri okuyup aynı numarayı üretebilir.",
+          "D": "Log yalnızca okunan değeri yazıyor, çiftleri tespit etmiyor; çift numaralar sipariş kayıtlarında gerçekten daha sık oluşuyor."
+        },
+        "tip": "Bir log satırı ya da debugger hatayı ortaya çıkarıyor veya gizliyorsa zamanlamaya bağlı bir race düşün; bu, kodun yeniden düzenlenmesi gerektiğinin işaretidir.",
+        "clues": [
+          "id = last_id",
+          "last_id = id + 1"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-14",
+      "n": 14,
+      "section": "conc",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir kuyruğu iki tüketici thread okuyor; üretici her eleman ekleyişinde kilit altında `notify(cond)` çağırıyor. Tüketici kodu aşağıda. Arada bir tüketicilerden biri boş kuyrukta `pop` yapmaya çalışıp çöküyor. Bunun sebebi nedir?",
+      "code": "lock(m)\nif queue.empty():\n  wait(cond, m)\nitem = queue.pop()\nunlock(m)\nprocess(item)",
+      "options": {
+        "A": "`wait` kilidi bırakmadığı için üretici kuyruğa eleman ekleyemiyor",
+        "B": "`notify` iki tüketiciyi birden uyandırdığı için ikisi `pop`'u aynı anda çalıştırıyor",
+        "C": "Üretici `notify`'ı tüketici beklemeye geçmeden önce çağırdığı için sinyal arada kayboluyor",
+        "D": "`queue.pop()` atomik olmadığı için iki tüketici aynı elemanı alabiliyor",
+        "E": "Uyanan tüketici koşulu yeniden kontrol etmiyor; eleman o arada başkasına gitmiş olabilir"
+      },
+      "answer": "E",
+      "tags": [
+        "conc.sync"
+      ],
+      "explain": {
+        "short": "`wait`'ten dönmek koşulun hâlâ doğru olduğunu garanti etmez; `if` yerine `while` ile koşul her uyanışta yeniden kontrol edilmelidir.",
+        "why": "Kargo görevlisi Emre'ye paketin geldi diye haber verir, ama Emre kapıya gelene kadar aynı katta oturan Priya paketi almış olabilir; Emre rafa yeniden bakmadan paketi almaya çalışırsa eli boş döner. Uyandırılan thread kilidi hemen değil, sırası gelince alır; o arada yeni gelen ikinci tüketici kilidi kapıp elemanı tüketebilir. Ayrıca çoğu platformda sebepsiz uyanma (spurious wakeup) da mümkündür.",
+        "others": {
+          "A": "`wait` atomik olarak kilidi bırakıp uyur; bu yüzden üretici ekleme yapabilir ve sorun beklemek değil çökmedir.",
+          "B": "İkisi uyansa bile `pop` kilit altında olduğu için aynı anda değil sırayla çalışır; asıl sorun ikincisinin koşulu yeniden kontrol etmemesidir.",
+          "C": "Tüketici koşulu kilit altında kontrol ettiği için sinyal kaybı olmaz; kaybolsaydı belirti çökme değil sonsuz bekleme olurdu.",
+          "D": "`pop` kilit altında çalıştığı için iki tüketici aynı elemanı alamaz; çöken thread zaten boş kuyruğa erişiyor."
+        },
+        "tip": "Condition variable ile beklerken kuralı ezberle: her zaman `while (koşul sağlanmadı) wait(...)`; `if` ile bekleyen kod incelemede kırmızı bayraktır.",
+        "clues": [
+          "if queue.empty():",
+          "iki tüketici"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-15",
+      "n": 15,
+      "section": "conc",
+      "level": 301,
+      "passage": null,
+      "stem": "İki thread aşağıdaki kodu simetrik olarak çalıştırıyor (T2 aynı kodu önce B, sonra A ile). Bir süre sonra iş hiç ilerlemiyor; ama iki thread de RUNNABLE durumda, işlemci kullanımı %100 ve loglar ikisinin de saniyede binlerce kez kilit alıp bıraktığını gösteriyor. Bu durumu en iyi ne tanımlar?",
+      "code": "// T1\nloop:\n  lock(A)\n  if try_lock(B): break   // ikisi de alındı\n  unlock(A)               // geri çekil, tekrar dene\nwork()\nunlock(B); unlock(A)",
+      "options": {
+        "A": "Deadlock; iki thread de birbirinin tuttuğu kilidi bekleyerek bloklanmış durumda",
+        "B": "Livelock; thread'ler sürekli birbirine yol verip yeniden deniyor ama hiçbiri ilerleyemiyor",
+        "C": "Starvation; zamanlayıcı thread'lerden birine hiç işlemci zamanı vermiyor",
+        "D": "Race condition; iki thread'in `try_lock` çağrısı aynı kilidi aynı anda başarıyla alıyor",
+        "E": "`try_lock` kilit boşalana kadar beklediği için iki thread de kilitte asılı kalıyor"
+      },
+      "answer": "B",
+      "tags": [
+        "conc.deadlock"
+      ],
+      "explain": {
+        "short": "Thread'ler bloklanmıyor, aktif olarak kilit alıp bırakıyor; ama aynı ritimde geri çekildikleri için ikisi de ikinci kilide hiç ulaşamıyor: bu livelock'tur.",
+        "why": "Dar bir koridorda karşılaşan Ayşe ve John aynı anda sağa, sonra aynı anda sola çekilirse ikisi de sürekli hareket eder ama kimse geçemez. Kod deadlock'u önlemek için geri çekilmeyi doğru düşünmüş, ama simetrik ve beklemesiz geri çekilme yeni bir tıkanma üretmiş. Yeniden denemeden önce rastgele bir bekleme (random backoff) eklemek ya da iki kilidi sabit bir sırayla almak ritmi bozar.",
+        "others": {
+          "A": "Deadlock'ta thread'ler BLOCKED olur ve işlemci harcamaz; burada ikisi de RUNNABLE ve sürekli çalışıyor.",
+          "C": "Starvation'da diğerleri ilerlerken biri geri kalır; burada ikisi de çalışıyor ama ikisi de ilerlemiyor.",
+          "D": "`try_lock` kilit tutuluyorsa başarısız döner; aynı kilidi iki thread'e birden vermez.",
+          "E": "`try_lock` beklemez, kilit doluysa hemen başarısız döner; bekleyen bir thread zaten işlemci harcamazdı."
+        },
+        "tip": "Donmuş görünen ama işlemciyi yakan bir servis gördüğünde deadlock değil livelock ya da sonsuz döngü ara; retry döngülerine jitter eklemek bunu önlemenin ucuz yoludur.",
+        "clues": [
+          "RUNNABLE",
+          "%100",
+          "if try_lock(B): break"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-16",
+      "n": 16,
+      "section": "conc",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir bankacılık servisinde iki bakiye ayrı atomic değişkenlerde tutuluyor. T1 vadesizden vadeliye 100 TL aktarırken T2 rapor için toplamı okuyor. Toplam her zaman 1000 olmalıyken T2 bazen 900, bazen de 1100 görüyor. En doğru açıklama hangisidir?",
+      "code": "shared atomic checking = 500\nshared atomic savings = 500\n\nT1:  checking.add(-100)\n     savings.add(100)\n\nT2:  total = checking.get() + savings.get()",
+      "options": {
+        "A": "Yük altında `add` işlemlerinden biri ara sıra kayboluyor; atomic sayaçlar bu yüzden güvenilmez",
+        "B": "T2'nin okumaları bayat önbellekten geliyor; değişkenler volatile yapılırsa toplam hep 1000 olur",
+        "C": "İşlemler tek tek atomik ama T2'nin iki okuması T1'in iki yazmasının arasına dağılabiliyor",
+        "D": "İşlemci iki `add` çağrısını yeniden sıralıyor; araya bir memory barrier konursa toplam hep 1000 olur",
+        "E": "T2'deki `+` işlemi atomik olmadığı için iki doğru değerin toplamı yanlış hesaplanıyor"
+      },
+      "answer": "C",
+      "tags": [
+        "conc.atomic",
+        "conc.race"
+      ],
+      "explain": {
+        "short": "Atomiklik tek değişken için geçerli; iki değişken arasındaki toplam 1000 kuralı (invariant) tek bir atomik birim tarafından korunmuyor.",
+        "why": "T2 vadesizi T1 çıkardıktan sonra (400), vadeliyi T1 eklemeden önce (500) okursa 900 görür; vadesizi aktarımdan önce (500), vadeliyi sonra (600) okursa 1100 görür. Bu, bir kasada parayı sayarken Can'ın bir çekmeceden diğerine para taşıması gibidir: hangi çekmeceyi ne zaman saydığına göre fazla ya da eksik bulursun. Çözüm, iki değişkeni aynı kilitle güncelleyip okumak ya da ikisini tek bir nesnede tutup referansı atomik değiştirmektir.",
+        "others": {
+          "A": "Atomic `add` hiçbir artışı kaybetmez; kayıp olsaydı 1100 gibi fazla bir toplam açıklanamazdı.",
+          "B": "Atomic değişkenler görünürlüğü zaten sağlar; tamamen güncel okumalar bile iki yazmanın arasına denk gelebilir.",
+          "D": "Sıra korunsa bile T2 iki yazmanın arasında okuyabilir; ayrıca 1100 sonucu yeniden sıralama olmadan da oluşur.",
+          "E": "Toplama T2'nin yerel hesabıdır ve doğru yapılır; sorun toplanan iki değerin farklı anlara ait olmasıdır."
+        },
+        "tip": "Birlikte tutarlı kalması gereken birden fazla değişken varsa her birini ayrı ayrı atomic yapmak yetmez; değişmezi koruyan tek bir kilit ya da tek bir değişmez nesne kullan.",
+        "clues": [
+          "bazen 900, bazen de 1100"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-17",
+      "n": 17,
+      "section": "conc",
+      "level": 401,
+      "passage": null,
+      "stem": "Can'ın ürün servisi pahalı bir öneri hesabının sonucunu bellekteki thread-safe bir map'te cache'liyor; kayıtların süresi 10 dakika. Bir ürün için hesap 2 sn sürüyor ve veritabanı bu ağır sorgudan aynı anda en fazla 10 tane kaldırabiliyor. Kampanya başında popüler bir ürünün kaydı silinince 300 thread aynı anda o ürünü istiyor ve veritabanı çöküyor. Kısıtlar: aynı ürün için aynı anda en fazla bir hesap yapılmalı, aynı ürünü isteyen thread'ler aynı sonucu paylaşabilir, farklı ürünlerin istekleri birbirini beklememeli. Mevcut kod aşağıda. En uygun değişiklik hangisidir?",
+      "code": "get(product):\n  r = cache.get(product)\n  if r == null:\n    r = compute(product)      // 2 sn, ağır sorgu\n    cache.put(product, r)\n  return r",
+      "options": {
+        "A": "`get` fonksiyonunun tamamını tek bir global mutex ile sarmak",
+        "B": "Map'i daha güçlü bir concurrent map ile değiştirip kodu aynen bırakmak",
+        "C": "Ürün başına kilidi `if locks[p] == null: locks[p] = new Lock()` ile ilk ihtiyaçta oluşturup hesabı o kilitle sarmak",
+        "D": "Kayıtların süresini 10 dakikadan 1 saate çıkarıp silinmeleri seyrekleştirmek",
+        "E": "Atomik `put_if_absent` ile ürün için bir future koymak; ekleyen hesaplasın, diğerleri onu beklesin"
+      },
+      "answer": "E",
+      "tags": [
+        "conc.race",
+        "conc.atomic"
+      ],
+      "explain": {
+        "short": "Sorun map'te değil, `get` ile `put` arasındaki check-then-act boşluğunda; atomik `put_if_absent` ile tek bir thread hesabı üstlenir, aynı ürünü isteyen diğerleri onun sonucunu bekler, farklı ürünler etkilenmez.",
+        "why": "300 thread de `null` görüp kontrolü geçtiği için 300 ayrı hesap başlıyor; map'in her çağrısı tek tek güvenli olsa da kontrol ile ekleme ayrı adımlar. Bu, günün yemeğini isteyen 300 müşterinin her birinin mutfağa ayrı sipariş vermesi gibidir; doğrusu ilk gelenin siparişi tahtaya yazması, sonrakilerin tahtayı görüp aynı tencereyi beklemesidir. Tahtaya yazma işi atomik olmalı ki iki garson aynı anda boş görüp iki sipariş yazamasın: `put_if_absent` tam olarak bunu yapar ve kazanan tek thread hesabı başlatır.",
+        "others": {
+          "A": "Aynı ürün için tek hesap sağlar ama farklı ürünlerin istekleri, hatta cache'ten dönen anlık okumalar bile 2 saniyelik hesabın arkasında bekler.",
+          "B": "Map'in tek tek işlemleri zaten güvenli; 300 thread'in aynı anda `null` görüp hesaba girmesi map'in değil, kontrol ile eklemenin ayrı adımlar olmasının sonucu.",
+          "C": "Kilidin kendisi check-then-act ile oluşturuluyor; iki thread aynı anda iki farklı kilit yaratıp birlikte hesaba girebilir, ayrıca kilit içinde cache yeniden kontrol edilmediği için bekleyenler sırayla yeniden hesaplar.",
+          "D": "Yığılma daha seyrek yaşanır ama kayıt her silindiğinde aynı 300 hesap yine başlar; aynı anda en fazla bir hesap kısıtı karşılanmaz."
+        },
+        "tip": "Cache dolduran her kodda 'iki thread aynı anda boş görürse ne olur?' diye sor; dilin `compute_if_absent` ya da single-flight yardımcısı bu boşluğu kendin kilitlemekten daha güvenle kapatır.",
+        "clues": [
+          "aynı anda en fazla bir hesap",
+          "farklı ürünlerin istekleri birbirini beklememeli",
+          "if r == null:"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-18",
+      "n": 18,
+      "section": "conc",
+      "level": 401,
+      "passage": null,
+      "stem": "Emre'nin arama servisinde 2 GB'lık bellek içi bir index, reader-preferring bir read-write lock ile korunuyor: okuyucu varken yeni okuyucular hemen içeri giriyor. 64 thread saniyede toplam 20.000 arama yapıyor ve her arama read lock'u yaklaşık 1 ms tutuyor; yani aynı anda ortalama 20 okuyucu içeride ve kilit neredeyse hiç boş kalmıyor. Saniyede 10 kez tek bir kaydı değiştiren yazma geliyor, her biri write lock'u 0,2 ms tutuyor. Aramalar sorunsuz, ama yazmalar dakikalarca bekleyip timeout'a düşüyor. Kısıtlar: bir yazma en geç 100 ms içinde uygulanmalı, aramalar birkaç ms gecikebilir, bellek index'in ikinci bir kopyasına yetmiyor. En uygun değişiklik hangisidir?",
+      "options": {
+        "A": "Read-write lock'u düz bir mutex ile değiştirip okuma ve yazmaları tek sıraya koymak",
+        "B": "Yazan thread'in işletim sistemi önceliğini yükseltip kilidi daha önce almasını sağlamak",
+        "C": "Her yazmada index'in yeni bir kopyasını kurup referansı atomik olarak değiştirmek",
+        "D": "Bekleyen bir yazar varken yeni okuyucuları onun arkasında bekleten bir read-write lock kullanmak",
+        "E": "Yazan thread'in `try_lock` ile kilidi aralıksız yeniden denemesini sağlamak"
+      },
+      "answer": "D",
+      "tags": [
+        "conc.deadlock"
+      ],
+      "explain": {
+        "short": "Okuyucular sürekli üst üste bindiği için read lock hiç boşalmıyor ve yazar aç kalıyor (writer starvation); bekleyen yazarı öne alan bir kilit politikası yazmaları milisaniyeler içinde geçirir.",
+        "why": "Bir toplantı odasına insanlar sürekli girip çıkıyor ve oda hiç tamamen boşalmıyorsa, odayı temizlemek isteyen görevli kapıda sonsuza kadar bekler. Çözüm, görevli kapıya gelince yeni girişleri durdurup içeridekilerin çıkmasını beklemektir: içeridekiler en fazla 1 ms'de çıkar, görevli 0,2 ms çalışır, sonra herkes yine girer. Saniyede 10 yazma için bu duraklama toplamda zamanın %2'sinden azını tutar; okuyucular aç kalmaz, yalnızca bir iki ms gecikir.",
+        "others": {
+          "A": "Aramalar da tek tek sıraya girer; saniyede 20.000 kez 1 ms, her saniye 20 saniyelik seri iş demektir ve servis yetişemez.",
+          "B": "Öncelik işlemci zamanını etkiler ama dolu bir kilidi boşaltmaz; read lock'u hep başka bir okuyucu tuttuğu için yazar yine giremez.",
+          "C": "Copy-on-write her yazmada ikinci bir 2 GB kopya ister; bellek kısıtı bunu açıkça dışlar, üstelik saniyede 10 kez 2 GB kopyalamak gerekir.",
+          "E": "Kilit hiçbir an boşalmadığı için `try_lock` de hep başarısız olur; yazar yine aç kalır, üstelik işlemci yakar."
+        },
+        "tip": "Okuma ağırlıklı bir sistemde yazmalar takılıyorsa kilidin adalet politikasına bak; reader-preferring read-write lock sürekli okuma altında yazarı aç bırakabilir.",
+        "clues": [
+          "reader-preferring",
+          "neredeyse hiç boş kalmıyor",
+          "yazmalar dakikalarca bekleyip"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-19",
+      "n": 19,
+      "section": "conc",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir fiyatlandırma servisinde 32 thread, bellekteki 20 MB'lık fiyat tablosunu saniyede toplam 50.000 kez okuyor. Tabloyu 10 dakikada bir tek bir thread yeniden kuruyor; yeniden kurma 2 saniye sürüyor. Kısıtlar: bir okuma eski ve yeni tablodan karışık veri görmemeli, okuyucular güncelleme sırasında da beklememeli, birkaç saniye bayat veri kabul edilebilir ve bellek iki kopyaya yetiyor. Şu an tüm okuma ve yazmalar tek bir mutex ile korunuyor ve p99 latency yüksek. En uygun tasarım hangisidir?",
+      "options": {
+        "A": "Mutex'i kaldırıp okuyucuların kilitsiz okumasına izin vermek, yazarın tabloyu yerinde güncellemesi",
+        "B": "Mutex'i bir read-write lock ile değiştirmek; yazar 2 saniyelik yeniden kurma boyunca write lock'u tutar",
+        "C": "Her okuyucu thread'e tablonun kendi kopyasını verip yazarın 32 kopyayı sırayla yerinde güncellemesi",
+        "D": "Mutex'i bir spinlock ile değiştirmek; böylece beklerken yapılan context switch maliyeti ortadan kalkar",
+        "E": "Yeni tabloyu ayrı bir nesnede kurup tek bir atomik referans değişimiyle yayımlamak, okumaları kilitsiz yapmak"
+      },
+      "answer": "E",
+      "tags": [
+        "conc.sync",
+        "conc.atomic"
+      ],
+      "explain": {
+        "short": "Copy-on-write ile yazar yeni tabloyu kenarda kurar ve referansı tek atomik adımda değiştirir; okuyucular hiç beklemez ve her biri ya tamamen eski ya tamamen yeni tabloyu görür.",
+        "why": "Bir restoran menüsünü değiştirirken masadaki menülerin üzerine yazmak yerine yeni menüyü baskıya verip hazır olunca hepsini tek seferde değiştirmek gibidir; yemek seçen müşteri yarı eski yarı yeni bir menü görmez. Okuma çok, yazma çok seyrek ve bellek iki kopyaya yetiyor; bu tam copy-on-write'ın uyduğu durumdur. Eski tabloyu okumakta olan thread'ler işini bitirir, eski nesne sonra serbest kalır.",
+        "others": {
+          "A": "Yerinde güncelleme sırasında okuyucu yarı güncellenmiş tabloyu görür; karışık veri kısıtı açıkça ihlal edilir.",
+          "B": "Okumaları paralel yapar ama write lock 2 saniye tutulurken tüm okuyucular bekler; beklememe kısıtı ihlal edilir.",
+          "C": "Her kopya yerinde güncellendiği için o kopyayı okuyan thread yine karışık veri görebilir; kopyalamak yarış sorununu taşır, çözmez.",
+          "D": "Spinlock da karşılıklı dışlamadır; okuyucular birbirini ve 2 saniyelik güncellemeyi yine bekler, üstelik beklerken işlemci yakar."
+        },
+        "tip": "Okuma ağırlıklı ve seyrek güncellenen yapılandırma, fiyat ya da yönlendirme tablolarında önce değişmez nesne + atomik referans değişimini düşün.",
+        "clues": [
+          "beklememeli",
+          "bellek iki kopyaya yetiyor",
+          "saniyede toplam 50.000 kez",
+          "10 dakikada bir"
+        ]
+      }
+    },
+    {
+      "id": "conc-a-20",
+      "n": 20,
+      "section": "conc",
+      "level": 401,
+      "passage": null,
+      "stem": "Zeynep'in servisinde tüm kullanıcı sepetleri bellekte bir map'te tutuluyor ve tek bir global mutex ile korunuyor. Ödeme akışı kilidi alıyor, sepeti okuyor, dış ödeme API'sini çağırıyor (ortalama 200 ms, bazen 10 sn timeout) ve sonucu yazıp kilidi bırakıyor. Ödeme sağlayıcısı yanıt dönmeden önce servisin callback endpoint'ine istek atıyor ve bu handler da aynı global kilidi alıyor. Kısıtlar: farklı kullanıcıların ödemeleri birbirinden bağımsız, aynı kullanıcının sepeti iki kez ödenmemeli, hedef saniyede 300 ödeme. Şu an servis saniyede 5 ödemeyi zor geçiyor ve callback'li ödemeler 10 sn timeout'a takılıyor. En uygun değişiklik hangisidir?",
+      "options": {
+        "A": "Mutex'i bir spinlock ile değiştirip kilit beklerken yapılan context switch maliyetini kaldırmak",
+        "B": "Ödeme API'sinin timeout süresini 10 saniyeden 1 saniyeye indirip kilidin daha erken bırakılmasını sağlamak",
+        "C": "Sepeti kilit altında ödeme sürüyor diye işaretleyip kilidi bırakmak, API'yi kilit dışında çağırmak",
+        "D": "İstekleri karşılayan thread sayısını artırıp kilidi bekleyen işlerin daha hızlı sıraya girmesini sağlamak",
+        "E": "Global kilidi tamamen kaldırıp map'i thread-safe bir concurrent map ile değiştirmek"
+      },
+      "answer": "C",
+      "tags": [
+        "conc.sync",
+        "conc.deadlock"
+      ],
+      "explain": {
+        "short": "Kilidi yavaş bir dış çağrı boyunca tutmak tüm ödemeleri sıraya sokuyor ve callback'in aynı kilidi beklemesine yol açıyor; sepeti kısa bir kilitle işaretleyip çağrıyı kilit dışında yapmak hem iki sorunu çözer hem çift ödemeyi önler.",
+        "why": "Bankada tek gişe memuru, bir müşterinin kredi onayı için merkeze telefon edip yanıt gelene kadar gişeyi kapatıyorsa herkes bekler; merkez geri arayıp aynı gişeye ulaşmaya çalışırsa memur hattı meşgul tuttuğu için bu bekleme timeout'a kadar sürer. Doğrusu, dosyaya işlemde notunu düşüp gişeyi açmak, sonuç gelince kısa bir işlemle kapatmaktır. İşaret kilit altında konduğu için aynı kullanıcının ikinci ödeme isteği işareti görüp reddedilir; farklı kullanıcılar ise birbirini beklemez.",
+        "others": {
+          "A": "Spinlock yine tek seferde tek ödemeye izin verir; kilit 200 ms ile 10 sn tutulurken bekleyenler üstelik işlemci yakar.",
+          "B": "Ödemeler hâlâ kilit altında tek tek yapılır; ortalama 200 ms ile en fazla 5 ödeme/sn geçer ve callback bu kez 1 sn sonra başarısız olur.",
+          "D": "Darboğaz thread sayısı değil kilit; yeni thread'ler de aynı kilidin önünde sıraya girer.",
+          "E": "Map'in tek tek işlemleri güvenli olur ama kontrol ve ödeme ayrı adımlar kalır; aynı kullanıcı iki eşzamanlı istekle iki kez ödeme yapabilir."
+        },
+        "tip": "Kilit tutarken ağ çağrısı, disk I/O ya da kullanıcı kodu çağırma; gerekiyorsa durumu kilit altında işaretle ve dış işi kilit dışında yap.",
+        "clues": [
+          "aynı global kilidi alıyor",
+          "aynı kullanıcının sepeti iki kez ödenmemeli",
+          "saniyede 5 ödemeyi"
+        ]
+      }
+    }
+  ]
+}

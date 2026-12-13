@@ -1,0 +1,759 @@
+{
+  "id": "dist-b",
+  "title": "Dağıtık sistemler ve sistem tasarımı · B",
+  "passages": [],
+  "questions": [
+    {
+      "id": "dist-b-01",
+      "n": 1,
+      "section": "dist",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir sipariş servisi, at-least-once teslimat garantisi veren bir message queue'dan mesaj tüketiyor. Bu garanti tüketici için pratikte ne anlama gelir?",
+      "options": {
+        "A": "Her mesaj tam olarak bir kez teslim edilir; tekrarı broker engeller",
+        "B": "Bir mesaj bazen hiç teslim edilmeyebilir ama asla iki kez gelmez",
+        "C": "Aynı mesaj birden fazla kez gelebilir; tüketici tekrarı tolere etmeli",
+        "D": "Mesajlar her zaman gönderildikleri sırayla ve tek kez işlenir",
+        "E": "Mesaj en az bir tüketici grubuna gider, hangisine gideceği rastgeledir"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "At-least-once, mesajın kaybolmamasını garanti eder; bunun bedeli aynı mesajın tekrar teslim edilebilmesidir.",
+        "why": "Broker, tüketiciden onay (ack) gelmeyen mesajı kaybolmuş sayar ve yeniden gönderir. Tüketici mesajı işleyip ack göndermeden çökerse ya da ack yolda kaybolursa aynı mesaj ikinci kez gelir. Kargo gibi düşün: Ayşe kapıda imza atmadan kurye gittiyse paket ertesi gün yeniden getirilir; paket kaybolmaz ama kapıya iki kez gelebilir. Bu yüzden tüketicinin aynı mesajı ikinci kez işlemesi zarar vermemelidir.",
+        "others": {
+          "A": "Bu exactly-once ile karıştırmaktır; at-least-once tam tersine tekrarı kabul ederek kaybı önler.",
+          "B": "Bu at-most-once'ın tanımıdır: kayıp olabilir, tekrar olmaz.",
+          "D": "Teslimat garantisi sıra hakkında bir şey söylemez; yeniden teslim edilen bir mesaj sırayı da bozabilir.",
+          "E": "'En az' ifadesi tüketici grubu sayısını değil, aynı mesajın kaç kez teslim edilebileceğini anlatır."
+        },
+        "tip": "At-least-once bir kuyruktan okuyan her tüketiciyi baştan idempotent tasarla: aynı mesajın iki kez gelmesi hata değil, olağan bir durumdur."
+      }
+    },
+    {
+      "id": "dist-b-02",
+      "n": 2,
+      "section": "dist",
+      "level": 101,
+      "passage": null,
+      "stem": "Raft gibi bir konsensüs algoritmasının çözdüğü temel problem hangisidir?",
+      "options": {
+        "A": "Gelen request'leri sunucular arasında eşit biçimde dağıtmak",
+        "B": "Veriyi düğümlere parçalayarak (sharding) kapasiteyi artırmak",
+        "C": "Bazı düğümler çökse de düğümlerin aynı komut sırası üzerinde anlaşması",
+        "D": "Düğümler arasındaki mesajları şifreleyip kimlik doğrulamak",
+        "E": "Düğümlerin saatlerini milisaniye hassasiyetle eşitlemek"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.consensus"
+      ],
+      "explain": {
+        "short": "Konsensüs, düğümlerin bir kısmı çökse bile kümenin aynı kayıtlar ve aynı sıra üzerinde anlaşmasını sağlar; Raft bunu ortak bir log ile yapar.",
+        "why": "Raft'ta her düğüm bir log tutar ve hedef, commit edilmiş kayıtların her düğümde aynı sırada olmasıdır. Aynı komutları aynı sırayla uygulayan düğümler aynı duruma ulaşır; böylece biri çökse de diğerleri işi sürdürür. Bir apartman yönetimini düşün: kararlar sakinlerin çoğunluğu onayladığında deftere sırayla yazılır; birkaç kişi toplantıya gelmese de defter tektir ve herkes aynı sırayı okur.",
+        "others": {
+          "A": "İş dağıtmak load balancer'ın görevidir; konsensüs işi bölüşmek değil, aynı karar üzerinde anlaşmaktır.",
+          "B": "Sharding veriyi böler; konsensüs ise aynı veriyi birden çok düğümde tutarlı biçimde çoğaltır.",
+          "D": "Şifreleme ve kimlik doğrulama güvenlik konusudur; Raft düğümlerin çökebileceğini ama yalan söylemeyeceğini varsayar.",
+          "E": "Raft saat senkronizasyonuna dayanmaz; sırayı duvar saatiyle değil, log sırası ve term numarasıyla kurar."
+        },
+        "tip": "etcd ya da ZooKeeper gibi sistemler bu tür konsensüsle konfigürasyon ve lider bilgisi gibi küçük ama kritik durumu tutar; uygulama verisinin tamamını değil."
+      }
+    },
+    {
+      "id": "dist-b-03",
+      "n": 3,
+      "section": "dist",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir kullanıcının ödeme isteği 4 saniye sürmüş. Can, bu tek isteğin gateway, sipariş, stok ve ödeme servislerinin her birinde ne kadar zaman harcadığını tek ekranda görmek istiyor. Hangi gözlemlenebilirlik verisi bu iş için tasarlanmıştır?",
+      "options": {
+        "A": "Her servisin ortalama latency metriği",
+        "B": "Her servisin CPU ve bellek kullanım grafiği",
+        "C": "Servislerin ayrı ayrı yazdığı, ortak kimliği olmayan log satırları",
+        "D": "İsteğin servisler arasındaki yolunu gösteren distributed trace",
+        "E": "Servislerin health check uç noktalarının sonuçları"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.reliability"
+      ],
+      "explain": {
+        "short": "Distributed trace, tek bir isteği servisler boyunca takip eder ve her adımın süresini ayrı bir span olarak gösterir.",
+        "why": "Metric'ler toplu sayılardır (ortalama, yüzdelik, sayaç); tek bir isteğin hikayesini anlatmaz. Log'lar ayrıntılıdır ama aralarında ortak bir istek kimliği yoksa hangi satırın hangi isteğe ait olduğunu bulmak samanlıkta iğne aramaktır. Trace ise isteğe bir kimlik verir ve her servisteki adımı span olarak kaydeder. Kargo takip numarası gibi: Mehmet paketinin hangi aktarma merkezinde kaç saat beklediğini numarayla görür.",
+        "others": {
+          "A": "Ortalama tüm istekleri harmanlar; bu tek yavaş isteğin nerede takıldığını göstermez.",
+          "B": "Kaynak grafikleri sunucunun genel durumunu anlatır, belirli bir isteğin yolunu değil.",
+          "C": "Ortak bir istek kimliği olmadan dört servisin log'unu tek bir isteğe bağlamak tahmine kalır.",
+          "E": "Health check servisin ayakta olup olmadığını söyler; bir isteğin nerede zaman harcadığını söylemez."
+        },
+        "tip": "Log satırlarına trace kimliğini de yaz: trace'te yavaş span'i bulup o kimlikle ilgili log'lara atlamak hata ayıklamayı dakikalara indirir."
+      }
+    },
+    {
+      "id": "dist-b-04",
+      "n": 4,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Emre'nin servisine günde 100 milyon request geliyor. Trafiğin gün boyunca eşit yayıldığını varsayarsak servis saniyede ortalama yaklaşık kaç request karşılıyor?",
+      "options": {
+        "A": "~120",
+        "B": "~1.200",
+        "C": "~12.000",
+        "D": "~28.000",
+        "E": "~70.000"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "Bir günde 86.400 ≈ 10⁵ saniye var; 10⁸ / 10⁵ ≈ 1.000, kesin değer ~1.160.",
+        "why": "Kafadan hesapta günü yaklaşık 100.000 saniye saymak işi kolaylaştırır (gerçekte 86.400). 100 milyonu 100.000'e bölmek 1.000 verir; gerçek gün biraz daha kısa olduğu için sonuç biraz büyür, ~1.160 olur. Bir fırının günde 100.000 simit sattığını düşün: bu, saniyede bir simitten biraz fazla eder; günlük sayının büyüklüğü tek başına yükün ne kadar ağır olduğunu söylemez.",
+        "others": {
+          "A": "Basamak hatasıdır: 100 milyonu 864.000'e bölmek gibi bir kayma sonucu on kat küçültür.",
+          "C": "Günü 8.640 saniye sanmak gibi bir basamak hatası sonucu on kat büyütür.",
+          "D": "Bu, günün değil tek bir saatin saniye sayısını (3.600) bölen olarak kullanmaktır.",
+          "E": "Bu, dakikadaki değeri saniyelik sanmaktır: 100 milyon günün 1.440 dakikasına bölünmüş."
+        },
+        "tip": "Günü ~10⁵ saniye kabul et: günde 1 milyon istek ≈ saniyede 10 istek. Bu tek kural kapasite tahminlerinin çoğunu kafadan yaptırır."
+      }
+    },
+    {
+      "id": "dist-b-05",
+      "n": 5,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Mobil uygulama ödeme isteğini `Idempotency-Key: 7f3a` başlığıyla gönderiyor. Sunucu ödemeyi alıp kaydediyor ama yanıt yolda kayboluyor; uygulama timeout alınca aynı anahtarla isteği tekrar gönderiyor. Sunucu bu anahtarla işlenmiş istekleri ve sonuçlarını saklıyorsa ne olur?",
+      "options": {
+        "A": "İkinci ödeme de alınır; anahtar yalnızca log'larda eşleştirme içindir",
+        "B": "İstek çift ödeme girişimi sayılıp reddedilir, kullanıcı hata görür",
+        "C": "İlk ödeme iptal edilir ve ikinci istek baştan işlenir",
+        "D": "Timeout yüzünden ilk ödeme zaten geri alınmıştır; ikinci istek ilk kez işlenir",
+        "E": "Yeni ödeme açılmaz; ilk işlemin saklanan sonucu tekrar döner"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Idempotency key, aynı işlemin tekrarını tanıyıp ilk sonucu döndürmeyi sağlar; böylece retry güvenli olur.",
+        "why": "İstemci timeout aldığında ödemenin olup olmadığını bilemez; tek güvenli hareket tekrar denemektir. Sunucu anahtarı ve ilk yanıtı sakladığı için ikinci isteği yeni bir ödeme olarak işlemez, sakladığı sonucu döner. Kafede Zeynep fişini gösterip 'siparişim alındı mı?' diye sorar; kasiyer yeni kahve yapmaz, fişteki siparişin durumunu söyler.",
+        "others": {
+          "A": "Anahtarın tüm amacı tekrarı yakalamaktır; saklandığı halde ikinci ödemeyi almak onu işe yaramaz kılar.",
+          "B": "Tekrar olağan bir durumdur; hata dönmek kullanıcıyı ödemenin olmadığını sanmaya iter, doğru davranış ilk sonucu vermektir.",
+          "C": "İptal edip yeniden işlemek yeni yan etkiler üretir; idempotency aynı işin yeniden yapılmamasıdır.",
+          "D": "İstemci tarafındaki timeout sunucudaki işlemi geri almaz; sunucu ödemeyi çoktan kaydetmiştir."
+        },
+        "tip": "Anahtarı istemci üretir ve retry'larda aynı kalır; sunucu ise anahtarı sonuçla birlikte, ödemeyle aynı transaction'da saklamalıdır."
+      }
+    },
+    {
+      "id": "dist-b-06",
+      "n": 6,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir servis 30 saniye çöktü. 10.000 istemcinin hepsi aynı anda hata aldı ve hepsi aynı kurala göre retry ediyor: 1 sn, 2 sn, 4 sn, 8 sn... bekle; beklemeye rastgelelik (jitter) eklenmiyor. Servis ayağa kalktığında en olası gözlem hangisidir?",
+      "options": {
+        "A": "Exponential backoff istemcileri zamana yaydığı için yük kendiliğinden düzgünleşir",
+        "B": "İstemciler sırayla bağlandığı için servis kısa sürede normale döner",
+        "C": "Retry'lar yük oluşturmaz, çünkü kapalı servise giden istek hemen reddedilir",
+        "D": "Yalnızca ilk retry dalgası sorun yaratır, sonrakiler tek tek gelir",
+        "E": "İstekler aynı anlarda dalga dalga gelir, servis her dalgada yeniden boğulabilir"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.reliability"
+      ],
+      "explain": {
+        "short": "Jitter olmadan aynı anda hata alan istemciler aynı anlarda retry eder; backoff dalgaları seyreltir ama dağıtmaz.",
+        "why": "Hepsi aynı anda hata aldığı ve aynı formülü kullandığı için 10.000 istemci 1., 3., 7., 15., 31. saniyelerde aynı anda kapıya dayanır. Servis ayağa kalktıktan hemen sonra bu dalgalardan biriyle karşılaşır ve yeniden düşebilir. Mesai bitiminde herkesin aynı dakikada asansöre koşması gibi: kalabalığı dağıtan beklemenin uzunluğu değil, herkesin farklı anda çıkmasıdır. Bekleme süresine rastgele bir pay eklemek (jitter) istemcileri zamana yayar.",
+        "others": {
+          "A": "Backoff denemeler arasındaki aralığı açar ama herkes aynı aralığı kullandığı için istekler yine üst üste biner.",
+          "B": "Hiçbir şey istemcileri sıraya sokmuyor; aynı formül herkesi aynı saniyeye getirir.",
+          "C": "Reddedilen istekler de bağlantı, TLS ve hata yanıtı için kaynak tüketir; yeni ayağa kalkan servis için asıl tehlike bu yığılmadır.",
+          "D": "Aynı başlangıç ve aynı formül her dalgayı senkron tutar; sonraki dalgalar da aynı anda gelir."
+        },
+        "tip": "Retry ayarlarında backoff'un yanında jitter da açık olmalı; 0 ile üst sınır arasında rastgele beklemek (full jitter) yaygın ve etkili bir varsayılandır."
+      }
+    },
+    {
+      "id": "dist-b-07",
+      "n": 7,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "5 düğümlü bir Raft kümesi ağ bölünmesiyle 2 ve 3 düğümlük iki gruba ayrıldı. Eski lider 2 düğümlü grupta kaldı. Bölünme sürerken ne olur?",
+      "options": {
+        "A": "3'lü grup yeni lider seçip yazı commit edebilir; eski lider commit edemez",
+        "B": "İki grup da kendi lideriyle yazı kabul eder, birleşince farklar birleştirilir",
+        "C": "Eski lider görevine devam eder; 3'lü grup ona ulaşamadığı için salt okunur kalır",
+        "D": "Küme tamamen durur; bölünme bitene kadar hiçbir grup lider seçemez",
+        "E": "Eski lider daha yeni veriye sahip olduğu için 3'lü grup onu beklemek zorundadır"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.consensus"
+      ],
+      "explain": {
+        "short": "Lider seçimi ve commit için çoğunluk (5'te 3) gerekir; bu çoğunluk yalnızca 3'lü grupta vardır.",
+        "why": "3'lü grup liderden heartbeat alamayınca seçim başlatır ve 3 oyla yeni lider seçer; yazıları da 3 düğüme kopyalayarak commit eder. 2'li gruptaki eski lider kendini hâlâ lider sanabilir ama hiçbir yazıyı çoğunluğa ulaştıramadığı için commit edemez. Bölünme bitince daha yüksek term'li lideri görüp geri çekilir ve commit edilmemiş kayıtları atılır. Beş kişilik bir kurulun ikisi ayrı odaya kapansa, üç kişilik oda karar alabilir; iki kişilik oda ne kadar ısrar etse de yeter sayıya ulaşamaz.",
+        "others": {
+          "B": "Raft'ın varlık sebebi tam olarak bu split-brain'i önlemektir; çoğunluk şartı yüzünden ikinci grup yazı commit edemez.",
+          "C": "Liderlik çoğunluğun desteğine bağlıdır; çoğunluğa ulaşamayan lider commit edemez, çoğunluk tarafı ise yeni lider seçer.",
+          "D": "Çoğunluk tarafı çalışmayı sürdürür; Raft'ın amacı tam da bir azınlık koptuğunda kümenin yaşamasıdır.",
+          "E": "Eski liderin çoğunluğa ulaşamamış yeni kayıtları commit edilmemiştir; seçim çoğunlukla yapılır ve eski lider dönünce geri çekilir."
+        },
+        "tip": "Azınlıkta kalan eski liderden okuyan istemciler bayat veri görebilir; tutarlı okuma için lider, okumadan önce çoğunluğa hâlâ lider olduğunu teyit ettirmelidir."
+      }
+    },
+    {
+      "id": "dist-b-08",
+      "n": 8,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "5 düğümlü bir Raft kümesinde lider, yeni bir kaydı kendi log'una ve yalnızca bir follower'ın log'una yazabildi, sonra çöktü. Bu kayıt için hangisi doğrudur?",
+      "options": {
+        "A": "Commit edilmiştir; iki düğümde bulunduğu için artık kaybolmaz",
+        "B": "Commit edilmiştir, çünkü lider kendi log'una yazdığı anda kayıt kesinleşir",
+        "C": "Commit edilmemiştir; istemciye başarı dönülmemeli, yeni lider onu silebilir",
+        "D": "Commit edilmemiştir ama yeni lider onu her durumda tamamlamak zorundadır",
+        "E": "Eski lider geri döndüğünde diğer düğümlere kopyalanır ve kendiliğinden kesinleşir"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.consensus"
+      ],
+      "explain": {
+        "short": "Bir kayıt ancak çoğunlukta (5'te en az 3) bulunduğunda commit sayılır; 2 kopya yetmez.",
+        "why": "Lider kaydı yalnızca 2 düğüme yazabildi; bu çoğunluk değildir. Yeni lider kaydı hiç görmemiş 3 düğümden biri olabilir ve o zaman kendi log'unu esas alıp bu kaydı diğerlerinden siler. Bu yüzden lider istemciye ancak kayıt çoğunlukta kalıcılaştıktan sonra 'tamam' der. Bir dernekte karar için 5 üyeden 3'ünün imzası gerekiyorsa, 2 imzalı taslak henüz karar değildir; sonraki toplantı onu yok sayabilir.",
+        "others": {
+          "A": "İki kopya kalıcılık hissi verir ama Raft'ta ölçüt çoğunluktur; kaydı hiç görmemiş 3 düğümden biri lider olup onu ezebilir.",
+          "B": "Liderin kendi log'u tek başına hiçbir şeyi kesinleştirmez; lider çökünce o kopya da azınlıkta kalır.",
+          "D": "Kaydı taşıyan follower lider seçilirse kayıt yaşayabilir, ama kaydı görmemiş bir düğüm de lider olabilir; zorunluluk yoktur.",
+          "E": "Geri dönen eski lider artık lider değildir; yeni liderin log'u esastır ve eski liderin commit edilmemiş kaydı silinebilir."
+        },
+        "tip": "İstemciye 'başarılı' demek ile verinin kalıcı olması aynı an olmalıdır: onayı ancak çoğunluk kopyasından sonra veren sistem, lider çökse bile sözünü tutar."
+      }
+    },
+    {
+      "id": "dist-b-09",
+      "n": 9,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir log servisi günde 10 milyon olay kaydediyor, her olay ortalama 1 KB. Olaylar 1 yıl saklanacak ve her veri 3 kopya (replika) halinde tutulacak. Toplam disk ihtiyacı yaklaşık ne kadardır?",
+      "options": {
+        "A": "~11 TB",
+        "B": "~3,7 TB",
+        "C": "~110 TB",
+        "D": "~11 PB",
+        "E": "~900 GB"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "10 milyon × 1 KB = 10 GB/gün; × 365 ≈ 3,65 TB; × 3 replika ≈ 11 TB.",
+        "why": "Kapasite hesabını birimleri koruyarak adım adım yap: önce günlük hacim, sonra saklama süresi, en son kopya sayısı. 10⁷ olay × 10³ bayt = 10¹⁰ bayt = 10 GB/gün eder. Bir yılda ~3,65 TB, üç kopyayla ~11 TB olur. Ayşe kitaplığını aynen üç ayrı eve kuracaksa, tek kitaplığın kaç raf tuttuğunu bulduktan sonra üçle çarpmayı unutursa raflar yetmez.",
+        "others": {
+          "B": "Bu tek kopyanın hacmidir; 3 replika şartı çarpıma girmemiş.",
+          "C": "Bir basamak kaymasıyla günlük hacmi 100 GB sanmaktır.",
+          "D": "KB ile MB karıştırılmış; olay başına 1 MB alınca sonuç bin kat büyür.",
+          "E": "Bu, 3 replikalı ama yalnızca bir aylık (30 gün) hacimdir; saklama süresi yanlış alınmış."
+        },
+        "tip": "Gerçek planlamada sıkıştırma, index ve büyüme payını da ekle; ama önce ham hesabın büyüklük mertebesi doğru olmalı."
+      }
+    },
+    {
+      "id": "dist-b-10",
+      "n": 10,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Can'ın tüketicisi kuyruktan mesajı alır almaz ack gönderiyor, ardından mesajı işleyip veritabanına yazıyor. Tüketici ack'ten sonra, yazmadan önce çökerse ne olur ve sistem fiilen hangi teslimat semantiğiyle çalışıyordur?",
+      "options": {
+        "A": "Mesaj kaybolur; sistem fiilen at-most-once çalışıyordur",
+        "B": "Mesaj yeniden teslim edilir; sistem at-least-once çalışıyordur",
+        "C": "Mesaj yeniden gelir ama tekrar işlenmez; sistem exactly-once çalışıyordur",
+        "D": "Broker çöküşü fark edip ack'i geri alır; mesaj başka tüketiciye gider",
+        "E": "Mesaj dead letter queue'ya düşer ve oradan otomatik olarak işlenir"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Ack, broker'a 'bu mesajla işim bitti, silebilirsin' demektir; işlemden önce ack verip çökmek mesajı kaybettirir.",
+        "why": "Broker ack'i aldığı anda mesajı teslim edilmiş sayar ve bir daha göndermez. Tüketici işi bitirmeden çökerse mesajın işlenmiş hali hiçbir yerde yoktur. Ack'i işlemden sonra göndermek durumu tersine çevirir: kayıp olmaz ama işlem bitip ack gitmeden çökülürse mesaj tekrar gelir. Postacıya paketi açmadan 'teslim aldım' imzası atıp sonra paketi kaybetmek gibi: postacı artık tekrar getirmez.",
+        "others": {
+          "B": "Yeniden teslim yalnızca ack gönderilmemişse olur; burada ack işlemden önce gitti.",
+          "C": "Burada exactly-once diye bir mekanizma kurulmamıştır; mesaj yeniden bile gelmez.",
+          "D": "Broker ack'ten sonra tüketicinin ne yaptığını bilemez; verilmiş bir ack geri alınmaz.",
+          "E": "Dead letter queue reddedilen ya da deneme sınırını aşan mesajlar içindir; ack'lenmiş mesaj oraya gitmez."
+        },
+        "tip": "Önce işle, sonra ack ver ve işlemi idempotent yap: tekrarı yönetmek, kaybolan mesajı geri getirmekten çok daha kolaydır."
+      }
+    },
+    {
+      "id": "dist-b-11",
+      "n": 11,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir broker exactly-once desteklediğini söylüyor ve Elif bu özelliği açtı. Tüketici mesajı alıyor, harici bir SMS sağlayıcısının API'sini çağırıyor, sonra okuduğu konumu (offset) broker'a commit ediyor. Yine de bazı kullanıcılar aynı SMS'i iki kez alıyor. En olası sebep hangisidir?",
+      "options": {
+        "A": "SMS çağrısı ile offset commit atomik değil; arada çöken tüketici mesajı yeniden işliyor",
+        "B": "Broker'ın exactly-once özelliği bozuk; doğru yapılandırılmış broker tekrara izin vermez",
+        "C": "SMS sağlayıcısı mesajı kendi tarafında iki kez gönderiyor; tüketicinin rolü yok",
+        "D": "Tüketici offset'i çok sık commit ediyor; commit aralığını uzatmak tekrarı önler",
+        "E": "Aynı tüketici grubundaki iki tüketiciye aynı mesaj birlikte teslim ediliyor"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Broker'ın exactly-once garantisi kendi sınırları içinde geçerlidir; dış dünyaya yapılan bir yan etki ile offset commit'i tek atomik adım değildir.",
+        "why": "Tüketici SMS'i gönderip offset'i commit etmeden çökerse, yeniden başladığında son commit edilen konumdan okur ve aynı mesajı yine işler. Broker'ın exactly-once özelliği kendi içindeki yazmalarla offset ilerletmeyi birlikte tutabilir ama dışarıdaki SMS API'sini o transaction'a dahil edemez. Mehmet faturayı ödeyip makbuzu dosyalamadan elektrik kesilirse, ertesi gün dosyada makbuz göremez ve faturayı tekrar öder. Çözüm yan etkinin kendisini idempotent yapmaktır; örneğin sağlayıcıya her mesaj için tekil bir anahtar göndermek.",
+        "others": {
+          "B": "Garanti broker'ın kendi kayıtları içindir; doğru yapılandırılsa bile dış bir API çağrısını kapsayamaz.",
+          "C": "Tekrar, tüketici çöküp aynı mesajı yeniden işlediğinde doğar; sağlayıcıyı suçlamak asıl sebebi gizler.",
+          "D": "Commit aralığını uzatmak çökme sonrası yeniden işlenecek mesaj sayısını artırır; tekrar azalmaz, çoğalır.",
+          "E": "Tüketici grubu her partition'ı aynı anda tek bir üyeye verir; aynı mesaj normalde iki üyeye birden teslim edilmez."
+        },
+        "tip": "Exactly-once gördüğün yerde 'bu garanti nerede bitiyor?' diye sor: uçtan uca tek seferlik etki, at-least-once teslimat artı idempotent işlemle elde edilir."
+      }
+    },
+    {
+      "id": "dist-b-12",
+      "n": 12,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Zeynep'in ekibi 3 düğümlü etcd kümesini daha dayanıklı olsun diye 4 düğüme çıkarmak istiyor. Bu değişikliğin etkisi için hangisi doğrudur?",
+      "options": {
+        "A": "Küme artık 2 düğüm kaybına dayanır, çünkü 4'ün yarısı 2'dir",
+        "B": "Yazılar daha hızlı commit edilir, çünkü işi paylaşan düğüm sayısı artar",
+        "C": "Tolerans yine 1 düğümdür; çoğunluk 3'e çıktığı için dayanıklılık artmaz",
+        "D": "Eşit bölünmede iki taraf da 2'şer düğümle yazı kabul etmeye devam eder",
+        "E": "Çift sayıda düğümle Raft lider seçemez, küme hiç çalışmaz"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.consensus"
+      ],
+      "explain": {
+        "short": "4 düğümde çoğunluk 3'tür; küme yine en fazla 1 düğüm kaybına dayanır, üstelik her commit için artık 3 onay gerekir.",
+        "why": "Raft'ta hem lider seçimi hem commit için düğümlerin yarısından fazlası gerekir. 3 düğümde çoğunluk 2, tolerans 1'dir; 4 düğümde çoğunluk 3, tolerans yine 1'dir. Dördüncü düğüm dayanıklılığı artırmaz; bir onay daha beklenir ve bozulabilecek bir makine daha eklenir. Salt çoğunlukla karar alan bir kurulu 3 kişiden 4 kişiye çıkarmak gibi: iki üye gelmediğinde karar yine alınamaz.",
+        "others": {
+          "A": "Çoğunluk 'yarı' değil 'yarıdan fazla'dır; 4 düğümden 2'si kalınca çoğunluk (3) sağlanamaz.",
+          "B": "Raft'ta yazıları lider sıralar ve çoğunluğun onayını bekler; düğüm eklemek beklenen onay sayısını artırır, hızlandırmaz.",
+          "D": "2-2 bölünmede iki tarafta da çoğunluk yoktur; ikisi de commit edemez ve küme yazmaya kapanır.",
+          "E": "Çift sayı desteklenir ve çalışır; yalnızca toleransı artırmadığı için tercih edilmez."
+        },
+        "tip": "Konsensüs kümelerini 3 ya da 5 gibi tek sayılarla kur: n düğüm ⌊(n−1)/2⌋ kayba dayanır ve çift sayıya geçmek bu değeri artırmaz."
+      }
+    },
+    {
+      "id": "dist-b-13",
+      "n": 13,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "İstek zinciri gateway → A → B → C şeklinde. Gateway, A ve B'nin her biri başarısız bir çağrıyı ilk deneme dahil en fazla 3 kez deniyor. C tamamen yanıt veremez hale geldi ve her çağrı hatayla bitiyor. Tek bir kullanıcı isteği C'ye en fazla kaç çağrı olarak ulaşır?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "7",
+        "D": "9",
+        "E": "27"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.reliability",
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "Her katman alt katmanı 3 kez çağırır ve bu denemeler çarpılır: 3 × 3 × 3 = 27.",
+        "why": "Gateway A'yı 3 kez çağırır; A kendisine gelen her çağrıda B'yi 3 kez dener; B de kendisine gelen her çağrıda C'yi 3 kez dener. Retry'lar toplanmaz, katman katman çarpılır. Bu yüzden zaten zorlanan C, kullanıcı trafiğinin 27 katı yük alır ve toparlanması çok zorlaşır. Bir haberi duyan herkesin onu üç kişiye anlatması gibi: birkaç halkada sayı katlanarak büyür.",
+        "others": {
+          "A": "Üst katmanlar hata alınca da denemeye devam eder; ilk hatada zincirin kesileceğini sanmak retry'ları yok saymaktır.",
+          "B": "Bu yalnızca C'ye en yakın katmanın, B'nin denemeleridir; üst katmanların retry'ları onu çoğaltır.",
+          "C": "Ekstra denemeleri katman başına toplamaktır (1 + 2 + 2 + 2); oysa her üst deneme alttaki denemelerin tamamını yeniden başlatır.",
+          "D": "Bu yalnızca iki katmanın çarpımıdır; gateway'in denemeleri de hesaba girmelidir."
+        },
+        "tip": "Retry'ı zincirin tek bir katmanında yap ve bir retry bütçesi koy; her katmanın kendi retry'ı küçük bir kesintiyi çığa çevirir."
+      }
+    },
+    {
+      "id": "dist-b-14",
+      "n": 14,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir arama servisinin ortalama latency'si 120 ms ve hedefin altında görünüyor, ama kullanıcıların bir kısmı sık sık yavaşlıktan şikayet ediyor. Panelde yalnızca ortalama grafiği var. Bu çelişkinin en olası açıklaması hangisidir?",
+      "options": {
+        "A": "Şikayetler kullanıcıların kendi ağından geliyordur; servis tarafında sorun olamaz",
+        "B": "Ortalama 120 ms ise isteklerin büyük çoğunluğu 120 ms civarında bitiyordur",
+        "C": "Ortalama, az sayıdaki yavaş isteği çok sayıda hızlı istekle harmanlayıp gizler",
+        "D": "Metric toplama aralığı kısa olduğu için ortalama gerçek değerin üstünde çıkıyordur",
+        "E": "Ortalama yerine medyana bakılırsa yavaş istekler açıkça görünür"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.reliability"
+      ],
+      "explain": {
+        "short": "Latency dağılımı uzun kuyrukludur; ortalama az sayıdaki çok yavaş isteği gizler, p95 ve p99 gibi yüzdelikler ise gösterir.",
+        "why": "İsteklerin %95'i 60 ms, %5'i 1,3 saniye sürse ortalama yaklaşık 120 ms çıkar; ama her 20 istekten biri 1,3 saniye bekler. Bir sayfa onlarca istek yapıyorsa kullanıcının en az birinde bu kuyruğa denk gelmesi neredeyse kesindir. Bir otobüs hattında ortalama bekleme 5 dakika görünürken Ayşe'nin her hafta bir kez 40 dakika beklemesi gibi: şikayet ortalamadan değil, kuyruktan gelir.",
+        "others": {
+          "A": "Servis tarafında yavaş istek olmadığı gösterilmiş değil; elde yalnızca ortalama var ve ortalama kuyruğu göremez.",
+          "B": "Bu, dağılımı simetrik varsaymaktır; latency dağılımları uzun kuyrukludur ve ortalama tipik isteği temsil etmez.",
+          "D": "Toplama aralığı grafiğin pürüzünü değiştirir; yavaş azınlığın ortalamada kaybolması sorununu çözmez.",
+          "E": "Medyan (p50) kuyruğa ortalamadan da kördür: isteklerin yarısının hızlı olduğunu söyler, en yavaş %5 hakkında hiçbir şey söylemez."
+        },
+        "tip": "Latency SLO'larını yüzdelikle yaz ('isteklerin %99'u 300 ms altında') ve panelde p50, p95, p99'u birlikte göster."
+      }
+    },
+    {
+      "id": "dist-b-15",
+      "n": 15,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Raft'ta bir follower, kendisinden oy isteyen adayın log'u kendi log'undan daha eskiyse ona oy vermez. Bu kural olmasaydı hangi sorun ortaya çıkabilirdi?",
+      "options": {
+        "A": "Seçimler hiç sonuçlanmazdı, çünkü her aday yalnızca kendine oy verirdi",
+        "B": "Commit edilmiş bir kaydı taşımayan düğüm lider olup o kaydı silebilirdi",
+        "C": "Aynı term'de iki lider seçilebilirdi, çünkü oylar ikiye bölünürdü",
+        "D": "Lider, follower'lara heartbeat göndermeyi bırakırdı",
+        "E": "Yalnızca okuma performansı düşerdi; veri kaybı riski oluşmazdı"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.consensus"
+      ],
+      "explain": {
+        "short": "Bu kural yeni liderin commit edilmiş tüm kayıtları taşımasını garanti eder; yoksa lider kendi eksik log'unu esas alıp commit edilmiş veriyi ezebilirdi.",
+        "why": "Commit edilmiş bir kayıt çoğunlukta bulunur; lider seçilmek de çoğunluğun oyunu ister. İki çoğunluk en az bir düğümde kesişir ve o düğüm daha eski log'lu adaya oy vermediği için kaydı taşımayan aday seçilemez. Kural olmasaydı geride kalmış bir düğüm lider olur ve log'unu herkese dayatarak istemciye 'tamam' denmiş bir yazıyı yok edebilirdi. Son toplantıların tutanaklarını hiç okumamış birinin kurul başkanı olup alınmış kararları bilmeden yeni defter açması gibi.",
+        "others": {
+          "A": "Bölünmüş oylar seçimi uzatabilir ama Raft bunu rastgele election timeout ile çözer; log kuralının konusu bu değildir.",
+          "C": "Bir düğüm bir term'de yalnızca bir kez oy verir; aynı term'de iki lider bu kuraldan bağımsız olarak engellenir.",
+          "D": "Heartbeat göndermek liderin görevidir ve oy verme kuralıyla ilgisi yoktur.",
+          "E": "Kural bir performans optimizasyonu değildir; tam olarak commit edilmiş verinin kaybını önlemek için vardır."
+        },
+        "tip": "Konsensüs güvenliğinin büyük kısmı 'iki çoğunluk her zaman kesişir' gerçeğine dayanır; bir kuralın neden var olduğunu anlamak için bu kesişimi ara."
+      }
+    },
+    {
+      "id": "dist-b-16",
+      "n": 16,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir servis saniyede 2.000 request alıyor. Her request, downstream bir servisin yanıtını beklerken bir thread'i meşgul ediyor; thread pool boyutu 200. Downstream latency normalde 50 ms. Bir gün gelen trafik aynı kalırken downstream latency 500 ms'ye çıktı. En olası sonuç hangisidir?",
+      "options": {
+        "A": "Havuz yeterli kalır, çünkü normalde de 200 thread'in yarısı boştaydı",
+        "B": "Latency 10 kat artar ama throughput değişmez, çünkü thread sayısı aynıdır",
+        "C": "Bekleyen thread'ler CPU'yu %100'e çıkarır ve servis bu yüzden yavaşlar",
+        "D": "Gereken eşzamanlılık ~1.000'e çıkar; havuz dolar, kuyruk büyür",
+        "E": "Yalnızca p99 latency etkilenir; ortalama latency pek değişmez"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "Eşzamanlı iş = geliş hızı × süre (Little yasası): 2.000/s × 0,5 s = 1.000 thread gerekir, havuz ise 200.",
+        "why": "Normalde 2.000 × 0,05 = 100 thread meşguldü ve 200'lük havuz rahat yetiyordu. Latency on katına çıkınca aynı trafik 1.000 eşzamanlı thread ister; havuz saniyede en fazla 200 / 0,5 = 400 request bitirebilir, kalan 1.600'ü her saniye kuyruğa eklenir. Kuyruk büyüdükçe bekleme uzar ve servis kendisi de timeout vermeye başlar. On gişeli bir bankada her işlemin on kat uzaması gibi: gişe sayısı aynı ama sıra kapıdan taşar.",
+        "others": {
+          "A": "Bu normal durumun hesabıdır (100 thread); süre on katına çıkınca ihtiyaç da on katına çıkar.",
+          "B": "Thread sayısı sabitken her işlem uzarsa bitirilen iş azalır; throughput saniyede 400'e düşer.",
+          "C": "Downstream'i bekleyen thread uykudadır ve CPU harcamaz; darboğaz CPU değil havuz boyutudur.",
+          "E": "Downstream her çağrıda yavaşladığı için etkilenen bir azınlık değil, tüm request'lerdir; ortalama da fırlar."
+        },
+        "tip": "Downstream çağrılarına timeout ve eşzamanlılık sınırı koy; yoksa bir bağımlılığın yavaşlaması seni de kilitler ve çöküş zincir boyunca yayılır."
+      }
+    },
+    {
+      "id": "dist-b-17",
+      "n": 17,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir cüzdan servisi hesap olaylarını (para yatırma, para çekme) partition'lı, Kafka benzeri bir log'a yazıyor. Emre throughput için partition sayısını 4'ten 32'ye çıkardı ve mesajları anahtarsız (round-robin) yazmaya geçti. Ardından bazı hesaplarda bir para çekme, kendisinden önce gönderilen para yatırmadan önce işlendi. Sebep hangisidir?",
+      "options": {
+        "A": "Partition sayısı arttıkça broker mesajları zaman damgasına göre sıralayamaz olur",
+        "B": "Tüketiciler at-least-once çalıştığı için tekrar gelen mesajlar sırayı bozmuştur",
+        "C": "32 partition tüketici sayısından fazla olduğu için bazı mesajlar atlanmıştır",
+        "D": "Sıra yalnızca partition içinde korunur; aynı hesabın olayları dağılmıştır",
+        "E": "Partition eklemek eski mesajları partition'lar arasında yeniden dağıtıp karıştırmıştır"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Partition'lı log'larda sıra garantisi yalnızca tek partition içindedir; aynı hesabın olayları aynı anahtarla aynı partition'a yazılmalıdır.",
+        "why": "Anahtarsız yazımda ardışık olaylar farklı partition'lara düşer ve bu partition'ları farklı tüketiciler farklı hızlarda işler. Aynı hesabın yatırma olayı yavaş bir partition'da beklerken çekme olayı hızlı bir partition'da önce işlenebilir. Hesap kimliğini anahtar yapmak aynı hesabın tüm olaylarını tek partition'a, dolayısıyla tek sıraya koyar. Aynı aileye ait mektupları farklı gişelere dağıtan bir postane gibi: hangisinin önce teslim edileceği gişelerin hızına kalır.",
+        "others": {
+          "A": "Bu tür log'lar zaman damgasına göre sıralamaz; sıra partition'a yazılış sırasıdır ve partition sayısından etkilenmez.",
+          "B": "Tekrar teslim ayrı bir sorundur; burada olaylar ilk teslimde bile farklı partition'lardan sırasız gelir.",
+          "C": "Fazla partition'lar mevcut tüketicilere paylaştırılır; hiçbir mesaj atlanmaz.",
+          "E": "Partition eklemek yazılmış mesajları taşımaz; sorun yeni olayların aynı hesap için farklı partition'lara gitmesidir."
+        },
+        "tip": "Sıranın önemli olduğu varlığın kimliğini (hesap, sipariş, kullanıcı) mesaj anahtarı yap: paralellik farklı varlıklar arasında, sıra aynı varlık içinde kalır."
+      }
+    },
+    {
+      "id": "dist-b-18",
+      "n": 18,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Sipariş servisi siparişleri PostgreSQL'e yazıyor ve her yeni sipariş için `order_created` olayını bir message broker'a yayınlaması gerekiyor. Kısıtlar: commit edilmiş hiçbir siparişin olayı kaybolmamalı; broker ile veritabanı arasında dağıtık transaction (2PC) yok; tüketiciler idempotent; olayların birkaç saniye gecikmesi kabul edilebilir. En uygun tasarım hangisidir?",
+      "options": {
+        "A": "Önce olayı broker'a yayınla, başarılı olursa siparişi veritabanına commit et",
+        "B": "Siparişi commit et, ardından olayı yayınla; yayın başarısızsa 3 kez retry et",
+        "C": "Olayı veritabanı transaction'ının içinde, commit'ten hemen önce yayınla",
+        "D": "Siparişle aynı transaction'da olayı outbox tablosuna yaz; ayrı süreç yayınlasın",
+        "E": "Olayı uygulama belleğindeki bir kuyruğa koy, arka plan thread'i broker'a göndersin"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Outbox deseninde olay, siparişle aynı veritabanı transaction'ında kaydedilir; ikisi ya birlikte vardır ya hiç yoktur ve yayın sonradan güvenle tekrarlanabilir.",
+        "why": "Sorun, iki ayrı sisteme (veritabanı ve broker) atomik yazamamaktır: hangi sırayla yazarsan yaz, ikisi arasında çöken process tutarsızlık bırakır. Outbox iki yazıyı tek yazıya indirir: sipariş satırı ve olay satırı aynı transaction'da commit edilir. Ayrı bir relay süreci yayınlanmamış satırları broker'a gönderip işaretler; arada çökerse bir olayı iki kez yollayabilir ama tüketiciler idempotent olduğu için bu kabul edilebilir. Ayşe'nin satışı deftere yazarken aynı satıra 'muhasebeye bildirilecek' notunu düşmesi gibi: bildirim sonra yapılır ama satışla aynı kalemde yazıldığı için unutulamaz.",
+        "others": {
+          "A": "Yayın başarılı olup commit başarısız olursa var olmayan bir sipariş için olay gitmiş olur; tutarsızlığın yönü değişir, kendisi kalır.",
+          "B": "Commit ile yayın arasında process çökerse retry kodu hiç çalışmaz ve olay sessizce kaybolur.",
+          "C": "Transaction içinde yayınlamak broker'ı transaction'a katmaz; yayın gidip commit başarısız olursa yine hayalet olay oluşur.",
+          "E": "Bellekteki kuyruk process çöktüğünde içindekilerle birlikte yok olur; commit edilmiş siparişlerin olayları kaybolur."
+        },
+        "tip": "Relay için outbox tablosunu periyodik sorgulamak ya da veritabanının değişiklik akışını (CDC) okumak iki yaygın yoldur; ikisi de at-least-once yayınlar."
+      }
+    },
+    {
+      "id": "dist-b-19",
+      "n": 19,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Herkese açık bir API'de müşteri başına ortalama dakikada 600 isteğe izin verilecek; kısa süre sessiz kalan bir müşterinin en fazla 50 isteği ani bir patlama (burst) halinde göndermesi de kabul. API, load balancer arkasında 8 instance'tan oluşuyor ve LB bir müşterinin isteklerini instance'lara eşit dağıtmayı garanti etmiyor. En uygun rate limiting tasarımı hangisidir?",
+      "options": {
+        "A": "Her instance kendi belleğinde müşteri başına dakikada 600 isteklik sabit pencere tutsun",
+        "B": "Ortak bir store'da müşteri başına saniyede 10 token dolan, 50 kapasiteli token bucket",
+        "C": "Her instance kendi belleğinde müşteri başına dakikada 75 isteklik sabit pencere tutsun",
+        "D": "Ortak bir store'da müşteri başına dakikalık sabit pencere sayacı, sınır 600",
+        "E": "Load balancer'da müşteri başına eşzamanlı bağlantı sayısını 50 ile sınırla"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.reliability",
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "Token bucket ortalama hızı (10/s = 600/dk) ve patlama boyunu (50) ayrı ayrı sınırlar; durumun ortak store'da olması 8 instance'ı tek bir limit gibi çalıştırır.",
+        "why": "Kova saniyede 10 token dolar ve en fazla 50 token tutar; her istek bir token harcar. Sessiz kalan müşterinin kovası dolu olduğu için 50 isteği bir anda gönderebilir, sonra saniyede 10'a iner; böylece iki kısıt tek mekanizmayla karşılanır. Kova ortak bir store'da (ör. Redis) tutulduğu için istek hangi instance'a düşerse düşsün aynı kova kullanılır. Çocuğa verilen harçlık gibi: her gün biraz eklenir, birikebileceği bir üst sınır vardır; az harcayan bir gün biraz fazla harcayabilir ama uzun vadede ortalamayı aşamaz.",
+        "others": {
+          "A": "Her instance ayrı saydığı için bir müşteri 8 instance'a dağılarak dakikada 4.800 isteğe kadar çıkabilir.",
+          "C": "Dağılım eşit değilse istekleri tek instance'a yoğunlaşan müşteri 600'ün çok altında haksız yere reddedilir; patlama kuralı da yoktur.",
+          "D": "Sabit pencere 600 isteğin tek saniyede gelmesine izin verir, pencere sınırında iki dakikanın kotası art arda kullanılabilir; 50'lik patlama sınırı uygulanmaz.",
+          "E": "Bağlantı sayısı istek hızını sınırlamaz; tek bir kalıcı bağlantı üzerinden saniyede yüzlerce istek gönderilebilir."
+        },
+        "tip": "Her istekte gidilen ortak store da bir bağımlılıktır; ona ulaşılamadığında limiti geçici olarak açık mı (fail-open) kapalı mı (fail-closed) uygulayacağına baştan karar ver."
+      }
+    },
+    {
+      "id": "dist-b-20",
+      "n": 20,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir fotoğraf paylaşım servisine günde 5 milyon fotoğraf yükleniyor, ortalama boyut 2 MB. Yoğun saatlerde yükleme hızı günlük ortalamanın 3 katına çıkıyor. Ekip tüm yüklemeleri 1 Gbit/s ağ bağlantılı tek bir upload gateway'iyle almayı düşünüyor. Bu plan için en doğru değerlendirme hangisidir?",
+      "options": {
+        "A": "Yeterli; yoğun saatte gereken ~350 Mbit/s, 1 Gbit/s'in altında kalır",
+        "B": "Yeterli; günlük ortalama ~0,9 Gbit/s olduğu için bağlantıya sığar",
+        "C": "Yeterli; günde 10 TB saatte ~0,4 TB eder, bu 1 Gbit/s'e rahat sığar",
+        "D": "Yetersiz; yoğun saatte ~28 Gbit/s gerekir, en az 30 gateway şart",
+        "E": "Yetersiz; yoğun saatte ~350 MB/s, yani ~2,8 Gbit/s gerekir"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "10 TB/gün ≈ 116 MB/s ortalama; yoğun saatte ×3 ≈ 350 MB/s, bit'e çevirince ×8 ≈ 2,8 Gbit/s, yani tek 1 Gbit/s bağlantının neredeyse üç katı.",
+        "why": "Önce günlük hacmi bul: 5 × 10⁶ × 2 MB = 10 TB. Günü ~10⁵ saniye sayarsan ~100 MB/s, kesin hesapla ~116 MB/s eder; yoğun saatte bunun 3 katı ~350 MB/s'dir. Ağ hızı bit, dosya boyutu bayt ile ölçülür; 8 ile çarpınca ~2,8 Gbit/s çıkar. Ortalama zaten 1 Gbit/s'e dayanmışken yoğun saat bunu açıkça aşar. Köprünün şerit sayısını günlük ortalama araç sayısına göre seçmek gibi: sıkışıklık ortalamada değil, akşam saatinde yaşanır.",
+        "others": {
+          "A": "Bayt ile bit karıştırılmış: 350 MB/s, 350 Mbit/s değil, sekiz katı olan ~2,8 Gbit/s'dir.",
+          "B": "Kapasite ortalamaya değil yoğun saate göre planlanır; üstelik ortalama bile bağlantıyı neredeyse tamamen doldurur.",
+          "C": "Saatlik hacim saniyeye çevrilmemiş: 0,4 TB/saat zaten ~0,9 Gbit/s ortalama eder ve yoğun saatte üç katına çıkar.",
+          "D": "Bir basamak kaymasıdır: doğru değer ~28 değil ~2,8 Gbit/s'dir."
+        },
+        "tip": "Kapasite hesabında bayt-bit dönüşümünü (×8) ve yoğun saat çarpanını ayrı adımlar olarak yaz; hataların çoğu bu iki adımda olur."
+      }
+    },
+    {
+      "id": "dist-b-21",
+      "n": 21,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Aylık fatura işini 6 instance'tan yalnızca biri çalıştırmalı. Ekip Redis'te 30 saniye TTL'li bir kilit kullanıyor: kilidi alan instance faturaları kesiyor. Bir gün kilidi tutan instance 40 saniyelik bir GC duraklamasına girdi; kilit düştü, başka bir instance kilidi aldı ve iki instance aynı faturaları kesti. Kısıt: çift fatura hiçbir koşulda kabul edilemez. En sağlam düzeltme hangisidir?",
+      "options": {
+        "A": "TTL'i 5 dakikaya çıkarmak; GC duraklamaları bu kadar uzun sürmez",
+        "B": "Artan bir fencing token kullanmak; veritabanı eski token'lı yazıları reddetsin",
+        "C": "Kilidi tutan instance'ın kilidi her 10 saniyede bir yenilemesini (heartbeat) sağlamak",
+        "D": "Redis'i replikalı kurup kilidi tüm replikalara yazmak",
+        "E": "Tüm sunucuların saatlerini NTP ile milisaniye düzeyinde senkronize etmek"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.consensus"
+      ],
+      "explain": {
+        "short": "Fencing token, süresi dolmuş eski kilit sahibinin geç kalan yazılarını işin yapıldığı yerde, veritabanında reddettirir.",
+        "why": "Süreli bir kilitte sahibi duraklayıp uyandığında kilidin elinden gittiğini bilemez ve işine devam eder; bu yüzden kilit tek başına güvenlik sağlamaz. Fencing token'da her yeni kilit sahibi öncekinden büyük bir numara alır ve yazarken bu numarayı gönderir; veritabanı gördüğü en büyük numaradan küçük olanları reddeder. Uyanan eski sahip 33 numarayla gelir, veritabanı 34'ü görmüştür ve yazıyı geri çevirir. Otelde yeni kart basılınca eski kartın kapıyı açmaması gibi: hangi kartın en yeni olduğunu kapı kendisi bilir.",
+        "others": {
+          "A": "TTL'i uzatmak olasılığı düşürür ama duraklamanın süresine bir üst sınır yoktur; üstelik sahip gerçekten çökerse iş dakikalarca durur.",
+          "C": "GC'de donmuş bir process heartbeat de gönderemez; kilit yine düşer ve uyanan process durumu fark etmez.",
+          "D": "Replikasyon kilidin erişilebilirliğini artırır ama duraklayan sahibin kendini hâlâ sahip sanmasını çözmez; asenkron failover'da kilit kaybolabilir de.",
+          "E": "Sorun saat farkı değil, duraklayan process'in kilidi kaybettiğini fark edememesidir; saatler senkron olsa da çift yazım olur."
+        },
+        "tip": "Dağıtık kilidi ya da lider seçimini 'aynı anda tek kişi' garantisi sayma; doğruluk gerekiyorsa son kontrolü yazının yapıldığı kaynak yapmalıdır."
+      }
+    },
+    {
+      "id": "dist-b-22",
+      "n": 22,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Ürün sayfası, oluşturulurken öneri servisini çağırıyor. Kısıtlar: sayfanın p99 hedefi 300 ms; öneri servisi normalde 40 ms'de yanıt veriyor ama bir bağımlılığı yüzünden ara sıra dakikalarca her çağrıda 10 saniye takılıyor; bu takılma yükten bağımsız; öneriler gösterilmese de sayfa işini görüyor. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "Kısa timeout (~100 ms) ve circuit breaker; hata olursa önerisiz göster",
+        "B": "Başarısız öneri çağrısını kısa aralıklarla 3 kez retry et ki öneriler kaybolmasın",
+        "C": "Timeout'u 10 saniyenin üstüne çıkar ki takılan çağrılar da sonunda yanıt alsın",
+        "D": "Öneri servisinin instance sayısını iki katına çıkar ki takılmalar azalsın",
+        "E": "Öneri çağrısını ayrı bir thread'de başlat ve sayfayı göndermeden önce sonucunu bekle"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.reliability"
+      ],
+      "explain": {
+        "short": "Opsiyonel bir bağımlılık için kısa timeout, art arda hatalarda çağrıyı tamamen kesen circuit breaker ve önerisiz sayfa (fallback) hem latency hedefini hem sayfanın çalışmasını korur.",
+        "why": "Öneriler zorunlu olmadığına göre doğru soru 'öneri gelmezse ne kadar beklemeye razıyız?' sorusudur; 300 ms'lik bütçe içinde öneriye ~100 ms tanımak makuldür. Takılma dakikalarca sürerken her istekte 100 ms boşa beklemek de gereksizdir: circuit breaker art arda hataları görünce devreyi açar, çağrıyı hiç yapmadan önerisiz sayfaya geçer ve ara ara deneme çağrılarıyla servisin düzelip düzelmediğini yoklar. Tatlı henüz hazır değilse garsonun sizi bekletmek yerine ana yemeği servis etmesi gibi.",
+        "others": {
+          "B": "Takılan servise retry, her denemede 10 saniye daha beklemek ve yükü katlamak demektir; latency hedefi tamamen kaçar.",
+          "C": "Uzun timeout sayfayı 10 saniye bekletir; opsiyonel bir parça yüzünden tüm sayfa yavaşlar.",
+          "D": "Takılma yükten bağımsız bir bağımlılıktan geliyor; instance eklemek her çağrının takılmasını değiştirmez.",
+          "E": "Ayrı thread'de yapıp sonucu süresiz beklemek sayfayı yine 10 saniye bekletir; paralellik timeout'un yerini tutmaz."
+        },
+        "tip": "Her bağımlılık için 'bu yoksa ne gösteririm?' sorusunu baştan yanıtla; fallback'i olmayan opsiyonel çağrı fiilen zorunlu çağrıdır."
+      }
+    },
+    {
+      "id": "dist-b-23",
+      "n": 23,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir e-ticaret kataloğunda 50 milyon ürün var; trafiğin %90'ı en popüler %10'luk dilime gidiyor. Her ürün kaydı cache'te 4 KB yer kaplıyor. Her cache node'unda 64 GB bellek var ve bunun %70'i veri için kullanılabiliyor. Kısıtlar: popüler dilimin tamamı cache'te olmalı ve herhangi bir node kaybedildiğinde kalan node'lar bu dilimi yine tamamen taşıyabilmeli. Gereken en az node sayısı kaçtır?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "4",
+        "D": "5",
+        "E": "6"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "Popüler dilim 5 milyon × 4 KB = 20 GB; bir node'da ~45 GB kullanılabilir alan var ve bir node kaybına dayanmak için ikinci node gerekir.",
+        "why": "Önce neyin cache'leneceğini belirle: tüm katalog değil, trafiğin %90'ını taşıyan 5 milyon ürün. 5 × 10⁶ × 4 KB = 20 GB eder ve tek node'un 64 × 0,7 ≈ 45 GB'lık alanına sığar. Ama tek node çökünce cache tamamen boşalır; kısıt bunu yasaklıyor, bu yüzden dilim iki node'da birden tutulmalı ki biri düştüğünde diğeri 20 GB'ı tek başına taşısın. Mutfakta en sık kullanılan baharatları tezgâha koyup gerisini kilerde bırakmak gibi: tezgâhı bütün kilere göre değil, sık kullanılanlara göre seçersin.",
+        "others": {
+          "A": "Tek node kapasite olarak yeter ama kaybedildiğinde popüler dilim cache'ten tamamen düşer; dayanıklılık kısıtı karşılanmaz.",
+          "C": "Bu, tüm katalog (200 GB) için ve kullanılabilir oran (%70) unutularak yapılmış hesaptır.",
+          "D": "Bu tüm kataloğu (200 GB) sığdırmanın hesabıdır; kısıt yalnızca popüler dilimi istiyor.",
+          "E": "Bu tüm katalog artı bir yedek node hesabıdır; gerekenden üç kat fazla node demektir."
+        },
+        "tip": "Cache boyutunu toplam veriye göre değil, sıcak veri kümesine (working set) göre planla; erişim dağılımı çoğu zaman çarpıktır."
+      }
+    },
+    {
+      "id": "dist-b-24",
+      "n": 24,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Sadakat puanı servisi, `order_completed` olayı gelince kullanıcının puanını `UPDATE points SET balance = balance + 50` ile artırıyor. Kuyruk at-least-once teslim ediyor ve tekrar gelen olaylar bazı kullanıcılara çift puan yazdırıyor. Kısıtlar: kuyruk sistemi değiştirilemez, puanlar PostgreSQL'de, çift puan kabul edilemez. En uygun düzeltme hangisidir?",
+      "options": {
+        "A": "Olayı alır almaz ack göndermek, böylece broker aynı olayı tekrar göndermesin",
+        "B": "İşlenen olay kimliklerini Redis'te tutup önce kontrol etmek, puan eklenince kimliği yazmak",
+        "C": "Tüketici sayısını bire indirmek, böylece aynı olay iki kez işlenemesin",
+        "D": "Olay kimliğini puan güncellemesiyle aynı transaction'da unique kısıtlı tabloya yazmak",
+        "E": "Puan güncellemesi biter bitmez ack göndermek; tekrar yalnızca geç ack'ten doğar"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Tekrarı tanıyan kayıt ile yan etkinin kendisi aynı transaction'da olursa ikisi ya birlikte olur ya hiç olmaz; tekrar gelen olay unique kısıta takılır.",
+        "why": "Tekrar gelen olayı yakalamak için 'bu olayı işledim' bilgisinin puan değişikliğiyle aynı anda kalıcı olması gerekir. Aynı PostgreSQL transaction'ında hem `processed_events` tablosuna olay kimliği eklenir hem puan artırılır; aynı olay ikinci kez gelirse unique kısıt eklemeyi reddeder, tüketici transaction'ı geri alıp puanı artırmadan mesajı ack'ler. Kantin kartına yükleme yapan görevlinin makbuz numarasını yüklemeyle aynı satıra yazması gibi: aynı makbuz ikinci kez gelirse deftere zaten işlenmiş olduğu görülür.",
+        "others": {
+          "A": "Önce ack vermek tekrarı önler ama tüketici işlemden önce çökerse olay kaybolur ve kullanıcı puanını hiç alamaz.",
+          "B": "Redis ve PostgreSQL ayrı sistemlerdir; puan eklenip kimlik Redis'e yazılmadan çökülürse olay yeniden gelir ve puan ikinci kez eklenir.",
+          "C": "Tekrarlar paralellikten değil, ack'lenmemiş mesajın yeniden teslim edilmesinden doğar; tek tüketici de aynı olayı iki kez alabilir.",
+          "E": "Ack'i işlemden sonra göndermek doğru sıradır ama güncelleme ile ack arasında çökülürse olay yine gelir; tek başına çözüm değildir."
+        },
+        "tip": "Idempotency kontrolünü yan etkiyle aynı yerde ve aynı transaction'da kur; kontrolü bir sisteme, işi başka sisteme koymak aradaki çökmede garantiyi bozar."
+      }
+    },
+    {
+      "id": "dist-b-25",
+      "n": 25,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ödeme API'sinin SLO'su: 30 günlük pencerede isteklerin %99,9'u başarılı olmalı. Ekip şu an 'CPU 5 dakika %80'i aşarsa nöbetçiyi uyandır' alarmını kullanıyor. Nöbetçi geceleri kullanıcıyı etkilemeyen CPU sıçramalarıyla uyanıyor; geçen hafta ise CPU normalken bir yapılandırma hatası isteklerin %3'ünü başarısız yaptı ve alarm çalmadı. Kısıt: nöbetçi yalnızca kullanıcıyı etkileyen ve SLO'yu tehdit eden durumlarda uyandırılmalı. En uygun alarm stratejisi hangisidir?",
+      "options": {
+        "A": "CPU eşiğini %95'e çıkarmak, böylece yalnızca ciddi yüklerde alarm çalsın",
+        "B": "Log'larda her ERROR satırı göründüğünde nöbetçiyi uyandırmak",
+        "C": "Tek bir 5xx yanıtı görüldüğü anda nöbetçiyi uyandırmak",
+        "D": "CPU, bellek ve disk için ayrı eşikler koyup biri aşılınca uyandırmak",
+        "E": "Hata bütçesinin yanma hızını izleyip hızlı yanmada uyandırmak"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.reliability"
+      ],
+      "explain": {
+        "short": "SLO'ya dayalı alarm kullanıcının gördüğü hatayı ölçer ve hata bütçesinin ne hızla tükendiğine göre uyandırır; sebep ne olursa olsun yakalar, zararsız sıçramalarda susar.",
+        "why": "%99,9 SLO, 30 günde isteklerin binde birinin başarısız olmasına izin verir; bu, kabaca 43 dakikalık tam kesintiye denk gelen hata bütçesidir. %3 hata oranı bütçeyi izin verilen hızın 30 katıyla yakar ve aylık bütçeyi yaklaşık bir günde tüketir; bu yüzden hemen uyandırmayı hak eder. CPU sıçraması ise kullanıcıya hata olarak yansımadıkça bütçeden hiçbir şey harcamaz. Duman dedektörü gibi: fırın ısındığında değil, gerçekten duman olduğunda öter.",
+        "others": {
+          "A": "Eşiği yükseltmek gereksiz uyanmaları azaltır ama CPU normalken oluşan yapılandırma hatasını yine kaçırır; belirti yerine bir sebep ölçülüyor.",
+          "B": "Hemen her sistem sürekli bir miktar ERROR log'u üretir; bu alarm gürültüden ibaret olur ve kullanıcı etkisini göstermez.",
+          "C": "%99,9 SLO zaten binde bir hataya izin verir; tek 5xx'te uyandırmak bütçenin varlık sebebini yok sayar ve nöbetçiyi tüketir.",
+          "D": "Daha çok kaynak eşiği daha çok gürültü demektir ve yine kullanıcıya yansıyan hatayı doğrudan ölçmez."
+        },
+        "tip": "Uyandıran alarmı belirtiye (kullanıcının gördüğü hata ve latency) bağla; CPU gibi sebepleri uyandırmayan panellerde ve teşhiste kullan."
+      }
+    }
+  ]
+}

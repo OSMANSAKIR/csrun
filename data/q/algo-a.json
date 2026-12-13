@@ -1,0 +1,1120 @@
+{
+  "id": "algo-a",
+  "title": "Algoritmalar ve karmaşıklık · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "algo-a-01",
+      "n": 1,
+      "section": "algo",
+      "level": 101,
+      "passage": null,
+      "stem": "Çalışma süresi büyük n'lerde yaklaşık c·n² gibi büyüyen bir algoritmaya verilen girdi 2 katına çıkarılıyor. Çalışma süresi yaklaşık ne olur?",
+      "options": {
+        "A": "Yaklaşık 2 katına çıkar",
+        "B": "Yaklaşık 4 katına çıkar",
+        "C": "Yaklaşık 8 katına çıkar",
+        "D": "Yaklaşık n katına çıkar",
+        "E": "Yaklaşık 1,4 katına (√2) çıkar"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Süre n² ile orantılıysa (2n)² = 4n² olduğu için girdi ikiye katlanınca süre yaklaşık dört katına çıkar.",
+        "why": "Big-O bize süreyi değil, sürenin girdiyle nasıl büyüdüğünü söyler. c·n²'de n yerine 2n koyunca c·4n² çıkar; sabit c ne olursa olsun oran 4'tür. Ayşe 10 kişilik bir sınıfta herkesin herkesle tokalaşmasını sayıyorsa, sınıf 20 kişi olunca tokalaşma sayısı iki değil yaklaşık dört katına çıkar.",
+        "others": {
+          "A": "İki katına çıkma doğrusal, yani O(n) bir algoritmanın davranışıdır.",
+          "C": "Sekiz kat (2³) n³ ile büyüyen bir algoritmada görülür.",
+          "D": "Oran girdinin kendisine bağlı değildir; büyüme hızının oranı sabit bir sayıdır.",
+          "E": "√2 kat, karesini almak yerine karekökünü alma karışıklığından gelir; o davranış O(√n) içindir."
+        },
+        "tip": "Bir algoritmanın sınıfını tahmin etmek için girdiyi ikiye katlayıp süreyi ölçmek pratik bir yoldur: 2 kat doğrusal, 4 kat karesel, 8 kat kübik demektir.",
+        "clues": [
+          "c·n²"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-02",
+      "n": 2,
+      "section": "algo",
+      "level": 101,
+      "passage": null,
+      "stem": "Binary search'ün doğru sonuç vermesi için dizinin hangi koşulu sağlaması gerekir?",
+      "options": {
+        "A": "Dizideki tüm elemanlar birbirinden farklı olmalı",
+        "B": "Dizinin uzunluğu 2'nin bir kuvveti olmalı",
+        "C": "Elemanlar sayı olmalı; metinde çalışmaz",
+        "D": "Dizi, aramada kullanılan anahtara göre sıralı olmalı",
+        "E": "Aranan değer dizide mutlaka bulunmalı"
+      },
+      "answer": "D",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "Binary search her adımda ortadaki elemana bakıp yarıyı atar; bu ancak dizi aranan anahtara göre sıralıysa güvenlidir.",
+        "why": "Ortadaki eleman aranandan küçükse 'aradığım sağ tarafta' diyebilmek için soldakilerin hepsinin de küçük olduğundan emin olmak gerekir; bunu sıralılık sağlar. John telefon rehberinde 'Mehmet'i ararken rehberi ortadan açar, 'K' görünce sol yarıyı hiç açmaz; rehber alfabetik olmasaydı bu atlama yanlış olurdu.",
+        "others": {
+          "A": "Tekrarlı elemanlarda da binary search çalışır; yalnızca hangi kopyanın bulunacağı ayrı bir konudur.",
+          "B": "Orta nokta tam sayı bölmeyle hesaplandığı için her uzunlukta çalışır.",
+          "C": "Karşılaştırılabilen her tür, örneğin alfabetik sıralı metinler de aranabilir.",
+          "E": "Değer yoksa arama aralığı boşalır ve 'bulunamadı' döner; bu da doğru bir sonuçtur."
+        },
+        "tip": "Sıralı olmayan bir diziye binary search uygulamak hata vermez, sessizce yanlış 'yok' cevabı verir; bu yüzden sıralılık varsayımı kodda açıkça belgelenmelidir."
+      }
+    },
+    {
+      "id": "algo-a-03",
+      "n": 3,
+      "section": "algo",
+      "level": 101,
+      "passage": null,
+      "stem": "Özyinelemeli bir fonksiyonda base case (temel durum) neden gereklidir?",
+      "options": {
+        "A": "Zincirin bir yerde kendini çağırmadan sonuç döndürüp durmasını sağlar",
+        "B": "Fonksiyonun her çağrıda daha az bellek kullanarak hızlanmasını sağlar",
+        "C": "Derleyicinin özyinelemeyi otomatik olarak döngüye çevirebilmesi için gereklidir",
+        "D": "Her çağrının kendi yerel değişkenlerine sahip olabilmesi için gereklidir",
+        "E": "Fonksiyonun kendini en fazla bir kez çağırmasını garanti eder"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.recursion"
+      ],
+      "explain": {
+        "short": "Base case, problemin doğrudan çözüldüğü durumdur; o olmadan fonksiyon kendini sonsuza kadar çağırır ve stack taşar.",
+        "why": "Özyineleme problemi her adımda küçültür ama bir yerde 'bunu artık bölmeden biliyorum' denmesi gerekir. Mehmet kuyrukta önündekine 'kaçıncı sıradayım?' diye sorar, o da kendi önündekine sorar; en öndeki kişi 'birinciyim' diye cevap vermeseydi soru zinciri hiç bitmezdi. En öndeki kişinin cevabı base case'tir.",
+        "others": {
+          "B": "Base case hız ya da bellek optimizasyonu değil, doğruluk ve sonlanma koşuludur.",
+          "C": "Özyinelemeyi döngüye çevirmek (tail call optimizasyonu) ayrı bir konudur; base case her özyinelemede gerekir.",
+          "D": "Her çağrının kendi değişkenleri olması stack frame'lerden gelir, base case'ten değil.",
+          "E": "Base case çağrı sayısını sınırlamaz; fonksiyon base case'e varana kadar kendini defalarca çağırabilir."
+        },
+        "tip": "Özyinelemeli bir fonksiyon yazarken önce 'her çağrıda girdi base case'e doğru küçülüyor mu?' diye kontrol et; stack overflow hatalarının çoğu bu sorunun cevabının hayır olmasından çıkar.",
+        "clues": [
+          "base case"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-04",
+      "n": 4,
+      "section": "algo",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir sıralama algoritmasının stable (kararlı) olması ne demektir?",
+      "options": {
+        "A": "Girdinin dağılımı ne olursa olsun her seferinde aşağı yukarı aynı sürede çalışır",
+        "B": "Girdi dizisi dışında ek bellek kullanmadan sıralar",
+        "C": "Anahtarı eşit olan elemanlar, girdideki göreli sıralarını çıktıda da korur",
+        "D": "Zaten sıralı bir girdiyi fark edip hızla bitirir",
+        "E": "Aynı girdiye her çalıştırmada aynı çıktıyı verir"
+      },
+      "answer": "C",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "Stable sıralama, eşit anahtarlı iki elemandan girdide önce geleni çıktıda da önde bırakır.",
+        "why": "Eşit anahtarlı elemanlar sıralama açısından birbirinin yerine geçebilir ama aslında farklı kayıtlardır. Elif bir sınav listesini nota göre sıralarken aynı notu alan Can ile Zeynep'in liste sırası değişmiyorsa sıralama stable'dır. Bu özellik, bir listeyi önce bir sütuna sonra başka bir sütuna göre sıraladığımızda ilk sıralamanın eşitlikler içinde korunmasını sağlar.",
+        "others": {
+          "A": "Süresinin girdiden bağımsız olması ayrı bir özelliktir; stability süreyle ilgili değildir.",
+          "B": "Ek bellek kullanmamak in-place olmaktır; stable olmakla karıştırılıyor.",
+          "D": "Sıralı girdide hızlanmak adaptive olmaktır, stability değil.",
+          "E": "Aynı girdiye aynı çıktı determinizmdir; unstable algoritmaların çoğu da deterministiktir."
+        },
+        "tip": "Stability yalnızca eşit anahtarlar ayırt edilebilir kayıtlar olduğunda önemlidir; düz bir sayı dizisinde stable ile unstable sıralamanın çıktısı aynı görünür.",
+        "clues": [
+          "stable (kararlı)"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-05",
+      "n": 5,
+      "section": "algo",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir sıralama algoritması için 'in-place' dendiğinde genellikle ne kastedilir?",
+      "options": {
+        "A": "Elemanları dizide yerlerinden hiç oynatmadan sıralar",
+        "B": "Girdi dizisi dışında yalnızca sabit ya da çok küçük ek bellek kullanır",
+        "C": "Eşit anahtarlı elemanların girdideki sırasını korur",
+        "D": "Sonucu yeni bir diziye yazar, böylece orijinal dizi hiç bozulmadan kalır",
+        "E": "Her elemanı en fazla bir kez taşıyarak sıralar"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "In-place sıralama elemanları girdi dizisinin kendi içinde yer değiştirerek sıralar ve girdi boyutuyla büyüyen ek bir alan istemez.",
+        "why": "Yerinde sıralamada iş, dizinin kendisi üzerinde yapılır; ikinci bir n elemanlı dizi açılmaz. Emre rafındaki kitapları sıralarken birkaç kitabı geçici olarak elinde tutup yer değiştiriyorsa bu in-place'tir; bütün kitapları önce yere dizip sonra rafa yeniden yerleştiriyorsa ikinci bir raf kadar alan kullanıyordur. Quicksort'un özyineleme stack'i gibi O(log n) ek alanlar da genellikle in-place sayılır.",
+        "others": {
+          "A": "Sıralamak zaten elemanları taşımak demektir; in-place taşımanın nerede yapıldığıyla ilgilidir.",
+          "C": "Eşit elemanların sırasını korumak stability'dir; in-place ile karıştırılıyor.",
+          "D": "Sonucu yeni diziye yazmak tam tersi, O(n) ek bellek demektir.",
+          "E": "Taşıma sayısı ayrı bir maliyettir; in-place algoritmalar bir elemanı birçok kez taşıyabilir."
+        },
+        "tip": "Bellek kısıtlı ortamlarda (gömülü cihaz, çok büyük dizi) in-place olup olmamak, algoritma seçiminde en az zaman karmaşıklığı kadar belirleyicidir."
+      }
+    },
+    {
+      "id": "algo-a-06",
+      "n": 6,
+      "section": "algo",
+      "level": 101,
+      "passage": null,
+      "stem": "Kapasitesi dolunca büyütülen dinamik dizilerde (ArrayList, vector) sona ekleme için 'amortized O(1)' denir. Bu ifade ne anlama gelir?",
+      "options": {
+        "A": "Her bir ekleme en kötü durumda bile O(1) sürede tamamlanır",
+        "B": "Ara sıra pahalı kopyalama olsa da n eklemenin toplam maliyeti O(n)'dir",
+        "C": "Rastgele girdilerde beklenen maliyet O(1)'dir; kötü şanslı girdilerde O(n)'e çıkar",
+        "D": "Eklemelerin çoğu O(1) sürer ama n eklemenin toplamı O(n²) tutabilir",
+        "E": "Kopyalama arka planda ayrı bir thread'de yapıldığı için ekleme hiç beklemez"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Amortized O(1), n işlemin toplam maliyetinin O(n) olduğunu, yani ara sıra gelen pahalı işlemin maliyetinin ucuz işlemlere yayıldığını söyler.",
+        "why": "Dizi dolduğunda tüm elemanlar daha büyük bir diziye kopyalanır ve o ekleme O(n) sürer; ama kapasite her seferinde katlandığı için bu çok seyrek olur. Ayşe her ay küçük harcamalar yapıp yılda bir sigorta öder; sigorta ayı pahalıdır ama yıllık toplamı on ikiye bölünce aylık maliyet sabit kalır. Önemli olan, bu garantinin şansa değil, her işlem dizisine uygulanmasıdır.",
+        "others": {
+          "A": "Tek bir ekleme kopyalama yaptığında O(n) sürer; amortized garanti tek işlem için değil, toplam içindir.",
+          "C": "Bu ortalama durum (beklenen değer) analizidir; amortized analiz olasılık kullanmaz, en kötü işlem dizisinde bile geçerlidir.",
+          "D": "Toplam O(n²) olsaydı ekleme başına maliyet O(n) olurdu; amortized O(1) tam olarak toplamın O(n) olduğunu söyler.",
+          "E": "Kopyalama ekleme yapan thread'de, eklemenin içinde yapılır; arka plan işi değildir."
+        },
+        "tip": "Amortized O(1) bir işlem tek tek ölçüldüğünde ara sıra uzun sürer; gecikme sınırı katı olan sistemlerde bu tekil sıçramalar ayrıca ele alınmalıdır.",
+        "clues": [
+          "amortized O(1)"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-07",
+      "n": 7,
+      "section": "algo",
+      "level": 101,
+      "passage": null,
+      "stem": "Sıralı olmayan ve hakkında başka hiçbir bilgi olmayan 1 milyon elemanlı bir dizide bir değerin olup olmadığı öğrenilmek isteniyor. En kötü durumda kaç elemana bakmak gerekir?",
+      "options": {
+        "A": "Yaklaşık 1 milyon",
+        "B": "Yaklaşık 20",
+        "C": "Yaklaşık 1.000",
+        "D": "Yaklaşık 500.000",
+        "E": "Yaklaşık 20 milyon"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "Dizi sıralı değilse bakılmayan her eleman aranan değer olabilir; en kötü durumda hepsine bakmak gerekir.",
+        "why": "Sıralılık gibi bir yapı yoksa bir elemana bakmak diğerleri hakkında hiçbir şey söylemez, dolayısıyla hiçbir bölge atlanamaz. Can dağınık bir çekmecede anahtarını arıyorsa ve anahtar yoksa ya da en sondaysa her eşyayı tek tek kaldırmak zorundadır. Bu yüzden sıralanmamış veride arama O(n)'dir.",
+        "others": {
+          "B": "Yaklaşık 20 (log₂ 1 milyon) binary search'ün sayısıdır; o da sıralı dizi ister.",
+          "C": "1.000 (√n) adımlık bir arama için de veride bir yapı gerekir; düz, sırasız bir dizide böyle bir kısayol yoktur.",
+          "D": "Yaklaşık 500.000 ortalama durumdur; soru en kötü durumu soruyor.",
+          "E": "20 milyon önce sıralayıp sonra aramanın maliyetidir; tek bir arama için bundan çok daha azı yeter."
+        },
+        "tip": "Aynı veride çok sayıda arama yapılacaksa veriyi bir kez sıralamak ya da hash table'a koymak, her aramayı O(n)'den kurtarır.",
+        "clues": [
+          "Sıralı olmayan",
+          "En kötü durumda"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-08",
+      "n": 8,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki kodun zaman karmaşıklığı nedir? (`işlem()` sabit süreli; bölme tam sayı bölmesidir.)",
+      "code": "i = n\nwhile i > 1:\n  i = i / 2\n  for j in 1..i:\n    işlem()",
+      "options": {
+        "A": "O(log n)",
+        "B": "O(n)",
+        "C": "O(n log n)",
+        "D": "O(n²)",
+        "E": "O(√n)"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "İç döngü n/2 + n/4 + n/8 + … kez çalışır; bu geometrik toplam n'yi geçmez, dolayısıyla O(n).",
+        "why": "Dış döngü log n kez döner ama iç döngünün uzunluğu her turda yarıya iner. Toplam iş n/2 + n/4 + … ≤ n olur. Zeynep bir pastanın yarısını, sonra kalanın yarısını, sonra onun yarısını yerse, ne kadar uzun sürdürürse sürdürsün bir pastadan fazlasını yiyemez.",
+        "others": {
+          "A": "log n yalnızca dış döngünün tur sayısıdır; her turdaki iç döngü işi göz ardı edilmiş.",
+          "C": "Her turda n iş yapıldığını varsaymak n log n verir; oysa iç döngü her turda kısalıyor.",
+          "D": "İç içe iki döngü görünce otomatik olarak n² demek yaygın bir hatadır; döngü sınırlarına bakmak gerekir.",
+          "E": "√n'i verecek bir yapı (karekök kadar adım) bu kodda yoktur."
+        },
+        "tip": "İç içe döngülerde karmaşıklığı döngü sayısından değil, iç döngünün her turda kaç kez çalıştığını toplayarak bul.",
+        "clues": [
+          "i = i / 2",
+          "for j in 1..i"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-09",
+      "n": 9,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki fonksiyon `f(3)` ile çağrılırsa ekrana ne yazılır?",
+      "code": "f(n):\n  if n == 0: return\n  f(n - 1)\n  yaz(n)",
+      "options": {
+        "A": "3 2 1",
+        "B": "0 1 2 3",
+        "C": "1 2 3",
+        "D": "3 2 1 0",
+        "E": "3"
+      },
+      "answer": "C",
+      "tags": [
+        "algo.recursion"
+      ],
+      "explain": {
+        "short": "Yazma, özyinelemeli çağrı döndükten sonra yapıldığı için en derin çağrı (n = 1) ilk yazar: 1 2 3.",
+        "why": "f(3) önce f(2)'yi, o da f(1)'i, o da f(0)'ı çağırır; f(0) hiçbir şey yazmadan döner. Sonra çağrılar geri sarılırken her biri kendi n'ini yazar: önce 1, sonra 2, sonra 3. Priya üst üste konmuş tabakları en üstten alıp yıkıyorsa son konan ilk yıkanır; stack'teki çağrılar da son açılandan başlayarak kapanır.",
+        "others": {
+          "A": "3 2 1, yazma işlemi özyinelemeli çağrıdan önce olsaydı çıkardı.",
+          "B": "n == 0 durumunda fonksiyon yazmadan döner; 0 yazılmaz.",
+          "D": "Hem sıra ters hem de base case'te yazma yokken 0 eklenmiş.",
+          "E": "Yalnızca ilk çağrının yazdığını düşünmek, iç çağrıların da yazma satırına ulaştığını atlar."
+        },
+        "tip": "Özyinelemede işin çağrıdan önce mi sonra mı yapıldığı sırayı belirler; ağaç dolaşmalarında pre-order ile post-order farkı tam olarak budur.",
+        "clues": [
+          "f(n - 1)\n  yaz(n)"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-10",
+      "n": 10,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Sıralı `[3, 8, 15, 21, 30, 42, 57, 64]` dizisinde (indeksler 0'dan başlar) binary search ile 42 aranıyor. Orta nokta `mid = (lo + hi) / 2` ile aşağı yuvarlanarak hesaplanıyor; başta `lo = 0`, `hi = 7`. 42 bulunana kadar hangi elemanlarla karşılaştırma yapılır?",
+      "options": {
+        "A": "3, 8, 15, 21, 30, 42",
+        "B": "30, 57, 42",
+        "C": "21, 30, 42",
+        "D": "21, 57, 42",
+        "E": "21, 42"
+      },
+      "answer": "E",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "İlk mid = 3 (21), 21 < 42 olduğu için lo = 4; sonraki mid = (4 + 7) / 2 = 5, yani 42 bulunur.",
+        "why": "İlk adımda mid = (0 + 7) / 2 = 3 ve a[3] = 21; aranan daha büyük olduğu için sol yarı atılır, lo = 4 olur. İkinci adımda mid = (4 + 7) / 2 = 5 ve a[5] = 42. John bir sözlükte kelime ararken her seferinde kalan kısmın ortasını açar; iki açışta bulması tamamen bu kuralın sonucudur.",
+        "others": {
+          "A": "Baştan tek tek ilerlemek linear search'tür; binary search ortadan başlar.",
+          "B": "30 ile başlamak orta noktayı yukarı yuvarlamak demektir; kökte aşağı yuvarlama verilmiş.",
+          "C": "21'den sonra 30'a bakmak, sağ yarıya geçtikten sonra yeniden ortayı hesaplamak yerine sırayla ilerlemektir.",
+          "D": "57 aralığın sağ ucuna yakındır; yeni aralık [4, 7] için orta nokta 5'tir, 6 değil."
+        },
+        "tip": "Binary search'ü kafanda izlerken lo, hi ve mid'i küçük bir tabloya yaz; sınır hatalarının çoğu bu tabloda hemen görünür.",
+        "clues": [
+          "aşağı yuvarlanarak",
+          "`lo = 0`, `hi = 7`"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-11",
+      "n": 11,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Ayşe bir müşteri listesini önce isme göre sıralıyor. Ardından aynı listeyi şehre göre stable bir sıralama algoritmasıyla bir kez daha sıralıyor. Son liste nasıl görünür?",
+      "options": {
+        "A": "İsme göre sıralı; aynı isimliler kendi içinde şehre göre sıralı",
+        "B": "Şehre göre sıralı; aynı şehirdekiler kendi içinde isme göre alfabetik",
+        "C": "Şehre göre sıralı; aynı şehirdekilerin kendi içindeki sırası öngörülemez",
+        "D": "Şehre göre sıralı; aynı şehirdekiler listenin hiç sıralanmamış ilk halindeki sırada",
+        "E": "Şehre göre sıralı ve şehir içinde alfabetik, ama yalnızca algoritma in-place ise"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "Stable ikinci sıralama, aynı şehirdeki müşterilerin bir önceki (isme göre) sırasını koruduğu için şehir içinde isimler alfabetik kalır.",
+        "why": "Son yapılan sıralama ana anahtarı belirler: liste şehre göre gruplanır. Stable olduğu için aynı şehirdeki iki müşteri, ikinci sıralamaya girdikleri sırada, yani alfabetik sırada kalır. Mehmet çamaşırları önce renge göre dizip sonra sırayla odalara dağıtırsa, her odanın yığınında renk sırası bozulmaz.",
+        "others": {
+          "A": "Ana anahtar ilk değil son yapılan sıralamadır; isim burada ikincil anahtar olur.",
+          "C": "Şehir içindeki sıranın öngörülemez olması unstable bir algoritmada olurdu; soruda algoritma stable.",
+          "D": "Stable sıralama, kendisine verilen girdinin sırasını korur; o girdi zaten isme göre sıralanmış listedir.",
+          "E": "In-place olmak bellek kullanımıyla ilgilidir; eşit elemanların sırasını korumak stability'nin işidir."
+        },
+        "tip": "Çok anahtarlı sıralamayı stable bir sıralamayla yapmak için anahtarları önemsizden önemliye doğru sırayla uygula; tablo arayüzlerinde sütun başlığına art arda tıklamak böyle çalışır.",
+        "clues": [
+          "stable bir sıralama"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-12",
+      "n": 12,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki fonksiyon `perm(\"\", \"ABCD\")` ile çağrılıyor. `kalan - c`, `kalan` içinden `c` harfinin çıkarılmış halidir. Ekrana toplam kaç satır yazılır?",
+      "code": "perm(önek, kalan):\n  if kalan boş: yaz(önek); return\n  for c in kalan:\n    perm(önek + c, kalan - c)",
+      "options": {
+        "A": "4",
+        "B": "12",
+        "C": "16",
+        "D": "24",
+        "E": "256"
+      },
+      "answer": "D",
+      "tags": [
+        "algo.recursion"
+      ],
+      "explain": {
+        "short": "İlk seviyede 4, sonra 3, 2 ve 1 seçenek kalır; her yaprak bir permütasyondur, toplam 4 · 3 · 2 · 1 = 24 satır.",
+        "why": "Her çağrı, kalan harflerin her biri için bir alt çağrı açar ve kullanılan harfi kalandan çıkarır. Çağrı ağacının ilk seviyesinde 4 dal, her birinin altında 3, sonra 2, sonra 1 dal vardır; yazma yalnızca kalan boşaldığında, yani yapraklarda olur. Can dört arkadaşını bir sıraya oturtacaksa ilk sandalye için 4, ikincisi için 3 seçeneği vardır; 24 farklı oturma düzeni çıkar.",
+        "others": {
+          "A": "4 yalnızca ilk seviyedeki dal sayısıdır; yazma ağacın en altında yapılır.",
+          "B": "12 (4 · 3) özyinelemenin iki seviyede durduğunu varsaymaktır; kalan boşalana kadar dört seviye iner.",
+          "C": "16 (4²) her seviyede dal sayısının hep 4 kaldığını varsaymaktır; oysa kullanılan harf kalandan çıkıyor.",
+          "E": "256 (4⁴) harflerin tekrar kullanılabildiği durumdur; burada her harf bir kez kullanılır."
+        },
+        "tip": "Backtracking kodunun maliyetini çağrı ağacını çizip yaprak sayısını hesaplayarak tahmin et; permütasyon üreten kod n! yaprak üretir ve n = 12'de bile yarım milyarı geçer.",
+        "clues": [
+          "kalan - c"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-13",
+      "n": 13,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Emre'nin deposunda 1.000 commit'lik bir aralık var: ilk commit'te test geçiyor, son commit'te başarısız. Hatanın tek bir commit'te girdiği ve o commit'ten sonraki her commit'te sürdüğü biliniyor. Her testte tek bir commit'i derleyip deneyebiliyor. Hatayı getiren commit'i bulmak için en kötü durumda en az kaç test gerekir?",
+      "options": {
+        "A": "10",
+        "B": "32",
+        "C": "100",
+        "D": "500",
+        "E": "999"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "Hata bir kez girip kaldığı için commit'ler 'iyi … iyi, kötü … kötü' diye sıralıdır; binary search her testte adayları yarıya indirir ve 999 aday ⌈log₂ 999⌉ = 10 testte teke iner.",
+        "why": "'Hata bu commit'te var mı?' sorusunun cevabı commit sırası boyunca bir kez yanlıştan doğruya döner; bu monoton yapı binary search için yeterlidir. Ortadaki commit'i test edip sonuca göre yarıyı atarsın: 999 → 500 → 250 → … → 1 on adım sürer. Ayşe 1'le 1000 arasında tuttuğu sayıyı 'büyük/küçük' ipucuyla tahmin ettiriyorsa, akıllı oyuncu en fazla on soruda bilir.",
+        "others": {
+          "B": "32 (√1000) karekökle logaritmayı karıştırmaktır; yarıya bölmede test sayısı log₂ ile büyür.",
+          "C": "100 belirli aralıklarla örnekleyip sonra kalan aralığı taramaya karşılık gelir; yarıya bölmekten yavaştır.",
+          "D": "500 linear aramanın ortalamasıdır; en kötü durumu ve yarıya bölmeyi hesaba katmaz.",
+          "E": "999 her commit'i tek tek denemektir; monoton yapı varken buna gerek yoktur."
+        },
+        "tip": "Binary search yalnızca dizilerde değil, cevabı bir noktada yanlıştan doğruya dönen her soruda çalışır; git bisect tam olarak bunu yapar.",
+        "clues": [
+          "o commit'ten sonraki her commit'te sürdüğü"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-14",
+      "n": 14,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki özyinelemeli Fibonacci fonksiyonunun zaman karmaşıklığı nedir?",
+      "code": "fib(n):\n  if n < 2: return n\n  return fib(n - 1) + fib(n - 2)",
+      "options": {
+        "A": "O(n): her seviyede 2 çağrı, n seviye, toplam yaklaşık 2n çağrı",
+        "B": "Üstel: n bir arttığında süre yaklaşık 1,6 katına çıkar",
+        "C": "O(n²): her çağrı n'e kadar yeni alt çağrı açar",
+        "D": "O(n log n): çağrı ağacı dengeli bir ikili ağaçtır",
+        "E": "O(n): aynı fib(k) değeri bir kez hesaplanıp yeniden kullanılır"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.recursion",
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Her çağrı iki alt çağrı açar ve aynı değerler tekrar tekrar hesaplanır; çağrı sayısı Fibonacci sayılarının kendisi gibi üstel büyür.",
+        "why": "fib(n) için çağrı sayısı yaklaşık 'fib(n-1)'in çağrıları + fib(n-2)'nin çağrıları' kadardır, yani kendisi de bir Fibonacci dizisidir ve her adımda altın orana (yaklaşık 1,6) göre büyür. fib(5) içinde fib(3) iki kez, fib(2) üç kez hesaplanır. Elif aynı yemeğin tarifini her misafir için baştan araştırıyorsa iş, misafir sayısından çok daha hızlı büyür.",
+        "others": {
+          "A": "Seviye sayısı n'dir ama her seviyedeki çağrı sayısı ikiye katlanarak artar; toplam 2n değil üsteldir.",
+          "C": "Her çağrı yalnızca iki alt çağrı açar; büyüme polinom değil, katlanarak gelir.",
+          "D": "Merge sort gibi n log n algoritmalarda problem her seviyede yarıya iner; burada n yalnızca 1 ya da 2 azalır.",
+          "E": "Bu kodda önceki sonuçları saklayan bir yapı yok; memoization eklenseydi O(n) olurdu."
+        },
+        "tip": "Aynı alt problemi defalarca çözen bir özyineleme görürsen sonuçları bir tabloda sakla; bu küçük değişiklik üstel süreyi doğrusala indirir.",
+        "clues": [
+          "fib(n - 1) + fib(n - 2)"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-15",
+      "n": 15,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Insertion sort `[4, 3, 5, 1, 2]` dizisine uygulanıyor. Algoritma her adımda bir sonraki elemanı soldaki sıralı bölgede doğru yerine yerleştiriyor. 3 ve 5 yerleştirildikten sonra, 1 henüz işlenmemişken dizi nasıl görünür?",
+      "options": {
+        "A": "[1, 2, 5, 4, 3]",
+        "B": "[3, 4, 1, 2, 5]",
+        "C": "[3, 4, 5, 1, 2]",
+        "D": "[1, 3, 4, 5, 2]",
+        "E": "[1, 3, 5, 4, 2]"
+      },
+      "answer": "C",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "3, 4'ün önüne geçer ([3, 4, 5, 1, 2]); 5 zaten 4'ten büyük olduğu için yerinde kalır, sağdaki 1 ve 2'ye dokunulmamıştır.",
+        "why": "Insertion sort solda sıralı bir bölge büyütür; sağ taraf henüz hiç görülmemiştir. İlk adımda 3, 4'ten küçük olduğu için onun soluna kayar; ikinci adımda 5, sıralı bölgenin en büyüğünden büyük olduğu için olduğu yerde kalır. Zeynep elindeki iskambil kartlarını tek tek alıp sıraladığı yelpazeye yerleştiriyorsa, masadaki kartlar alınana kadar karışık durur.",
+        "others": {
+          "A": "Bu, selection sort'un iki adımının sonucudur: en küçükleri bulup başa takas eder.",
+          "B": "Bu, bubble sort'un ilk tam geçişidir; en büyük eleman sona taşınmıştır.",
+          "D": "Bu, 1'in de yerleştirildiği bir sonraki adımın sonucudur; soruda 1 henüz işlenmedi.",
+          "E": "Bu, selection sort'un ilk adımıdır: en küçük eleman (1) ilk elemanla takas edilmiştir."
+        },
+        "tip": "Insertion sort neredeyse sıralı veride çok hızlıdır, çünkü her eleman yalnızca birkaç adım kayar; pek çok kütüphane küçük alt dizilerde bu yüzden insertion sort'a geçer.",
+        "clues": [
+          "1 henüz işlenmemişken"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-16",
+      "n": 16,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki fonksiyonun zaman karmaşıklığı nedir? (Bölme tam sayı bölmesidir.)",
+      "code": "f(n):\n  if n <= 1: return 1\n  return f(n / 2) + f(n / 2)",
+      "options": {
+        "A": "O(log n)",
+        "B": "O(n)",
+        "C": "O(n log n)",
+        "D": "O(n²)",
+        "E": "O(2ⁿ)"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.recursion",
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Her seviyede çağrı sayısı ikiye katlanır, log n seviye vardır; toplam çağrı sayısı yaklaşık 2^(log n) = n olur ve her çağrı sabit iş yapar.",
+        "why": "Çağrı ağacının derinliği log n'dir ama her seviyede çağrı sayısı 1, 2, 4, … diye artar; son seviyede yaklaşık n çağrı vardır ve toplam 2n civarındadır. Her çağrı yalnızca sabit iş yaptığı için toplam O(n) olur. Mehmet bir haberi iki kişiye, onlar da ikişer kişiye iletirse, log n tur sonra n kişiye ulaşılmış olur; konuşma sayısı tur sayısı değil, kişi sayısı kadardır.",
+        "others": {
+          "A": "log n yalnızca derinliktir; aynı yarım iki kez çağrıldığı için her seviyede çağrı sayısı katlanır.",
+          "C": "n log n, her seviyede O(n) iş yapan merge sort için geçerlidir; burada her çağrı sabit iş yapıyor.",
+          "D": "Karesel bir büyüme için her seviyede yapılan işin artması gerekirdi; toplam çağrı sayısı yalnızca yaklaşık 2n'dir.",
+          "E": "İki çağrı görünce üstel demek, n'in 1 azaldığı durumlar içindir; burada n her seferinde yarıya iniyor."
+        },
+        "tip": "f(n / 2) bir kez hesaplanıp saklanırsa karmaşıklık O(log n)'e iner; hızlı üs alma algoritması bu farkı kullanır.",
+        "clues": [
+          "f(n / 2) + f(n / 2)"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-17",
+      "n": 17,
+      "section": "algo",
+      "level": 201,
+      "passage": null,
+      "stem": "Quicksort her bölmede alt dizinin ilk elemanını pivot seçiyor. Algoritmaya n farklı elemandan oluşan, zaten küçükten büyüğe sıralı bir dizi veriliyor. Çalışma süresi ne olur?",
+      "options": {
+        "A": "O(n²): her bölmede bir taraf boş, diğer taraf n - 1 elemanlı kalır",
+        "B": "O(n log n): quicksort'un süresi girdinin sırasından bağımsızdır",
+        "C": "O(n): dizi zaten sıralı olduğu için hiçbir eleman yer değiştirmez",
+        "D": "O(n log n): bölmeler dengesiz olsa da özyineleme derinliği log n'dir",
+        "E": "O(n²), ancak yalnızca dizide tekrarlanan elemanlar varsa"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "Sıralı dizide ilk eleman hep en küçüktür; bölme diziyi 0 ve n - 1 elemana ayırır ve toplam iş n + (n-1) + … = O(n²) olur.",
+        "why": "Pivot en küçük eleman olunca solda hiçbir şey kalmaz, sağda n - 1 eleman kalır; problem her seviyede yalnızca bir azalır. Derinlik n olur ve her seviyede kalan elemanların hepsi pivotla karşılaştırılır. John bir yığını 'ilk kitaptan kısa olanlar / uzun olanlar' diye ayırıyorsa ve yığın zaten kısadan uzuna diziliyse, her seferinde tek bir kitap ayrılır.",
+        "others": {
+          "B": "n log n ortalama durumdur; pivot seçimi girdinin sırasına bağlıysa kötü girdiler vardır.",
+          "C": "Yer değiştirme olmasa da her bölmede tüm elemanlar pivotla karşılaştırılır; karşılaştırma maliyeti kalkmaz.",
+          "D": "Derinlik ancak bölmeler dengeli olduğunda log n'dir; tek taraflı bölmede derinlik n olur.",
+          "E": "Burada elemanlar farklı; sorun tekrar değil, pivotun hep uç değer olmasıdır."
+        },
+        "tip": "Gerçek kütüphaneler bu yüzden pivotu rastgele ya da 'üçün ortancası' ile seçer; sıralı ya da neredeyse sıralı veri üretimde sanıldığından çok sık gelir.",
+        "clues": [
+          "ilk elemanını pivot",
+          "zaten küçükten büyüğe sıralı"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-18",
+      "n": 18,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Karşılaştırmaya dayalı (comparison-based) her sıralama algoritmasının en kötü durumda Ω(n log n) karşılaştırma yapmak zorunda olmasının sebebi nedir?",
+      "options": {
+        "A": "Her elemanın diğer her elemanla en az bir kez karşılaştırılması gerekir",
+        "B": "Diziyi en fazla log n kez ikiye bölebilir ve her seviyede n iş yaparız",
+        "C": "Sıralamada darboğaz bellek erişimidir; cache satırları en az n log n kez yüklenir",
+        "D": "Elemanları yerlerine taşımak için en az n log n yer değiştirme gerekir",
+        "E": "n! olası sıradan birini ayırt etmek gerekir ve her karşılaştırma yalnızca iki sonuç verir"
+      },
+      "answer": "E",
+      "tags": [
+        "algo.sorting",
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Girdi n! farklı sırada gelebilir; iki sonuçlu her karşılaştırma aday sayısını en iyi ihtimalle yarıya indirir, bu da en az log₂(n!) ≈ n log n karşılaştırma demektir.",
+        "why": "Algoritmanın doğru çıktıyı verebilmesi için girdinin n! olası sıralamasından hangisi olduğunu karşılaştırmalarla ayırt etmesi gerekir. Her karşılaştırma evet/hayır cevabı verir; k soru en fazla 2ᵏ durumu ayırt eder, dolayısıyla 2ᵏ ≥ n! olmalıdır ve log₂(n!) yaklaşık n log n'dir. Can arkadaşının aklından geçen bir şeyi yalnızca evet/hayır sorularıyla bulmaya çalışıyorsa, olasılık sayısı ne kadar büyükse o kadar çok soru sormak zorundadır.",
+        "others": {
+          "A": "Her çiftin karşılaştırılması n² eder; merge sort bunu yapmadan n log n'de sıralar, yani bu gerekli değildir.",
+          "B": "Bu, merge sort'un nasıl n log n'de çalıştığını anlatır; hiçbir algoritmanın daha hızlı olamayacağını kanıtlamaz.",
+          "C": "Alt sınır bellek davranışından değil, karşılaştırma sayısından gelir; cache ile ilgisi yoktur.",
+          "D": "Yer değiştirme sayısı alt sınırı belirlemez; selection sort yalnızca O(n) yer değiştirmeyle sıralar."
+        },
+        "tip": "Bu sınır yalnızca karşılaştırma yapan algoritmalar içindir; anahtarlar küçük tam sayıysa counting sort ya da radix sort onu aşabilir.",
+        "clues": [
+          "Karşılaştırmaya dayalı (comparison-based)"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-19",
+      "n": 19,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Can, 10 milyon sipariş kaydını 0 ile 999 arasındaki mağaza koduna göre counting sort ile O(n) sürede sıralıyor. Bir ekip arkadaşı 'Sıralamanın alt sınırı n log n, bu imkânsız' diyor. Doğru değerlendirme hangisidir?",
+      "options": {
+        "A": "Arkadaşı haklı; counting sort küçük girdilerde hızlı görünür ama büyük n'de n log n'e döner",
+        "B": "Can haklı, çünkü 10 milyon küçük bir sayıdır; n log n sınırı çok büyük n'ler için geçerlidir",
+        "C": "Can haklı, çünkü counting sort aslında O(n log n)'dir ama sabit çarpanı çok küçüktür",
+        "D": "Can haklı, çünkü alt sınır yalnızca ortalama durum içindir; Can'in verisi en iyi durumdadır",
+        "E": "Can haklı; counting sort karşılaştırma yapmaz, anahtarın dar aralığından yararlanır"
+      },
+      "answer": "E",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "n log n alt sınırı karşılaştırmaya dayalı sıralamalar içindir; counting sort anahtarı doğrudan bir sayaç dizisinde indeks olarak kullanır ve O(n + k) sürer.",
+        "why": "Counting sort her kaydın mağaza kodunu 1.000 elemanlı bir sayaç dizisinde indeks olarak kullanır; hiçbir iki kaydı birbiriyle karşılaştırmaz. Alt sınırın ispatı 'bilgi yalnızca karşılaştırmalarla elde ediliyor' varsayımına dayanır; bu varsayım burada yok. Postacı Zeynep mektupları birbirleriyle kıyaslamaz, her birini posta kodunun yazılı olduğu gözeye atar; göz sayısı azsa iş mektup sayısıyla doğru orantılıdır.",
+        "others": {
+          "A": "Counting sort'un süresi O(n + k)'dir; k = 1.000 sabit kaldıkça n büyüdükçe de doğrusal kalır.",
+          "B": "Alt sınır asimptotik bir ifadedir ama burada aşılmasının sebebi n'in küçüklüğü değil, karşılaştırma yapılmamasıdır.",
+          "C": "Counting sort'ta log n çarpanı yoktur; her kayıt sabit sayıda adımda yerine konur.",
+          "D": "Karşılaştırmalı sıralamalarda n log n sınırı ortalama durum için de geçerlidir; ayrıca Can'in verisi özel değildir."
+        },
+        "tip": "Anahtar aralığı küçükse (yaş, mağaza kodu, puan) counting sort; büyük ama sabit uzunlukluysa (telefon numarası, 64 bit kimlik) radix sort düşün. Aralık çok büyükse sayaç dizisi belleği yer bitirir.",
+        "clues": [
+          "0 ile 999 arasındaki",
+          "counting sort"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-20",
+      "n": 20,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Aşağıdaki binary search, sıralı bir dizide `x`'ten küçük olmayan ilk elemanın indeksini döndürmek için yazılmış. `a = [2, 7]` ve `x = 7` ile çağrıldığında fonksiyon hiç dönmüyor. Sebep nedir?",
+      "code": "lo = 0; hi = len(a) - 1\nwhile lo < hi:\n  mid = (lo + hi) / 2      // aşağı yuvarlar\n  if a[mid] < x: lo = mid\n  else: hi = mid\nreturn lo",
+      "options": {
+        "A": "`hi = mid` satırı aralığı daraltmıyor; `hi = mid - 1` olmalı",
+        "B": "Döngü koşulu `lo <= hi` olmalı; son eleman hiç incelenmiyor",
+        "C": "`a[mid] == x` durumunda erken dönüş olmadığı için döngü sürüyor",
+        "D": "lo ile hi yan yana kalınca mid = lo olur ve `lo = mid` lo'yu hiç ilerletmez",
+        "E": "Dizinin uzunluğu çift olduğu için orta eleman tanımsız kalıyor"
+      },
+      "answer": "D",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "lo = 0, hi = 1 iken mid = 0 olur; a[0] = 2 < 7 olduğundan lo = mid = 0 atanır ve durum hiç değişmez.",
+        "why": "Orta nokta aşağı yuvarlandığı için iki elemanlık bir aralıkta mid her zaman lo'ya eşittir. a[mid] < x dalında lo'yu mid + 1 yerine mid yapmak aralığı daraltmaz ve aynı adım sonsuza kadar tekrarlanır. Emre bir merdivende 'bir üst basamağa çık' derken yerinde sayan bir adım atıyorsa hiç ilerlemez; düzeltme `lo = mid + 1`'dir.",
+        "others": {
+          "A": "`hi = mid` aralığı daraltır çünkü aşağı yuvarlamayla mid < hi'dir; ayrıca burada hiç o dal çalışmıyor.",
+          "B": "`lo <= hi` ile döngü lo = hi olduğunda da sürer ve sorun daha da kötüleşir; asıl sorun lo'nun ilerlememesi.",
+          "C": "mid hiç 1 olmadığı için 7 hiç incelenmiyor; erken dönüş eklemek sonsuz döngüyü çözmez.",
+          "E": "Tam sayı bölmesi her uzunlukta geçerli bir mid verir; çift uzunluk tek başına sorun değildir."
+        },
+        "tip": "Binary search yazarken iki elemanlı bir dizide her dalı elle dene: her iterasyonda aralığın kesinlikle küçüldüğünü görmüyorsan sonsuz döngü riskin var.",
+        "clues": [
+          "if a[mid] < x: lo = mid",
+          "aşağı yuvarlar"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-21",
+      "n": 21,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Mehmet bir linked list'in uzunluğunu `uzunluk(düğüm) = düğüm boşsa 0, değilse 1 + uzunluk(düğüm.sonraki)` şeklinde özyinelemeyle hesaplıyor. 10.000 elemanlı listelerde sorunsuz çalışıyor, 10 milyon elemanlı bir listede stack overflow ile çöküyor. En olası sebep nedir?",
+      "options": {
+        "A": "Her çağrı, alt çağrı dönene kadar stack'te bir frame tutar; 10 milyon frame stack'e sığmaz",
+        "B": "Fonksiyon O(n²) çalıştığı için büyük listede zaman sınırı aşılır ve bu stack overflow olarak raporlanır",
+        "C": "Her çağrı düğümün bir kopyasını oluşturduğu için heap belleği dolar",
+        "D": "Base case yanlış yazılmıştır; boş düğüme hiç ulaşılmamaktadır",
+        "E": "10 milyon elemanlı listede mutlaka bir döngü (cycle) vardır; çağrılar sonsuza gider"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.recursion"
+      ],
+      "explain": {
+        "short": "Özyineleme derinliği liste uzunluğu kadardır; 10 milyon frame, thread'e ayrılan sabit boyutlu stack'e sığmaz.",
+        "why": "`1 + uzunluk(...)` ifadesinde toplama, alt çağrı döndükten sonra yapılır; bu yüzden her çağrının frame'i alt çağrılar bitene kadar stack'te bekler. Stack genellikle birkaç megabaytla sınırlıdır; 10.000 frame sığar, 10 milyon sığmaz. Ayşe her basamağa bir not bırakıp merdivenden inerken dönüşte notları topluyorsa, merdiven çok uzunsa notlar cebine sığmaz.",
+        "others": {
+          "B": "Fonksiyon O(n) sürer; zaman aşımı ile stack taşması farklı hatalardır.",
+          "C": "Çağrılar düğümün kopyasını değil referansını alır; dolan alan heap değil stack'tir.",
+          "D": "Base case yanlış olsaydı 10.000 elemanlı listede de çökerdi.",
+          "E": "Döngü olsaydı küçük listelerde de çökebilirdi; sorunun boyutla gelmesi derinliğe işaret eder."
+        },
+        "tip": "Girdi boyutuyla doğrusal derinleşen özyineleme (liste, uzun zincir, dengesiz ağaç) üretimde risklidir; böyle yerlerde döngü ya da açık bir stack kullan.",
+        "clues": [
+          "10 milyon elemanlı",
+          "stack overflow"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-22",
+      "n": 22,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Boş bir dinamik diziye n eleman sırayla ekleniyor. Dizi dolduğunda kapasite iki katına çıkarılmak yerine her seferinde sabit 1.000 artırılıyor ve elemanlar yeni diziye kopyalanıyor. n eklemenin toplam maliyeti nasıl büyür?",
+      "options": {
+        "A": "Toplam O(n): büyütme yalnızca 1.000 eklemede bir yapıldığı için seyrek kalır",
+        "B": "Toplam O(n log n): büyütme sayısı logaritmik kalır",
+        "C": "Toplam O(n): her büyütmede yalnızca yeni eklenen 1.000'lik alan hazırlanır",
+        "D": "Ekleme başına O(1): yeni blok mevcut dizinin sonuna eklenir, kopyalama gerekmez",
+        "E": "Toplam O(n²): yaklaşık n / 1.000 büyütme olur ve her biri o anki tüm elemanları kopyalar"
+      },
+      "answer": "E",
+      "tags": [
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Kopyalanan eleman sayısı 1.000 + 2.000 + … + n ≈ n² / 2.000'dir; sabit bölen büyüme sınıfını değiştirmez, toplam O(n²) olur.",
+        "why": "Sabit artışla büyütme sayısı n / 1.000'dir ve k'ıncı büyütmede 1.000·k eleman kopyalanır; bu aritmetik dizinin toplamı n² ile büyür. Katlayarak büyütmede ise kopyalanan miktarlar 1, 2, 4, … diye gider ve toplam 2n'yi geçmez. John her ay evini birkaç metrekare büyütmek için tüm eşyasını yeni bir eve taşırsa, ev büyüdükçe her taşınma daha uzun sürer ve toplam yük karesel artar.",
+        "others": {
+          "A": "Seyreklik yeterli değildir; büyütmeler arası aralık sabit kalırken kopyalanan miktar sürekli büyür.",
+          "B": "Büyütme sayısı ancak kapasite katlanınca logaritmik olur; sabit artışta n / 1.000 kez büyütülür.",
+          "C": "Dinamik dizi bitişik bellek ister; büyütmede eski elemanların hepsi yeni alana kopyalanır.",
+          "D": "Dizinin hemen arkasındaki bellek genellikle boş değildir; bitişikliği korumak için tüm dizi taşınır."
+        },
+        "tip": "Dinamik dizilerde kapasiteyi bir çarpanla (1,5 ya da 2) büyütmek amortized O(1) eklemenin ön koşuludur; sabit artış 'bellek israfını azaltır' gerekçesiyle seçilirse büyük veride süre patlar.",
+        "clues": [
+          "sabit 1.000 artırılıyor"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-23",
+      "n": 23,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Elif'in elinde sıralı olmayan n elemanlı bir dizi var ve bu dizi üzerinde k kez arama yapacak; dizi aramalar sırasında değişmiyor. İki seçenek var: her aramada linear search yapmak ya da diziyi bir kez O(n log n)'de sıralayıp her aramada binary search kullanmak. Mertebe olarak hangi durumda sıralamak toplamda daha ucuzdur?",
+      "options": {
+        "A": "k, n'i aştığında",
+        "B": "k, √n'i aştığında",
+        "C": "k, log n mertebesini aştığında",
+        "D": "Her zaman, tek bir arama için bile",
+        "E": "Hiçbir zaman; sıralamanın maliyeti aramaları her zaman geçer"
+      },
+      "answer": "C",
+      "tags": [
+        "algo.search",
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Linear search toplamı k·n, sıralama yolu n log n + k log n'dir; k·n, n log n'i k > log n olduğunda geçer.",
+        "why": "Sıralamanın sabit bir giriş ücreti (n log n) vardır, sonrasında her arama çok ucuzdur (log n). Linear search'te giriş ücreti yoktur ama her arama n tutar. k·n > n log n eşitsizliği k > log n'e indirgenir; 1 milyon elemanlı bir dizide bu yaklaşık 20 aramadır. Priya bir kitabın dizinini bir kez hazırlamak için uğraşmaya değer mi diye düşünüyorsa, kitapta 20'den fazla şey arayacaksa değer.",
+        "others": {
+          "A": "k > n çok geç bir eşiktir; sıralama çok daha erken, birkaç düzine aramada kendini amorti eder.",
+          "B": "√n eşiği maliyetlerin yanlış karşılaştırılmasından gelir; k·n ile n log n'i eşitlemek log n verir.",
+          "D": "Tek arama için linear search n, sıralama n log n tutar; sıralamak daha pahalıdır.",
+          "E": "Arama sayısı arttıkça linear search'ün toplamı doğrusal büyür ve bir noktada sıralamanın sabit maliyetini geçer."
+        },
+        "tip": "Ön işleme maliyetini 'kaç sorguda kendini öder?' diye düşün; veritabanında index oluşturma kararı da aynı hesaba dayanır.",
+        "clues": [
+          "k kez arama",
+          "O(n log n)'de sıralayıp"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-24",
+      "n": 24,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Merge sort, quicksort ve heapsort'un dizi üzerindeki standart uygulamaları için aşağıdaki ifadelerden hangisi doğrudur?",
+      "options": {
+        "A": "Quicksort en kötü durumda O(n log n)'dir ve stable'dır",
+        "B": "Merge sort O(1) ek bellekle çalışır ve stable'dır",
+        "C": "Heapsort stable'dır, çünkü heap eşit elemanları ekleme sırasıyla tutar",
+        "D": "Heapsort en kötü durumda O(n log n) ve in-place'tir ama stable değildir",
+        "E": "Merge sort en kötü durumda O(n²)'ye düşer, ortalamada O(n log n)'dir"
+      },
+      "answer": "D",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "Heapsort her durumda O(n log n) sürer ve diziyi kendi içinde heap'e çevirerek sıralar; ama uzak elemanları takas ettiği için eşitlerin sırasını korumaz.",
+        "why": "Üç algoritma farklı ödünleşimler sunar: merge sort her durumda O(n log n) ve stable'dır ama O(n) ek dizi ister; quicksort pratikte hızlıdır ama en kötü durumda O(n²)'dir; heapsort en kötü durumda O(n log n) ve in-place'tir ama stable değildir. Heap'te kökteki eleman dizinin sonuna takas edildiğinde eşit iki elemanın sırası kolayca ters döner. Mehmet bir garajı hem ek alan kullanmadan hem hızlı düzenleyebilir ama aynı renkteki kutuların sırasını korumayı garanti edemez.",
+        "others": {
+          "A": "Quicksort kötü pivot seçiminde O(n²)'ye düşer ve standart haliyle stable değildir.",
+          "B": "Dizi üzerindeki standart merge sort birleştirme için O(n) ek alan kullanır.",
+          "C": "Heap eşit elemanlar arasında sıra tutmaz; takaslar eşitlerin sırasını bozabilir.",
+          "E": "Merge sort diziyi her zaman tam ortadan böler; en kötü durumu da O(n log n)'dir."
+        },
+        "tip": "Hem garanti O(n log n) hem stability gerektiğinde merge sort tabanlı algoritmalar (ör. Timsort) seçilir; bellek kısıtlıysa ve stability önemsizse heapsort güvenli bir yedektir."
+      }
+    },
+    {
+      "id": "algo-a-25",
+      "n": 25,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Aşağıdaki iki fonksiyon n uzunluğunda bir dizi alıyor. Yarıları almak O(1) kabul ediliyor, 'tek geçiş' diziyi bir kez baştan sona dolaşıyor. Zaman karmaşıklıkları nedir?",
+      "code": "F(a):\n  if len(a) <= 1: return\n  F(sol_yarı(a)); F(sağ_yarı(a))\n  a üzerinde tek geçiş\nG(a):\n  if len(a) <= 1: return\n  a üzerinde tek geçiş\n  G(sol_yarı(a))",
+      "options": {
+        "A": "İkisi de O(n log n)",
+        "B": "F: O(n log n), G: O(log n)",
+        "C": "F: O(n log n), G: O(n)",
+        "D": "F: O(n²), G: O(n log n)",
+        "E": "F: O(n), G: O(log n)"
+      },
+      "answer": "C",
+      "tags": [
+        "algo.recursion",
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "F her seviyede toplam n iş yapar ve log n seviye vardır: O(n log n). G'nin işi n + n/2 + n/4 + … ≤ 2n: O(n).",
+        "why": "F, merge sort gibidir: aynı seviyedeki çağrıların dizileri toplamda n eleman eder ve log n seviye vardır. G ise yalnızca bir yarıyla devam eder; her seviyede iş yarıya iner ve geometrik toplam 2n'yi geçmez. Mehmet her gün bir önceki günün yarısı kadar yol yürürse toplam yolu ilk günün iki katını asla geçmez; her gün bütün şehri baştan dolaşan bir ekip ise gün sayısı kadar şehir turu biriktirir.",
+        "others": {
+          "A": "G'de her seviyede iş yarıya iniyor; seviye başına n iş varsaymak G'yi olduğundan pahalı gösterir.",
+          "B": "G'nin derinliği log n'dir ama her seviyede bir tek geçiş yapılıyor; o işler toplandığında O(n) çıkar.",
+          "D": "F'de her seviyede toplam iş n ile sınırlıdır; n² için seviye sayısının n olması gerekirdi.",
+          "E": "F'nin her seviyesindeki tek geçişler toplamda n eder ve log n seviye boyunca birikir."
+        },
+        "tip": "Özyinelemeli bir fonksiyonun maliyetini çağrı ağacının her seviyesindeki işi toplayarak bul; seviye işleri sabit kalıyorsa n log n, geometrik azalıyorsa en üst seviye baskındır.",
+        "clues": [
+          "G(sol_yarı(a))",
+          "F(sol_yarı(a)); F(sağ_yarı(a))"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-26",
+      "n": 26,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Zeynep, sıralı ve tekrarlı değerler içeren bir dizide `x`'in İLK geçtiği indeksi arıyor. Elindeki binary search, `a[mid] == x` olduğu anda `mid`'i döndürüyor. Bu yaklaşım için hangi değerlendirme doğrudur?",
+      "options": {
+        "A": "Tekrarlı elemanlar varken binary search güvenilmez olur; bu durumda linear search kullanmak gerekir",
+        "B": "Eşleşmeden sonra sola doğru tek tek yürümek her zaman yalnızca O(log n) ek maliyet getirir",
+        "C": "Önce diziyi tekilleştirmek gerekir; tekrarlar kalktıktan sonra binary search doğru indeksi verir",
+        "D": "Herhangi bir kopya dönebilir; eşleşmede durmadan sol yarıda aramayı sürdürmek O(log n)'de ilk kopyayı bulur",
+        "E": "Orta nokta aşağı yuvarlandığı için bulunan eşleşme her zaman bloğun en soldaki kopyası olur"
+      },
+      "answer": "D",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "Eşleşmede durmak rastgele bir kopyayı verir; eşleşmeyi aday olarak kaydedip hi = mid - 1 ile sol tarafta aramaya devam etmek ilk kopyayı O(log n)'de bulur.",
+        "why": "Sıralı dizide x'in kopyaları yan yana bir blok oluşturur ve orta nokta bu bloğun herhangi bir yerine düşebilir. İlk kopyayı bulmak için eşleşmede durmayıp aramayı sol yarıda sürdürmek gerekir; aralık yine her adımda yarıya indiği için süre O(log n) kalır. John sıralı bir otel listesinde aynı fiyattaki ilk oteli arıyorsa, o fiyatı gördüğü sayfada durmaz, daha önceki sayfalarda da o fiyat var mı diye bakmaya devam eder.",
+        "others": {
+          "A": "Binary search tekrarlı dizilerde de çalışır; yalnızca eşleşmede ne yapılacağı değişir.",
+          "B": "Tek tek yürümek, x dizinin büyük kısmını kaplıyorsa O(n) olur.",
+          "C": "Tekilleştirmek orijinal indeksleri kaybettirir ve O(n) ek iş getirir; gereksizdir.",
+          "E": "Aşağı yuvarlama bloğun ortasına da düşebilir; [x, x, x] gibi bir dizide ilk bakışta orta kopyayı bulur."
+        },
+        "tip": "'İlk ≥ x' (lower bound) ve 'ilk > x' (upper bound) aramalarını bilmek, tekrarlı veride aralık sayma işini de çözer: sayı = upper − lower.",
+        "clues": [
+          "İLK geçtiği indeksi",
+          "`a[mid] == x` olduğu anda"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-27",
+      "n": 27,
+      "section": "algo",
+      "level": 301,
+      "passage": null,
+      "stem": "Başta boş bir stack'e iki işlem uygulanıyor: `push(x)` bir eleman ekler (maliyet 1); `multipop(k)` en fazla k eleman çıkarır, stack k'dan az eleman içeriyorsa hepsini çıkarır (maliyet, çıkarılan eleman sayısı). Herhangi bir sırada n işlem yapıldığında toplam maliyet en kötü durumda nasıl büyür?",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n²)",
+        "C": "O(n log n)",
+        "D": "O(n · k)",
+        "E": "Belirlenemez; işlemlerin sırasına göre sınırsız büyüyebilir"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Her eleman push edildikten sonra en fazla bir kez çıkarılabilir; n işlemde en fazla n push olduğu için toplam pop sayısı da n'i geçmez.",
+        "why": "Tek bir multipop O(n) tutabilir, ama pahalı bir multipop ancak daha önce o kadar çok push yapılmışsa mümkündür. Her elemanın ömründe bir push ve en fazla bir pop vardır; bu yüzden toplam maliyet en fazla 2n'dir ve işlem başına amortized maliyet sabittir. Ayşe'nin çöp kutusuna her gün bir poşet atılıyorsa, bir günde boşaltılan poşet sayısı büyük olabilir ama bir yılda boşaltılan toplam, atılan toplamı geçemez.",
+        "others": {
+          "B": "Tek multipop'un O(n) olabileceğini görüp n ile çarpmak, aynı elemanların tekrar tekrar çıkarılabileceğini varsaymaktır.",
+          "C": "Problemde yarıya bölme ya da ağaç yapısı yoktur; log n çarpanının bir kaynağı yok.",
+          "D": "k bir üst sınırdır, gerçek maliyet stack'teki eleman sayısıyla sınırlıdır; o da push sayısını geçemez.",
+          "E": "Toplam pop sayısı toplam push sayısını aşamayacağı için maliyet her sırada sınırlıdır."
+        },
+        "tip": "Amortized analizde 'bu pahalı işlemi daha önceki hangi ucuz işlemler finanse ediyor?' diye sor; her öğenin en fazla bir kez işlendiğini gösterebiliyorsan toplam doğrusaldır.",
+        "clues": [
+          "en fazla k eleman çıkarır",
+          "n işlem"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-28",
+      "n": 28,
+      "section": "algo",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir log işleme servisinde 200 GB'lık bir dosyadaki kayıtlar zaman damgasına göre sıralanacak. Makinede 16 GB RAM ve yeterli boş disk alanı var; disk ardışık okumada hızlı, rastgele erişimde yavaş. İş gece tek makinede çalışacak. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "Dosyayı memory-mapped açıp tamamına quicksort uygulamak; işletim sistemi gerekli sayfaları kendisi getirir",
+        "B": "Kayıtları tek tek okuyup diskteki sıralı çıktı dosyasında doğru yere insertion sort ile yerleştirmek",
+        "C": "RAM'e sığan parçaları bellekte sıralayıp diske yazmak, sonra parçaları k-way merge ile birleştirmek",
+        "D": "Heapsort'u doğrudan disk üzerindeki dosyaya uygulamak; in-place olduğu için ek disk alanı gerekmez",
+        "E": "Zaman damgaları sayı olduğu için tüm kayıtları RAM'de counting sort ile tek geçişte sıralamak"
+      },
+      "answer": "C",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "Veri RAM'e sığmıyorsa external merge sort kullanılır: bellekte sıralanmış parçalar ardışık yazılır, sonra tek bir ardışık birleştirme geçişiyle sonuç üretilir.",
+        "why": "200 GB, 16 GB'a sığmadığı için sıralamanın bir kısmı diskte yapılmak zorunda; o zaman belirleyici maliyet disk erişim deseni olur. External merge sort 13-15 kadar parçayı bellekte sıralayıp ardışık yazar, ardından her parçadan küçük bir tampon okuyarak hepsini aynı anda birleştirir; her bayt yaklaşık iki kez okunup iki kez yazılır ve hep ardışık. Elif bir kütüphanenin bütün fişlerini masasına sığmayan bir odada sıralıyorsa önce masaya sığan desteleri ayrı ayrı sıralar, sonra destelerin en üstündeki fişlere bakarak tek seferde birleştirir.",
+        "others": {
+          "A": "Quicksort dizinin her yerine rastgele erişir; veri RAM'den büyük olunca sayfalar sürekli diske gidip gelir ve iş günlerce sürer.",
+          "B": "Insertion sort O(n²)'dir ve her yerleştirme diskte büyük bir kaydırma gerektirir; milyarlarca kayıtta bitmez.",
+          "D": "Heapsort'un erişim deseni rastgeledir; in-place olması disk alanı kazandırır ama yavaş rastgele erişimi binlerce kat artırır.",
+          "E": "Kayıtlar RAM'e sığmıyor; ayrıca milisaniye hassasiyetli zaman damgalarının aralığı çok geniştir ve sayaç dizisi de belleğe sığmaz."
+        },
+        "tip": "Veri belleğe sığmadığında algoritmayı karşılaştırma sayısıyla değil, disk üzerinden kaç kez ve hangi desenle geçtiğiyle değerlendir; veritabanları büyük ORDER BY sorgularında aynı yöntemi kullanır.",
+        "clues": [
+          "200 GB",
+          "16 GB RAM",
+          "rastgele erişimde yavaş"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-29",
+      "n": 29,
+      "section": "algo",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ödeme servisi her istekte, istemcinin IPv4 adresinin hangi ülke aralığına düştüğünü bulmalı. Liste 5 milyon çakışmayan `[başlangıç, bitiş]` aralığından oluşuyor, günde bir kez güncelleniyor ve RAM'e rahatça sığıyor; aralıklar birlikte adres uzayının büyük kısmını kaplıyor. Saniyede 200.000 istek var ve her arama birkaç mikrosaniyede bitmeli. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "Aralıklardaki her IP adresini ayrı bir key yapıp hepsini tek bir büyük hash table'a koymak",
+        "B": "Her istekte 5 milyon aralığın hepsini baştan sona tarayıp IP'yi içeren aralığı bulmak",
+        "C": "Her istekte aralık listesini başlangıca göre sıralayıp ardından binary search yapmak",
+        "D": "Aralıkları başlangıç adresi key olacak şekilde bir hash table'a koyup gelen IP'yi doğrudan aramak",
+        "E": "Bir kez başlangıca göre sıralayıp, her istekte başlangıcı IP'den büyük olmayan son aralığı binary search ile bulmak"
+      },
+      "answer": "E",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "Çakışmayan aralıklar başlangıca göre sıralıysa IP'yi içerebilecek tek aday, başlangıcı IP'den büyük olmayan son aralıktır; bunu yaklaşık 23 karşılaştırmada binary search bulur, sonra bitişe bakılır.",
+        "why": "Liste günde bir kez değiştiği için sıralama maliyeti bir kez ödenir; her istekte yalnızca log₂(5 milyon) ≈ 23 karşılaştırma yapılır, bu da mikrosaniyenin çok altındadır. Aralıklar çakışmadığı için 'başlangıcı ≤ IP olan son aralık' tek adaydır; IP onun bitişinden büyükse hiçbir aralıkta değildir. Mehmet bir apartmanda kaçıncı katta olduğunu, kat numaralarının yazdığı sıralı bir listede 'benim numaramdan küçük en büyük kat başlangıcı' diye arayarak bulur.",
+        "others": {
+          "A": "Aralıklar adres uzayının büyük kısmını kapladığı için milyarlarca key gerekir; bellek patlar.",
+          "B": "İstek başına 5 milyon karşılaştırma, saniyede 200.000 istekle 10¹² işlem demektir.",
+          "C": "Liste zaten günde bir değişiyor; her istekte O(n log n) sıralamak linear taramadan da pahalıdır.",
+          "D": "Hash table yalnızca tam eşleşme bulur; bir aralığın ortasındaki IP hiçbir başlangıç değerine eşit değildir."
+        },
+        "tip": "'Bu değer hangi aralıkta?' sorusu üretimde çok sık çıkar (IP konumu, fiyat dilimi, zaman penceresi); cevap çoğu zaman sıralı başlangıçlar üzerinde 'son ≤' binary search'üdür.",
+        "clues": [
+          "çakışmayan",
+          "günde bir kez güncelleniyor"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-30",
+      "n": 30,
+      "section": "algo",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir yedekleme aracı dosya sistemi ağacını özyinelemeli DFS ile pre-order sırada dolaşıyor. Bir müşteride otomatik bir aracın oluşturduğu 200.000 seviye iç içe bir dizin zinciri var ve araç stack overflow ile çöküyor. Araç container'da çalışıyor, thread stack boyutu değiştirilemiyor. Yedeğe hiçbir dosya eksik girmemeli ve dosyaların işlenme sırası değişmemeli. En uygun düzeltme hangisidir?",
+      "options": {
+        "A": "Özyinelemeyi, heap'te tutulan açık bir stack kullanan bir döngüye çevirmek",
+        "B": "Fonksiyonu olduğu gibi bırakıp dilin tail call optimizasyonuna güvenmek",
+        "C": "DFS yerine queue kullanan BFS'e geçmek; BFS özyineleme kullanmaz",
+        "D": "Derinlik 10.000'i geçince durup kalan dizinleri log'a yazarak atlamak",
+        "E": "Her alt dizin için özyinelemeli çağrıyı ayrı bir thread'de başlatmak"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.recursion"
+      ],
+      "explain": {
+        "short": "Açık bir stack ile aynı DFS sırası korunur, ama bekleyen dizinler sabit boyutlu thread stack'i yerine yalnızca bellekle sınırlı heap'te tutulur.",
+        "why": "Özyineleme, bekleyen işleri gizli bir stack'te (çağrı stack'i) tutmanın bir yoludur; aynı işi kendi yönettiğin bir stack yapısıyla yapabilirsin. Alt dizinleri ters sırada stack'e koyunca dolaşma sırası özyinelemeli sürümle birebir aynı olur. 200.000 küçük kayıt heap'te birkaç megabayt eder, ama 200.000 stack frame sabit boyutlu stack'i aşar. Zeynep yapılacaklarını kafasında tutmak yerine bir deftere yazarsa, liste ne kadar uzarsa uzasın unutmaz.",
+        "others": {
+          "B": "Ağaç dolaşmasında her çağrıdan sonra diğer kardeşlere dönülür, yani çağrı tail position'da değildir; ayrıca birçok dil TCO yapmaz.",
+          "C": "BFS dosyaları seviye seviye işler; kökte istenen işlenme sırası bozulur.",
+          "D": "Dizin atlamak yedekte dosya eksik olması demektir; kökteki temel gereksinimi ihlal eder.",
+          "E": "Her thread'in kendi stack'i olsa da 200.000 thread açmak kaynakları tüketir ve sırayı da bozar."
+        },
+        "tip": "Derinliği kullanıcının ya da dış dünyanın belirlediği her özyineleme (JSON ayrıştırma, dizin dolaşma, yorum ağaçları) bir gün bir müşteride stack'i aşar; böyle yerlerde açık stack ya da derinlik sınırı baştan düşünülmeli.",
+        "clues": [
+          "200.000 seviye",
+          "thread stack boyutu değiştirilemiyor",
+          "işlenme sırası değişmemeli"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-31",
+      "n": 31,
+      "section": "algo",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir emir eşleştirme servisi gelen her emri bellekteki bir hash table'a ekliyor; table dolunca kapasitesi iki katına çıkıp tüm kayıtlar yeniden yerleştiriliyor. Ortalama ekleme 50 ns ama birkaç dakikada bir tek bir ekleme 300 ms sürüyor ve 'her işlem 1 ms altında' hedefi kaçıyor. Günlük emir sayısının 20 milyonu geçmediği biliniyor, servis her sabah yeniden başlatılıyor ve bellek bol. En uygun düzeltme hangisidir?",
+      "options": {
+        "A": "Daha hızlı bir hash fonksiyonuna geçmek",
+        "B": "Büyütme çarpanını 2'den 4'e çıkararak büyütmeleri seyrekleştirmek",
+        "C": "Garbage collector'ı daha sık çalıştırıp duraklamaları kısaltmak",
+        "D": "Table'ı açılışta 20 milyon kayda yetecek kapasiteyle oluşturmak",
+        "E": "Bunu normal kabul etmek; amortized O(1) olduğu için ortalamaya göre ölçmek"
+      },
+      "answer": "D",
+      "tags": [
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "300 ms'lik sıçramalar büyütme sırasındaki toplu yeniden yerleştirmeden geliyor; üst sınır bilindiği ve bellek bol olduğu için table'ı baştan o boyutta açmak gün içindeki tüm büyütmeleri ortadan kaldırır.",
+        "why": "Amortized O(1), toplamda ucuz olmayı garanti eder ama tek bir işlemin süresini garanti etmez: büyütme anındaki ekleme o ana kadarki tüm kayıtları taşır. Gecikme hedefi tek işlem bazında olduğu için o tekil sıçrama kabul edilemez. Günlük üst sınır bilindiğine göre kapasiteyi baştan ayırmak hem en basit hem de kesin çözümdür. Emre düğünü için 200 kişilik salonu baştan kiralarsa, misafir geldikçe masaları başka salona taşımak zorunda kalmaz.",
+        "others": {
+          "A": "Hash fonksiyonu her eklemeyi biraz hızlandırır ama sıçramanın sebebi olan toplu taşımayı ortadan kaldırmaz.",
+          "B": "Çarpanı büyütmek büyütmeleri seyrekleştirir ama her biri daha da büyük olur; 1 ms hedefi yine kaçar.",
+          "C": "Sıçramanın sebebi GC değil, hash table'ın kendi yeniden yerleştirmesidir; GC ayarı onu etkilemez.",
+          "E": "Hedef tek işlem başına konmuş; amortized ortalama, tekil gecikme garantisi vermez."
+        },
+        "tip": "Gecikmeye duyarlı sistemlerde boyutu kestirilebilen koleksiyonları önceden boyutlandır; boyut bilinmiyorsa artımlı (incremental) yeniden boyutlandırma yapan yapılara bak.",
+        "clues": [
+          "20 milyonu geçmediği",
+          "bellek bol",
+          "her işlem 1 ms altında"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-32",
+      "n": 32,
+      "section": "algo",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir e-ticaret analitik işi her gece 100 milyon satırlık satış özetinden en çok satan 100 ürünü bulmalı. Satırlar (ürün kimliği, satış adedi) diskten sırayla okunan bir akış halinde geliyor, toplamı yaklaşık 4 GB. İşin bellek sınırı 256 MB ve tek makinede çalışıyor. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "Tüm satırları belleğe alıp satış adedine göre sıralamak, ardından ilk 100 satırı almak",
+        "B": "Tüm satırları belleğe alıp quickselect ile 100. en büyük değeri bulmak",
+        "C": "Satış adetleri tam sayı olduğu için tüm satırları belleğe alıp counting sort ile sıralamak",
+        "D": "100 milyon elemanlı bir max-heap kurup 100 kez en büyüğü çıkarmak",
+        "E": "Akışı tek geçişte okurken o ana kadarki en iyi 100'ü 100 elemanlı bir min-heap'te tutmak"
+      },
+      "answer": "E",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "Küçük bir min-heap her an o ana kadarki en iyi 100'ü tutar; akış bir kez okunur, süre O(n log 100), bellek yalnızca 100 kayıt olur.",
+        "why": "İstenen yalnızca ilk 100 olduğu için tüm veriyi sıralamak gereksiz iştir ve 4 GB'lık veri 256 MB'a sığmadığı için zaten mümkün değildir. Min-heap'in kökünde 'listeye girmek için geçilmesi gereken çıta' durur; yeni satır çıtayı geçemiyorsa sabit sürede atlanır, geçerse log 100 ≈ 7 adımda yerleşir. Ayşe bir yarışmada en iyi 10 başvuruyu seçerken bütün başvuruları sıralamaz; elindeki 10'un en zayıfından iyisi gelince onu çıkarır.",
+        "others": {
+          "A": "Tam sıralama 4 GB'ı belleğe almayı gerektirir ve 256 MB sınırını aşar; ayrıca gereğinden fazla iş yapar.",
+          "B": "Quickselect ortalamada O(n)'dir ama veriye rastgele erişmek için hepsini bellekte tutmak ister.",
+          "C": "Satış adedi aralığı geniş ve bilinmiyor; üstelik bu yol da tüm satırları belleğe almayı gerektirir.",
+          "D": "100 milyon elemanlı heap tüm veriyi bellekte tutmak demektir; bellek sınırı aşılır."
+        },
+        "tip": "'En büyük k' sorusunda boyutu k olan bir min-heap, 'en küçük k' sorusunda max-heap tut; akış ve log işlemede en sık kullanılan kalıplardan biridir.",
+        "clues": [
+          "en çok satan 100 ürünü",
+          "bellek sınırı 256 MB",
+          "akış halinde"
+        ]
+      }
+    },
+    {
+      "id": "algo-a-33",
+      "n": 33,
+      "section": "algo",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir video platformunda Can, kalite skorunu en az 90 yapan en düşük bitrate'i arıyor. Skor bitrate arttıkça hiç azalmıyor (monoton), 500 kbps'de 90'ın altında, 20.000 kbps'de üstünde. Bitrate 50 kbps adımlarla seçilebiliyor. Her deneme bir referans videoyu kodlayıp ölçmek demek ve 10 dakika sürüyor; aynı anda yalnızca bir deneme yapılabiliyor. En az denemeyle kesin sonucu veren yöntem hangisidir?",
+      "options": {
+        "A": "500 kbps'den başlayıp 90 aşılana kadar 50'şer kbps artırmak",
+        "B": "Aralığı her adımda üçe bölen ternary search kullanmak; aralık ikiye bölmekten daha hızlı daralır",
+        "C": "Aralığın ortasını deneyip sonuca göre alt ya da üst yarıda devam eden binary search kullanmak",
+        "D": "Önce aralıkta eşit aralıklı 20 noktayı denemek, sonra 90'ın aşıldığı parçada 50'şer kbps ilerlemek",
+        "E": "Birkaç ölçüme bir eğri uydurup 90'a karşılık gelen bitrate'i tek denemeyle tahmin etmek"
+      },
+      "answer": "C",
+      "tags": [
+        "algo.search"
+      ],
+      "explain": {
+        "short": "Skor monoton olduğu için 'bu bitrate yeterli mi?' cevabı bir kez hayırdan evete döner; yaklaşık 390 aday binary search ile yaklaşık 9 denemede teke iner.",
+        "why": "500 ile 20.000 arasında 50'lik adımlarla yaklaşık 390 aday var ve her deneme bunların yarısını eler: 390 → 195 → … → 1 yaklaşık 9 deneme, yani 1,5 saat sürer. Monotonluk 'ortadaki yeterliyse daha yükseklere bakmaya gerek yok' demeyi güvenli kılar. Elif bir rafın yüksekliğini ayarlarken kitabın sığdığı en alçak deliği arıyorsa, ortadaki deliği dener ve sığarsa yalnızca aşağıdaki yarıya bakar.",
+        "others": {
+          "A": "Adım adım ilerlemek en kötü durumda yaklaşık 390 deneme, yani iki buçuk günden fazla sürer.",
+          "B": "Ternary search tek tepeli (unimodal) fonksiyonun tepesini bulmak içindir; monoton bir eşik aramasında her adımda iki deneme harcar ve daha yavaştır.",
+          "D": "20 deneme artı parçanın içinde en fazla yaklaşık 19 adım, binary search'ün 9 denemesinden çok fazladır.",
+          "E": "Eğri uydurma bir tahmin verir, kesinlik vermez; tahmini doğrulamak için yine denemeler gerekir."
+        },
+        "tip": "Bir parametrenin yeterli olduğu en küçük değeri arıyorsan ve 'yeterli mi?' sorusu monotonsa, cevap üzerinde binary search yap; kapasite planlamada ve timeout ayarlarında sık kullanılır.",
+        "clues": [
+          "monoton",
+          "aynı anda yalnızca bir deneme"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "csrun",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gamified study app for the whole computer engineering curriculum, 101 to 402.",
+  "license": "MIT",
+  "author": "Osman Şakır",
+    "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate": "python3 -I tools/validate.py",
+    "check": "npm run typecheck && npm test && npm run validate"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

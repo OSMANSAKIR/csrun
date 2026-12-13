@@ -1,0 +1,705 @@
+{
+  "id": "s402-a",
+  "title": "402 · Bitirme senaryoları · A",
+  "passages": [
+    {
+      "id": "s402-a-p1",
+      "kind": "scenario",
+      "title": "Can'ın kısa link servisi",
+      "text": "Can'ın üç kişilik ekibi bir kısa link servisi işletiyor ve servis günde 100 milyon yönlendirme yapıyor; akşam tepe trafiği ortalamanın 3 katı. Her gün yaklaşık 1 milyon yeni link oluşturuluyor, linkler 5 yıl saklanıyor ve bir kayıt (kısa kod, hedef URL, sahibi, tarih) ortalama 500 bayt. Kısa kodlar 7 karakterlik ve yalnızca harf ile rakamlardan (62 sembol) oluşuyor; ilk sürümde kod, veritabanındaki otomatik artan kimliğin base62'ye çevrilmesiyle üretiliyor. Bazı müşteriler linkleri teklif dosyası gibi özel belgeleri paylaşmak için kullanıyor ve linki bilmeyen kimsenin belgeye ulaşamayacağını varsayıyor. Yönlendirmelerin p99 gecikmesi 20 ms'nin altında kalmalı. Tıkların yaklaşık %80'i son bir hafta içinde oluşturulmuş linklere gidiyor, ama birkaç kalıcı kampanya linki yıllardır her gün yoğun tıklanıyor. Her tıklama link sahibine gösterilen istatistiklerde sayılıyor. Bir linkin hedefi sonradan değiştirilemiyor, yalnızca silinebiliyor; silinen link en geç 1 dakika içinde çalışmayı bırakmalı. Aylık altyapı bütçesi birkaç sunucuyla sınırlı."
+    },
+    {
+      "id": "s402-a-p2",
+      "kind": "scenario",
+      "title": "Zeynep'in cüzdan uygulaması",
+      "text": "Zeynep'in ekibi kullanıcıların birbirine anında para gönderebildiği bir dijital cüzdan uygulaması işletiyor; tepe saatte saniyede yaklaşık 500 transfer isteği geliyor. Bakiyeler tek bir PostgreSQL primary'de tutuluyor; iki asenkron replica yalnızca raporlama için kullanılıyor. Transfer isteklerini bir load balancer arkasındaki 6 uygulama instance'ı karşılıyor. Her transfer, dolandırıcılık kontrolü yapan dış bir servise sorulduğu için bazen 4-5 saniye sürüyor. Mobil istemci 3 saniye içinde cevap alamazsa isteği aynı içerikle 3 kereye kadar tekrar gönderiyor ve kullanıcıların çoğu kararsız mobil ağlardan bağlanıyor. Bakiye hiçbir koşulda eksiye düşmemeli ve hiçbir transfer iki kez uygulanmamalı. Öte yandan kullanıcılar aynı arkadaşına aynı tutarı bilerek art arda gönderebiliyor (ör. iki ayrı hesap bölüşümü) ve bu iki transferin de geçmesi gerekiyor."
+    },
+    {
+      "id": "s402-a-p3",
+      "kind": "scenario",
+      "title": "Mehmet'in sohbet uygulaması",
+      "text": "Mehmet'in şirketi günde 5 milyon aktif kullanıcısı olan bir sohbet uygulaması işletiyor; tepe saatte 1 milyon eşzamanlı bağlantı var. İstemciler WebSocket ile 20 gateway sunucusundan birine bağlanıyor ve her gateway yaklaşık 50.000 bağlantı taşıyor. Grup sohbetleri en fazla 200 üyeli ve aynı grubun üyeleri farklı gateway'lere bağlı olabiliyor. Bir mesaj ekranda göründükten sonra yeri değişmemeli ve grubun her üyesi mesajları aynı sırada görmeli; telefon saatleri ise dakikalarca kayık olabiliyor. Mobil bağlantılar sık kopuyor; yeniden bağlanan istemci kaçırdığı mesajları sunucudan topluca çekerken yeni mesajlar da gelmeye devam ediyor. Çevrimiçi göstergesi ilk sürümde yalnızca bağlantının açılıp kapanmasına bakıyor: bağlantı açılınca kullanıcı 'çevrimiçi', gateway soketin kapandığını görünce 'çevrimdışı' oluyor. Web istemcisi oturumu bir cookie ile taşıyor ve WebSocket handshake'i yalnızca bu cookie ile doğrulanıyor."
+    },
+    {
+      "id": "s402-a-p4",
+      "kind": "scenario",
+      "title": "Elif'in flaş indirimi",
+      "text": "Elif'in çalıştığı e-ticaret sitesi cuma 12:00'de 1.000 adet telefonu yarı fiyatına satacak; kişi başı 1 adet sınırı var. Normal günde site saniyede 2.000 istek alıyor; kampanya anında ürün sayfasına saniyede 200.000 istek ve ilk dakikada 2 milyon 'Satın al' tıklaması bekleniyor. Ürün sayfası herkes için aynı, değişen tek bilgi kalan stok; uygulama sunucuları şu an her isteği veritabanından okuyup sayfayı baştan üretiyor ve toplamda saniyede en fazla 20.000 istek kaldırabiliyor. Otomatik ölçekleme yeni bir sunucuyu yaklaşık 4 dakikada hazır ediyor. Ödeme sağlayıcısı saniyede en fazla 200 istek kabul ediyor ve bir ödeme çağrısı ortalama 2 saniye sürüyor. Stok hiçbir koşulda 1.000'i aşacak şekilde satılmamalı. Beş kişilik ekibin iki haftası var; hızlı bitirmek için ön yüz, kampanya fiyatını ve 'kampanya aktif' bilgisini sepet isteğine koyup gönderiyor, backend de siparişi bu değerlerle oluşturuyor."
+    },
+    {
+      "id": "s402-a-p5",
+      "kind": "scenario",
+      "title": "Emre'nin fotoğraf uygulaması",
+      "text": "Emre'nin ekibinin fotoğraf paylaşım uygulamasına günde 2 milyon fotoğraf yükleniyor; ortalama boyut 4 MB ve yüklemelerin yarısı akşamki 3 saatlik dilimde geliyor. API sunucuları fotoğrafı istek gövdesinde alıp yerel diske yazıyor, sonra nesne depolamaya kopyalıyor; yavaş mobil bağlantılarda tek bir yükleme 30 saniye sürebiliyor. Her fotoğraftan 3 boyutta küçük resim üretiliyor ve fotoğraf yüklendikten en geç 1 dakika sonra takipçilerin akışında görünmeli. Küçük resimleri, en az bir kez (at-least-once) teslim eden bir kuyruktan iş alan worker'lar üretiyor; worker makineleri 8 çekirdekli ve bir fotoğrafın küçük resim seti tek çekirdekte yaklaşık 400 ms CPU işi, disk ya da ağ beklemesi ihmal edilebilir. Kullanıcılar ortalama 200 kişiyi takip ediyor, ama birkaç ünlü hesabın 5 milyondan fazla takipçisi var. Akış açılışı p99 300 ms'nin altında olmalı. Orijinal fotoğraf, 'tam boyutta göster' özelliği için yüklendiği dosya olduğu gibi saklanıp herkese açık sunuluyor."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s402-a-01",
+      "n": 1,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-a-p1",
+      "stem": "Can'ın senaryosundaki rakamlarla kaba bir hesap yapıldığında, 5 yılın sonunda link kayıtlarının ham boyutu (index'ler hariç) yaklaşık ne kadar olur ve bu tasarım için ne anlama gelir?",
+      "options": {
+        "A": "Yaklaşık 1 TB; güçlü bir veritabanı sunucusu ve replikası yeter, boyut yüzünden sharding gerekmez",
+        "B": "Yaklaşık 180 GB; tablonun tamamı tek bir uygulama sunucusunun belleğinde rahatça tutulabilir",
+        "C": "Yaklaşık 90 TB; her yönlendirme de bir kayıt oluşturduğu için en baştan onlarca shard gerekir",
+        "D": "Yaklaşık 900 TB; bu boyuttaki veri ancak nesne depolamada tutulabilir, ilişkisel veritabanı uygun değildir",
+        "E": "Yaklaşık 1 TB; ama 7 karakterlik kod alanı 5 yılda dolacağı için kodların uzatılması gerekir"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "Günde 1 milyon link × 365 × 5 yıl ≈ 1,8 milyar kayıt; × 500 bayt ≈ 900 GB, yani yaklaşık 1 TB eder ve bu tek bir güçlü sunucunun diskine sığar.",
+        "why": "Kayıt sayısını yeni linkler belirler, yönlendirmeler yalnızca okumadır. 1,8 milyar × 500 bayt ≈ 9 × 10¹¹ bayt ≈ 1 TB; index'lerle birkaç kat büyüse de bugünün NVMe diskli bir veritabanı sunucusunda tutulabilir. Yazma hızı da saniyede ortalama 12 kayıt civarında, yani sharding'i zorunlu kılan ne boyut ne de yazma yükü. Bir kütüphaneci gibi düşün: Mehmet'in kütüphanesine her gün 1.000 kitap giriyorsa raf ihtiyacını giren kitaplar belirler, kitabı okumaya gelen ziyaretçi sayısı değil.",
+        "others": {
+          "B": "Çarpımda 5 yılı unutup tek bir yılı hesaplamak; ayrıca 1 TB'lık veriyi uygulama belleğinde tutmak bütçeyle uyumlu değil.",
+          "C": "Okumayı yazma sanmak; yönlendirme mevcut kaydı okur, yeni kayıt oluşturmaz, bu yüzden 100 milyonu kayıt sayısına katmak hesabı 100 kat şişirir.",
+          "D": "Birim hatası; kayıt başına 500 bayt yerine 500 KB alınmış, sonuç bin kat büyümüş.",
+          "E": "Boyut doğru ama kod alanı yanlış değerlendirilmiş; 62⁷ ≈ 3,5 trilyon kod var ve 5 yılda yalnızca yaklaşık 1,8 milyarı kullanılır."
+        },
+        "tip": "Kaba hesapta önce 'kaydı ne oluşturuyor?' sorusunu sor; okuma trafiği kapasiteyi, yazma trafiği depolamayı belirler. Birimleri (bayt, KB, MB) her adımda yazarak çarp.",
+        "clues": [
+          "5 yılın sonunda"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-02",
+      "n": 2,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-a-p1",
+      "stem": "Kısa linke tıklayan kullanıcıyı hedef adrese göndermek için sunucu nasıl bir HTTP cevabı dönmeli?",
+      "options": {
+        "A": "301 Moved Permanently; linkler hiç değişmediği için tarayıcı cevabı önbelleğe alır ve sunucunun yükü belirgin azalır",
+        "B": "304 Not Modified; hedef adres Location başlığında gider ve tarayıcı içeriği kendi önbelleğinden açar",
+        "C": "200 OK; sunucu hedef sayfayı kendisi çekip içeriği kısa linkin adresinden kullanıcıya aktarır",
+        "D": "Her kısa kod için DNS'te bir CNAME kaydı açılır, yönlendirmeyi HTTP'ye gerek kalmadan DNS yapar",
+        "E": "302 ya da 307 geçici yönlendirme, önbelleğe almayı engelleyen başlıklarla; böylece her tık sunucuya uğrar"
+      },
+      "answer": "E",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "Her tıklamanın sayılması ve silinen linkin 1 dakikada ölmesi, tarayıcının yönlendirmeyi önbelleğe almamasını gerektirir; bu da geçici yönlendirme ve no-cache başlıkları demektir.",
+        "why": "301 'kalıcı taşındı' der ve tarayıcılar bu cevabı varsayılan olarak uzun süre saklar; aynı kişi linke ikinci kez tıkladığında istek Can'ın sunucusuna hiç gelmez. Bu hem tıklamaların eksik sayılmasına hem de silinen bir linkin o tarayıcılarda çalışmaya devam etmesine yol açar. 302/307 ise geçicidir ve açıkça izin verilmedikçe önbelleğe alınmaz. Bir apartman görevlisi gibi düşün: Ayşe'ye 'Zeynep artık hep 5 numarada' dersen bir daha sormaz; 'bugün 5 numarada' dersen her seferinde gelip sorar ve sen de kaç kez sorulduğunu sayabilirsin.",
+        "others": {
+          "A": "Linklerin değişmemesine odaklanıp diğer iki kısıtı atlamak; önbelleğe alınan 301 tıklama sayımını bozar ve silinen linki tarayıcıda yaşatır.",
+          "B": "304'ü yönlendirme sanmak; 304 koşullu bir isteğe 'elindeki kopya hâlâ geçerli' demektir, kullanıcıyı başka adrese göndermez.",
+          "C": "Yönlendirme yerine proxy yapmak; hedef sitenin bütün trafiğini Can'ın sunucularından geçirir, bütçeyi ve 20 ms hedefini aşar, hedef sitenin oturum ve adres mantığını da bozar.",
+          "D": "DNS'i yol bazlı yönlendirici sanmak; DNS yalnızca alan adını IP'ye çevirir, aynı alan adının altındaki farklı yolları (kısa kodları) ayırt edemez."
+        },
+        "tip": "Tıklama sayan ya da hedefi değişebilen her yönlendirmede 302/307 kullan; 301'i yalnızca bir adresin gerçekten ve geri dönüşsüz taşındığı durumlara (alan adı değişikliği gibi) sakla."
+      }
+    },
+    {
+      "id": "s402-a-03",
+      "n": 3,
+      "section": "sec",
+      "level": 402,
+      "passage": "s402-a-p1",
+      "stem": "Kısa kodların ilk sürümdeki üretilme biçimi düşünüldüğünde, özel belge paylaşan müşteriler için en ciddi güvenlik sorunu ve doğru düzeltme hangisidir?",
+      "options": {
+        "A": "Base62 kod alanı dar kaldığı için tahmin kolaylaşıyor; base64'e geçmek kodları tahmin edilemez kılar",
+        "B": "Kodlar ardışık olduğu için biri kendi kodunun komşularını deneyerek başka linkleri bulabilir; kodlar kriptografik rastgele üretilmeli",
+        "C": "Otomatik artan kimlik doğrudan görünüyor; kimliği MD5 ile hash'leyip ilk 7 karakterini kod yapmak yeterli olur",
+        "D": "Sorun sadece kod uzunluğu; mevcut yöntemi koruyup kodları 12 karaktere uzatmak tahmini imkânsız hale getirir",
+        "E": "Kodlar ağda düz metin gidiyor; linkleri yalnızca HTTPS üzerinden sunmak kodların başkalarınca öğrenilmesini önler"
+      },
+      "answer": "B",
+      "tags": [
+        "sec.crypto",
+        "sec.practice"
+      ],
+      "explain": {
+        "short": "Otomatik artan kimlikten üretilen kodlar sıralıdır; kendi linkini alan biri bir önceki ve sonraki kodları deneyerek başkalarının özel linklerini tek tek bulabilir, bu yüzden kodlar tahmin edilemez rastgelelikle üretilmelidir.",
+        "why": "Base62 bir şifreleme değil, sadece sayının başka bir yazılışıdır; 1000. linkin kodu biliniyorsa 999. ve 1001. linkin kodu da hesaplanır. Müşteriler linkin gizliliğine güvendiği için bu, belgelerin sırayla taranabilmesi demektir. Kodu güvenli bir rastgele sayı üretecinden (CSPRNG) alıp çakışmayı veritabanında kontrol etmek bu bağı koparır. Otel odası gibi düşün: Elif'in oda anahtarı '204' ise yandaki '205'i denemek akla gelir; anahtar numarası rastgele bir şifre olsaydı komşu odayı bulmanın kısayolu olmazdı.",
+        "others": {
+          "A": "Kodlamayı değiştirmeyi güvenlik sanmak; base64 de aynı sıralı sayıyı başka harflerle yazar, komşu kodlar yine hesaplanır.",
+          "C": "Hash'i gizlilik sanmak; MD5 herkesin bildiği deterministik bir fonksiyondur, saldırgan 1, 2, 3... sayılarını kendisi hash'leyerek aynı kodları üretir.",
+          "D": "Uzunluğu tek savunma sanmak; ardışık sayıyı 12 karaktere doldurmak komşu kodları tahmin etmeyi hiç zorlaştırmaz.",
+          "E": "Dinlemeyi tahminle karıştırmak; HTTPS trafiği şifreler ama saldırgan kodları ağdan okumuyor, kendisi üretip deniyor."
+        },
+        "tip": "Erişimi 'adresi bilen girer' mantığına dayanan her token (paylaşım linki, şifre sıfırlama linki, davet kodu) kriptografik rastgele olmalı; ek olarak çok sayıda başarısız denemeyi rate limit ile yavaşlat.",
+        "clues": [
+          "ilk sürümdeki üretilme biçimi"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-04",
+      "n": 4,
+      "section": "ds",
+      "level": 402,
+      "passage": "s402-a-p1",
+      "stem": "Her uygulama sunucusunda, 20 ms hedefi için kod→hedef URL eşlemesini tutan ve yalnızca birkaç milyon girdi alabilen bir yerel cache olacak. Senaryodaki tıklama dağılımına göre cache dolunca hangi girdi çıkarılmalı ve bunu verimli yapan yapı hangisidir?",
+      "options": {
+        "A": "Cache'e en önce eklenen girdi çıkarılsın; ekleme sırasını tutan bir FIFO queue ile hash table yeter",
+        "B": "Toplamda en az tıklanan girdi çıkarılsın; tıklama sayısına göre bir min-heap ile hash table kullanılsın",
+        "C": "Oluşturulalı 7 günü geçen link çıkarılsın; oluşturulma tarihine göre süre dolduran bir hash table yeter",
+        "D": "Cache yerine tüm linkler koda göre sıralı bir array'de tutulsun, her tıklamada binary search yapılsın",
+        "E": "En uzun süredir tıklanmayan girdi çıkarılsın; hash table ile erişim sırasını tutan doubly linked list"
+      },
+      "answer": "E",
+      "tags": [
+        "ds.choice",
+        "ds.hash"
+      ],
+      "explain": {
+        "short": "Hem yeni linkler hem de eski ama hâlâ tıklanan kampanya linkleri 'yakın zamanda tıklanmış' olmalarıyla öne çıkar; bu LRU politikasıdır ve hash table + doubly linked list ile arama da çıkarma da O(1) olur.",
+        "why": "Hash table kodu O(1)'de bulur; her tıklamada o girdi listenin başına taşınır, cache dolunca listenin sonundaki (en uzun süredir dokunulmamış) girdi atılır. Böylece son haftanın linkleri doğal olarak cache'te kalır, yıllardır tıklanan kampanya linki de her gün tıklandığı için hiç düşmez. Buzdolabı gibi düşün: Ayşe her gün içtiği eski marka sütü öne koyar, aylardır dokunmadığı kavanozu yer açmak için çıkarır; ürünün ne zaman alındığına değil, en son ne zaman kullanıldığına bakar.",
+        "others": {
+          "A": "Eklenme sırasını kullanım sırası sanmak; FIFO, her gün tıklanan kampanya linkini sırf cache'e erken girdiği için atar.",
+          "B": "Toplam sayıyı güncel ilgi sanmak; geçen yıl patlayan bir link yüksek sayısıyla yerini korurken bugün oluşturulan linkler düşük sayıyla hemen atılır.",
+          "C": "%80 istatistiğini kural sanmak; oluşturulma tarihine bakan kural yıllardır yoğun tıklanan kampanya linklerini cache dışına iter.",
+          "D": "Senaryodaki boyutu unutmak; 1,8 milyar linklik tablo yaklaşık 1 TB'tır, uygulama sunucusunun belleğine sığmaz, binary search de O(1) değil O(log n)'dir."
+        },
+        "tip": "Cache çıkarma politikasını erişim desenine göre seç: 'yakında yine istenir' diyorsan LRU, sabit bir popüler küme varsa LFU türevleri. Çoğu cache kütüphanesi LRU'yu hazır verir; kendin yazmaya kalkma.",
+        "clues": [
+          "tıklama dağılımına göre"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-05",
+      "n": 5,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-a-p2",
+      "stem": "Ayşe 'Gönder'e basıyor; istemci 3 saniye içinde cevap alamayınca zaman aşımına düşüyor. Bu anda istemci transferin durumu hakkında ne söyleyebilir?",
+      "options": {
+        "A": "İstek TCP üzerinden gönderildiyse sunucuya ulaşmış ve işlenmiştir; tekrar göndermek kesinlikle çift transfer yaratır",
+        "B": "TCP kayıp paketleri kendisi yeniden ilettiği için cevabın gelmemesi isteğin sunucuya hiç ulaşmadığını gösterir",
+        "C": "Transfer yapılmış da olabilir yapılmamış da; istek, işlem ya da cevap aşamasında kaybolmuş olabilir, istemci ayırt edemez",
+        "D": "İstek HTTPS ile gittiği için TLS teslimi doğrular; zaman aşımı yalnızca cevabın şifresi çözülürken sorun çıktığını gösterir",
+        "E": "Sunucu, istemcinin vazgeçtiğini görünce işlemi otomatik iptal eder; dolayısıyla transfer kesinlikle gerçekleşmemiştir"
+      },
+      "answer": "C",
+      "tags": [
+        "net.transport",
+        "net.http"
+      ],
+      "explain": {
+        "short": "Zaman aşımı yalnızca 'cevap gelmedi' demektir; istek yolda kaybolmuş, sunucu hâlâ çalışıyor ya da transfer tamamlanıp cevap yolda kaybolmuş olabilir ve senaryodaki 4-5 saniyelik transferler bunların hepsini mümkün kılar.",
+        "why": "İstemcinin elinde tek bilgi kendi saatidir; sunucu tarafında ne olduğunu göremez. Dolandırıcılık kontrolü yüzünden transfer 4-5 saniye sürdüğünde sunucu istemci vazgeçtikten sonra işi bitirebilir, kararsız mobil ağ da biten işin cevabını yolda düşürebilir. Kargo gibi düşün: Mehmet gönderdiği paketin takip bilgisi gelmediyse paketin kaybolduğunu mu, teslim edilip sadece bildirimin gelmediğini mi bilemez; tekrar paket yollarsa karşı taraf iki paket alabilir.",
+        "others": {
+          "A": "TCP teslimini işlenmekle karıştırmak; baytların karşı makineye varması uygulamanın işi bitirdiği anlamına gelmez, bağlantı da istek ulaşmadan kopmuş olabilir.",
+          "B": "TCP'nin yeniden iletimini mutlak garanti sanmak; bağlantı koparsa ya da istek ulaşıp cevap kaybolursa da istemci aynı sessizliği görür.",
+          "D": "TLS'i uçtan uca iş garantisi sanmak; TLS veriyi yolda korur ama sunucunun işlemi tamamlayıp tamamlamadığı hakkında hiçbir şey söylemez.",
+          "E": "İstemci zaman aşımını sunucu iptali sanmak; sunucu, istemcinin vazgeçtiğinden genellikle haberdar olmaz ve dış servisle başladığı işi bitirir."
+        },
+        "tip": "Ağ üzerinden yapılan her yan etkili çağrıda zaman aşımını 'sonuç bilinmiyor' olarak ele al; ya sonucu sorgulayabileceğin ya da isteği güvenle tekrarlayabileceğin bir tasarım kur.",
+        "clues": [
+          "3 saniye içinde cevap alamayınca"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-06",
+      "n": 6,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-a-p2",
+      "stem": "Destek ekibi, zaman aşımından sonraki otomatik tekrarlar yüzünden bazı kullanıcıların aynı parayı iki kez gönderdiğini bildiriyor. Senaryodaki kısıtların hepsini sağlayarak çift transferi önlemenin doğru yolu hangisidir?",
+      "options": {
+        "A": "Sunucu, aynı gönderici-alıcı-tutar üçlüsünü 1 dakika içinde ikinci kez görürse bu isteği tekrar sayıp reddetsin",
+        "B": "İstemci otomatik tekrarı tamamen bıraksın; zaman aşımında kullanıcıya hata gösterip kararı ona bıraksın",
+        "C": "Sunucu her transfer isteği için bir kimlik üretip cevapta dönsün; istemci tekrar denerken bu kimliği göndersin",
+        "D": "Sistemdeki mesaj kuyruğunda exactly-once teslim açılsın; böylece tekrarlanan istekler kendiliğinden elensin",
+        "E": "İstemci her 'Gönder' kararı için bir idempotency key üretip tüm denemelerde aynısını yollasın; sunucu anahtarı transferle aynı transaction'da unique kaydetsin"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Tekrarı ancak isteğin kendisi taşıyan bir kimlik ayırt edebilir; istemcinin ürettiği idempotency key bilinçli ikinci transferi yeni anahtarla geçirir, otomatik tekrarı ise aynı anahtar yüzünden bir kez uygular.",
+        "why": "Anahtar transferle aynı transaction'da unique bir sütuna yazılırsa, ikinci deneme ya unique ihlaline çarpar ya da ilk transferin sonucunu döner; transfer yarıda kalırsa anahtar da kaydedilmez ve tekrar güvenle çalışır. Kullanıcının bilerek yaptığı ikinci transfer yeni bir 'Gönder' kararı olduğundan yeni anahtar alır ve geçer. Restoran siparişi gibi düşün: garson Ayşe'nin siparişine fiş numarası yazar; mutfağa aynı fiş iki kez gelirse tek yemek çıkar, Ayşe ikinci bir tatlı isterse yeni fiş açılır.",
+        "others": {
+          "A": "İçerik benzerliğini kimlik sanmak; bu kural senaryodaki bilinçli 'aynı arkadaşa aynı tutar' transferlerini de yanlışlıkla reddeder.",
+          "B": "Sorunu kullanıcıya devretmek; sonucu bilmeyen kullanıcı tekrar basar ve aynı çift transfer bu kez elle oluşur, üstelik başarılı transferler hata gibi görünür.",
+          "C": "Cevabın her zaman geleceğini varsaymak; zaman aşımında istemci cevabı hiç görmediği için sunucunun ürettiği kimliği de bilemez.",
+          "D": "Kuyruk garantisini uçtan uca garanti sanmak; istemcinin yeniden yolladığı HTTP isteği kuyruk açısından tamamen yeni bir mesajdır."
+        },
+        "tip": "Para, sipariş, e-posta gibi yan etkisi olan her API'de istemci tarafında üretilen idempotency key iste ve anahtarı işin kendisiyle aynı atomik adımda kaydet.",
+        "clues": [
+          "otomatik tekrarlar"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-07",
+      "n": 7,
+      "section": "db",
+      "level": 402,
+      "passage": "s402-a-p2",
+      "stem": "Transferi yapan kod aşağıda. Ayşe'nin bakiyesi 100 TL iken iki telefonundan aynı anda iki farklı kişiye 80'er TL gönderiyor ve iki istek farklı instance'lara düşüyor. Bakiyenin eksiye düşmemesi kısıtını sağlamak için doğru düzeltme hangisidir?",
+      "code": "BEGIN  -- READ COMMITTED\nb = SELECT balance FROM accounts WHERE id = :from\nIF b < :amount THEN ROLLBACK; RETURN \"yetersiz bakiye\"\nUPDATE accounts SET balance = b - :amount WHERE id = :from\nUPDATE accounts SET balance = balance + :amount WHERE id = :to\nINSERT INTO transfers (...) VALUES (...)\nCOMMIT",
+      "options": {
+        "A": "Kod zaten güvenli; BEGIN ile COMMIT arasındaki her şey atomik olduğu için iki transfer birbirine karışamaz",
+        "B": "Uygulama içinde gönderen hesap için bir mutex alınsın; aynı hesaptan iki transfer aynı anda çalışamasın",
+        "C": "Bakiye okuması replica'dan yapılsın; primary üzerindeki yük azalınca iki transfer arasındaki çakışma da kaybolur",
+        "D": "accounts tablosundaki id sütununa index eklensin; satır daha hızlı bulunursa iki transferin örtüşme süresi kısalır",
+        "E": "Bakiye satırı FOR UPDATE ile okunsun; ikinci transfer ilkinin commit'ini bekleyip güncel bakiyeyi görsün"
+      },
+      "answer": "E",
+      "tags": [
+        "db.concurrency",
+        "db.tx"
+      ],
+      "explain": {
+        "short": "İki transaction da bakiyeyi 100 olarak okuyup kontrolden geçiyor; FOR UPDATE ikinciyi ilkinin commit'ine kadar bekletir, ikinci okuma 20 TL'yi görür ve transfer reddedilir.",
+        "why": "READ COMMITTED'da düz SELECT kilit almaz: iki transaction da 100 görür, ikisi de 80 düşer ve ikisi de bakiyeyi 20 olarak yazar. Sonuçta alıcılara toplam 160 TL geçer ama Ayşe'nin bakiyesi 20 TL görünür; para yoktan var olur. FOR UPDATE satırı kilitler, böylece kontrol ile güncelleme arasına kimse giremez. Tek bir banka gişesi gibi düşün: iki memur aynı anda Ayşe'nin defterine bakıp '100 var' derse ikisi de 80 verir; defteri ilk alan memur işini bitirene kadar ikincisinin beklemesi gerekir.",
+        "others": {
+          "A": "Atomikliği izolasyonla karıştırmak; atomiklik 'ya hepsi ya hiçbiri' der, eşzamanlı iki transaction'ın aynı eski değeri okumasını engellemez.",
+          "B": "Tek process varsaymak; senaryoda 6 instance var, bir instance'taki mutex diğerindeki transferi durdurmaz.",
+          "C": "Okumayı yük sorunu sanmak; asenkron replica daha da eski bakiye döndürebilir, kontrol tamamen anlamsızlaşır.",
+          "D": "Yarışı hızla çözmeye çalışmak; pencere daralır ama kapanmaz, 500 transfer/sn altında yine yaşanır."
+        },
+        "tip": "'Önce oku, kontrol et, sonra yaz' gördüğünde arada başka birinin yazabileceğini düşün; ya satırı kilitle ya da kontrolü `UPDATE ... WHERE balance >= :amount` gibi tek atomik ifadeye göm.",
+        "clues": [
+          "farklı instance'lara düşüyor"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-08",
+      "n": 8,
+      "section": "conc",
+      "level": 402,
+      "passage": "s402-a-p2",
+      "stem": "Düzeltmeden sonra her transfer önce gönderenin satırını FOR UPDATE ile kilitliyor, sonra alıcının satırını güncelliyor. Can ile Elif aynı anda birbirine para gönderdiğinde veritabanı zaman zaman deadlock hatası veriyor. Kalıcı çözüm hangisidir?",
+      "options": {
+        "A": "Kilit bekleme süresi uzatılsın; transferler biraz daha uzun beklerse kilitler sonunda kendiliğinden serbest kalır",
+        "B": "Her instance'ta transferler tek bir global mutex ile sıraya sokulsun; aynı anda tek transfer çalışsın",
+        "C": "Isolation düzeyi READ UNCOMMITTED'a indirilsin; transaction'lar birbirinin yazmasını beklemeden ilerlesin",
+        "D": "İki hesap her zaman kimliği küçük olandan başlanarak kilitlensin; gönderen ya da alıcı olması önemsiz",
+        "E": "Her transfer önce alıcının satırını, sonra gönderenin satırını kilitlesin; kilitlenme sırası tersine çevrilsin"
+      },
+      "answer": "D",
+      "tags": [
+        "conc.deadlock"
+      ],
+      "explain": {
+        "short": "Can→Elif transferi önce Can'ı, Elif→Can transferi önce Elif'i kilitliyor ve her biri diğerinin tuttuğunu bekliyor; iki hesabı herkesin aynı global sırayla kilitlemesi bu döngüyü imkânsız kılar.",
+        "why": "Deadlock için bekleme ilişkilerinde bir döngü gerekir. Kilit sırası 'gönderen, sonra alıcı' olunca karşılıklı transferlerde iki transaction kilitleri ters sırayla alır. Hep 'küçük kimlik önce' kuralı uygulanırsa iki transfer de aynı hesabı önce ister; biri kazanır, öbürü sadece bekler ve döngü oluşmaz. Dar bir kapı gibi düşün: John ve Priya kapıdan karşılıklı girmeye çalışırsa ikisi de takılır; 'önce sağdaki geçer' kuralı olursa kimse kilitlenmez.",
+        "others": {
+          "A": "Deadlock'u yavaşlık sanmak; döngüdeki transaction'lar sonsuza kadar bekler, süreyi uzatmak sadece hatanın daha geç gelmesini sağlar.",
+          "B": "Tek process varsaymak ve ölçeği unutmak; 6 instance'taki yerel mutex'ler birbirini görmez, gerçekten global bir kilit ise saniyede 500 transferi tek sıraya indirir.",
+          "C": "İzolasyonu kilitlerle karıştırmak; FOR UPDATE ve UPDATE yine satır kilidi alır, deadlock sürer, üstüne kirli okumalar gelir.",
+          "E": "Sırayı simetrik değiştirmek; iki taraf da 'alıcı önce' kuralını uygularsa Can→Elif önce Elif'i, Elif→Can önce Can'ı kilitler ve aynı döngü oluşur."
+        },
+        "tip": "Birden çok kaynağı kilitleyen her kodda kaynakları sabit bir sıraya göre (kimlik, adres, ad) kilitle; veritabanının deadlock hatasını yakalayıp transaction'ı yeniden denemeyi de ek güvenlik ağı olarak tut.",
+        "clues": [
+          "birbirine para gönderdiğinde"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-09",
+      "n": 9,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-a-p3",
+      "stem": "Senaryodaki sıra kısıtlarını sağlamak için bir grup sohbetindeki mesajların sırası nasıl belirlenmelidir?",
+      "options": {
+        "A": "Her mesaja gönderen telefonun saati yazılsın ve her alıcı mesajları bu zaman damgasına göre sıralasın",
+        "B": "Her gateway mesajları kendi aldığı sırayla kendi bağlı kullanıcılarına iletsin ve gösterim bu sırayla yapılsın",
+        "C": "Grubun mesajları tek bir sahibe gitsin; sahip her mesaja artan bir sıra numarası versin, istemciler ona göre dizsin",
+        "D": "WebSocket TCP üzerinde çalıştığı için mesajlar zaten gönderildikleri sırayla ulaşır; ek bir düzenleme gerekmez",
+        "E": "Sunucu saatleri NTP ile eşitlensin, her mesaja ulaştığı gateway'in saati yazılsın ve istemciler buna göre sıralasın"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "Herkesin aynı sırayı görmesi ve gösterilen mesajın yerinin değişmemesi için sıra, saatlere değil, grup başına tek bir yerin verdiği artan sıra numarasına dayanmalıdır.",
+        "why": "Grubu (ör. grup kimliğine göre) tek bir sunucuya ya da partition'a bağlamak, o grubun bütün mesajlarını tek bir sıraya sokar; sıra numarası 41, 42, 43 diye verilir ve her üye aynı sırayı görür. İstemci 43'ü 42'den önce alırsa 42 gelene kadar bekletir, böylece gösterilen mesajın yeri hiç değişmez. Banka sırası gibi düşün: herkes kendi saatine göre 'ben önce geldim' derse kavga çıkar; kapıdaki tek makineden numara alınca sıra tartışmasız olur.",
+        "others": {
+          "A": "Cihaz saatine güvenmek; senaryoda telefon saatleri dakikalarca kayık, bir cevap cevapladığı mesajdan önce görünebilir.",
+          "B": "Yerel sırayı global sıra sanmak; farklı gateway'lere bağlı üyeler eşzamanlı mesajları farklı sırada alır ve farklı görür.",
+          "D": "TCP sırasını uygulama sırası sanmak; TCP yalnızca tek bir bağlantı içindeki baytları sıralar, farklı göndericilerin farklı bağlantılarından gelen mesajlar arasında sıra kurmaz.",
+          "E": "Senkron saati sıra kaynağı sanmak; milisaniyelik kayma kalır ve daha erken damgalı bir mesaj geç ulaşırsa ya gösterilen mesajın yeri değişir ya da üyeler farklı sıra görür."
+        },
+        "tip": "Dağıtık bir sistemde 'kim önce?' sorusunu saatle cevaplamaya çalışma; sırayı tek bir sahibin verdiği sayaçla (partition başına sıra numarası, log offset'i) kur.",
+        "clues": [
+          "sıra kısıtlarını"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-10",
+      "n": 10,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-a-p3",
+      "stem": "Kullanıcılar, telefonunu uçak moduna alan ya da tünele giren arkadaşlarının saatlerce 'çevrimiçi' göründüğünü bildiriyor. İlk sürümdeki çevrimiçi göstergesinin bu davranışının sebebi nedir?",
+      "options": {
+        "A": "Gateway'ler 50.000 bağlantıyla o kadar meşgul ki soket kapanma olaylarını işlemeye sıra gelmiyor; işlemci artırılmalı",
+        "B": "WebSocket UDP üzerinde çalıştığı için bağlantı durumu tutulmaz; kopan bağlantının bilgisi sunucuya hiç ulaşmaz",
+        "C": "Telefon ağdan sessizce düşünce kapanma paketi gitmez; trafik olmadıkça TCP karşı tarafın gittiğini fark etmez, soket açık görünür",
+        "D": "Load balancer kopan bağlantıyı başka bir gateway'e taşıdığı için ilk gateway soketin kapandığını hiç görmez",
+        "E": "TCP keepalive varsayılan olarak birkaç saniyede bir yoklama yaptığı için sorun TCP'de olamaz, istemci kodunda olmalı"
+      },
+      "answer": "C",
+      "tags": [
+        "net.transport"
+      ],
+      "explain": {
+        "short": "TCP'de bağlantının bittiğini karşı tarafın gönderdiği FIN ya da RST bildirir; uçak modundaki telefon bunları gönderemez ve boşta duran bir bağlantıda sunucu hiçbir paket beklemediği için kopmayı uzun süre fark etmez.",
+        "why": "Bağlantı kurulduktan sonra TCP, veri gönderilmedikçe yoklama yapmaz; sessizlik 'karşı taraf gitti' anlamına da gelebilir, 'söyleyecek bir şeyi yok' anlamına da. Bu yüzden çevrimiçi bilgisi soket olaylarına değil, uygulama düzeyinde heartbeat'e dayanmalı: istemci her 10-20 saniyede bir sinyal yollar, belirli süre sinyal gelmeyen kullanıcı çevrimdışı sayılır. Telefon görüşmesi gibi düşün: Zeynep'in hattı tünelde kesildiyse ve Can da susuyorsa Can uzun süre konuşmanın devam ettiğini sanabilir; ara ara 'orada mısın?' diye sormadıkça anlamaz.",
+        "others": {
+          "A": "Sorunu kapasitede aramak; olay hiç oluşmadığı için ne kadar işlemci eklenirse eklensin işlenecek bir kapanma olayı yoktur.",
+          "B": "Protokolü karıştırmak; WebSocket TCP üzerinde çalışır ve bağlantı durumu tutar, sorun kopmanın bildirilmemesidir.",
+          "D": "Load balancer'ın TCP bağlantısını taşıyabildiğini sanmak; kurulu bir bağlantı başka sunucuya aktarılamaz, istemci yeniden bağlanmak zorundadır.",
+          "E": "TCP keepalive varsayılanını abartmak; çoğu sistemde keepalive varsayılan olarak kapalıdır ya da ilk yoklamayı saatler sonra yapar."
+        },
+        "tip": "Karşı tarafın 'hayatta' olduğunu bilmen gereken her yerde (presence, lider seçimi, bağlantı havuzu) kendi heartbeat'ini ve zaman aşımını kur; soketin açık görünmesine güvenme.",
+        "clues": [
+          "saatlerce 'çevrimiçi' göründüğünü"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-11",
+      "n": 11,
+      "section": "ds",
+      "level": 402,
+      "passage": "s402-a-p3",
+      "stem": "Sunucu her grup mesajına artan bir sıra numarası veriyor. Yeniden bağlanan bir istemci en son 104 numaralı mesajı göstermişken mesajları 106, 108, 107, 105 sırasıyla alıyor. İstemci eksik numara gelene kadar sonrakileri bekletmeli, beklenen numara gelince ardışık olanları sırayla göstermeli. Bekleme tamponu için hangi yapı uygundur?",
+      "options": {
+        "A": "Bir stack; gelen mesaj push edilir, tepedeki mesaj beklenen numaraysa pop edilip gösterilir",
+        "B": "Sıra numarasına göre bir min-heap; tepedeki beklenen numara olduğu sürece pop edilip gösterilir",
+        "C": "Bir FIFO queue; mesajlar geliş sırasıyla eklenir, baştaki mesaj çıkarılıp sırayla gösterilir",
+        "D": "Sıra numarasına göre bir max-heap; tepedeki mesaj beklenen numara olduğu sürece pop edilip gösterilir",
+        "E": "Geliş zamanına göre sıralı bir BST; en eski gelen mesaj bulunup beklenen numaraysa gösterilir"
+      },
+      "answer": "B",
+      "tags": [
+        "ds.heap"
+      ],
+      "explain": {
+        "short": "Her adımda bekleyenler içindeki en küçük sıra numarasına bakmak gerekir; min-heap bu öğeyi tepede tutar, ekleme ve çıkarma O(log n) olur.",
+        "why": "Örnekte önce 106, 108 ve 107 gelir; tepede 106 durur ama beklenen 105 olduğu için hepsi bekler. 105 gelince tepeye o çıkar ve gösterilir; ardından tepe sırayla 106, 107 ve 108 olur, her biri o an beklenen numara olduğu için arka arkaya gösterilir. Postacı gibi düşün: Emre'ye numaralı mektuplar karışık gelirse en küçük numarayı hep elinin altında tutar ve sıradaki numara gelene kadar diğerlerini açmadan bekletir.",
+        "others": {
+          "A": "Son geleni öne almak; örnekte 105 gösterildikten sonra stack'in tepesinde 107 kalır, 106 onun altında olduğu için tampon takılır.",
+          "C": "Geliş sırasını doğru sıra sanmak; FIFO mesajları 106, 108, 107, 105 diye verir, tam da düzeltmek istediğimiz karışık sıra.",
+          "D": "Yönü ters seçmek; max-heap'in tepesinde en büyük numara (108) durur, beklenen 105 hiç tepeye çıkmaz.",
+          "E": "Yanlış anahtarla sıralamak; geliş zamanı sırası yine karışık sıradır, gerekli olan sıra numarasına göre en küçüğü bulmaktır."
+        },
+        "tip": "'Her seferinde en küçüğünü (ya da en büyüğünü) al' gereksinimi gördüğünde priority queue düşün; TCP'nin sıra dışı paketleri tamponlaması ve video oynatıcıların jitter buffer'ı da aynı fikri kullanır.",
+        "clues": [
+          "106, 108, 107, 105"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-12",
+      "n": 12,
+      "section": "sec",
+      "level": 402,
+      "passage": "s402-a-p3",
+      "stem": "Bir güvenlik testçisi, kullanıcı başka bir sekmede kötü niyetli bir site açtığında o sitenin sohbet sunucusuna kullanıcının adıyla WebSocket bağlantısı kurup mesajlarını okuyabildiğini gösteriyor. Senaryodaki kimlik doğrulama biçimi düşünüldüğünde en doğrudan önlem hangisidir?",
+      "options": {
+        "A": "Sohbet sunucusunun CORS politikası yalnızca kendi alan adına izin verecek şekilde daraltılsın",
+        "B": "Bağlantılar ws:// yerine wss:// ile kurulsun; şifreli kanalda başka bir site oturuma erişemesin",
+        "C": "Handshake'te Origin başlığı kontrol edilsin; izinli alan adlarından gelmeyen bağlantılar reddedilsin",
+        "D": "Oturum cookie'si HttpOnly yapılsın; böylece başka sitedeki JavaScript cookie'yi kullanamasın",
+        "E": "Kullanıcı başına açılabilecek eşzamanlı WebSocket bağlantı sayısı sınırlansın, sınırı aşan bağlantılar kesilsin"
+      },
+      "answer": "C",
+      "tags": [
+        "sec.web",
+        "sec.auth"
+      ],
+      "explain": {
+        "short": "Tarayıcı WebSocket handshake'ine cookie'yi kendiliğinden ekler ve tek kimlik doğrulama bu cookie olduğu için saldırgan site kullanıcı adına bağlanabilir; sunucu Origin başlığına bakarak isteğin kendi sitesinden gelip gelmediğini ayırt etmelidir.",
+        "why": "Bu saldırının adı cross-site WebSocket hijacking ve CSRF'in WebSocket'teki karşılığıdır, ama bir farkla: bağlantı açıldıktan sonra saldırgan cevapları da okuyabilir. WebSocket'ler CORS'a tabi değildir, bu yüzden korumayı sunucu kendisi yapmalı; tarayıcının değiştirilmesine izin vermediği Origin başlığı isteğin hangi sayfadan geldiğini söyler. Apartman kapısı gibi düşün: kapıcı sadece anahtara bakıyorsa, Ayşe'nin anahtarını bir an ödünç alan herkes girer; kapıcı 'nereden geliyorsun?' diye de sorarsa yabancı ayırt edilir.",
+        "others": {
+          "A": "CORS'u her bağlantıya uygulanan bir kalkan sanmak; CORS, WebSocket bağlantılarını kapsamaz, tarayıcı handshake'i engellemez.",
+          "B": "Şifrelemeyi kimlik doğrulamayla karıştırmak; wss trafiği yolda korur ama saldırgan sitenin başlattığı bağlantı da aynı şifreli kanalla kurulur.",
+          "D": "HttpOnly'yi gönderim engeli sanmak; HttpOnly yalnızca JavaScript'in cookie'yi okumasını engeller, tarayıcı cookie'yi isteğe yine ekler.",
+          "E": "Saldırıyı hacim sorunu sanmak; saldırgana tek bir bağlantı yeter, sınır onu durdurmaz."
+        },
+        "tip": "Cookie ile doğrulanan her WebSocket uç noktasında Origin kontrolünü zorunlu tut; mümkünse cookie'yi SameSite yap ya da bağlantı açıldıktan sonra ayrı bir kısa ömürlü token iste.",
+        "clues": [
+          "kimlik doğrulama biçimi"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-13",
+      "n": 13,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-a-p4",
+      "stem": "Kampanya anında ürün sayfasına gelecek trafiği karşılamak için ekibin iki haftada yapabileceği en etkili değişiklik hangisidir?",
+      "options": {
+        "A": "Load balancer daha yüksek kapasiteli bir modele geçirilsin; gelen istekler sunuculara daha hızlı dağıtılsın",
+        "B": "Sayfa CDN'de cache'lensin; kalan stok ayrı küçük bir istekle, bir saniyelik cache'li değerden okunsun",
+        "C": "Veritabanına on okuma replica'sı eklensin; sayfayı üreten sorgular bu replica'lara dağıtılsın",
+        "D": "Sunucular HTTP/2'ye geçirilsin; tek bağlantı üzerinden çoklu istek taşınınca sunucu yükü düşsün",
+        "E": "Otomatik ölçekleme CPU eşiğine bağlansın; trafik yükseldikçe yeni uygulama sunucuları kendiliğinden eklensin"
+      },
+      "answer": "B",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Sayfa herkes için aynı olduğundan CDN, 200.000 isteğin neredeyse tamamını uygulama sunucularına hiç ulaştırmadan karşılar; değişen tek bilgi olan stok küçük ve kısa süre cache'lenebilen ayrı bir istek olur.",
+        "why": "Darboğaz, her isteği baştan üreten ve toplamda 20.000 istek/sn kaldıran uygulama sunucuları. CDN edge sunucuları aynı içeriği kullanıcıya yakın yerden tekrar tekrar verir, bu yüzden kaynağa saniyede yalnızca birkaç istek düşer. Stok sayısını bir saniyeliğine cache'lemek on binlerce okumayı saniyede bir okumaya indirir; satışın doğruluğunu bu sayı değil, ödeme adımındaki stok kontrolü belirler. Gazete bayisi gibi düşün: John her müşteri için gazeteyi baştan basmaz, sabah basılmış kopyaları dağıtır; sadece günün kur bilgisini tahtaya ayrıca yazar.",
+        "others": {
+          "A": "Darboğazı yanlış yerde aramak; load balancer istekleri dağıtır ama sayfayı üreten sunucuların 20.000 istek/sn sınırını artırmaz.",
+          "C": "Sorunu yalnızca veritabanında görmek; replica'lar okuma yükünü alsa da sayfayı her istek için üreten uygulama sunucuları yine 10 kat aşırı yüklenir.",
+          "D": "Protokol verimini kapasite sanmak; HTTP/2 bağlantı sayısını azaltır ama sunucunun ürettiği sayfa sayısını değiştirmez.",
+          "E": "Ölçekleme hızını unutmak; trafik saniyeler içinde 100 katına çıkarken yeni sunucu 4 dakikada hazır olur, ilk dakikalar zaten kaybedilir."
+        },
+        "tip": "Önceden bilinen ani bir trafikte kapasiteyi o anda üretmeye çalışma; herkes için aynı olan içeriği CDN'e taşı, kişiye ya da ana göre değişen küçük parçayı ayrı ve kısa cache'li bir uca ayır.",
+        "clues": [
+          "en etkili değişiklik"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-14",
+      "n": 14,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-a-p4",
+      "stem": "Ödeme adımı için ilk dakikadaki 'Satın al' tıklamaları nasıl karşılanmalı?",
+      "options": {
+        "A": "Tıklayanlar bir sanal bekleme odasında tutulsun, ödemeye sağlayıcı limitinin altında bir hızla alınsın; stok rezervasyonla tükenince bekleyenlere hemen 'tükendi' denilsin",
+        "B": "Tüm tıklamalar doğrudan ödeme sağlayıcısına gönderilsin; reddedilen istekler exponential backoff ile tekrar denensin",
+        "C": "Uygulama sunucusu sayısı kampanyadan önce on katına çıkarılsın; böylece ödeme istekleri hiç beklemeden işlensin",
+        "D": "Bütün satın alma istekleri bir kuyruğa yazılsın, ödeme sağlayıcısına saniyede 200 hızla sırayla gönderilsin",
+        "E": "Ödeme sağlayıcısının önüne bir cache konulsun; aynı tutardaki ödemelerin cevabı tekrar kullanılarak istek sayısı düşsün"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "Satılacak yalnızca 1.000 ürün ve saniyede 200 ödeme kapasitesi varken 2 milyon kişiyi ödeme adımına sokmanın anlamı yok; içeri alınan kişi sayısını kapasiteye göre sınırlayıp stok bitince geri kalanı hemen bilgilendirmek gerekir.",
+        "why": "Bekleme odası, ödeme adımına giren isteği sağlayıcının taşıyabileceği hızda tutar (ör. saniyede 150 kişi); 1.000 adet bu hızla birkaç saniyede rezerve edilir. Stok bittiği anda kalan 1,99 milyon kişiye saatlerce bekletmeden 'tükendi' denir ve sistemin hiçbir katmanı boşuna yorulmaz. Konser gişesi gibi düşün: kapıdan herkesi aynı anda içeri doldurmak yerine görevli sırayla birkaç kişi alır, biletler bitince sıradakilere hemen 'kalmadı' der.",
+        "others": {
+          "B": "Tekrar denemeyi kapasite sanmak; backoff yükü sadece zamana yayar, 2 milyon istek sağlayıcıyı dakikalarca boğar ve stokta olmayan ürün için de ödeme denenir.",
+          "C": "Darboğazı kendi sunucularında aramak; sağlayıcının saniyede 200 isteklik sınırı değişmediği için fazladan sunucu sadece daha çok reddedilen istek üretir.",
+          "D": "Kuyruğu tek başına çözüm sanmak; stok kontrolü olmadan 2 milyon ödeme denenir, 200/sn hızla bu saatler sürer ve stokta olmayan ürün için de para çekilebilir.",
+          "E": "Yazma işlemini okuma gibi cache'lemek; her ödeme farklı bir kartın farklı bir işlemidir, önceki cevabı yeniden kullanmak para çekmeden 'ödendi' demektir."
+        },
+        "tip": "Talebin stoğu katbekat aştığı her durumda (bilet, flaş indirim, kayıt açılışı) işi talep tarafında sınırla: içeri alınanı kapasiteye göre ayarla, olmayan ürün için kimseyi bekletme.",
+        "clues": [
+          "ilk dakikadaki"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-15",
+      "n": 15,
+      "section": "db",
+      "level": 402,
+      "passage": "s402-a-p4",
+      "stem": "Yük testinde aşağıdaki sipariş kodu dakikada yalnızca yaklaşık 30 sipariş tamamlayabiliyor; veritabanının işlemcisi ise neredeyse boşta. En olası sebep hangisidir?",
+      "code": "BEGIN\nSELECT stock FROM products WHERE id = :p FOR UPDATE\nIF stock = 0 THEN ROLLBACK; RETURN \"tükendi\"\ncharge(card, price)   -- ödeme sağlayıcısı, ort. 2 sn\nUPDATE products SET stock = stock - 1 WHERE id = :p\nINSERT INTO orders (...) VALUES (...)\nCOMMIT",
+      "options": {
+        "A": "products tablosunda uygun bir index yok; her SELECT tablonun tamamını taradığı için siparişler yavaşlıyor",
+        "B": "Stok satırının kilidi ödeme çağrısı boyunca tutuluyor; tüm alıcılar aynı satırı beklediği için siparişler tek sıra halinde ilerliyor",
+        "C": "orders tablosuna yapılan her INSERT tablonun tamamını kilitliyor; siparişler birbirinin eklemesini bekliyor",
+        "D": "Ödeme sağlayıcısının saniyede 200 isteklik sınırı aşılıyor; sağlayıcı fazla istekleri reddettiği için siparişler düşüyor",
+        "E": "Transaction'lar arasında sürekli deadlock oluşuyor; veritabanı her seferinde birini iptal ettiği için siparişler tekrarlanıyor"
+      },
+      "answer": "B",
+      "tags": [
+        "db.tx",
+        "db.concurrency"
+      ],
+      "explain": {
+        "short": "FOR UPDATE ile alınan satır kilidi COMMIT'e kadar sürüyor ve arada yaklaşık 2 saniyelik ödeme çağrısı var; aynı satırı isteyen herkes sıraya girdiği için saniyede yaklaşık 0,5 sipariş, yani dakikada 30 sipariş çıkıyor.",
+        "why": "Veritabanı iş yapmıyor, bekliyor: tek bir satır kilidi altında bir dış servis çağrılıyor. Çözüm, stoğu kısa bir transaction'da düşüp rezervasyonu kaydetmek, ödemeyi transaction dışında yapmak ve ödeme başarısız olursa stoğu geri vermektir. Tek kabinli soyunma odası gibi düşün: Elif içeride kıyafeti denedikten sonra bir de telefonla bankayı arayıp kartını onaylatırsa kapıdaki uzun kuyruk kabinin değil, Elif'in içeride geçirdiği sürenin sonucudur.",
+        "others": {
+          "A": "Bekleme ile tarama işini karıştırmak; ürün birincil anahtarla bulunuyor, tarama olsaydı veritabanı işlemcisi boşta durmazdı.",
+          "C": "Eklemenin tablo kilidi aldığını sanmak; yaygın ilişkisel veritabanlarında INSERT yalnızca eklenen satırı kilitler, eşzamanlı eklemeler birbirini beklemez.",
+          "D": "Sınırın aşıldığını varsaymak; kilit yüzünden sağlayıcıya saniyede yalnızca yarım istek gidiyor, 200'lük sınıra hiç yaklaşılmıyor.",
+          "E": "Her beklemeyi deadlock sanmak; herkes aynı tek satırı aynı sırayla istediği için döngü oluşmaz, sadece uzun bir kuyruk vardır."
+        },
+        "tip": "Transaction içinde ağ çağrısı yapma; kilidi tutarken yapılan her dış çağrının süresi, o satıra dokunan herkesin bekleme süresine eklenir.",
+        "clues": [
+          "dakikada yalnızca yaklaşık 30 sipariş",
+          "işlemcisi ise neredeyse boşta"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-16",
+      "n": 16,
+      "section": "sec",
+      "level": 402,
+      "passage": "s402-a-p4",
+      "stem": "Bir güvenlik testçisi, kampanya başlamadan bir gün önce aynı telefonu 1 TL'ye sipariş edebildiğini gösteriyor. Senaryodaki sepet akışı düşünüldüğünde doğru düzeltme hangisidir?",
+      "options": {
+        "A": "Backend fiyatı ve kampanya durumunu kendi kayıtlarından ve sunucu saatinden hesaplasın, istemciden geleni yok saysın",
+        "B": "Sepet isteği yalnızca HTTPS ile kabul edilsin; trafik şifreli olunca aradaki kimse fiyatı değiştiremesin",
+        "C": "Fiyat ve kampanya alanları ön yüz kodunda karıştırılıp gizlensin; kullanıcı bu alanları bulup değiştiremesin",
+        "D": "Ön yüz sepet isteğini uygulamaya gömülü gizli bir anahtarla imzalasın, backend imzası tutmayan her isteği hemen reddetsin",
+        "E": "'Satın al' düğmesi kampanya saatine kadar devre dışı bırakılsın ve fiyat alanı salt okunur gösterilsin"
+      },
+      "answer": "A",
+      "tags": [
+        "sec.web"
+      ],
+      "explain": {
+        "short": "İstemci kullanıcının kontrolündedir; fiyat ve kampanya durumu gibi iş kuralları yalnızca sunucunun kendi verisinden ve saatinden belirlenmelidir.",
+        "why": "Testçi tarayıcıdan ya da bir proxy aracından sepet isteğini yakalayıp fiyat alanını 1, kampanya bilgisini 'aktif' yapmış; backend bu değerlere güvendiği için siparişi oluşturmuş. Backend ürünün fiyatını kendi tablosundan, kampanyanın başlayıp başlamadığını kendi saatinden bulursa istekteki bu alanların hiçbir etkisi kalmaz. Market kasası gibi düşün: Can etiketi kendisi yazıp kasaya getirse kasiyer barkodu okutup fiyatı kendi sisteminden alır; müşterinin yazdığı rakama bakmaz.",
+        "others": {
+          "B": "Saldırganı dışarıda sanmak; isteği değiştiren kullanıcının kendisi, HTTPS onun kendi cihazındaki veriyi korumaz.",
+          "C": "Gizlemeyi güvenlik sanmak; karıştırılmış kod da sonunda aynı isteği gönderir ve istek ağ katmanında okunup değiştirilebilir.",
+          "D": "İstemcideki sırrı sır sanmak; uygulamaya gömülü anahtar uygulamayı inceleyen herkesçe çıkarılır, saldırgan değiştirdiği isteği kendisi imzalar.",
+          "E": "Arayüz kısıtını sunucu kuralı sanmak; düğme ve alan yalnızca ekrandadır, API doğrudan çağrıldığında hiçbir etkisi yoktur."
+        },
+        "tip": "İstemciden gelen her alanı 'kullanıcının isteği' olarak gör, 'gerçek' olarak değil; fiyat, indirim, yetki, stok gibi değerleri her zaman sunucuda yeniden hesapla.",
+        "clues": [
+          "1 TL'ye sipariş"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-17",
+      "n": 17,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-a-p5",
+      "stem": "Akşam yoğunluğunda API sunucularının bağlantı sayısı ve bant genişliği doluyor. Yükleme yolu için en uygun değişiklik hangisidir?",
+      "options": {
+        "A": "Fotoğraf base64'e çevrilip JSON gövdesi içinde gönderilsin; API sunucusu dosyayı tek seferde daha kolay işlesin",
+        "B": "API sunucularında HTTP keep-alive açılsın; aynı bağlantı yeniden kullanılınca bağlantı sayısı da bant genişliği de düşsün",
+        "C": "Yüklemeler gzip ile sıkıştırılarak gönderilsin; aktarılan veri küçülünce API sunucularının yükü de hafiflesin",
+        "D": "API kısa ömürlü, tek dosyaya özel imzalı bir yükleme URL'si versin; istemci fotoğrafı doğrudan nesne depolamaya yüklesin",
+        "E": "API sunucularının istek zaman aşımı 120 saniyeye çıkarılsın; yavaş yüklemeler yarıda kesilmeden tamamlansın"
+      },
+      "answer": "D",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "API sunucuları hem 4 MB'lık dosyaları taşıyor hem de yavaş bağlantılarda her yükleme için 30 saniye boyunca bir bağlantı tutuyor; imzalı URL ile bayt trafiği doğrudan nesne depolamaya gider, API yalnızca küçük izin ve bildirim isteklerini karşılar.",
+        "why": "Akşam 3 saatte 1 milyon fotoğraf, saniyede yaklaşık 93 yükleme ve 370 MB/sn veri demek; her yükleme 30 saniye sürerse aynı anda 2.800 civarında bağlantı açık kalır, üstelik her dosya önce diske yazılıp sonra bir kez daha kopyalanır. Nesne depolama bu yükü taşımak için tasarlanmıştır; imzalı URL, yalnızca o dosyayı kısa süre içinde yükleme yetkisi verdiği için güvenliği de korur. Kargo deposu gibi düşün: Zeynep'in büroda her koliyi teslim alıp sonra depoya taşıması yerine müşteriye depo kapısı için tek kullanımlık bir giriş kartı vermek büroyu rahatlatır.",
+        "others": {
+          "A": "Kolaylığı verim sanmak; base64 veriyi yaklaşık üçte bir büyütür, hem bant genişliği hem bellek kullanımı artar.",
+          "B": "Bağlantı yönetimini veri hacmiyle karıştırmak; keep-alive yeni bağlantı açma maliyetini azaltır ama taşınan baytları ve uzun süren yüklemeleri değiştirmez.",
+          "C": "Her veriyi sıkıştırılabilir sanmak; JPEG zaten sıkıştırılmış bir biçimdir, gzip neredeyse hiç küçültmez ve işlemci harcar.",
+          "E": "Belirtiyi tedavi etmek; zaman aşımını uzatmak bağlantıların sunucuda daha uzun açık kalmasına, yani doluluğun artmasına yol açar."
+        },
+        "tip": "Büyük dosyaları (video, fotoğraf, yedek) uygulama sunucularından geçirme; imzalı URL ile istemciyi doğrudan depolamaya yönlendir, işlemeyi yükleme bitince gelen bir olaya bağla.",
+        "clues": [
+          "bant genişliği doluyor"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-18",
+      "n": 18,
+      "section": "os",
+      "level": 402,
+      "passage": "s402-a-p5",
+      "stem": "Küçük resim üretimini hızlandırmak için bir worker makinesinde 8 yerine 64 worker thread açılıyor. Makine başına saniyede biten iş sayısı artmıyor, tek bir işin kuyruktan alınıp bitmesine kadar geçen süre ise belirgin şekilde uzuyor. Bunun sebebi nedir?",
+      "options": {
+        "A": "İş CPU-bound; 8 çekirdekte aynı anda en fazla 8 thread koşar, fazlası işlemciyi sırayla paylaşır ve her iş geç biter",
+        "B": "Thread'ler çoğunlukla disk ve ağ bekliyor; daha çok thread throughput'u artırmalıydı, sorun kuyruk servisinin yavaşlığında",
+        "C": "İşletim sistemi bir process'te çekirdek sayısından fazla thread çalıştırmaz; fazladan açılan 56 thread hiç çalışmadan bekler",
+        "D": "64 thread aynı kuyruktan iş çekerken birbirini deadlock'a sokuyor; bazı thread'ler sonsuza kadar bekliyor",
+        "E": "Her thread ayrı bir adres alanında çalıştığı için fotoğraflar thread başına yeniden belleğe kopyalanıyor"
+      },
+      "answer": "A",
+      "tags": [
+        "os.scheduling",
+        "os.process"
+      ],
+      "explain": {
+        "short": "Disk ya da ağ beklemesi olmayan, tamamen işlemci isteyen bir işte 8 çekirdek saniyede en fazla 8 çekirdek-saniyelik iş yapar; 64 thread bu kapasiteyi paylaşır, her iş sırayla küçük dilimler aldığı için tek tek daha geç biter ve context switch maliyeti eklenir.",
+        "why": "8 thread'le her iş yaklaşık 400 ms'de biter. 64 thread'le scheduler 64 işi 8 çekirdeğe sırayla dağıtır; her iş 8 kat daha seyrek çalıştığı için yaklaşık 3,2 saniyede biter ama saniyede biten toplam iş yine yaklaşık 20'dir. Üstüne context switch'ler ve birbirinin cache'ini silen thread'ler küçük bir kayıp daha ekler. Sekiz ocaklı bir mutfak gibi düşün: Mehmet aynı anda 64 tencereyi ocaklara sırayla koyup kaldırırsa saatte pişen yemek artmaz, her yemek daha geç hazır olur.",
+        "others": {
+          "B": "Her işi I/O-bound sanmak; senaryoda disk ve ağ beklemesi ihmal edilebilir, thread'ler beklemiyor, işlemciyi paylaşıyor.",
+          "C": "Zamanlamayı yanlış anlamak; işletim sistemi istediğin kadar thread çalıştırır, çekirdekten fazlası zaman dilimleriyle sırayla koşar.",
+          "D": "Her yavaşlamayı deadlock sanmak; deadlock olsaydı işler durur, throughput düşerdi; burada throughput sabit, sadece her iş uzuyor.",
+          "E": "Thread'i process'le karıştırmak; aynı process'in thread'leri tek adres alanını paylaşır, veriyi birbirine kopyalamaz."
+        },
+        "tip": "CPU-bound işler için worker sayısını çekirdek sayısı civarında tut, ölçeklemek için makine ekle; I/O bekleyen işlerde ise çekirdekten çok daha fazla eşzamanlı iş makul olabilir.",
+        "clues": [
+          "8 yerine 64 worker thread"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-19",
+      "n": 19,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-a-p5",
+      "stem": "Akış için hangi strateji senaryodaki iki gecikme hedefini birlikte en iyi karşılar?",
+      "options": {
+        "A": "Herkes için fan-out on write: her gönderi paylaşıldığı anda sahibinin tüm takipçilerinin hazır akış listesine yazılsın",
+        "B": "Herkes için fan-out on read: akış açılırken takip edilen her hesabın son gönderileri veritabanından çekilip birleştirilsin",
+        "C": "Herkes için fan-out on write; ama ünlü hesapların gönderileri kuyruğa alınıp takipçi listelerine sırayla yazılsın",
+        "D": "Karma: normal hesaplar fan-out on write ile dağıtılsın, çok takipçili hesapların gönderileri akış açılırken okunup hazır listeyle birleştirilsin",
+        "E": "Her kullanıcının akışı CDN'de cache'lensin; akış açılışında istek kaynağa gitmeden edge sunucusundan dönsün"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "Ortalama hesap 200 kişiyi takip ettiğinden onların gönderilerini önceden akışlara yazmak ucuzdur ve okumayı hızlandırır; 5 milyon takipçili bir hesabın tek gönderisini 1 dakikada 5 milyon listeye yazmak ise pahalıdır, bu yüzden ünlülerin gönderileri okuma anında eklenir.",
+        "why": "Fan-out on write okumayı hızlı yapar ama maliyeti takipçi sayısıyla büyür: ünlü bir hesabın tek gönderisi 1 dakikalık hedef için saniyede 80.000'den fazla yazma ister. Fan-out on read yazmayı ucuz yapar ama her akış açılışında yaklaşık 200 hesabın sorgulanıp birleştirilmesini gerektirir ve p99 300 ms hedefini zorlar. Karma yaklaşımda akış açılırken hazır liste okunur ve takip edilen birkaç ünlünün son gönderileri eklenir. Gazete dağıtımı gibi düşün: mahalle bültenini Ayşe her kapıya bırakır, ama milyonlarca kişinin okuduğu ulusal gazeteyi herkesin kapısına taşımak yerine bayide hazır tutar, isteyen uğrarken alır.",
+        "others": {
+          "A": "Ortalamayı her hesap sanmak; 5 milyon takipçili bir hesabın tek gönderisi bile 1 dakikada milyonlarca yazma ister, birkaç ünlü paylaşım yapınca sistem boğulur.",
+          "B": "Yazmayı ucuzlatırken okumayı unutmak; her akış açılışında 200 hesabı sorgulayıp birleştirmek, en sık yapılan işlemi en pahalı hale getirir ve p99 300 ms'yi zorlar.",
+          "C": "Kuyruğu kapasite sanmak; kuyruk 5 milyon yazmayı ortadan kaldırmaz, sadece sıraya koyar ve gönderi 1 dakika içinde takipçilere ulaşmaz.",
+          "E": "Kişiye özel içeriği ortak içerik gibi cache'lemek; her kullanıcının akışı farklı ve sürekli değişiyor, edge cache'in isabet oranı neredeyse sıfır olur."
+        },
+        "tip": "Takipçi dağılımı çarpık olan her sistemde (sosyal akış, bildirim) tek strateji seçme; çoğunluk için önceden hesapla, uçtaki birkaç dev hesap için okuma anında birleştir.",
+        "clues": [
+          "iki gecikme hedefini"
+        ]
+      }
+    },
+    {
+      "id": "s402-a-20",
+      "n": 20,
+      "section": "sec",
+      "level": 402,
+      "passage": "s402-a-p5",
+      "stem": "Bir kullanıcı, yalnızca evinin balkonundan çektiği bir manzara fotoğrafını paylaşmasına rağmen birinin ev adresini bulduğunu bildiriyor. En olası sebep ve düzeltme hangisidir?",
+      "options": {
+        "A": "Fotoğraf adresleri ardışık kimlikler içeriyor; biri adresleri tarayıp fotoğrafa ulaşmış, kimlikler rastgele üretilmeli",
+        "B": "Görseller kullanıcının IP adresini de taşıyor; görüntüleyen biri bu IP'den evin adresini çıkarmış, IP gizlenmeli",
+        "C": "Fotoğraflar sunucuda şifrelenmeden saklanıyor; diske erişen biri dosyayı okumuş, depolama şifrelenmeli",
+        "D": "Telefonun dosyaya gömdüğü EXIF konum bilgisi orijinalle yayınlanıyor; sunucu yeniden kodlayıp meta veriyi silmeli",
+        "E": "CDN'in kullanıcıya en yakın edge sunucusu konumu ele veriyor; görseller CDN yerine doğrudan kaynaktan sunulmalı"
+      },
+      "answer": "D",
+      "tags": [
+        "sec.practice"
+      ],
+      "explain": {
+        "short": "Telefonlar çekilen fotoğrafa GPS koordinatlarını meta veri olarak yazar ve senaryoda orijinal dosya olduğu gibi herkese açık sunuluyor; bu bilgi yayından önce sunucuda silinmelidir.",
+        "why": "Fotoğraf zaten herkese açık; sorun içeriğin kendisinde değil, dosyanın içine gömülü EXIF alanlarında. Basit bir araçla dosyayı açan biri çekildiği yerin koordinatlarını metre hassasiyetinde görebilir. Sunucunun orijinali yeniden kodlayarak (ya da meta veriyi açıkça temizleyerek) yayınlaması bunu kapatır; küçük resimler zaten yeniden üretildiği için genelde bu sorunu taşımaz. Mektup gibi düşün: Priya kartpostalın önüne sadece manzara koysa da arkasına ev adresini yazdıysa kartı eline alan herkes adresi okur.",
+        "others": {
+          "A": "Erişimle bilgi sızıntısını karıştırmak; fotoğraf zaten herkese açık, adresin tahmin edilmesi evin konumunu açıklamaz.",
+          "B": "Görsel dosyasının yükleyenin IP'sini taşıdığını sanmak; IP dosyaya yazılmaz, ayrıca IP adresi en fazla şehir düzeyinde konum verir.",
+          "C": "Diskteki şifrelemeyi yayın kontrolü sanmak; şifreleme diskin çalınmasına karşı korur, herkese açık sunulan dosyanın içeriğini değiştirmez.",
+          "E": "CDN konumunu kullanıcı konumu sanmak; edge sunucusu görüntüleyenin yakınındaki veri merkezidir, fotoğrafı çekenin evi hakkında bilgi vermez."
+        },
+        "tip": "Kullanıcının yüklediği her dosyayı (fotoğraf, belge) yayınlamadan önce sunucuda yeniden işle ve gereksiz meta veriyi sil; bu hem gizliliği korur hem de dosyaya gizlenmiş zararlı içeriği temizler.",
+        "clues": [
+          "balkonundan çektiği"
+        ]
+      }
+    }
+  ]
+}

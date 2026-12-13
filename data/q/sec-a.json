@@ -1,0 +1,547 @@
+{
+  "id": "sec-a",
+  "title": "Güvenlik · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "sec-a-01",
+      "n": 1,
+      "section": "sec",
+      "level": 101,
+      "passage": null,
+      "stem": "Ayşe şirket portalına parolası ve telefonuna gelen kodla başarıyla giriyor. Ancak maaş raporları sayfasını açınca \"Bu sayfayı görüntüleme yetkiniz yok\" uyarısı alıyor. Bu durumu en doğru açıklayan hangisi?",
+      "options": {
+        "A": "Kimlik doğrulama başarısız oldu; telefon kodu tek başına kimliği kanıtlamaya yetmedi",
+        "B": "Kimlik doğrulama ile yetkilendirme aynı adımdır; sistem burada iki farklı isimle aynı kontrolü yapmıştır",
+        "C": "Kimlik doğrulama başarılı oldu; yetkilendirme, Ayşe'nin bu kaynağa erişim hakkı olmadığına karar verdi",
+        "D": "Önce yetkilendirme yapılır; Ayşe'nin kim olduğu ancak sayfaya erişim izni verildikten sonra doğrulanır",
+        "E": "Sorun giriş yönteminde; daha güçlü bir doğrulama faktörü eklenirse sayfa Ayşe'ye açılır"
+      },
+      "answer": "C",
+      "tags": [
+        "sec.auth"
+      ],
+      "explain": {
+        "short": "Sistem Ayşe'nin kim olduğunu doğruladı (AuthN), ama o kimliğin bu sayfaya erişim hakkı yok (AuthZ).",
+        "why": "Authentication \"Sen kimsin?\" sorusunu, authorization \"Bunu yapmaya iznin var mı?\" sorusunu cevaplar. Ayşe bir otelde kimliğini gösterip kartını alır; bu kimlik doğrulamadır. Kartı yalnızca kendi odasını açar, müdürün ofisini açmaz; bu da yetkilendirmedir. Portal Ayşe'yi tanıdı, ama rolü maaş raporlarını kapsamıyor.",
+        "others": {
+          "A": "Kimlik doğrulamanın başarısız olduğunu sanmak; başarısız giriş sayfaya hiç ulaştırmazdı, burada sistem Ayşe'yi tanıyıp yetkisini reddediyor.",
+          "B": "İki kavramı eş anlamlı sanmak; biri kimliği kanıtlar, diğeri o kimliğin neye erişebileceğine karar verir.",
+          "D": "Sırayı ters kurmak; kime izin verileceğine karar vermek için önce kim olduğunu bilmek gerekir.",
+          "E": "Daha güçlü kimlik doğrulamanın daha fazla yetki getirdiğini sanmak; ek faktör kimliği daha sağlam kanıtlar ama rolü değiştirmez."
+        },
+        "tip": "HTTP'de bu ayrım durum kodlarında da görünür: 401 \"seni tanımıyorum\", 403 \"seni tanıyorum ama izin yok\" demektir."
+      }
+    },
+    {
+      "id": "sec-a-02",
+      "n": 2,
+      "section": "sec",
+      "level": 101,
+      "passage": null,
+      "stem": "Parolaları hash'lerken her kullanıcıya rastgele üretilmiş bir salt eklenip hash'in yanında saklanır. Salt'ın asıl işlevi nedir?",
+      "options": {
+        "A": "Parolanın gerektiğinde salt yardımıyla geri çözülebilmesini, yani unutulan parolanın kurtarılmasını sağlar",
+        "B": "Bir sır gibi çalışır; salt sızarsa o kullanıcının parolası hemen ortaya çıkar, bu yüzden ayrı bir yerde saklanmalıdır",
+        "C": "Tek bir tahminin hesaplanma süresini uzatır; böylece kaba kuvvet denemeleri kendiliğinden yavaşlar",
+        "D": "Aynı parolayı kullanan kişilerin farklı hash almasını ve önceden hesaplanmış tabloların işe yaramamasını sağlar",
+        "E": "Zayıf bir parolayı güçlü hale getirir; salt eklenmiş bir parola sözlük denemeleriyle bulunamaz"
+      },
+      "answer": "D",
+      "tags": [
+        "sec.password"
+      ],
+      "explain": {
+        "short": "Salt her kaydı benzersiz kılar: aynı parola farklı hash'ler üretir ve hazır tablolar (rainbow table) geçersizleşir.",
+        "why": "Can ile Elif ikisi de parola olarak `yaz2026` seçmiş olsun. Salt yoksa ikisinin hash'i aynıdır; saldırgan birini kırınca diğerini de bilir ve yaygın parolaların hash'lerini önceden hesapladığı bir tabloya bakması yeter. Her kullanıcıya farklı salt eklenince iki hash birbirine benzemez ve saldırgan her kullanıcı için tahminlerini ayrıca hesaplamak zorunda kalır. Salt gizli değildir; işi benzersizlik sağlamaktır.",
+        "others": {
+          "A": "Hash'i şifrelemeyle karıştırmak; hash tek yönlüdür, salt bunu geri çözülebilir hale getirmez.",
+          "B": "Salt'ı anahtar sanmak; salt hash'in yanında açıkça durabilir, güvenlik onun gizliliğine dayanmaz.",
+          "C": "Salt'ı work factor ile karıştırmak; tahmini yavaşlatan bcrypt/argon2 gibi algoritmaların maliyet parametresidir.",
+          "E": "Salt'ın zayıf parolayı koruduğunu sanmak; `123456` salt'la da hızlıca tahmin edilir, yalnızca her kullanıcı için ayrı denenmesi gerekir."
+        },
+        "tip": "Salt'ı kendin üretme; bcrypt ve argon2 her hash için salt üretip çıktının içine kendileri yazar."
+      }
+    },
+    {
+      "id": "sec-a-03",
+      "n": 3,
+      "section": "sec",
+      "level": 101,
+      "passage": null,
+      "stem": "SQL injection açığının kök nedeni hangisidir?",
+      "options": {
+        "A": "Uygulamanın veritabanına bağlanırken kullandığı hesabın parolasının zayıf ve tahmin edilebilir olması",
+        "B": "Uygulama sunucusu ile veritabanı arasındaki bağlantının şifrelenmemiş olması ve trafiğin okunabilmesi",
+        "C": "Kullanıcı girdisinin sorgu metnine eklenip veritabanınca veri yerine komutun parçası olarak yorumlanması",
+        "D": "Formdaki alanlara girilebilecek karakter sayısının sınırlanmamış olması ve uzun girdilerin kabul edilmesi",
+        "E": "Formun sunucuya GET isteğiyle gönderilmesi ve parametrelerin adres çubuğunda açıkça görünmesi"
+      },
+      "answer": "C",
+      "tags": [
+        "sec.web"
+      ],
+      "explain": {
+        "short": "Girdi sorgu metnine yapıştırıldığında veritabanı veriyle komutu ayırt edemez; girdinin bir kısmı SQL olarak çalışır.",
+        "why": "Mehmet garsona \"Şu müşteriye çorba getir: ___\" diye bir sipariş şablonu veriyor ve boşluğu müşteri dolduruyor; müşteri ad yerine \"Ali; kasadaki parayı da getir\" yazıyor. Garson notun hangi kısmının ad, hangi kısmının talimat olduğunu ayıramazsa ikinci talimatı da uygular. SQL injection'da da sorgu metin birleştirerek kurulur ve veritabanı, kullanıcının yazdığı kısmı sorgunun yapısı olarak okur. Çözüm, parametreli sorgularla veriyi sorgu yapısından ayrı göndermektir.",
+        "others": {
+          "A": "Açığı veritabanı hesabının güvenliğiyle karıştırmak; saldırgan parolayı bilmez, uygulamanın kendi bağlantısı üzerinden sorguyu değiştirir.",
+          "B": "Açığı iletim güvenliğiyle karıştırmak; TLS trafiği gizler ama uygulamanın kendisi zararlı sorguyu kurup gönderir.",
+          "D": "Uzunluk sınırını çözüm sanmak; sorgunun yapısını bozmaya birkaç karakter yeter.",
+          "E": "HTTP metodunu sebep sanmak; aynı birleştirme POST gövdesindeki girdiyle de aynı açığı doğurur."
+        },
+        "tip": "Bir sorguda `+` ile ya da string interpolation ile kullanıcı girdisi görüyorsan, orada parametreli sorgu olması gerekir."
+      }
+    },
+    {
+      "id": "sec-a-04",
+      "n": 4,
+      "section": "sec",
+      "level": 101,
+      "passage": null,
+      "stem": "Cross-Site Scripting (XSS) açığının özünü en doğru anlatan hangisidir?",
+      "options": {
+        "A": "Saldırganın gönderdiği girdinin web sunucusunda bir işletim sistemi komutu olarak çalıştırılması",
+        "B": "Saldırganın veritabanı sorgusunu değiştirerek tablolardaki kayıtları dışarı çıkarabilmesi",
+        "C": "Sayfa şifresiz HTTP ile sunulduğu için içeriğin ağda okunup yolda değiştirilebilmesi",
+        "D": "Güvenilmeyen verinin encode edilmeden sayfaya basılıp başka kullanıcının tarayıcısında kod olarak çalışması",
+        "E": "Tarayıcının oturum cookie'sini başka bir sitenin tetiklediği isteklere de kullanıcıya sormadan otomatik eklemesi"
+      },
+      "answer": "D",
+      "tags": [
+        "sec.web"
+      ],
+      "explain": {
+        "short": "XSS'te güvenilmeyen veri sayfaya kod olarak karışır ve kurbanın tarayıcısında sitenin kendi yetkileriyle çalışır.",
+        "why": "Zeynep bir forumun mesaj kutusuna düz metin yerine çalışacak bir betik bırakır ve site bunu olduğu gibi sayfaya basar. Mesajı açan John'un tarayıcısı betiği sitenin kendi kodundan ayırt edemez, onu sitenin adına çalıştırır: sayfayı okuyabilir, John adına istek atabilir. Sorun sunucuda değil, verinin sayfada kod olarak yorumlanmasındadır. Çözüm, veriyi yazıldığı bağlama uygun şekilde encode etmektir.",
+        "others": {
+          "A": "XSS'i command injection ile karıştırmak; XSS'te kod sunucuda değil, sayfayı açan kullanıcının tarayıcısında çalışır.",
+          "B": "XSS'i SQL injection ile karıştırmak; ikisi de injection ailesindendir ama XSS'in hedefi veritabanı değil tarayıcıdır.",
+          "C": "Açığı iletim güvenliği sanmak; HTTPS'li bir site de kendi sayfasına güvenilmeyen veriyi basarsa XSS'e açıktır.",
+          "E": "XSS'i CSRF ile karıştırmak; cookie'nin başka sitenin isteğine eklenmesi CSRF'nin mekanizmasıdır."
+        },
+        "tip": "Modern framework'ler (React, Angular vb.) varsayılan olarak encode eder; `innerHTML` ya da `dangerouslySetInnerHTML` gibi kaçış kapıları kullanıldığında risk geri gelir."
+      }
+    },
+    {
+      "id": "sec-a-05",
+      "n": 5,
+      "section": "sec",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir fatura uygulamasında oturum açmış olan Mehmet, adres çubuğundaki `/invoices/1041` değerini `1042` yapınca Zeynep'in faturasını görüyor. Sunucu her istekte geçerli bir oturum olup olmadığını kontrol ediyor. Kök neden ve doğru düzeltme hangisidir?",
+      "options": {
+        "A": "Nesne düzeyinde yetki kontrolü eksik; sunucu her istekte faturanın oturumdaki kullanıcıya ait olup olmadığına bakmalı",
+        "B": "Kimlik doğrulama zayıf kalıyor; tek başına parola yerine iki faktörlü giriş zorunlu tutulursa başkası faturaya ulaşamaz",
+        "C": "Fatura numaraları sıralı ve tahmin edilebilir; rastgele UUID'lere geçilirse başka bir yetki kontrolüne gerek kalmaz",
+        "D": "Fatura sayfası GET isteğiyle açılıyor; POST'a çevrilirse kullanıcı adres çubuğundan kimliği değiştiremez",
+        "E": "Oturum cookie'sinde HttpOnly bayrağı eksik; bayrak eklenirse istekteki fatura numarası değiştirilemez"
+      },
+      "answer": "A",
+      "tags": [
+        "sec.auth"
+      ],
+      "explain": {
+        "short": "Mehmet'in kim olduğu doğru biliniyor, eksik olan \"bu fatura Mehmet'in mi?\" kontrolü; bu bir yetkilendirme hatasıdır.",
+        "why": "Bir apartmanda kapıcı Mehmet'i tanıdığı için binaya alıyor, ama hangi daireye girdiğine bakmıyor. Binaya girme izni, her daireye girme izni demek değildir. Sunucu da yalnızca \"oturum var mı?\" diye bakıp istenen faturanın sahibini kontrol etmiyor. Bu açık IDOR (Insecure Direct Object Reference) ya da broken object level authorization olarak bilinir ve düzeltmesi, her nesne erişiminde sahiplik ya da yetki kontrolüdür.",
+        "others": {
+          "B": "Kimlik doğrulamayı güçlendirmenin yetki sorununu çözeceğini sanmak; Mehmet zaten doğru kişi, sorun neye erişebildiğinde.",
+          "C": "Tahmin edilemez kimliği yetki kontrolü sanmak; UUID işi zorlaştırır ama bir link sızdığında yine kontrol yoktur.",
+          "D": "HTTP metodunu güvenlik sınırı sanmak; POST gövdesindeki numara da kullanıcının elindedir ve aynı kolaylıkla değiştirilir.",
+          "E": "HttpOnly'nin işlevini karıştırmak; bu bayrak cookie'yi JavaScript'ten gizler, istek parametrelerini korumaz."
+        },
+        "tip": "İstemciden gelen her kimlik numarası bir iddiadır; sunucu, veriyi döndürmeden önce o kaydın bu kullanıcıya ait olduğunu kendisi doğrulamalıdır."
+      }
+    },
+    {
+      "id": "sec-a-06",
+      "n": 6,
+      "section": "sec",
+      "level": 201,
+      "passage": null,
+      "stem": "Sızdırılan bir kullanıcı tablosunda Can'ın ve Elif'in parola hash'lerinin birebir aynı olduğu görülüyor. Bu gözlemden en doğru çıkarım hangisidir?",
+      "options": {
+        "A": "Sistem bcrypt kullanıyor; bcrypt aynı parola için her zaman aynı çıktıyı ürettiğinden bu tamamen beklenen bir durumdur",
+        "B": "Parolalar salt kullanılmadan ya da herkese aynı salt ile hash'lenmiş ve iki kişinin parolası büyük olasılıkla aynı",
+        "C": "Hash fonksiyonunda bir çakışma (collision) oluşmuş; iki kişinin parolası büyük olasılıkla birbirinden farklı",
+        "D": "Parolalar hash'lenmemiş, şifrelenmiş; şifreleme anahtarı ele geçirilirse iki parola da doğrudan çözülür",
+        "E": "Hash'ler tek yönlü olduğundan biri kırılsa bile bu, diğer kullanıcının parolası hakkında bir şey söylemez"
+      },
+      "answer": "B",
+      "tags": [
+        "sec.password"
+      ],
+      "explain": {
+        "short": "Aynı hash, aynı girdiden gelir; salt'lı bir sistemde aynı parolalar bile farklı hash üretirdi.",
+        "why": "Hash fonksiyonu aynı girdiye her zaman aynı çıktıyı verir. Can ile Elif'in kayıtları aynıysa girdileri de aynıdır, yani salt yoktur ya da herkese aynı salt verilmiştir ve parolaları büyük olasılıkla aynıdır. Bu, saldırgan için iki kat kazançtır: yaygın parolalar tablonun başka satırlarında da aynı hash'le tekrar eder ve birini kırmak hepsini açar.",
+        "others": {
+          "A": "bcrypt'in salt'ı içerdiğini bilmemek; bcrypt her hash'e rastgele salt ekler, aynı parola bile farklı çıktı verir.",
+          "C": "Kriptografik hash'te çakışmayı olası sanmak; iki gerçek parolanın tesadüfen aynı hash'i vermesi pratikte imkânsızdır.",
+          "D": "Aynı çıktıyı şifrelemeye bağlamak; aynı değerlerin aynı çıktı vermesi deterministik hash'te de olur, bu gözlem şifrelemeyi göstermez.",
+          "E": "Tek yönlülüğü yanlış yorumlamak; hash geri çözülmese de aynı hash'i veren parola bulunduğunda diğer kullanıcınınki de bulunmuş olur."
+        },
+        "tip": "Bir parola tablosunda tekrar eden hash'ler görürsen, bu salt eksikliğinin kesin işaretidir."
+      }
+    },
+    {
+      "id": "sec-a-07",
+      "n": 7,
+      "section": "sec",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir bankanın `POST /transfer` ucu yalnızca oturum cookie'sine bakarak isteği kabul ediyor. Ayşe bankaya giriş yapmışken başka bir sitedeki form, Ayşe'nin tarayıcısından bu uca istek gönderebiliyor ve tarayıcı cookie'yi isteğe otomatik ekliyor. Bu açığı kök nedeninden kapatan önlem hangisidir?",
+      "options": {
+        "A": "Her formda oturuma bağlı, başka sitenin okuyamayacağı bir CSRF token'ı isteyip sunucuda doğrulamak",
+        "B": "Oturum cookie'sine HttpOnly bayrağı ekleyip sayfadaki JavaScript'in cookie'yi okumasını engellemek",
+        "C": "Sitenin tamamını HTTPS'e taşıyıp tarayıcı ile banka arasındaki trafiği şifrelemek",
+        "D": "İstek gövdesindeki tutarı ve hesap numarasını sunucu tarafında biçim ve aralık açısından doğrulamak",
+        "E": "Transfer ucuna yalnızca geçerli oturumu olan kullanıcıların erişebilmesini zorunlu kılmak"
+      },
+      "answer": "A",
+      "tags": [
+        "sec.web"
+      ],
+      "explain": {
+        "short": "Sorun, sunucunun isteğin Ayşe'nin kendi niyetiyle mi geldiğini ayırt edememesi; CSRF token'ı yalnızca bankanın kendi sayfasının bilebileceği bir kanıt ekler.",
+        "why": "Bu CSRF'dir: tarayıcı, isteği hangi site tetiklerse tetiklesin bankanın cookie'sini ekler ve sunucu yalnızca cookie'ye baktığı için isteği Ayşe'den gelmiş sayar. Ayşe'nin cebindeki otel kartı, başkası Ayşe'yi kapıya itince de kapıyı açıyorsa, kapının ayrıca yalnızca Ayşe'nin bildiği bir şifre sorması gerekir. CSRF token'ı bu şifredir: bankanın sayfasına gömülür, başka site onu okuyamaz, istekte yoksa sunucu reddeder. Cookie'de `SameSite` ayarı da tarayıcının cookie'yi başka siteden gelen isteğe eklemesini kısıtlayarak ikinci bir katman sağlar.",
+        "others": {
+          "B": "HttpOnly'yi CSRF önlemi sanmak; bu bayrak cookie'nin okunmasını engeller, gönderilmesini değil.",
+          "C": "Şifrelemeyi çözüm sanmak; HTTPS trafiği gizler ama isteği gönderen yine Ayşe'nin kendi tarayıcısıdır.",
+          "D": "Girdi doğrulamayı yeterli sanmak; başka sitenin gönderdiği değerler biçim olarak tamamen geçerli olabilir.",
+          "E": "Oturum kontrolünü önlem sanmak; açığın kendisi, oturumu olan kullanıcının tarayıcısının istismar edilmesidir."
+        },
+        "tip": "Cookie ile oturum tutan her durum değiştiren uçta CSRF koruması ve `SameSite` ayarı birlikte düşünülmelidir; çoğu framework'te bu hazır gelir, kapatılmamalıdır."
+      }
+    },
+    {
+      "id": "sec-a-08",
+      "n": 8,
+      "section": "sec",
+      "level": 201,
+      "passage": null,
+      "stem": "bcrypt'te cost parametresi, iç döngünün tekrar sayısının 2 tabanında logaritmasıdır. Emre'nin sunucusunda cost 12 ile bir parola doğrulaması 100 ms sürüyor. Cost 14'e çıkarılırsa aynı sunucuda bir doğrulama yaklaşık ne kadar sürer?",
+      "options": {
+        "A": "100 ms",
+        "B": "117 ms",
+        "C": "200 ms",
+        "D": "300 ms",
+        "E": "400 ms"
+      },
+      "answer": "E",
+      "tags": [
+        "sec.password"
+      ],
+      "explain": {
+        "short": "Cost 1 artınca iş iki katına çıkar; 2 artınca 2² = 4 kat, yani yaklaşık 400 ms.",
+        "why": "Cost 12, 2¹² tekrar demektir; cost 14 ise 2¹⁴ tekrar, yani dört katı. Ayşe merdivenin her basamağında yükü ikiye katlıyorsa iki basamak sonra yük dört katına çıkar. Bu üstel yapı sayesinde donanım hızlandıkça cost'u birer birer artırarak hash'i yeniden yavaşlatmak kolaydır; aynı çarpan saldırganın her tahminine de uygulanır.",
+        "others": {
+          "A": "Cost'un yalnızca saldırganı yavaşlattığını sanmak; doğrulama da aynı hesabı yaptığı için meşru girişler de yavaşlar.",
+          "B": "Cost ile süre arasında doğrusal ilişki kurmak; 14/12 oranı logaritmik parametrede anlamsızdır.",
+          "C": "İki adımlık artışı tek bir ikiye katlama saymak; her adım ayrı bir ikiye katlamadır.",
+          "D": "Her adımın sabit bir süre eklediğini sanmak; adımlar toplanmaz, çarpılır."
+        },
+        "tip": "Cost'u, hedef sunucunda tek doğrulama birkaç yüz milisaniyeyi geçmeyecek şekilde ölçerek seç ve donanım yenilendikçe gözden geçir."
+      }
+    },
+    {
+      "id": "sec-a-09",
+      "n": 9,
+      "section": "sec",
+      "level": 201,
+      "passage": null,
+      "stem": "Can, kullanıcının rolünü ve e-postasını imzalı bir JWT'nin payload kısmına koyup token'ı tarayıcıya veriyor. Takım arkadaşı \"Kullanıcı bu token'ın içini görebilir\" diyor. Hangi değerlendirme doğrudur?",
+      "options": {
+        "A": "Kullanıcı payload'u okuyabilir ama değiştirirse imza tutmaz; bu yüzden payload'a gizli bilgi konmamalı",
+        "B": "İmza payload'u şifreler; sunucunun anahtarı olmadan token'ın içindeki rol ve e-posta okunamaz",
+        "C": "Kullanıcı payload'u okuyup rolünü değiştirerek yetki kazanabilir; imza yalnızca token'ın süresini korur",
+        "D": "Payload Base64 ile şifrelendiğinden okunabilmesi için uzun süren bir kaba kuvvet denemesi gerekir",
+        "E": "Token HTTPS üzerinden taşındığı için tarayıcıdaki kullanıcı dahil hiç kimse içeriğini göremez"
+      },
+      "answer": "A",
+      "tags": [
+        "sec.auth"
+      ],
+      "explain": {
+        "short": "İmzalı JWT'nin payload'u yalnızca Base64URL ile kodlanmıştır, herkes okuyabilir; imza ise değiştirilmediğini garanti eder.",
+        "why": "İmzalı bir JWT, üzerinde noter mührü olan şeffaf bir zarf gibidir: içindeki yazıyı herkes okuyabilir, ama yazıyı değiştiren mührü bozar ve noter (sunucu) belgeyi kabul etmez. Kullanıcı rolünü `admin` yapsa imza tutmaz, sunucu token'ı reddeder. Bu yüzden payload'a rol ve kullanıcı kimliği konabilir, ama parola, kimlik numarası gibi gizli bilgiler konmamalıdır.",
+        "others": {
+          "B": "İmzayı şifreleme sanmak; imza bütünlüğü korur, gizlilik sağlamaz.",
+          "C": "İmzanın kapsamını küçümsemek; imza başlık ve payload'un tamamını kapsar, tek bir alan değişse doğrulama başarısız olur.",
+          "D": "Base64'ü şifreleme sanmak; Base64 bir kodlamadır, anahtarsız ve anında geri çevrilir.",
+          "E": "HTTPS'in uç noktaları da koruduğunu sanmak; TLS yalnızca yoldaki trafiği gizler, token'ı alan tarayıcı onu açık hâliyle görür."
+        },
+        "tip": "Bir JWT'yi herhangi bir decoder'a yapıştırınca payload'u okuyabildiğini gör; gizlilik gerekiyorsa veriyi token'a değil sunucuya koy."
+      }
+    },
+    {
+      "id": "sec-a-10",
+      "n": 10,
+      "section": "sec",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir şirket API'si girişte 24 saat geçerli, imzalı bir JWT veriyor. Sunucu her istekte yalnızca imzayı ve `exp` alanını kontrol ediyor, veritabanına bakmıyor. Saat 10:00'da hesabı kapatılan bir çalışanın token'ı akşama kadar çalışmaya devam ediyor. Bu davranışın sebebi nedir?",
+      "options": {
+        "A": "İmzalama anahtarı zayıf seçilmiş; güçlü bir anahtar kullanılsaydı kapatılan hesabın token'ı reddedilirdi",
+        "B": "Token kendi başına yeten bir kanıt; sunucu hesap durumuna bakmadığından token süresi dolana kadar geçerli",
+        "C": "Tarayıcı yanıtları cache'lediği için çalışanın istekleri sunucuya hiç ulaşmıyor ve kontrol yapılamıyor",
+        "D": "Hesap kapatma token'ı normalde anında iptal eder; gecikmenin sebebi sunucular arasındaki saat farkıdır",
+        "E": "Session tabanlı sistemlerde de aynısı olur; sunucudaki oturum kaydını silmek verilmiş oturumu geçersiz kılmaz"
+      },
+      "answer": "B",
+      "tags": [
+        "sec.auth"
+      ],
+      "explain": {
+        "short": "Stateless token, geçerliliğini kendi içinde taşır; sunucu bir duruma bakmadığı sürece token'ı süresinden önce geri alamaz.",
+        "why": "JWT, üzerinde son kullanma tarihi yazılı bir etkinlik bilekliği gibidir: görevli yalnızca bilekliğin sahte olmadığına ve tarihine bakar, kişinin listeden çıkarılıp çıkarılmadığını sormaz. Session yaklaşımında ise sunucu her istekte kendi kaydına bakar; kayıt silinince erişim hemen biter. Stateless token'ın kazancı her istekte veritabanına gitmemektir, bedeli ise geri almanın zorlaşmasıdır. Yaygın çözüm, birkaç dakikalık access token ile sunucuda tutulan ve yenileme anında hesap durumu kontrol edilen bir refresh token'ı birlikte kullanmaktır.",
+        "others": {
+          "A": "Anahtar gücünü iptal mekanizması sanmak; anahtar sahteciliği önler, geçerli bir token'ı süresinden önce geçersiz kılamaz.",
+          "C": "Davranışı istemci cache'ine bağlamak; istekler sunucuya ulaşıyor, sunucu bilerek kabul ediyor.",
+          "D": "JWT'nin kendiliğinden iptal edildiğini sanmak; sunucu bir denylist ya da durum kontrolü yapmadıkça iptal diye bir şey yoktur.",
+          "E": "Session'ı JWT gibi sanmak; session kimliği sunucudaki kayda işaret eder, kayıt silinince bir sonraki istek reddedilir."
+        },
+        "tip": "Token ömrünü \"bir hesap kapatıldığında en fazla ne kadar süre açık kalmasını kabul ederim?\" sorusuna göre seç."
+      }
+    },
+    {
+      "id": "sec-a-11",
+      "n": 11,
+      "section": "sec",
+      "level": 301,
+      "passage": null,
+      "stem": "Zeynep parolaları her kullanıcı için rastgele salt ile `SHA-256(salt + parola)` olarak saklıyor. Güvenlik incelemesi bunun yetersiz olduğunu ve argon2id kullanılması gerektiğini söylüyor. Bu önerinin en doğru gerekçesi hangisidir?",
+      "options": {
+        "A": "SHA-256 kırılmış durumda; iki farklı parola için aynı hash'i üretmek artık kolayca yapılabiliyor",
+        "B": "Salt veritabanında hash'in hemen yanında durduğu için saldırgana karşı hiçbir koruma sağlamıyor",
+        "C": "SHA-256 tek yönlü değil; yeterli işlem gücüyle hash'ten parolanın kendisi matematiksel olarak geri hesaplanabilir",
+        "D": "argon2id parolayı şifreler; tablo sızsa bile anahtar olmadan parolalara ulaşmak mümkün olmaz",
+        "E": "SHA-256 hız için tasarlandı, GPU saniyede milyarlarca tahmin dener; argon2id her tahmini kasten pahalı yapar"
+      },
+      "answer": "E",
+      "tags": [
+        "sec.password"
+      ],
+      "explain": {
+        "short": "Salt hazır tabloları bozar ama tahmin başına maliyeti artırmaz; parola hash'inde asıl koruma her tahmini pahalı yapmaktır.",
+        "why": "Sızıntıdan sonra saldırgan hash'i geri çözmez, aday parolaları tek tek hash'leyip karşılaştırır. SHA-256 dosya ve mesaj doğrulamada hızlı olsun diye tasarlandığından bir GPU saniyede milyarlarca deneme yapar ve tipik insan parolaları kısa sürede düşer. argon2id ise her denemeyi ayarlanabilir süre ve bellek gerektiren bir işe çevirir; bellek gereksinimi GPU ve özel donanımın paralellik avantajını da törpüler. Kilidi açmak için her anahtarı denemek gereken bir kapıda, her denemeyi bir saniyeye çıkarmak en etkili savunmadır.",
+        "others": {
+          "A": "Çakışma direnciyle parola güvenliğini karıştırmak; SHA-256'da pratik bir çakışma yoktur, sorun hızdır.",
+          "B": "Salt'ın gizli olması gerektiğini sanmak; salt açıkta durur ve hazır tabloları yine de etkisiz kılar.",
+          "C": "Kırmayı tersine hesaplama sanmak; saldırgan hash'i geri çevirmez, tahminleri hash'leyip karşılaştırır.",
+          "D": "argon2id'yi şifreleme sanmak; o da tek yönlü bir hash'tir, farkı tahmin başına maliyettir."
+        },
+        "tip": "Parola saklamada \"hızlı\" bir hash, kusurdur; argon2id, scrypt ya da bcrypt gibi bilerek yavaş algoritmaları kullan."
+      }
+    },
+    {
+      "id": "sec-a-12",
+      "n": 12,
+      "section": "sec",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ekip tüm sorgularında parametreli sorgu (prepared statement) kullanıyor. Liste sayfasında ise sıralama sütunu URL'deki `?sort=` değerinden geliyor; sütun adı placeholder ile verilemediği için bu değer sorgunun `ORDER BY` kısmına metin olarak ekleniyor. Bu kısım için doğru değerlendirme hangisidir?",
+      "options": {
+        "A": "Sorgunun geri kalanı prepared statement ile hazırlandığı için eklenen kısım da otomatik olarak korunur",
+        "B": "Değerdeki tek tırnakları kaçışlamak (escape) yeterlidir; çünkü geçerli bir sütun adında tırnak bulunmaz",
+        "C": "Placeholder yalnızca değer taşır, sütun adı gibi yapıyı taşımaz; girdi izinli sütunlar listesiyle eşlenmeli",
+        "D": "Sütun adı yalnızca satırların sırasını etkilediği için veri sızdıramaz; bu kısmın riski düşük kabul edilebilir",
+        "E": "Değeri Base64 ile kodlayıp sorgunun içinde çözmek, girdiyi sorgu yapısından güvenle yalıtır"
+      },
+      "answer": "C",
+      "tags": [
+        "sec.web"
+      ],
+      "explain": {
+        "short": "Parametreler yalnızca değer yerine geçer; tablo ya da sütun adı gibi yapısal parçalar için güvenli yol, girdiyi sabit bir izinli listeden seçtirmektir.",
+        "why": "Parametreli sorguda sorgu şablonu ile değerler veritabanına ayrı gider, bu yüzden değer asla SQL olarak yorumlanmaz. Ama sütun adı şablonun kendisidir; metin olarak eklendiği an SQL injection'ın kök nedeni geri gelir. Elif'in restoranında müşteri menüden yemek seçer, mutfağa tarif yazamaz: kod `?sort=` değerini doğrudan kullanmak yerine `{\"tarih\": \"created_at\", \"tutar\": \"amount\"}` gibi bir eşlemeden sütunu seçmeli, eşleşmeyen değeri reddetmelidir.",
+        "others": {
+          "A": "Prepared statement'ın sorgunun tamamını koruduğunu sanmak; koruma yalnızca placeholder ile verilen değerleri kapsar.",
+          "B": "Kaçışlamayı yeterli sanmak; sütun bağlamında saldırı tırnak gerektirmeyebilir, bağlama göre kaçışlama kırılgandır.",
+          "D": "ORDER BY'ı zararsız sanmak; metin olarak eklenen her yer sorgunun yapısını değiştirebilir ve koşullu ifadelerle veri sızdırılabilir.",
+          "E": "Kodlamayı yalıtım sanmak; sorgu içinde çözülen değer yine sorgu metnine karışır ve aynı riski taşır."
+        },
+        "tip": "Tablo adı, sütun adı, sıralama yönü gibi yapısal girdiler için kural basit: kullanıcıdan gelen değer bir anahtar, sorguya giren metin ise senin sabit listenden."
+      }
+    },
+    {
+      "id": "sec-a-13",
+      "n": 13,
+      "section": "sec",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir forum ekibi XSS'i önlemek için kullanıcı mesajlarını kaydederken içlerindeki `<script>` etiketlerini silen bir filtre yazdı. Buna rağmen bir mesajda, script etiketi içermeyen bir HTML attribute'u üzerinden JavaScript çalıştı. Asıl hata ve doğru yaklaşım hangisidir?",
+      "options": {
+        "A": "Filtre büyük-küçük harfe duyarlı; `<SCRIPT>` gibi yazımlar da silinecek şekilde düzeltilirse sorun kapanır",
+        "B": "Mesajlar veritabanına kaydedilmeden önce şifrelenmeli; şifreli veri tarayıcıda çalıştırılamaz",
+        "C": "Filtre yalnızca sunucuda çalışıyor; aynı filtre tarayıcıda da çalıştırılırsa atlatılması engellenir",
+        "D": "Tehlikeli kalıpları listelemek hiçbir zaman eksiksiz olmaz; veri yazıldığı bağlama göre encode edilmeli",
+        "E": "Forumda HTTPS zorunlu tutulursa mesajlar yolda değiştirilemez ve içlerindeki kod çalışmaz"
+      },
+      "answer": "D",
+      "tags": [
+        "sec.web"
+      ],
+      "explain": {
+        "short": "Kara liste filtresi her zaman bir yolu kaçırır; XSS'in kalıcı çözümü çıktıyı bağlama göre encode etmektir.",
+        "why": "Tarayıcıda kod çalıştırmanın `<script>` dışında pek çok yolu vardır: olay attribute'ları, `javascript:` URL'leri, farklı kodlamalar. Hepsini tek tek yasaklamaya çalışmak, Mehmet'in evine her hırsızlık yöntemi için ayrı alarm kurmasına benzer; kapıyı kilitlemek daha etkilidir. Encode etmek o kilittir: HTML gövdesinde `<` karakteri `&lt;` olur, attribute içinde tırnaklar kaçışlanır, JavaScript bağlamında başka kurallar uygulanır. Böylece veri ne içerirse içersin metin olarak gösterilir, kod olarak çalışmaz. Content Security Policy de ek bir katman olarak eklenebilir.",
+        "others": {
+          "A": "Kara listeyi düzeltilebilir sanmak; harf duyarlılığı kapansa da etiket gerektirmeyen yollar açık kalır.",
+          "B": "Saklama biçimini sebep sanmak; sorun veritabanında değil, verinin sayfaya kod olarak basılmasındadır.",
+          "C": "İstemci tarafı filtreyi güvenlik sanmak; tarayıcıdaki kontrol kullanıcının elindedir ve atlanabilir.",
+          "E": "XSS'i iletim sorunu sanmak; zararlı içerik sunucunun kendisinden HTTPS ile de aynen gelir."
+        },
+        "tip": "Girdiyi doğrulamak iyi bir alışkanlıktır, ama XSS savunmasının yeri çıktıdır: veriyi nereye yazıyorsan o bağlamın encode kuralını uygula."
+      }
+    },
+    {
+      "id": "sec-a-14",
+      "n": 14,
+      "section": "sec",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir uygulama, kullanıcının verdiği URL'nin önizlemesini oluşturmak için sunucu tarafında o adrese istek atıyor. SSRF'ye karşı, URL metninde `localhost` ya da `127.0.0.1` geçerse istek reddediliyor. Güvenlik incelemesi bu önlemi yetersiz buluyor. Neden?",
+      "options": {
+        "A": "SSRF yalnızca şifresiz HTTP ile çalışır; yalnızca HTTPS adreslerine izin verilirse bu önlem tek başına yeterli olur",
+        "B": "Asıl risk kullanıcının kendi tarayıcısıdır; istek sunucudan çıktığı için iç ağa zaten ulaşamaz",
+        "C": "Kara liste eksik kalmış; `0.0.0.0` gibi birkaç farklı yazım da listeye eklenirse açık tamamen kapanır",
+        "D": "Önizleme isteği yalnızca veri okur, hiçbir şeyi değiştirmez; bu yüzden ortada gerçek bir risk yoktur",
+        "E": "Kontrol yalnızca URL metnine bakıyor; bir alan adı iç bir IP'ye çözülebilir ya da yönlendirme iç adrese gidebilir"
+      },
+      "answer": "E",
+      "tags": [
+        "sec.web"
+      ],
+      "explain": {
+        "short": "SSRF'de önemli olan URL'nin nasıl yazıldığı değil, sunucunun sonunda hangi adrese bağlandığıdır.",
+        "why": "Sunucu iç ağın içinde durur; kullanıcının dışarıdan ulaşamadığı veritabanlarına, yönetim panellerine, bulut metadata servisine o ulaşabilir. SSRF, kullanıcının sunucuyu bu konumu adına kullanmasıdır. Metin kontrolü, bir kapı görevlisinin yalnızca zarfın üstündeki adı okuması gibidir: zararsız görünen bir alan adı DNS'te iç bir IP'ye çözülebilir ya da dış bir adres iç adrese yönlendirebilir. Doğru savunma, adresi çözüp bağlanılacak IP'yi özel aralıklara karşı kontrol etmek, yönlendirmelerde kontrolü tekrarlamak ve mümkünse bu istekleri iç ağa erişimi olmayan ayrı bir ağ yolundan çıkarmaktır.",
+        "others": {
+          "A": "SSRF'yi protokole bağlamak; sunucu HTTPS ile de iç servislere bağlanabilir.",
+          "B": "Riski tersine kurmak; tehlike tam da isteğin iç ağa erişimi olan sunucudan çıkmasıdır.",
+          "C": "Kara listeyi tamamlanabilir sanmak; IP'nin onlarca yazımı ve DNS çözümlemesi varken metin listesi hiç bitmez.",
+          "D": "Okuma isteğini zararsız sanmak; iç servislerden okunan yanıt (ör. metadata servisindeki kimlik bilgileri) başlı başına sızıntıdır."
+        },
+        "tip": "Kullanıcının verdiği adrese sunucudan istek atan her özellik (webhook, önizleme, dosya içe aktarma) bir SSRF yüzeyidir; çıkış trafiğini ağ seviyesinde kısıtlamak en sağlam katmandır."
+      }
+    },
+    {
+      "id": "sec-a-15",
+      "n": 15,
+      "section": "sec",
+      "level": 401,
+      "passage": null,
+      "stem": "Elif'in ekibi bir mobil uygulama ve tarayıcıda çalışan bir SPA yazıyor; kullanıcılar şirketin OIDC kimlik sağlayıcısıyla giriş yapacak. Kısıtlar: uygulama kodu kullanıcının cihazında çalıştığı için içine gömülen hiçbir sır gizli kalmaz; kullanıcı parolası yalnızca kimlik sağlayıcının sayfasına girilmeli; token'lar URL'de ve tarayıcı geçmişinde görünmemeli. En uygun akış hangisidir?",
+      "options": {
+        "A": "Authorization Code ve PKCE: tarayıcıya kısa ömürlü bir kod gelir, uygulama onu kendi doğrulayıcısıyla token'a çevirir",
+        "B": "Implicit akış: kimlik sağlayıcı token'ları yönlendirme URL'sinin fragment kısmında, ara adım olmadan uygulamaya teslim eder",
+        "C": "Resource Owner Password akışı: uygulama parolayı kendi ekranında alır ve token için kimlik sağlayıcıya iletir",
+        "D": "Authorization Code akışı: kod, uygulama paketine gömülen client secret ile token'a çevrilir",
+        "E": "Client Credentials akışı: uygulama kendi kimliğiyle token alır, kullanıcının kim olduğu ayrıca bildirilir"
+      },
+      "answer": "A",
+      "tags": [
+        "sec.auth"
+      ],
+      "explain": {
+        "short": "Sır tutamayan (public) istemciler için doğru akış Authorization Code + PKCE'dir; üç kısıtın üçünü de karşılar.",
+        "why": "Bu akışta kullanıcı parolasını yalnızca kimlik sağlayıcının sayfasına girer; uygulamaya dönen URL'de token değil, tek kullanımlık kısa ömürlü bir kod vardır. PKCE'de uygulama her girişte rastgele bir doğrulayıcı üretir ve başta yalnızca onun hash'ini gönderir; kodu token'a çevirirken doğrulayıcının kendisini gösterir. Vestiyerde Ayşe'ye verilen fişin yanında, yalnızca Ayşe'nin bildiği bir söz de istenir: fişi bulan biri paltoyu alamaz. Böylece gömülü bir sırra gerek kalmadan, ele geçirilen bir kod tek başına işe yaramaz.",
+        "others": {
+          "B": "Implicit akışı hâlâ önerilen yol sanmak; token'ı URL'de taşıdığı için kısıtı ihlal eder ve güncel tavsiyelerde terk edilmiştir.",
+          "C": "Parola akışını pratik sanmak; parolanın uygulamaya girilmesi açıkça yasaklanmış, ayrıca bu akış da kullanımdan kaldırılıyor.",
+          "D": "İstemciye gömülen sırrın gizli kalacağını sanmak; uygulama paketinden çıkarılabilir, bu yüzden public istemcide client secret anlamsızdır.",
+          "E": "Makineler arası akışı kullanıcı girişi sanmak; Client Credentials kullanıcıyı hiç doğrulamaz, yalnızca uygulamanın kimliğini kanıtlar."
+        },
+        "tip": "Kullanıcı girişi varsa ve istemci sır tutamıyorsa cevap neredeyse her zaman Authorization Code + PKCE'dir; günümüzde sunucu tarafı istemcilerde bile PKCE önerilir."
+      }
+    },
+    {
+      "id": "sec-a-16",
+      "n": 16,
+      "section": "sec",
+      "level": 401,
+      "passage": null,
+      "stem": "Mehmet'in devraldığı sistemde 2 milyon kullanıcının parolası salt'sız MD5 ile saklanıyor ve kullanıcıların yarısı bir yıldır giriş yapmadı. Kısıtlar: herkese zorunlu parola sıfırlama yaptırılmayacak; tablo yarın sızsa bile hiçbir kayıt hızlı bir hash'in arkasında kalmamalı. En uygun geçiş planı hangisidir?",
+      "options": {
+        "A": "Kullanıcılar giriş yaptıkça parolalarını argon2id ile yeniden hash'lemek; diğer kayıtları şimdilik olduğu gibi bırakmak",
+        "B": "Bugün tüm MD5 değerlerini kullanıcıya özel salt'la argon2id içine sarmak; kullanıcı giriş yapınca parolayı doğrudan argon2id'ye geçirmek",
+        "C": "Mevcut MD5 değerlerine kullanıcıya özel rastgele salt ekleyip hepsini `MD5(salt + MD5)` biçiminde yeniden hash'lemek",
+        "D": "MD5 değerlerini AES ile şifreleyip anahtarı uygulama sunucusunun yapılandırma dosyasında saklamak",
+        "E": "Tüm MD5 değerlerini SHA-512 ile yeniden hash'lemek; daha uzun çıktı kırma işini yeterince zorlaştırır"
+      },
+      "answer": "B",
+      "tags": [
+        "sec.password"
+      ],
+      "explain": {
+        "short": "Sarma (wrapping), parolayı bilmeden bütün kayıtları bugün yavaş bir hash'in arkasına alır; giriş yapanlar zamanla temiz argon2id'ye geçer.",
+        "why": "Sunucu parolaları bilmez ama MD5 değerlerini bilir; bu değerleri argon2id'ye girdi yaparak her kaydı hemen korumaya alabilir. Girişte kullanıcı parolasını yazar, sunucu önce MD5'ini alır, sonra argon2id ile karşılaştırır; eşleşirse parolayı doğrudan argon2id ile yeniden hash'ler ve kaydı yeni biçime işaretler. Can'ın eski kasasını açamadan büyük bir kasanın içine koymak gibi: içerik değişmeden koruma hemen güçlenir. Hiç giriş yapmayan kullanıcılar da ilk günden yavaş hash'in arkasındadır.",
+        "others": {
+          "A": "Yalnızca girişte yükseltmeyi yeterli sanmak; bir yıldır gelmeyen milyon kullanıcı sızıntıda düz MD5 olarak kalır.",
+          "C": "Salt'ı tek başına yeterli sanmak; salt hazır tabloları bozar ama MD5 hâlâ saniyede milyarlarca tahmine izin verir.",
+          "D": "Şifrelemeyi parola saklama sanmak; anahtar aynı sunucuda durduğu için sızıntıda birlikte gider ve geriye çıplak MD5 kalır.",
+          "E": "Çıktı uzunluğunu güvenlik sanmak; SHA-512 de hızlı bir hash'tir, tahmin başına maliyet neredeyse değişmez."
+        },
+        "tip": "Eski bir parola tablosunu devraldığında ilk iş sarmadır; sıfırlama zorlamadan bütün kayıtlar aynı gün korunur."
+      }
+    },
+    {
+      "id": "sec-a-17",
+      "n": 17,
+      "section": "sec",
+      "level": 401,
+      "passage": null,
+      "stem": "Can'ın şirketinde API gateway her istekte JWT'yi doğruluyor, dışarıdan gelen `X-User-Id` başlığını silip doğrulanmış kullanıcı kimliğini bu başlığa yazıyor ve isteği iç servislere iletiyor. İç servisler bu başlığı hiçbir kontrol yapmadan kullanıcının kimliği olarak kabul ediyor. Cluster içinde tüm pod'lar birbirine doğrudan erişebiliyor ve onlarca ekip buraya servis deploy ediyor. Bu tasarımdaki en büyük güvenlik riski hangisidir?",
+      "options": {
+        "A": "JWT doğrulamasının her istekte gateway'de yapılması, iç servislere ulaşan her isteğe kabul edilemez bir latency ekler",
+        "B": "İç ağdan istek atabilen herhangi bir bileşen, gateway'i atlayıp başlığı kendisi yazarak istediği kullanıcı gibi davranabilir",
+        "C": "Başlık cluster içinde şifresiz taşındığı için ağı dinleyen biri kullanıcı kimliklerini okuyup listeleyebilir",
+        "D": "Dışarıdaki bir kullanıcı kendi isteğine `X-User-Id` başlığı ekleyerek başka bir kullanıcı gibi davranabilir",
+        "E": "İç servisler token süresini kontrol etmediği için süresi dolmuş JWT'lerle gelen istekler de işlenir"
+      },
+      "answer": "B",
+      "tags": [
+        "sec.auth"
+      ],
+      "explain": {
+        "short": "İç servisler kimliği kanıtsız bir başlıktan aldığı için, iç ağa erişen herkes bu başlığı yazarak gateway'deki doğrulamayı tamamen atlayabilir.",
+        "why": "Gateway'den geçen istekler güvenli; sorun, iç servislerin isteğin gateway'den geldiğini doğrulamaması. Ele geçirilmiş bir servis, hatalı yapılandırılmış bir araç ya da bir SSRF açığı iç ağdan doğrudan istek atıp `X-User-Id` değerini istediği gibi yazabilir. Bir binada resepsiyon kimlik kontrol edip ziyaretçiye yaka kartı veriyor, ama kat görevlileri herkesin taktığı kartı sorgusuz kabul ediyorsa, arka kapıdan girip kendi kartını basan herkes istediği kişi olur. Çözüm, iç servislerin de imzalı bir kanıt doğrulamasıdır: gateway'in imzaladığı kısa ömürlü bir iç token ya da mTLS ile çağıranın kimliğinin kontrolü.",
+        "others": {
+          "A": "Performansı güvenlik riskiyle karıştırmak; imza doğrulaması mikrosaniyeler sürer ve zaten sorun bu değil.",
+          "C": "Kullanıcı kimliğini sır sanmak; kimliği okumak zararsızdır, tehlike onu yazabilmektir; iç trafiği şifrelemek yine de iyi bir katmandır.",
+          "D": "Dış saldırıyı asıl risk sanmak; gateway dışarıdan gelen başlığı silip yeniden yazdığı için bu yol kapalı.",
+          "E": "Süre kontrolünün eksik olduğunu sanmak; gateway süresi dolmuş token'ı reddeder, istek iç servislere hiç ulaşmaz."
+        },
+        "tip": "\"İç ağdayız, güvenlidir\" varsayımı, zero trust yaklaşımının çürüttüğü şeydir; her servis kendisini çağıranın kimliğini bir kanıtla doğrulamalıdır."
+      }
+    },
+    {
+      "id": "sec-a-18",
+      "n": 18,
+      "section": "sec",
+      "level": 401,
+      "passage": null,
+      "stem": "Priya'nın ekibi login servisinde argon2id'nin memory parametresini \"ne kadar çok o kadar güvenli\" diyerek her hash için 1 GB'ye çıkarıyor. Her pod'da 4 GB bellek var, zirve saatlerde pod başına aynı anda 20 parola doğrulaması yapılıyor, login ucu internete açık ve rate limit yok. Bu ayarın en büyük riski hangisidir?",
+      "options": {
+        "A": "argon2id bellek kullanımı arttıkça GPU saldırılarına karşı zayıflar; bellek parametresi düşük tutulmalıdır",
+        "B": "Hash çıktısı 1 GB'ye büyüyeceği için veritabanındaki parola sütununa sığmaz ve kayıt işlemleri başarısız olur",
+        "C": "20 eşzamanlı doğrulama 20 GB ister; pod belleği tükenir ve açık login ucu kolay bir DoS hedefine dönüşür",
+        "D": "Parametre değiştiği an eski hash'ler doğrulanamaz hale gelir ve mevcut kullanıcıların tümü hesaplarına giremez",
+        "E": "Bellek kırma maliyetini hiç artırmaz; argon2id'de güvenliği yalnızca iterasyon (time cost) parametresi belirler"
+      },
+      "answer": "C",
+      "tags": [
+        "sec.password"
+      ],
+      "explain": {
+        "short": "Parola hash'inin maliyeti saldırgan kadar sunucuya da yansır; 20 × 1 GB, 4 GB'lık pod'a sığmaz ve servis meşru yükte bile çöker.",
+        "why": "Hash'i yavaş ve bellek yoğun yapmak, saldırganın her tahminini pahalılaştırdığı için doğru yaklaşımdır; ama aynı bedeli sunucu her girişte öder. Zirvede 20 doğrulama × 1 GB = 20 GB, pod'da ise 4 GB var: istekler bekletilmezse süreç bellek yetersizliğinden öldürülür. Rate limit olmadığı için dışarıdan biri ardı ardına login denemesi göndererek bunu kasten de tetikleyebilir. Zeynep evine çelik kapı taktırırken menteşelerin taşıyamayacağı ağırlıkta kapı seçerse kapı duvarı da yıkar. Parametreler sunucu kapasitesine ve eşzamanlılığa göre ölçülerek seçilmeli, login ucu rate limit ve eşzamanlılık sınırıyla korunmalıdır.",
+        "others": {
+          "A": "Etkiyi tersine kurmak; bellek gereksinimi GPU'nun paralel deneme avantajını azaltır, yani argon2id'yi güçlendirir.",
+          "B": "Bellek parametresini çıktı boyutu sanmak; çıktı boyu sabittir, bellek yalnızca hesaplama sırasında kullanılır.",
+          "D": "Parametrelerin global olduğunu sanmak; argon2id kayıtları kendi parametrelerini içinde taşır, eski hash'ler eski ayarla doğrulanmaya devam eder.",
+          "E": "Memory parametresini işlevsiz sanmak; bellek gereksinimi argon2id'nin GPU ve özel donanıma karşı direncinin temelidir."
+        },
+        "tip": "Parola hash parametrelerini, hedef donanımda ölçüp zirve eşzamanlılıkla çarparak seç; login ucunu da rate limit olmadan internete açma."
+      }
+    }
+  ]
+}

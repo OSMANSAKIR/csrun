@@ -1,0 +1,56 @@
+{
+  "levels": {
+    "101": { "tr": "Temel", "desc": "Kavramı tanı ve hatırla: tanım, temel özellik." },
+    "201": { "tr": "Uygulama", "desc": "Kavramı somut bir duruma uygula: kısa bir durum ya da pseudocode verilir, sonuç sorulur." },
+    "301": { "tr": "Analiz", "desc": "Karşılaştır, neden-sonuç kur, bir hatanın ya da davranışın sebebini bul." },
+    "401": { "tr": "Tasarım", "desc": "Kısıtları verilmiş gerçekçi bir durumda en uygun kararı ya da en büyük riski seç." },
+    "402": { "tr": "Bitirme", "desc": "Tek bir senaryo üzerinden birden çok dalı birleştiren bağlı sorular." }
+  },
+  "branches": [
+    { "id": "math", "tr": "Ayrık matematik ve olasılık", "short": "Matematik", "tags": {
+      "math.logic": "Mantık ve çıkarım", "math.proof": "İspat ve tümevarım", "math.sets": "Kümeler, bağıntılar, fonksiyonlar",
+      "math.combinatorics": "Sayma ve kombinatorik", "math.modular": "Modüler aritmetik", "math.probability": "Olasılık ve beklenen değer" } },
+    { "id": "ds", "tr": "Veri yapıları", "short": "Veri yapıları", "tags": {
+      "ds.array_list": "Array ve linked list", "ds.stack_queue": "Stack ve queue", "ds.hash": "Hash table",
+      "ds.choice": "Doğru yapıyı seçmek", "ds.tree": "Ağaçlar ve BST", "ds.heap": "Heap ve priority queue",
+      "ds.graph": "Graf gösterimi", "ds.special": "Trie, union-find ve özel yapılar" } },
+    { "id": "algo", "tr": "Algoritmalar ve karmaşıklık", "short": "Algoritmalar", "tags": {
+      "algo.complexity": "Big-O ve amortized analiz", "algo.sorting": "Sıralama", "algo.search": "Arama ve binary search",
+      "algo.recursion": "Özyineleme", "algo.graph": "Graf algoritmaları", "algo.dp": "Dinamik programlama",
+      "algo.paradigm": "Greedy ve divide & conquer", "algo.np": "P, NP ve hesaplanabilirlik" } },
+    { "id": "pl", "tr": "Programlama dilleri ve derleyiciler", "short": "Diller", "tags": {
+      "pl.exec": "Compiled, interpreted, JIT", "pl.types": "Tip sistemleri", "pl.compile_time": "Compile-time hesaplama ve generics",
+      "pl.paradigm": "Paradigmalar, closure, immutability", "pl.memory": "Bellek: stack, heap, GC", "pl.compiler": "Derleyici hattı",
+      "pl.automata": "Regex, otomata, gramerler" } },
+    { "id": "arch", "tr": "Bilgisayar mimarisi", "short": "Mimari", "tags": {
+      "arch.numbers": "Sayı gösterimi", "arch.logic": "Mantık kapıları ve ALU", "arch.cache": "Cache ve bellek hiyerarşisi",
+      "arch.pipeline": "Pipeline ve branch prediction", "arch.isa": "ISA, RISC ve CISC", "arch.parallel": "Multicore ve SIMD",
+      "arch.io": "Interrupt, DMA, I/O" } },
+    { "id": "os", "tr": "İşletim sistemleri", "short": "İşletim sist.", "tags": {
+      "os.process": "Process ve thread", "os.scheduling": "Zamanlama", "os.syscall": "System call ve context switch",
+      "os.memory": "Sanal bellek ve paging", "os.fs": "Dosya sistemi ve I/O", "os.ipc": "Süreçler arası iletişim" } },
+    { "id": "conc", "tr": "Eşzamanlılık", "short": "Eşzamanlılık", "tags": {
+      "conc.race": "Race condition", "conc.sync": "Mutex, semaphore, monitor", "conc.deadlock": "Deadlock, livelock, starvation",
+      "conc.atomic": "Atomic işlemler ve görünürlük", "conc.patterns": "Producer-consumer ve thread pool",
+      "conc.async": "Async ve event loop", "conc.parallel": "Paralellik ve Amdahl" } },
+    { "id": "net", "tr": "Ağlar ve web", "short": "Ağlar", "tags": {
+      "net.layers": "Katmanlar ve kapsülleme", "net.transport": "TCP ve UDP", "net.dns": "DNS", "net.routing": "IP, routing, NAT",
+      "net.http": "HTTP ve API", "net.tls": "TLS ve HTTPS", "net.infra": "Load balancer, proxy, CDN" } },
+    { "id": "db", "tr": "Veritabanları", "short": "Veritabanı", "tags": {
+      "db.model": "İlişkisel model ve normalizasyon", "db.sql": "SQL ve join", "db.index": "Index", "db.query": "Sorgu planı ve performans",
+      "db.tx": "Transaction ve ACID", "db.concurrency": "Kilitleme ve MVCC", "db.nosql": "NoSQL", "db.scale": "Replication ve sharding" } },
+    { "id": "se", "tr": "Yazılım mühendisliği", "short": "Yazılım müh.", "tags": {
+      "se.oop": "OOP ilkeleri", "se.solid": "SOLID", "se.patterns": "Tasarım kalıpları", "se.architecture": "Yazılım mimarisi",
+      "se.testing": "Test", "se.vcs": "Git ve sürüm kontrolü", "se.delivery": "CI/CD ve container", "se.process": "Süreç ve teknik borç" } },
+    { "id": "dist", "tr": "Dağıtık sistemler ve sistem tasarımı", "short": "Dağıtık sist.", "tags": {
+      "dist.scaling": "Ölçekleme", "dist.caching": "Cache stratejileri", "dist.consistency": "CAP ve tutarlılık",
+      "dist.replication": "Replication ve partitioning", "dist.messaging": "Kuyruklar ve idempotency", "dist.consensus": "Konsensüs ve lider seçimi",
+      "dist.reliability": "Hata toleransı ve gözlemlenebilirlik", "dist.estimation": "Kaba kapasite hesabı" } },
+    { "id": "sec", "tr": "Güvenlik", "short": "Güvenlik", "tags": {
+      "sec.auth": "Kimlik doğrulama ve yetkilendirme", "sec.password": "Parola saklama", "sec.web": "Web açıkları",
+      "sec.crypto": "Şifreleme, hash, imza", "sec.pki": "Sertifika ve PKI", "sec.practice": "Güvenli işletim" } },
+    { "id": "ml", "tr": "Yapay zekâ ve makine öğrenmesi", "short": "Yapay zekâ", "tags": {
+      "ml.basics": "Öğrenme türleri", "ml.data": "Veri bölme ve sızıntı", "ml.fitting": "Overfitting ve bias-variance",
+      "ml.eval": "Değerlendirme metrikleri", "ml.optim": "Gradient descent", "ml.nn": "Neural network ve embedding", "ml.llm": "LLM'ler" } }
+  ]
+}

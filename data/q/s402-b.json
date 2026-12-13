@@ -1,0 +1,650 @@
+{
+  "id": "s402-b",
+  "title": "402 · Bitirme senaryoları · B",
+  "passages": [
+    {
+      "id": "s402-b-p1",
+      "kind": "scenario",
+      "title": "Can'ın canlı skor tablosu",
+      "text": "Can'ın 5 kişilik ekibi, haftalık turnuvaları olan çok oyunculu bir mobil oyunun skor tablosunu yeniden yazıyor. Turnuvada 8 milyon oyuncu var; yoğun saatte saniyede 20.000 maç sonucu geliyor ve her sonuç bir oyuncunun toplam skorunu artırıyor. Uygulamada iki ekran var: ilk 100 oyuncuyu gösteren canlı tablo ve oyuncunun kendi sırası ('8 milyon oyuncu içinde 1.254.300. sıradasın'); ikisi için de hedef 50 ms'nin altında yanıt. Canlı tabloyu açık tutan oyuncu sayısı yoğun saatte 300.000'e çıkıyor ve tablo değiştiğinde ekranın en geç 1 saniye içinde güncellenmesi isteniyor. Skorlar tam sayı ama üst sınırı yok; bazı oyuncular milyonlarca puan topluyor. Turnuva kapanınca ödül listesi çıkarılıyor; eşit skorda son maçını daha erken bitiren oyuncu üstte yer almalı. Mevcut sürüm her istekte veritabanında `ORDER BY score DESC` çalıştırıyor ve yoğun saatte yanıt süresi 3 saniyeyi aşıyor. Sunucular tek bölgede, oyuncuların çoğu mobil ağdan bağlanıyor."
+    },
+    {
+      "id": "s402-b-p2",
+      "kind": "scenario",
+      "title": "Zeynep'in kargo takip sistemi",
+      "text": "Zeynep, bir kargo firmasının takip ve bildirim sistemini tasarlıyor. Günde 3 milyon gönderi işleniyor; her gönderi teslim edilene kadar ortalama 8 durum değişikliğinden geçiyor (kabul edildi, transfer merkezinde, dağıtımda, teslim edildi gibi), bu da günde yaklaşık 24 milyon olay demek. Olaylar şubelerdeki el terminallerinden geliyor; mobil bağlantı koptuğunda terminal olayı yeniden gönderiyor, bu yüzden aynı olay kuyruğa birden fazla kez düşebiliyor ve olaylar zaman zaman sırasız ulaşıyor. Her durum değişikliğinde alıcıya SMS ya da push bildirimi gidiyor; SMS başına ücret ödeniyor ve aynı bildirimin iki kez gitmesi hem şikâyete hem masrafa yol açıyor. 'Dağıtımda' durumunda gönderi tipine göre 12 ile 72 saat arasında değişen süreyi aşan gönderiler için müşteri hizmetlerine süre dolduğu anda otomatik uyarı gitmesi isteniyor; aynı anda takipte yaklaşık 2 milyon böyle zamanlayıcı bulunuyor ve gönderi teslim edilince zamanlayıcısı geçersiz oluyor. Ekip 6 kişi ve sistem tek bir servis olarak başlayacak. Bildirim kanallarına önümüzdeki aylarda WhatsApp ve e-posta eklenmesi planlanıyor."
+    },
+    {
+      "id": "s402-b-p3",
+      "kind": "scenario",
+      "title": "Emre'nin otomatik tamamlaması",
+      "text": "Emre'nin ekibi, 40 milyon ürünlü bir e-ticaret sitesinin arama kutusuna otomatik tamamlama ekliyor. Öneriler geçmiş aramalardan geliyor: son 30 günde aranmış yaklaşık 20 milyon farklı sorgu metni var ve ortalama uzunluk 18 karakter. Kullanıcı her harf yazdığında, yazdığı önekle başlayan en popüler 10 sorgu gösterilmeli; tuşa basıştan önerinin ekranda görünmesine kadar hedef 100 ms (p99). Yoğun saatte saniyede 50.000 öneri isteği bekleniyor. Kullanıcıların %60'ı mobil ağdan bağlanıyor ve mobilde öneri sunucusuna gidip gelmek tek başına 60-80 ms sürüyor. Popülerlik sayıları gece bir toplu işle yeniden hesaplanıyor; gün içinde öneri listelerinin değişmesi gerekmiyor. Öneri sunucuları 64 GB bellekli makineler ve ekip veriyi tamamen bellekte tutmak, diske hiç gitmemek istiyor."
+    },
+    {
+      "id": "s402-b-p4",
+      "kind": "scenario",
+      "title": "Priya'nın herkese açık API'si",
+      "text": "Priya'nın ekibi herkese açık bir hava durumu API'si işletiyor. Ücretsiz planda API anahtarı başına dakikada 60, ücretli planda dakikada 6.000 istek hakkı var. Yoğun saatte toplam trafik saniyede 40.000 istek; istekler bir API gateway'den geçip arkadaki 3 servise yönleniyor. Gateway, load balancer arkasında 12 instance olarak çalışıyor ve bir anahtarın istekleri herhangi bir instance'a düşebiliyor. Limit anahtar başına toplamda uygulanmalı; sınırın birkaç istek aşılması kabul ediliyor ama fazlaca aşılması kabul edilmiyor ve limit kontrolü isteğe en fazla 2 ms eklemeli. Müşterilerin en sık şikâyeti, dakika başında topluca gönderdikleri isteklerin reddedilmesi ve ne zaman tekrar deneyeceklerini bilmemeleri; bazı müşteri kodları reddedilince hemen, döngü içinde tekrar deniyor. Limiter kodunun birim testleri gerçek saati bekliyor; bu testler CI'da 4 dakika sürüyor ve arada bir sebepsiz yere kırılıyor."
+    },
+    {
+      "id": "s402-b-p5",
+      "kind": "scenario",
+      "title": "Elif'in arıza tahmin modeli",
+      "text": "Bir fabrikada 400 makine var; her makinede saniyede 100 ölçüm alan 20 sensör (titreşim, sıcaklık, motor akımı) bulunuyor ve her ölçüm 4 baytlık bir float32 değer. Mühendis Elif, bir makinenin önümüzdeki 24 saat içinde arızalanıp arızalanmayacağını tahmin eden bir model geliştiriyor. Elde 2 yıllık sensör verisi ve bakım kayıtları var; bu sürede toplam 150 arıza yaşanmış, yani 24 saatlik pencerelerin binde birinden azı 'arıza öncesi' etiketli. Kaçırılan bir arıza üretimi durdurup yaklaşık 200.000 TL'ye mal oluyor, gereksiz bir bakım ziyareti ise yaklaşık 5.000 TL. Veriler fabrikadaki bir uç (edge) sunucuda toplanıyor ve buluta giden hat 20 Mbit/s. Model çıktısı bakım ekibine her sabah risk listesi olarak gidecek. Veri ekibi 2 kişi ve modelin 3 ay içinde üretimde olması bekleniyor."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s402-b-01",
+      "n": 1,
+      "section": "ds",
+      "level": 402,
+      "passage": "s402-b-p1",
+      "stem": "Skor güncelleme, ilk 100'ü okuma ve bir oyuncunun kendi sırasını bulma işlemlerinin üçünü de senaryodaki ölçekte logaritmik sürede yapabilen yapı hangisidir?",
+      "options": {
+        "A": "Skora göre sıralı, her düğümde alt ağacındaki oyuncu sayısını da tutan dengeli bir arama ağacı",
+        "B": "İlk 100 oyuncuyu tutan 100 elemanlı bir min-heap ve yanında oyuncudan skora giden bir hash table",
+        "C": "Oyuncudan skora giden bir hash table; sıra istendiğinde o oyuncudan yüksek skorlar sayılır",
+        "D": "Skora göre sıralı bir array; güncellemede eleman yerine kaydırılır, sıra binary search ile bulunur",
+        "E": "Tüm oyuncuları tutan bir max-heap; oyuncunun sırası heap array'indeki konumundan okunur"
+      },
+      "answer": "A",
+      "tags": [
+        "ds.choice",
+        "ds.tree"
+      ],
+      "explain": {
+        "short": "Alt ağaç boyutunu tutan dengeli ağaç üç işlemi de O(log n)'de yapar; diğer yapılar en az birinde O(n)'e düşer ya da cevap veremez.",
+        "why": "'Kaçıncıyım?' sorusu aslında 'benden yüksek skorlu kaç kişi var?' sorusudur. Dengeli ağaçta her düğüm alt ağacının boyutunu bilirse, kökten oyuncuya inerken geride bırakılan yüksek skorlu alt ağaçların boyutları toplanır ve sıra O(log n)'de çıkar; güncelleme sil-ekle olarak yine O(log n), ilk 100 ise en uçtan 100 adım yürümektir. Kütüphanede her rafa 'bu rafta 340 kitap var' etiketi asılıysa Mehmet bir kitabın baştan kaçıncı olduğunu kitapları tek tek sayarak değil, önceki rafların etiketlerini toplayarak bulur. Redis'teki sorted set de aynı fikri skip list ile uygular.",
+        "others": {
+          "B": "İlk 100 için ideal ama 1.254.300. sıradaki oyuncu heap'te yok; 'kendi sıram' sorgusu yine tüm oyuncuları taramayı gerektirir.",
+          "C": "Güncelleme O(1) olsa da her sıra sorgusu 8 milyon skoru taramak (O(n)) demektir; 50 ms hedefi yoğun saatte tutmaz.",
+          "D": "Sırayı binary search hızlı bulur ama her güncellemede milyonlarca elemanı kaydırmak O(n)'dir; saniyede 20.000 güncellemeyi kaldıramaz.",
+          "E": "Heap yalnızca kökün en büyük olduğunu garanti eder; array'deki konum sıra değildir, 5. konumdaki oyuncu 900. en yüksek skora sahip olabilir."
+        },
+        "tip": "Liderlik tablosu hem 'ilk k' hem 'ben kaçıncıyım?' sorusunu istediğinde heap yetmez; order-statistic ağacı ya da sorted set gerekir."
+      }
+    },
+    {
+      "id": "s402-b-02",
+      "n": 2,
+      "section": "algo",
+      "level": 402,
+      "passage": "s402-b-p1",
+      "stem": "Ödül listesi için ekip iki adımlı bir plan yapıyor: önce oyuncuları son maçlarını bitirme zamanına göre erkenden geçe sıralamak, sonra bu listeyi skora göre büyükten küçüğe yeniden sıralamak. Senaryodaki eşitlik kuralının sağlanması için ikinci sıralamada hangisi şarttır?",
+      "options": {
+        "A": "Stable olması: eşit skorlu oyuncuların ilk adımdan gelen göreli sırasını koruması",
+        "B": "In-place çalışması: ek bellek ayırmadan kayıtları kendi yerlerinde yer değiştirerek sıralaması",
+        "C": "En kötü durumda da O(n log n) olması: girdi ne olursa olsun süresinin garanti altında kalması",
+        "D": "Karşılaştırma tabanlı olması: radix gibi sayma tabanlı yöntemlerin eşit skorları karıştırması",
+        "E": "Artan sırada sıralayıp listeyi ters çevirmesi: azalan sıranın tek yönlü karşılaştırmayla elde edilmesi"
+      },
+      "answer": "A",
+      "tags": [
+        "algo.sorting"
+      ],
+      "explain": {
+        "short": "İkinci sıralama stable değilse eşit skorlu oyuncuların ilk adımda kurulan zaman sırası bozulur.",
+        "why": "İkinci adım yalnızca skora bakar; eşit skorlu iki oyuncuyu hangi sırada bırakacağı algoritmanın iç işleyişine kalmıştır. Stable bir algoritma eşitleri geldikleri sırada bırakır, böylece ilk adımda kurulan 'erken bitiren önde' düzeni korunur. Bir öğretmen sınav kağıtlarını önce ada göre, sonra stable bir yöntemle nota göre dizerse aynı notu alan Ayşe ile Zeynep'in kağıtları alfabetik sırada kalır.",
+        "others": {
+          "B": "Bellek kullanımını sıra korumayla karıştırmak; quicksort ve heapsort in-place'tir ama eşitlerin sırasını bozabilir.",
+          "C": "Hız garantisini doğrulukla karıştırmak; heapsort en kötü durumda da O(n log n)'dir ama stable değildir.",
+          "D": "Radix sort'u eşitleri bozuyor sanmak; LSD radix sort tam tersine stable'dır, karşılaştırma tabanlı olmak ise tek başına bir sıra garantisi vermez.",
+          "E": "Ters çevirmeyi zararsız sanmak; stable artan sıralamadan sonra listeyi ters çevirmek eşit skorluların sırasını da tersine çevirir ve geç bitiren üste çıkar."
+        },
+        "tip": "Çok anahtarlı sıralamada ya bileşik anahtarla (skor azalan, zaman artan) tek seferde sırala ya da en önemsiz anahtardan başlayıp stable algoritmalarla ilerle."
+      }
+    },
+    {
+      "id": "s402-b-03",
+      "n": 3,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-b-p1",
+      "stem": "Canlı tabloyu açık tutan oyuncuların senaryodaki güncellik hedefine ulaşması için sunucu ile istemci arasında hangi iletişim modeli en uygundur?",
+      "options": {
+        "A": "Kalıcı bağlantı (WebSocket ya da SSE) üzerinden sunucunun tabloyu saniyede en fazla bir kez itmesi",
+        "B": "Her istemcinin tabloyu her 100 ms'de bir ayrı bir HTTP isteğiyle sorması (kısa aralıklı polling)",
+        "C": "Sunucunun güncel tabloyu UDP broadcast ile aynı anda tüm bağlı oyunculara yayınlaması",
+        "D": "Kalıcı bağlantı üzerinden her maç sonucunun gelir gelmez tüm açık istemcilere ayrı ayrı gönderilmesi",
+        "E": "Tablonun CDN'de 60 saniye cache'lenmesi ve istemcilerin onu oradan dakikada bir çekmesi"
+      },
+      "answer": "A",
+      "tags": [
+        "net.http",
+        "net.transport"
+      ],
+      "explain": {
+        "short": "Kalıcı bağlantıyla sunucudan itme 1 saniye hedefini karşılar; güncellemeleri saniyede bire birleştirmek mesaj sayısını makul tutar.",
+        "why": "Hedef 'değişiklik en geç 1 saniyede ekranda' olduğu için istemcinin sormasını beklemek yerine sunucunun haber vermesi gerekir; kalıcı bağlantı bunu tek bir açık bağlantıyla sağlar. Ama her maç sonucunu ayrı göndermek gereksizdir: ilk 100 bir saniyede onlarca kez değişse de oyuncunun saniyede bir güncel resmi görmesi yeter. Haber kanalı her saniye 'yeni bir şey var mı?' diye arayan 300.000 kişiye tek tek cevap vermez; belirli aralıkla tek bir bülten yayınlar, burada bülten aralığı 1 saniyedir.",
+        "others": {
+          "B": "Güncelliği sağlar ama 300.000 istemci × saniyede 10 istek = saniyede 3 milyon istek eder; yanıtların çoğu 'değişiklik yok' olur ve mobil pili tüketir.",
+          "C": "Broadcast yalnızca yerel ağ içinde çalışır; internet üzerindeki, NAT arkasındaki mobil cihazlara UDP broadcast ulaşmaz.",
+          "D": "Her olayı itmek saniyede 20.000 × 300.000 = 6 milyar mesaj eder; 1 saniyelik hedef için olayları birleştirip saniyede bir göndermek yeterlidir.",
+          "E": "Yükü azaltır ama 60 saniyelik bayatlık, en geç 1 saniye içinde güncelleme şartını açıkça çiğner."
+        },
+        "tip": "Gerçek zamanlı ekranlarda güncellemeleri birleştirme aralığını olayların hızı değil, kullanıcının ne kadar taze veri istediği belirler."
+      }
+    },
+    {
+      "id": "s402-b-04",
+      "n": 4,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-b-p1",
+      "stem": "Ekipten Emre, yükü kaldırmak için skor tablosunu baştan 8 parçaya (shard) bölünmüş, dağıtık bir bellek içi küme olarak kurmayı öneriyor. Senaryodaki sayılarla yapılan kaba hesap hangi sonucu destekler?",
+      "options": {
+        "A": "Oyuncu başına yaklaşık 1 KB ile toplam 8 GB eder; bu tek makinenin belleğine sığmayacağı için shard şarttır",
+        "B": "Her skor güncellemesi diske senkron yazılmalıdır; tek disk saniyede 20.000 yazmayı kaldıramayacağı için shard şarttır",
+        "C": "Veri birkaç GB'ın altında, 20.000 güncelleme/s tek bellek içi düğümün kapasitesinde; tek düğüm ve bir replika yeter",
+        "D": "8 milyon kayıtta logaritmik bir işlem milyonlarca adım sürdüğü için her güncelleme milisaniyeler alır; yükü bölmek şarttır",
+        "E": "Tek düğüm şimdilik yeter; ileride shard'a bölmek sıra sorgusunu hiç etkilemeyeceği için bu kararı ertelemek bedavadır"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.estimation",
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "Kaba hesap verinin 1-2 GB, yükün de tek bir bellek içi düğümün kapasitesi içinde olduğunu gösterir; shard karmaşıklık ekler ama gereken bir şeyi çözmez.",
+        "why": "8 milyon oyuncu × yaklaşık 100 bayt (kimlik, skor, yapının ek yükü) 1-2 GB eder; bu sıradan bir sunucunun belleğinin küçük bir kısmıdır. Saniyede 20.000 güncellemenin her biri yaklaşık 23 adımlık logaritmik bir iştir ve tek bir bellek içi düğümün saniyede yüz binlerce işlemlik kapasitesinin çok altında kalır. Shard ise bedava değildir: 'kaçıncıyım?' sorusu artık her parçaya sorulup toplanmalıdır. Elif'in mahallesindeki bakkal günde 300 müşteriye tek kasayla yetişiyorsa ikinci şube açmak yalnızca kira ve koordinasyon derdi getirir.",
+        "others": {
+          "A": "Kayıt boyutunu on kat büyük tahmin etmek; üstelik 8 GB bile bugün tek bir sunucunun belleğine rahatça sığar.",
+          "B": "Bellek içi bir yapının her yazmayı diske senkron yazdığını sanmak; kalıcılık arka planda ardışık bir log ya da periyodik snapshot ile sağlanır.",
+          "D": "Logaritmayı doğrusal sanmak; log₂(8 milyon) yaklaşık 23'tür, yani her güncelleme mikrosaniyeler mertebesinde bir iştir.",
+          "E": "Shard'ın bedava olduğunu sanmak; oyuncular parçalara dağılınca sıra sorgusu her parçaya sorulup sonuçların toplanmasını, ilk 100 de parçalar arası birleştirme gerektirir."
+        },
+        "tip": "Dağıtmadan önce bayt ve işlem/saniye hesabı yap; tek makineye sığan iş için kurulan küme kazandırdığından çok sorun getirir. Replika ölçek için değil, düğüm çöktüğünde tabloyu kaybetmemek içindir."
+      }
+    },
+    {
+      "id": "s402-b-05",
+      "n": 5,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-b-p2",
+      "stem": "Aynı olayın kuyruğa birden fazla kez düşmesi, bazı alıcılara aynı SMS'in iki kez gitmesine yol açıyor. Senaryodaki koşullarda en sağlam çözüm hangisidir?",
+      "options": {
+        "A": "Kuyruğun 'exactly-once' teslim ayarını açmak; böylece kopyalar daha kuyruğun içindeyken engellenir",
+        "B": "Terminallerin olayları yeniden göndermesini kapatıp her olayın yalnızca bir kez gönderilmesini sağlamak",
+        "C": "Bildirim tüketicisini tek bir thread'e indirip kuyruktaki olayları tek tek, sırayla işletmek",
+        "D": "Her olaya terminalde benzersiz kimlik verip bildirimden önce bu kimliğin işlenip işlenmediğine bakmak",
+        "E": "Tüketicinin olayı kuyruktan alır almaz, işlemeye başlamadan önce kuyruğa onay (ack) göndermesi"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.messaging"
+      ],
+      "explain": {
+        "short": "Kopyalar terminalin yeniden gönderiminde oluştuğu için çözüm, olay kimliğiyle kopyayı tanıyan idempotent bir tüketicidir.",
+        "why": "Bağlantı koptuğunda terminalin yeniden göndermesi olay kaybını önlemenin tek yoludur, bu yüzden kopyalar kaçınılmazdır (at-least-once). Doğru yer tüketicidir: olay kimliği kaydedilir, aynı kimlik ikinci kez gelince bildirim atlanır ve işlem idempotent olur. Kimliğin terminalde üretilmesi önemlidir, çünkü yeniden gönderilen olay da aynı kimliği taşır. Garson siparişi fiş numarasıyla mutfağa verir; aynı fiş iki kez gelirse aşçı yemeği ikinci kez pişirmez.",
+        "others": {
+          "A": "Kopya kuyruğa iki ayrı mesaj olarak giriyor; kuyruğun teslim garantisi bunların aynı olay olduğunu bilemez ve SMS sağlayıcısına kadar uçtan uca tekillik de sağlamaz.",
+          "B": "Bu at-most-once teslimdir; bağlantı koptuğunda olay kaybolur ve alıcı 'teslim edildi' bildirimini hiç almaz.",
+          "C": "Sıralı işlemek kopyayı ortadan kaldırmaz; aynı olay iki kez gelirse tek thread de onu iki kez işler.",
+          "E": "Erken ack tüketici çökerse olayı kaybettirir ve terminalden gelen kopyaları da ayırt etmez."
+        },
+        "tip": "Gerçek sistemlerde teslim 'en az bir kez'dir; SMS, ödeme, e-posta gibi yan etkisi olan her tüketiciyi bir idempotency anahtarıyla koru."
+      }
+    },
+    {
+      "id": "s402-b-06",
+      "n": 6,
+      "section": "se",
+      "level": 402,
+      "passage": "s402-b-p2",
+      "stem": "Bildirim kodunda `if kanal == \"sms\" ... elif kanal == \"push\" ...` dalları gönderim, yeniden deneme ve loglama fonksiyonlarının hepsine dağılmış durumda. Senaryodaki plan ve ekip düşünüldüğünde hangi tasarım en uygundur?",
+      "options": {
+        "A": "Ortak bir `gonder(alici, mesaj)` arayüzü tanımlayıp her kanalı onu uygulayan ayrı bir sınıf olarak yazmak",
+        "B": "Tüm kanalları yöneten tek bir `BildirimYoneticisi` sınıfını Singleton yapıp dalları onun içinde toplamak",
+        "C": "Yeni kanalları mevcut `SmsKanali` sınıfından türetip yalnızca farklı olan metotlarını override etmek",
+        "D": "Dağınık if-else dallarını tek bir büyük fonksiyonda toplayıp her yeni kanal için oraya bir dal eklemek",
+        "E": "Her kanalı şimdiden ayrı bir microservice olarak ayırıp aralarındaki iletişimi bir kuyrukla kurmak"
+      },
+      "answer": "A",
+      "tags": [
+        "se.patterns",
+        "se.solid"
+      ],
+      "explain": {
+        "short": "Ortak arayüz ve kanal başına bir sınıf, yeni kanalı mevcut bildirim kodunu değiştirmeden eklemeyi sağlar.",
+        "why": "Kanallar 'nasıl gönderilir' ayrıntısında farklı, 'ne zaman ve kime gönderilir' mantığında aynıdır. Ortak arayüz (Strategy kalıbı) bu farkı her kanalın kendi sınıfına kapatır; bildirim mantığı yalnızca arayüzü çağırır ve WhatsApp eklemek yeni bir sınıf yazıp kaydetmekten ibaret olur (Open/Closed). Mehmet yeni bir cihaz aldığında evin elektrik tesisatını değiştirmez; cihazın fişi standart prize uyar.",
+        "others": {
+          "B": "Singleton nesnenin kaç tane olacağını belirler, değişimi yalıtmaz; dallar yine aynı sınıfın içinde büyümeye devam eder.",
+          "C": "Kalıtımı kod paylaşımı için kullanmak; WhatsApp bir SMS türü değildir ve karakter sınırı, ücretlendirme gibi SMS'e özgü davranışlar yeni kanala istemeden taşınır.",
+          "D": "Dağınıklığı azaltır ama her yeni kanal yine çalışan bir fonksiyonu değiştirmeyi gerektirir; Open/Closed ilkesine aykırıdır.",
+          "E": "Tek servisle başlayacak 6 kişilik ekip için ağ, deploy ve izleme yükü getirir; asıl sorun olan kod içi bağımlılığı da kendi başına çözmez."
+        },
+        "tip": "Aynı `if tür == ...` zinciri kodun birden çok yerinde tekrar ediyorsa, bu bir arayüz ve onu uygulayan sınıflar istendiğinin işaretidir."
+      }
+    },
+    {
+      "id": "s402-b-07",
+      "n": 7,
+      "section": "ds",
+      "level": 402,
+      "passage": "s402-b-p2",
+      "stem": "Gecikme uyarıları için sistem, süresi dolan zamanlayıcıyı dolduğu anda yakalamalı; saniyede yüzlerce yeni zamanlayıcı ekleniyor. Zamanlayıcıları bellekte tutmak için hangi yapı en uygundur?",
+      "options": {
+        "A": "Zamanlayıcıların eklendiği sırayla tutulduğu bir FIFO queue; süresi ilk dolacak olan hep baştadır",
+        "B": "Gönderi kimliğinden son tarihe giden bir hash table; süre kontrolü her saniye bu tablo üzerinden yapılır",
+        "C": "Son tarihe göre sıralı bir array; yeni zamanlayıcı binary search ile bulunan yere yerleştirilir",
+        "D": "Son tarihe göre bir min-heap; kökteki en yakın son tarih beklenir, dolunca kökten çıkarılır",
+        "E": "Gönderi kimliğine göre anahtarlanmış, her işlemi O(log n) olan dengeli bir binary search tree"
+      },
+      "answer": "D",
+      "tags": [
+        "ds.heap"
+      ],
+      "explain": {
+        "short": "Süreler gönderiden gönderiye değiştiği için en yakın son tarihi kökte tutan ve logaritmik ekleme yapan min-heap gerekir.",
+        "why": "İhtiyaç 'en küçüğü sürekli bil, hızlı ekle' olduğunda min-heap biçilmiş kaftandır: en yakın son tarih kökte O(1)'de görülür, ekleme ve çıkarma O(log n)'dir; 2 milyon kayıtta bu yaklaşık 21 adımdır. Teslim edilen gönderinin zamanlayıcısını heap'te aramak yerine, zamanlayıcı kökten çıktığında gönderinin durumuna bakıp artık 'dağıtımda' değilse atlamak (lazy deletion) yeterlidir. Acil serviste hemşire Zeynep hastaları geliş saatine göre değil aciliyete göre sıralar ve hep en acil olanı en önde tutar.",
+        "others": {
+          "A": "Tüm süreler eşit olsaydı işe yarardı; süreler 12-72 saat arasında değiştiği için sonradan eklenen 12 saatlik zamanlayıcı, önce eklenen 72 saatlikten önce dolar.",
+          "B": "Hash table belirli bir gönderiyi hızlı bulur ama 'en yakın son tarih hangisi?' sorusu için her seferinde 2 milyon kaydı taramak gerekir.",
+          "C": "Yeri binary search ile bulmak hızlıdır ama yerleştirme sonrasındaki elemanları kaydırır; 2 milyonluk array'de her ekleme O(n)'dir.",
+          "E": "Anahtar yanlış seçilmiş; kimliğe göre sıralı ağaç belirli bir gönderiyi bulur, en yakın son tarihi bulmaz."
+        },
+        "tip": "Zamanlayıcı, görev planlayıcı ve 'sıradaki en erken olay' isteyen her sistemin kalbinde bir priority queue vardır; iptalleri çoğu zaman lazy deletion ile çözersin."
+      }
+    },
+    {
+      "id": "s402-b-08",
+      "n": 8,
+      "section": "pl",
+      "level": 402,
+      "passage": "s402-b-p2",
+      "stem": "Kod incelemesinde gönderi durumunun düz string olarak tutulduğu görüldü: bir modülde `\"teslim_edildi\"`, başka birinde `\"Teslim Edildi\"` yazılmış; ayrıca geç ulaşan bir 'dağıtımda' olayı, teslim edilmiş bir gönderiyi geri 'dağıtımda' durumuna çevirmiş. İki sorunu da tek bir yerden önleyen yaklaşım hangisidir?",
+      "options": {
+        "A": "Durum string'lerini her kullanımdan önce bir regex ile doğrulayıp kalıba uymayan değerleri reddetmek",
+        "B": "Durumu bir enum yapıp her olayı izin verilen geçişleri listeleyen tek bir geçiş tablosundan geçirmek",
+        "C": "Durumları 1'den 4'e kadar tam sayı sabitleriyle göstermek ve olay geldiğinde sayıyı doğrudan atamak",
+        "D": "Durumu dinamik tipli bir alanda tutup her modülün ihtiyaç duyduğu biçimi kendisinin seçmesine izin vermek",
+        "E": "Her olayın zaman damgasını kaydedip durumu her zaman sisteme en son ulaşan olaya göre güncellemek"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.types",
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "Enum yazım hatalarını derleme anında yakalar, geçiş tablosu da 'teslimden geri dönüş' gibi geçersiz geçişleri tek yerde reddeder.",
+        "why": "Enum, durumun yalnızca tanımlı değerlerden biri olabileceğini tip sistemiyle garanti eder: yanlış yazılmış bir değer derlenmez, `switch` içinde unutulan bir durum için derleyici uyarır. Geçiş tablosu ise gönderiyi bir sonlu durum makinesi olarak modeller; 'teslim edildi'den 'dağıtımda'ya geçiş tabloda yoksa geç gelen olay reddedilir ya da yalnızca loglanır. Metro turnikesi gibi: John kart basmadan geçemez, geçtikten sonra geri de dönemez ve bu kurallar her kapıda ayrı ayrı değil turnikenin kendisinde tanımlıdır.",
+        "others": {
+          "A": "Regex yalnızca biçimi denetler; iki yazım da kendi kalıbına uyabilir, hata ancak çalışma anında görülür ve geçiş kuralı hakkında hiçbir şey söylemez.",
+          "C": "Sayılar yazım farkını bitirir ama derleyici `durum = 7` gibi anlamsız bir değeri yakalamaz ve geri dönüşü engelleyen bir kural yine yoktur.",
+          "D": "Esnekliği çözüm sanmak; her modülün kendi biçimini seçmesi tam da bu tutarsızlığın kaynağıdır.",
+          "E": "Varış sırasına güvenmek; olaylar sırasız ulaştığı için en son gelen olay en yeni olay değildir, hata tam da böyle oluştu."
+        },
+        "tip": "İş akışı olan her varlığı (sipariş, gönderi, ödeme) durum makinesi olarak modelle; geçersiz durumu temsil edilemez kılmak, onu her yerde ayrı ayrı kontrol etmekten ucuzdur."
+      }
+    },
+    {
+      "id": "s402-b-09",
+      "n": 9,
+      "section": "ds",
+      "level": 402,
+      "passage": "s402-b-p3",
+      "stem": "Senaryodaki gecikme hedefini ve bellek kısıtını birlikte karşılamak için öneri verisi bellekte nasıl tutulmalıdır?",
+      "options": {
+        "A": "Sorgu metninden popülerliğe giden bir hash table; istek gelince anahtarlar arasından önekle başlayanlar seçilir",
+        "B": "Sorgular alfabetik sıralı bir array'de; önek aralığı binary search ile bulunur, aralık popülerliğe göre sıralanır",
+        "C": "Sorgulardan kurulmuş bir trie; istek anında önek düğümünün alt ağacı dolaşılıp en popüler 10 sorgu seçilir",
+        "D": "Sorgular popülerliğe göre sıralı tek bir listede; her istekte baştan taranıp önekle eşleşen ilk 10 sorgu alınır",
+        "E": "Sorgulardan kurulmuş bir trie; gece çalışan toplu işte her düğüme o önekin en popüler 10 sorgusu önceden yazılır"
+      },
+      "answer": "E",
+      "tags": [
+        "ds.special",
+        "ds.choice"
+      ],
+      "explain": {
+        "short": "Gün içinde değişmeyen ilk-10 listelerini trie düğümlerine önceden yazmak, her isteği yalnızca önek uzunluğu kadar adıma indirir.",
+        "why": "Popülerlik günde bir kez değiştiği için 'bu önek için en iyi 10' cevabı gün boyunca sabittir. En pahalı işi gece toplu işe taşıyıp sonucu düğümlere yazmak, isteği trie'de önek uzunluğu kadar adımlık bir yürüyüşe indirir; düğümlerde sorguların kendisi değil yalnızca 10 referans tutulduğu için veri bellekte kalır. Kafede Emre her sabah günün menüsünü tahtaya yazar; müşteri her geldiğinde mutfaktaki bütün tarifleri yeniden gözden geçirmez.",
+        "others": {
+          "A": "Hash table yalnızca tam eşleşmede hızlıdır; önekle başlayanları bulmak 20 milyon anahtarı taramak demektir.",
+          "B": "Uzun öneklerde hızlıdır ama 'a' gibi kısa bir önekin aralığında yüz binlerce sorgu vardır; bunları her istekte sıralamak 100 ms hedefini aşar.",
+          "C": "Doğru yapı, yanlış zamanlama; kısa öneklerin alt ağacı milyonlarca düğüm içerir ve popülerlik gün içinde değişmediği için bu iş her istekte tekrarlanmamalıdır.",
+          "D": "Popüler önekler için hızlıdır ama nadir bir önekte 20 milyonluk listenin büyük kısmını taramak gerekir; p99 hedefi tam bu isteklerde patlar."
+        },
+        "tip": "Okuma çok, değişim seyrekse cevabı önceden hesaplayıp sakla; otomatik tamamlamada bu, düğüm başına bir top-k listesi demektir."
+      }
+    },
+    {
+      "id": "s402-b-10",
+      "n": 10,
+      "section": "algo",
+      "level": 402,
+      "passage": "s402-b-p3",
+      "stem": "Ekipten Priya, trie'ye alternatif olarak 20 milyon sorguyu alfabetik sıralı bir array'de tutmayı inceliyor. Bir önekle başlayan sorguların array'deki aralığını ve bu aralıkta kaç sorgu bulunduğunu bulmanın en verimli yolu hangisidir? (p: önek uzunluğu, N: sorgu sayısı, m: eşleşen sorgu sayısı)",
+      "options": {
+        "A": "Sorguları ayrıca bir hash set'e koyup öneki O(1)'de aramak; böylece sıralı array'e gerek kalmaz",
+        "B": "İki binary search ile aralığın ilk ve son konumunu bulmak; maliyet yaklaşık O(p · log N) olur",
+        "C": "Binary search ile ilk eşleşmeyi bulup eşleşme bitene kadar ileri yürümek; maliyet O(log N + m) olur",
+        "D": "Önekle başlayan sorgular yan yana durmadığı için binary search yerine array'in tamamını taramak",
+        "E": "Dizgeler eşit aralıklarla dağıldığı için interpolation search ile aralığı O(log log N)'de bulmak"
+      },
+      "answer": "B",
+      "tags": [
+        "algo.search",
+        "algo.complexity"
+      ],
+      "explain": {
+        "short": "Aralığın iki ucu iki binary search ile bulunur; maliyet eşleşen sorgu sayısından bağımsızdır.",
+        "why": "Sıralı dizgelerde aynı önekle başlayan bütün sorgular bitişik bir blok oluşturur. İlk binary search 'önekten küçük olmayan ilk dizgeyi', ikincisi 'öneki geride bırakan ilk dizgeyi' bulur; iki konumun farkı eşleşme sayısını verir. Her karşılaştırma en fazla p karakter okuduğu için maliyet O(p · log N) olur ve m ne kadar büyük olursa olsun değişmez. Sözlükte 'ka' ile başlayan kelimeleri sayan Can sayfaları tek tek çevirmez; 'ka'nın ve 'kb'nin başladığı sayfaları bulup aradaki farka bakar.",
+        "others": {
+          "A": "Hash set yalnızca tam dizgeyi tanır; 'tel' öneki 'telefon' kaydıyla eşleşmez, öneki hash'lemek bir şey bulmaz.",
+          "C": "Doğru sonucu verir ama süre eşleşme sayısına bağlıdır; 20 milyon sorguda 'a' gibi kısa bir önek için m yüz binlercedir.",
+          "D": "Sıralı dizgelerde aynı önekle başlayanlar her zaman bitişik bir blok oluşturur; bu yüzden aralık binary search ile bulunabilir.",
+          "E": "Interpolation search değerlerin düzgün dağıldığını varsayar; sorgular bazı harflerde yığılır ve kötü durumda süre doğrusala düşer."
+        },
+        "tip": "lower_bound ve upper_bound çifti, sıralı veride 'kaç tane var?' ve aralık sorgularının standart çözümüdür."
+      }
+    },
+    {
+      "id": "s402-b-11",
+      "n": 11,
+      "section": "arch",
+      "level": 402,
+      "passage": "s402-b-p3",
+      "stem": "Prototipte her trie düğümü bellekte ayrı ayrı ayrılmış bir nesne ve çocuklarına pointer tutuyor. Senaryodaki veri boyutunda profil, istek süresinin çoğunun işlemcinin belleğe gidip gelmeyi beklemesiyle geçtiğini gösteriyor. En etkili iyileştirme hangisidir?",
+      "options": {
+        "A": "Daha yüksek saat frekanslı bir işlemciye geçip her düğümdeki karşılaştırmaları hızlandırmak",
+        "B": "Düğümleri tek bir bitişik array'e yerleştirip pointer yerine küçük tam sayı indeksler kullanmak",
+        "C": "Sunucu belleğini 64 GB'tan 128 GB'a çıkarıp verinin bellekte daha rahat yer almasını sağlamak",
+        "D": "Her isteği birden çok thread'e bölüp trie'nin farklı seviyelerini aynı anda paralel dolaşmak",
+        "E": "Az kullanılan düğümleri SSD'ye taşıyıp bellekte yalnızca popüler öneklerin düğümlerini tutmak"
+      },
+      "answer": "B",
+      "tags": [
+        "arch.cache"
+      ],
+      "explain": {
+        "short": "Darboğaz cache miss olduğu için düğümleri bitişik ve küçük tutup bellek erişimini yerelleştirmek en büyük kazancı verir.",
+        "why": "Ayrı ayrı ayrılmış düğümler belleğin her yerine dağılır; her pointer takibi büyük olasılıkla yeni bir cache miss demektir ve bir RAM erişimi cache erişiminden onlarca, yüzlerce kat yavaştır. Düğümleri birlikte erişilenler yan yana gelecek şekilde tek bir array'de tutmak, bir cache line getirildiğinde sıradaki düğümlerin de gelmesini sağlar; 4 baytlık indeksler 8 baytlık pointer'lardan küçük olduğu için cache'e daha çok düğüm sığar. Ayşe market listesini reyon sırasına göre yazarsa her ürün için marketin bir ucundan öbür ucuna yürümez.",
+        "others": {
+          "A": "İşlemci zaten beklemede; darboğaz hesap değil bellek erişimi olduğunda saat frekansı bekleme süresini kısaltmaz.",
+          "C": "Veri zaten belleğe sığıyor; sorun RAM kapasitesi değil, dağınık düğümlerin işlemci cache'inden sürekli taşması.",
+          "D": "Trie'de bir alt seviyeye ancak üst düğüm okunduktan sonra inilebilir; adımlar birbirine bağımlı olduğu için paralelleşmez.",
+          "E": "SSD erişimi RAM'den yüzlerce kat yavaştır; bekleme sorununu çözmek yerine büyütür ve diske gitmeme kararıyla da çelişir."
+        },
+        "tip": "Pointer takip eden yapılarda (linked list, ağaç, trie) performans çoğu zaman algoritmadan çok bellek yerleşimine bağlıdır; ölçerken cache miss sayısına bak."
+      }
+    },
+    {
+      "id": "s402-b-12",
+      "n": 12,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-b-p3",
+      "stem": "Mobil kullanıcılar için senaryodaki 100 ms hedefini tutturmada hangi karar en etkilidir?",
+      "options": {
+        "A": "Öneri yanıtlarını gzip ile sıkıştırıp ağ üzerinden giden bayt sayısını olabildiğince azaltmak",
+        "B": "Öneri isteklerini HTTP yerine tarayıcıdan doğrudan ham UDP paketleriyle sunucuya göndermek",
+        "C": "Öneri sunucularını daha güçlü işlemcili makinelere taşıyıp sunucudaki işlem süresini kısaltmak",
+        "D": "Kullanıcı yazmayı 300 ms bırakana kadar hiç istek göndermeyen bir debounce mekanizması eklemek",
+        "E": "Önek yanıtlarını kullanıcılara yakın uç noktalarda (CDN) gün boyu cache'leyip oradan sunmak"
+      },
+      "answer": "E",
+      "tags": [
+        "net.infra"
+      ],
+      "explain": {
+        "short": "Bütçeyi gidiş-dönüş süresi yiyor; gün boyu değişmeyen yanıtları kullanıcıya yakın uçta cache'lemek bu süreyi kısaltır.",
+        "why": "Mobil kullanıcıda 100 ms'lik bütçenin 60-80 ms'si yalnızca sunucuya gidip gelmeye harcanıyor, sunucuda harcanan birkaç milisaniye ise önemsiz kalıyor. Öneri listeleri gün içinde değişmediği için 'önek → ilk 10' yanıtı kullanıcıya yakın bir uç sunucuda saatlerce cache'lenebilir; isteklerin çoğu uzaktaki sunucuya hiç gitmez ve gidiş-dönüş kısalır. Zeynep ekmeği şehrin öbür ucundaki fırından değil, sabah fırından gelmiş köşedeki bakkaldan alır.",
+        "others": {
+          "A": "On kısa öneriden oluşan yanıt zaten birkaç yüz bayttır; sorun bant genişliği değil gidiş-dönüş süresidir.",
+          "B": "Tarayıcılar sayfalara ham UDP soketi açtırmaz; protokol değişse de sunucuya olan mesafe ve gidiş-dönüş süresi aynı kalır.",
+          "C": "Sunucu süresi zaten birkaç milisaniyedir; 60-80 ms'lik gidiş-dönüşün yanında işlemciyi hızlandırmak sonucu değiştirmez.",
+          "D": "İstek sayısını azaltır ama her öneriye 300 ms bekleme ekler; bu tek başına 100 ms hedefinin üç katıdır."
+        },
+        "tip": "Gecikme hedefini parçalara ayır (ağ, sunucu, ekrana çizim) ve en büyük parçaya saldır; yanıt seyrek değişiyorsa cache'i kullanıcıya en yakın yere koy."
+      }
+    },
+    {
+      "id": "s402-b-13",
+      "n": 13,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-b-p4",
+      "stem": "Ekipten Mehmet, ek gecikme olmasın diye her gateway instance'ının anahtar sayaçlarını yalnızca kendi belleğinde tutmasını öneriyor. Senaryodaki kısıtlar altında en doğru değerlendirme hangisidir?",
+      "options": {
+        "A": "Öneri doğrudur; load balancer bir anahtarın isteklerini zaten her zaman aynı instance'a yönlendirir",
+        "B": "Öneri doğrudur; her instance limitin 1/12'sini uygularsa toplam limit kesin olarak doğru sağlanır",
+        "C": "Öneri yanlıştır; anahtar limitin 12 katına kadar istek yapabilir, sayaçlar ortak hızlı bir depoda durmalı",
+        "D": "Öneri yanlıştır; her sayaç artışı instance'lar arasında Raft gibi bir konsensüs ile onaylanmalıdır",
+        "E": "Öneri yanlıştır; her instance aldığı her isteği diğer 11 instance'a yayınlayıp sayaçları eşitlemelidir"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.consistency",
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "İstekler 12 instance'a dağıldığı için yerel sayaçlar limiti fiilen 12 katına çıkarır; ortak ve hızlı bir sayaç deposu gerekir.",
+        "why": "Limit anahtar başına toplamda uygulanacağı için sayacın tek bir gerçek değeri olmalıdır; 12 ayrı yerel sayaç bir anahtarı 12 farklı müşteri gibi gösterir. Aynı veri merkezindeki bellek içi bir depoya (ör. Redis) tek bir gidiş-dönüş genellikle bir milisaniyenin altındadır ve 2 ms bütçesine sığar. Birkaç isteklik aşım kabul edildiği için konsensüs gibi pahalı bir kesinliğe de gerek yoktur. 12 giriş kapısı olan bir otoparkta her görevli kendi defterini tutarsa otopark taşar; doluluk sayısı tek bir panoda durmalıdır.",
+        "others": {
+          "A": "Senaryoda bir anahtarın istekleri herhangi bir instance'a düşebiliyor; anahtarı tek instance'a bağlayan sticky routing yok.",
+          "B": "Trafik instance'lara eşit dağılmaz; ücretsiz planda her instance'a dakikada 5 hak düşer ve istekleri çoğunlukla aynı instance'a gelen bir müşteri 60 hakkı varken 6. istekte reddedilir.",
+          "D": "Birkaç isteklik aşım kabul edildiği için kesin tutarlılık gereksizdir; her istekte çoğunluk onayı beklemek 2 ms sınırını zorlar ve yapıyı gereksiz karmaşıklaştırır.",
+          "E": "Saniyede 40.000 isteği 11 kopyaya yaymak saniyede 440.000 ek mesaj demektir; ortak bir depoda tek bir artırma çok daha ucuzdur."
+        },
+        "tip": "Dağıtık rate limit'te önce tolerans payını sor: 'birkaç fazla istek olabilir' kabul ediliyorsa ortak bir bellek içi sayaç yeter, konsensüse gerek yoktur."
+      }
+    },
+    {
+      "id": "s402-b-14",
+      "n": 14,
+      "section": "net",
+      "level": 402,
+      "passage": "s402-b-p4",
+      "stem": "Senaryodaki müşteri şikâyeti ve reddedilince döngüyle tekrar deneyen istemciler düşünüldüğünde, gateway limit aşımına nasıl yanıt vermelidir?",
+      "options": {
+        "A": "Sunucu hatası anlamına gelen bir 5xx kodu döndürmek; istemciler durumu geçici bir arıza olarak görür",
+        "B": "200 kodu döndürüp yanıt gövdesine 'limit aşıldı' yazmak; böylece istemci kütüphaneleri hata fırlatmaz",
+        "C": "Bağlantıyı hiç yanıt vermeden kapatmak; böylece reddedilen istek için gateway'de kaynak harcanmaz",
+        "D": "Limit aşımını belirten bir 4xx kodunu, tekrar deneme zamanını söyleyen `Retry-After` başlığıyla döndürmek",
+        "E": "İsteği reddetmek yerine gateway'de bekletip anahtarın hakkı açılınca arkadaki servise iletmek"
+      },
+      "answer": "D",
+      "tags": [
+        "net.http"
+      ],
+      "explain": {
+        "short": "Limit aşımı istemci tarafı bir durumdur; 4xx kodu ile birlikte `Retry-After`, istemciye ne zaman tekrar deneyeceğini söyler ve döngüyü keser.",
+        "why": "Limit aşımı sunucu arızası değil istemcinin durumudur; bu yüzden 4xx ailesinden, tam bu iş için tanımlı 'çok fazla istek' kodu (429) kullanılır. Şikâyetin asıl çaresi `Retry-After` başlığıdır: istemci 'ne zaman tekrar deneyeyim?' sorusunun cevabını alır ve döngüyle denemek yerine o kadar bekler. Kalan hakkı gösteren başlıklar da eklenirse müşteri limite çarpmadan yavaşlayabilir. Bankada John'a yalnızca 'bekleyin' demek yetmez; 'sıranız 12 dakika sonra' yazan fiş onu kapıda dikilmekten kurtarır.",
+        "others": {
+          "A": "5xx 'sunucu bozuk' demektir; izleme sistemleri bunu sizin arızanız sayar ve birçok istemci kütüphanesi 5xx'i hemen otomatik olarak yeniden dener.",
+          "B": "Başarı kodu limit aşımını gizler; istemci, proxy'ler ve cache'ler yanıtı başarılı sayar, hiçbir geri çekilme mekanizması tetiklenmez.",
+          "C": "İstemci bunu ağ hatası sanar ve hemen tekrar dener; döngü hızlanır ve müşteri neden reddedildiğini hiç öğrenmez.",
+          "E": "Saniyede 40.000 isteklik trafikte bekletilen istekler bağlantı ve bellek tüketir; limiti aşan müşteri gateway'i herkes için yavaşlatır."
+        },
+        "tip": "Herkese açık bir API'de limit yanıtını belgelenmiş ve makinece okunur yap; iyi yazılmış istemciler `Retry-After`'a ve üstel geri çekilmeye (exponential backoff) uyar."
+      }
+    },
+    {
+      "id": "s402-b-15",
+      "n": 15,
+      "section": "se",
+      "level": 402,
+      "passage": "s402-b-p4",
+      "stem": "Limiter'ın dakikalık pencere davranışını doğrulayan birim testleri senaryoda anlatılan sorunları yaşıyor. Testleri hem hızlı hem güvenilir yapmanın en doğru yolu hangisidir?",
+      "options": {
+        "A": "Testlerdeki bekleme sürelerini kısaltıp zaman karşılaştırmalarına birkaç yüz milisaniyelik tolerans eklemek",
+        "B": "CI'da kırılan testleri otomatik olarak üç kez yeniden çalıştırıp biri geçerse testi başarılı saymak",
+        "C": "Birim testlerini kaldırıp limiter'ı yalnızca gerçek Redis'le çalışan entegrasyon testleriyle sınamak",
+        "D": "Testlerde limiti dakikada 60 yerine saniyede 60 yapıp aynı senaryoları daha kısa sürede koşturmak",
+        "E": "Saati limiter'a dışarıdan verilen bir bağımlılık yapıp testte elle ileri alınan sahte bir saat kullanmak"
+      },
+      "answer": "E",
+      "tags": [
+        "se.testing"
+      ],
+      "explain": {
+        "short": "Zamanı enjekte edilebilir bir bağımlılık yapıp testte sahte saati elle ilerletmek testleri anında biten ve deterministik hale getirir.",
+        "why": "Testlerin hem yavaş hem kırılgan olmasının ortak kökü, kodun zamanı doğrudan sistem saatinden okumasıdır. Saat dışarıdan verilirse test 'saat 12:00:00, 60 istek gönder, 61. reddedilmeli; saati 61 saniye ileri al, yeni istek kabul edilmeli' diyebilir; bu milisaniyeler sürer ve her çalıştırmada aynı sonucu verir. Film çekiminde Can güneşin batmasını beklemez; ışık şefi ışığı istediği anda kısar.",
+        "others": {
+          "A": "Kırılganlığı azaltır ama yok etmez; yoğun bir CI makinesinde tolerans yine aşılır ve testler hâlâ gerçek zaman bekler.",
+          "B": "Rastgele kırılmayı gizler; gerçek bir hata da üç denemeden birinde geçerse fark edilmez.",
+          "C": "Daha yavaş ve daha çok parçaya bağlı testler getirir; zamana bağlılık sorununu da çözmez.",
+          "D": "Test edilen davranışı değiştirir ve testler hâlâ gerçek saate bağlı kalır; saniyelik pencerede zamanlama sapmaları daha da sık kırar."
+        },
+        "tip": "Kodda doğrudan `now()` çağrısı gördüğünde test edilebilirliği düşün; saat, rastgelelik ve ağ gibi kontrol dışı girdileri dışarıdan ver."
+      }
+    },
+    {
+      "id": "s402-b-16",
+      "n": 16,
+      "section": "conc",
+      "level": 402,
+      "passage": "s402-b-p4",
+      "stem": "İlk sürümde her gateway instance'ı ortak depodaki sayacı önce okuyor, limitin altındaysa isteği kabul ediyor, ardından okuduğu değerin bir fazlasını depoya geri yazıyor. Dakika başındaki yoğunlukta sayaçlar gerçek istek sayısının belirgin şekilde gerisinde kalıyor. Senaryodaki 2 ms sınırı da düşünüldüğünde en uygun düzeltme hangisidir?",
+      "options": {
+        "A": "Her istekte ortak depo üzerinde dağıtık bir kilit alıp okuma ile yazmayı bu kilidin içinde yapmak",
+        "B": "Sayacı depoda tek komutta artırıp yeni değeri döndüren atomic bir işlem kullanıp kararı o değere göre vermek",
+        "C": "Sayacı tutan değişkeni gateway kodunda `volatile` olarak işaretleyip değişikliklerin görünür olmasını sağlamak",
+        "D": "Okuma ile yazma arasına kısa ve rastgele bir bekleme ekleyip instance'ların çakışma olasılığını düşürmek",
+        "E": "Her gateway instance'ında sayacı okuma ve yazma adımlarını bir mutex ile koruma altına almak"
+      },
+      "answer": "B",
+      "tags": [
+        "conc.atomic",
+        "conc.race"
+      ],
+      "explain": {
+        "short": "Oku-yaz arasında artışlar kayboluyor; depoda tek komutluk atomic artırma bunu ek gidiş-dönüş olmadan çözer.",
+        "why": "Oku, karşılaştır, yaz dizisi üç ayrı adımdır: iki instance aynı anda 41 okursa ikisi de isteği kabul eder ve ikisi de 42 yazar, bir artış kaybolur (lost update). Depoda tek komutla artırıp yeni değeri döndürmek (INCR gibi) bu adımları bölünmez tek bir işleme çevirir; her instance kendi artışının sonucunu görür ve limiti aşan bir değer gördüyse reddeder. Tek bir gidiş-dönüş olduğu için 2 ms bütçesine sığar. Sinemada iki gişe görevlisi aynı anda 'son koltuk boş' deyip ikisi de bilet keserse Priya ile Elif aynı koltuğa düşer; merkezi bilet sistemi koltuğu tek hamlede ayırır.",
+        "others": {
+          "A": "Doğru sonuç verir ama kilidi almak ve bırakmak ek gidiş-dönüşler, yoğunlukta da kilit beklemesi demektir; 2 ms bütçesi aşılır.",
+          "C": "`volatile` tek bir process içinde görünürlük sağlar, oku-artır-yaz dizisini atomic yapmaz; 12 ayrı makinedeki instance'lar için hiçbir etkisi yoktur.",
+          "D": "Çakışmayı yalnızca seyrekleştirir, ortadan kaldırmaz; üstelik her isteğe gecikme ekler.",
+          "E": "Mutex yalnızca aynı process'in thread'lerini sıraya sokar; 12 farklı instance aynı sayaca yine aynı anda yazar."
+        },
+        "tip": "Paylaşılan bir sayaçta 'önce oku sonra yaz' gördüğün an lost update ara; çözüm genellikle deponun atomic işlemi (INCR, compare-and-set) ya da koşullu tek bir güncellemedir."
+      }
+    },
+    {
+      "id": "s402-b-17",
+      "n": 17,
+      "section": "ml",
+      "level": 402,
+      "passage": "s402-b-p5",
+      "stem": "Elif'in ilk modeli doğrulama setinde %99,9 accuracy elde ediyor. Senaryodaki veri ve maliyetler düşünüldüğünde bu sonuç nasıl değerlendirilmelidir?",
+      "options": {
+        "A": "Model hedefi fazlasıyla karşılıyor; %99,9 doğruluk üretime almak için yeterli bir kanıttır",
+        "B": "Doğruluk bu kadar yüksekse model overfit olmuştur; model küçültülüp daha basit hale getirilmelidir",
+        "C": "Asıl bakılması gereken precision'dır; eşik, gereksiz bakım ziyaretlerini azaltacak şekilde yükseltilmelidir",
+        "D": "Sınıflandırma metriği yanlış seçilmiştir; arıza olasılığı için ortalama kare hata (MSE) raporlanmalıdır",
+        "E": "Tek başına anlamsızdır; arıza sınıfının recall ve precision'ına bakılmalı, eşik recall lehine seçilmeli"
+      },
+      "answer": "E",
+      "tags": [
+        "ml.eval"
+      ],
+      "explain": {
+        "short": "Nadir sınıfta her şeye 'arıza yok' diyen model de %99,9 accuracy alır; kaçırmanın maliyeti 40 kat yüksek olduğu için recall öncelikli değerlendirme gerekir.",
+        "why": "Arıza öncesi pencereler binde birden az olduğunda 'hiçbir zaman arıza olmayacak' diyen tembel bir model de %99,9 doğruluk alır; yani bu sayı modelin bir şey öğrenip öğrenmediğini söylemez. Bakılması gereken, gerçek arızaların ne kadarının yakalandığı (recall) ve verilen alarmların ne kadarının gerçek çıktığıdır (precision). Bir kaçırma 40 gereksiz ziyaret kadar pahalı olduğu için eşik, biraz daha fazla yanlış alarm pahasına recall'ı yükseltecek şekilde seçilir. Mehmet evindeki duman dedektörünün arada bir boşuna ötmesine katlanır, ama gerçek yangını kaçıran bir dedektörü asla kabul etmez.",
+        "others": {
+          "A": "Sınıf dengesizliğini gözden kaçırmak; her şeye 'arıza yok' diyen model de yaklaşık %99,9 alır.",
+          "B": "Overfitting eğitim ile doğrulama başarısı arasındaki farkla anlaşılır; buradaki sorun ezber değil, metriğin dengesiz veride bilgi taşımamasıdır.",
+          "C": "Maliyetleri ters okumak; kaçırılan arıza 200.000 TL, gereksiz ziyaret 5.000 TL olduğu için asıl kaçınılması gereken hata false negative'dir.",
+          "D": "MSE regresyon problemleri içindir; sorun metriğin ailesi değil, accuracy'nin nadir sınıfı görünmez kılmasıdır."
+        },
+        "tip": "Dengesiz veride ilk iş 'hep çoğunluk sınıfını söyle' taban çizgisini hesaplamaktır; modelin bunu ne kadar geçtiğini precision-recall eğrisi ve maliyet tablosuyla göster."
+      }
+    },
+    {
+      "id": "s402-b-18",
+      "n": 18,
+      "section": "dist",
+      "level": 402,
+      "passage": "s402-b-p5",
+      "stem": "Ekip, ham sensör verisini gerçek zamanlı olarak buluta aktarıp modeli orada çalıştırmayı düşünüyor. Senaryodaki sayılarla yapılan kaba hesap ne gösterir?",
+      "options": {
+        "A": "Yaklaşık 320 KB/s, yani 2,6 Mbit/s veri üretilir; hat rahatça yeter, ham veri buluta akabilir",
+        "B": "Yaklaşık 3,2 MB/s veri üretilir; bu 20 Mbit/s'lik hattın altında kaldığı için ham veri buluta akabilir",
+        "C": "Yaklaşık 3,2 MB/s, yani 25,6 Mbit/s veri üretilir; hat yetmez, veri uçta özetlenip öyle gönderilmelidir",
+        "D": "Yaklaşık 32 MB/s, yani 256 Mbit/s veri üretilir; ham veri için hattın en az 10 kat büyütülmesi gerekir",
+        "E": "Yaklaşık 3,2 GB/s veri üretilir; bu hacim hiçbir sunucuda tutulamayacağı için ham veri hiç saklanmamalıdır"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.estimation"
+      ],
+      "explain": {
+        "short": "Ham veri 25,6 Mbit/s eder ve 20 Mbit/s'lik hattı aşar; özetleme uçta yapılmalıdır.",
+        "why": "400 makine × 20 sensör × 100 ölçüm × 4 bayt saniyede 3,2 milyon bayt eder; ağ hızları bit cinsinden verildiği için bunu 8 ile çarpmak gerekir: 25,6 Mbit/s. Bu, protokol ek yükü eklenmeden bile 20 Mbit/s'lik hattı aşar. Bu yüzden ham veri uçta tutulur ve buluta saniyelik ya da dakikalık özetler (ortalama, titreşim tepe değeri, frekans bileşenleri) gönderilir; bu hacmi yüzlerce kat küçültür. Ayşe'nin musluğu dakikada 25 litre akıtırken gideri dakikada 20 litre alıyorsa lavabo er geç taşar; çözüm suyu kaynağında azaltmaktır.",
+        "others": {
+          "A": "Hesapta bir sıfır kaybetmek; 400 × 20 × 100 × 4 bayt saniyede 320 bin değil 3,2 milyon bayttır.",
+          "B": "Bayt ile biti karıştırmak; 3,2 MB/s, 8 ile çarpılınca 25,6 Mbit/s eder ve 20 Mbit/s'lik hattı aşar.",
+          "D": "Bir sıfır fazla eklemek; doğru değer 3,2 MB/s'dir, hat 10 kat değil yaklaşık 1,3 kat yetersizdir ve asıl çözüm hattı büyütmek değil veriyi uçta özetlemektir.",
+          "E": "Büyüklüğü bin kat şişirmek; 3,2 MB/s günde yaklaşık 276 GB eder ve uç sunucunun disklerinde rahatça tutulabilir."
+        },
+        "tip": "Ağ hesabında bayt-bit dönüşümünü (×8) unutma; sonucu hattın tamamıyla değil, ek yük ve diğer trafik için pay bırakarak kapasitesinin bir kısmıyla karşılaştır."
+      }
+    },
+    {
+      "id": "s402-b-19",
+      "n": 19,
+      "section": "arch",
+      "level": 402,
+      "passage": "s402-b-p5",
+      "stem": "Uç sunucudaki tek thread'li bir iş, her sensörün günlük ortalamasını, gün boyu gelen ölçümleri tek bir float32 toplam değişkenine ekleyip gün sonunda ölçüm sayısına bölerek hesaplıyor. Sıcaklık 60 °C civarında sabitken günlük ortalama birkaç derece yüksek çıkıyor; aynı kod saatlik ortalamaları hesaplarken sorun görülmüyor. En olası sebep nedir?",
+      "options": {
+        "A": "Günlük toplam float32'nin taşıyabileceği en büyük değeri aşıyor ve değer taşma (overflow) ile bozuluyor",
+        "B": "Gün sonundaki bölme işlemi tam sayı bölmesi olarak yapıldığı için ortalamanın ondalık kısmı atılıyor",
+        "C": "Sensörlerden gelen dört baytlık değerler uç sunucuda ters bayt sırasıyla (endianness) okunuyor",
+        "D": "Toplam büyüdükçe float32'nin sınırlı hassasiyeti eklenen değerleri kaba biçimde yuvarlıyor",
+        "E": "Aynı toplam değişkenine eşzamanlı ekleme yapan iş parçacıkları arasında bir race condition oluşuyor"
+      },
+      "answer": "D",
+      "tags": [
+        "arch.numbers"
+      ],
+      "explain": {
+        "short": "Toplam yüz milyonlara yaklaşınca float32'nin hassasiyeti eklenen değerlerin küçük basamaklarını yutar ve ortalama sapar; saatlik toplam küçük kaldığı için sorun görünmez.",
+        "why": "float32 yaklaşık 7 anlamlı basamak taşır. Saniyede 100 ölçümle günde 8,64 milyon değer eklenir ve toplam 5 × 10⁸'e doğru büyür; bu büyüklükte iki komşu float32 değer arasındaki boşluk 32'ye çıkar, yani 60,3 eklemek sonucu 32'nin katlarına yuvarlar ve her eklemede büyük bir hata birikir. Saatlik toplam yalnızca 2 × 10⁷ civarında kaldığı için oradaki yuvarlama hatası ihmal edilebilir. Kamyon kantarında Can bir kamyonun üstüne bir elma koyarsa kantar bunu göstermez; tonları ölçen terazinin hassasiyeti gramları yutar.",
+        "others": {
+          "A": "Tam sayı tipleri gibi düşünmek; float32 yaklaşık 3,4 × 10³⁸'e kadar çıkar, günlük toplam bu sınıra yaklaşmaz bile.",
+          "B": "Ondalığın atılması ortalamayı en fazla 1 derece aşağı çeker; yukarı yönde birkaç derecelik sapmayı açıklamaz, saatlik hesapta da görülürdü.",
+          "C": "Bayt sırası hatası anlamsız, çok büyük ya da çok küçük değerler üretir; saatlik ortalamalar da bozuk çıkardı.",
+          "E": "İş tek thread'lidir; race condition için aynı veriye eşzamanlı erişen en az iki iş parçacığı gerekir."
+        },
+        "tip": "Çok sayıda değeri toplarken toplayıcıyı veriden daha geniş seç (float32 veri, float64 toplam) ya da Kahan toplamı kullan.",
+        "clues": [
+          "saatlik ortalamaları hesaplarken sorun görülmüyor"
+        ]
+      }
+    },
+    {
+      "id": "s402-b-20",
+      "n": 20,
+      "section": "ml",
+      "level": 402,
+      "passage": "s402-b-p5",
+      "stem": "Elif 2 yıllık veriden, birer saat kaydırılarak oluşturulmuş 24 saatlik örtüşen pencereler üretiyor; pencereleri rastgele karıştırıp %80'ini eğitime, %20'sini teste ayırıyor. Testte arıza recall'u %95 çıkıyor, ama canlıya alınan model ilk ay yaşanan 6 arızanın yalnızca 1'ini önceden işaretliyor. Makineler ve sensörler bu sürede değişmedi. En olası sebep nedir?",
+      "options": {
+        "A": "Test seti %20 ile küçük kalmıştır; oran %30'a çıkarılırsa test sonucu canlı performansla örtüşür",
+        "B": "Model underfit olmuştur; daha derin ve daha çok parametreli bir model canlıdaki arızaları da yakalar",
+        "C": "Rastgele bölmede aynı arızanın neredeyse aynı pencereleri hem eğitime hem teste düşmüştür",
+        "D": "Model canlıda yeni veriyle sürekli yeniden eğitilmediği için performansın ilk ayda düşmesi doğaldır",
+        "E": "Pencereler 1 saat kaydırıldığı için eğitim örneği az kalmıştır; kaydırma 1 dakikaya indirilmelidir"
+      },
+      "answer": "C",
+      "tags": [
+        "ml.data"
+      ],
+      "explain": {
+        "short": "Örtüşen pencerelerin rastgele bölünmesi, eğitimdeki arızaların neredeyse kopyalarını test setine sızdırdı; veri zamana göre bölünmeliydi.",
+        "why": "Bir saat kaydırılmış 24 saatlik iki pencere verinin 23 saatini paylaşır. Rastgele bölünce aynı arızadan önceki dönemin pencerelerinin bir kısmı eğitime, neredeyse aynısı teste düşer; model testte o arızayı 'tanır', yani ölçülen şey genelleme değil hatırlamadır. Doğrusu zamana göre bölmektir: örneğin ilk 20 ayla eğit, son 4 ayla test et ve arada pencere uzunluğu kadar boşluk bırak. Öğretmen sınavda ödev sorularının birkaç kelimesi değiştirilmiş hallerini sorarsa Ayşe'nin 95 alması yeni bir soruyu çözebileceğini göstermez.",
+        "others": {
+          "A": "Sorun oran değil; test seti büyütülse de aynı sızıntı sürer ve test sonucu yine iyimser çıkar.",
+          "B": "Underfit bir model testte de kötü olurdu; %95 test recall'u ile canlıdaki çöküş arasındaki uçurum ezber ya da sızıntıya işaret eder.",
+          "D": "Makineler ve sensörler değişmediği için veri dağılımı aynı kaldı; doğru değerlendirilmiş bir model bir ayda bu kadar çökmez.",
+          "E": "Kaydırmayı küçültmek birbirinin neredeyse kopyası olan pencere sayısını artırır; sızıntıyı büyütür ve test sonucu daha da iyimser olur."
+        },
+        "tip": "Zaman serisinde, özellikle örtüşen pencerelerde rastgele bölme neredeyse her zaman sızıntıdır; testi her zaman eğitimden sonraki bir zaman diliminden al."
+      }
+    }
+  ]
+}

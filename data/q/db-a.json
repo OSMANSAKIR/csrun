@@ -1,0 +1,822 @@
+{
+  "id": "db-a",
+  "title": "Veritabanları · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "db-a-01",
+      "n": 1,
+      "section": "db",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir şemayı normalize etmenin asıl kazancı hangisidir?",
+      "options": {
+        "A": "Her bilgi tek yerde durur; güncellenince eski bir kopyası kalmaz",
+        "B": "Sorgular daha az join ile yazıldığı için okumalar hızlanır",
+        "C": "Tablolar küçüldüğü için index'lere artık gerek kalmaz",
+        "D": "Her sütunun veri tipi ve uzunluğu otomatik olarak denetlenir",
+        "E": "Aynı veri birkaç tabloda tutulur; biri bozulsa bile veri kaybolmaz, kurtarılır"
+      },
+      "answer": "A",
+      "tags": [
+        "db.model"
+      ],
+      "explain": {
+        "short": "Normalizasyon tekrarı kaldırır; her olgu tek satırda durduğu için güncelleme, ekleme ve silme anomalileri oluşmaz.",
+        "why": "Normalize edilmiş bir şemada müşterinin adresi gibi bir bilgi tek bir tabloda, tek bir satırda tutulur; diğer tablolar ona key ile başvurur. Adres değişince tek satır güncellenir ve hiçbir yerde eski bir kopya kalmaz. Ayşe'nin telefon numarası rehberde beş farklı sayfaya yazılmışsa, numara değişince birini düzeltmeyi unutmak çok kolaydır; tek sayfada yazılıysa bu hata hiç oluşamaz.",
+        "others": {
+          "B": "Tersine, normalizasyon tabloları böldüğü için okumada genellikle daha fazla join gerekir.",
+          "C": "Tablo yapısı ne olursa olsun, büyük tablolarda arama için index hâlâ gerekir.",
+          "D": "Tip ve uzunluk denetimi sütun tanımının işidir; normalizasyonla ilgisi yoktur.",
+          "E": "Bu replication ya da yedeklemenin amacıdır; normalizasyon aynı verinin birden çok yerde durmasını tam olarak önler."
+        },
+        "tip": "Normalize şema doğruluğu kolaylaştırır, okumayı join'e borçlandırır. Performans için bir alanı kopyalarsan (denormalizasyon) o kopyayı güncel tutmak artık senin işindir."
+      }
+    },
+    {
+      "id": "db-a-02",
+      "n": 2,
+      "section": "db",
+      "level": 101,
+      "passage": null,
+      "stem": "`customers LEFT JOIN orders ON orders.customer_id = customers.id` sorgusu, aynı koşulla yazılmış INNER JOIN'den hangi açıdan farklı sonuç verir?",
+      "options": {
+        "A": "Siparişi olmayan müşteriler gelmez, müşterisi bulunmayan siparişler gelir",
+        "B": "Her müşteri tek satır gelir, birden çok siparişi olanlar tek satırda birleşir",
+        "C": "İki tablodaki eşleşmeyen satırların hepsi sonuca eklenir",
+        "D": "Sonuç her zaman INNER JOIN'den daha az satır içerir",
+        "E": "Siparişi olmayan müşteriler de gelir; sipariş sütunları NULL olur"
+      },
+      "answer": "E",
+      "tags": [
+        "db.sql"
+      ],
+      "explain": {
+        "short": "LEFT JOIN, sol tablodaki her satırı korur; eşi bulunmayan satırlarda sağ tablonun sütunları NULL olarak gelir.",
+        "why": "INNER JOIN yalnızca iki tarafta da eşi olan satırları döndürür. LEFT JOIN bunlara ek olarak soldaki tablonun eşi olmayan satırlarını da bir kez getirir ve sağ tarafın sütunlarını NULL ile doldurur. Öğretmen sınıf listesini (sol) ödev listesiyle (sağ) eşleştirirken ödev vermeyen Mehmet'i de listede tutup karşısına boşluk bırakıyorsa yaptığı LEFT JOIN'dir.",
+        "others": {
+          "A": "Bu RIGHT JOIN'in davranışıdır; yön ters çevrilmiş.",
+          "B": "Join satırları gruplamaz; üç siparişi olan müşteri LEFT JOIN'de de üç satır olarak gelir.",
+          "C": "İki taraftaki eşleşmeyenlerin hepsini getiren FULL OUTER JOIN'dir.",
+          "D": "LEFT JOIN, INNER JOIN'in tüm satırlarını içerir ve üstüne ekler; sonuç en az onun kadardır."
+        },
+        "tip": "'Hiç siparişi olmayan müşteriler' gibi raporlar LEFT JOIN ile başlar ve sağ tarafın key'i NULL olan satırlar seçilerek bulunur."
+      }
+    },
+    {
+      "id": "db-a-03",
+      "n": 3,
+      "section": "db",
+      "level": 101,
+      "passage": null,
+      "stem": "Ayşe, `users` tablosunun `email` sütununa B-tree index ekliyor. Bu kararın getirdiği takas hangisidir?",
+      "options": {
+        "A": "`email` aramaları tabloyu taramadan sonuca iner; karşılığında her yazma index'i de günceller",
+        "B": "Bütün sorgular hızlanır; tek bedeli index'in diskte kapladığı ek alandır",
+        "C": "Tablo `email` sırasına göre yeniden dizilir, başka sütunlarla aramalar yavaşlar",
+        "D": "`email` ile eşitlik aramaları hızlanır ama index sıralama ve aralık aramasında işe yaramaz",
+        "E": "Yazmalar hızlanır çünkü yeni satırın yeri index'ten bulunur; okumalar değişmez"
+      },
+      "answer": "A",
+      "tags": [
+        "db.index"
+      ],
+      "explain": {
+        "short": "Index okumayı hızlandırır ama her INSERT, UPDATE ve DELETE'te index de güncellenmek zorundadır; bedel yazma maliyeti ve ek alandır.",
+        "why": "B-tree index, sütun değerlerini sıralı tutan ve her değerin satırını gösteren ayrı bir yapıdır. Arama tabloyu baştan sona okumak yerine ağaçta birkaç adımda doğru yere iner. Ama tabloya her yazıldığında bu yapı da güncellenir. Kitabın sonundaki dizin, bir konuyu bulmayı hızlandırır; ama yazar kitaba her yeni bölüm eklediğinde dizini de düzeltmek zorunda kalır.",
+        "others": {
+          "B": "Yazma maliyetini atlıyor; ayrıca index yalnızca o sütunu kullanan sorgulara yarar, bütün sorgulara değil.",
+          "C": "Secondary index ayrı bir yapıdır; tablonun kendisini yeniden dizmez ve başka sütunlarla aramaları yavaşlatmaz.",
+          "D": "B-tree değerleri sıralı tuttuğu için aralık aramasında ve ORDER BY'da da kullanılabilir; bunu yapamayan hash index'tir.",
+          "E": "Ters yönde: yazma, tabloya ek olarak index'i de güncellediği için yavaşlar; kazanç okumadadır."
+        },
+        "tip": "Index eklemeden önce iki soru sor: bu sütunla gerçekten aranıyor mu, ve tabloya ne sıklıkla yazılıyor?"
+      }
+    },
+    {
+      "id": "db-a-04",
+      "n": 4,
+      "section": "db",
+      "level": 101,
+      "passage": null,
+      "stem": "Yavaş bir sorgunun başına `EXPLAIN` yazıp çalıştırmak (ANALYZE seçeneği olmadan) sana ne gösterir?",
+      "options": {
+        "A": "Sorgunun sonucunu, her satırın neden seçildiğini tek tek anlatan notlarla birlikte",
+        "B": "Sorguyu hızlandırmak için hangi index'lerin oluşturulması gerektiğini",
+        "C": "Sorgunun son bir günde kaç kez çalıştığını ve ortalama süresini",
+        "D": "Sorgudaki sözdizimi ve mantık hatalarının satır satır açıklamasını",
+        "E": "Sorgunun yürütme planını: erişim yolları, join yöntemi, tahmini satır sayıları"
+      },
+      "answer": "E",
+      "tags": [
+        "db.query"
+      ],
+      "explain": {
+        "short": "EXPLAIN, optimizer'ın seçtiği yürütme planını gösterir: hangi tablo nasıl okunacak, join'ler hangi sırayla ve yöntemle yapılacak, kaç satır bekleniyor.",
+        "why": "Veritabanı bir sorguyu çalıştırmadan önce birçok olası yol arasından en ucuz görüneni seçer: tam tarama mı index mi, hangi join önce, hangi algoritmayla. EXPLAIN bu kararı, yani planı ve tahmini maliyetleri gösterir; sorgunun kendisini çalıştırmaz. Navigasyon uygulamasına rota sorup yola çıkmadan önerdiği güzergâhı ve tahmini süreyi görmek gibidir.",
+        "others": {
+          "A": "EXPLAIN sonuç satırlarını döndürmez; yalnızca planı gösterir.",
+          "B": "EXPLAIN öneri yapmaz; eksik index'i plandaki tam taramadan senin çıkarman gerekir.",
+          "C": "Bu, sorgu istatistiklerini toplayan izleme araçlarının işidir; EXPLAIN geçmişe bakmaz.",
+          "D": "Sözdizimi hatası olan sorgunun planı çıkarılamaz; EXPLAIN mantık hatası da aramaz."
+        },
+        "tip": "Tahmini satır sayısı ile gerçek sayıyı karşılaştırmak için ANALYZE seçeneğini kullan; ama o sorguyu gerçekten çalıştırır, yazma sorgularında dikkatli ol."
+      }
+    },
+    {
+      "id": "db-a-05",
+      "n": 5,
+      "section": "db",
+      "level": 101,
+      "passage": null,
+      "stem": "`orders.customer_id` sütununa `customers.id`'yi gösteren bir foreign key kısıtı eklendi; başka bir seçenek belirtilmedi. Bu kısıt neyi garanti eder?",
+      "options": {
+        "A": "Her müşterinin en az bir siparişi olmasını",
+        "B": "`customer_id` değerinin `orders` tablosunda benzersiz olmasını",
+        "C": "Dolu her `customer_id` değerinin var olan bir müşteriyi göstermesini",
+        "D": "Bir müşteri silindiğinde ona ait siparişlerin de otomatik olarak silinmesini",
+        "E": "`customer_id` sütununun hiçbir satırda NULL olamamasını"
+      },
+      "answer": "C",
+      "tags": [
+        "db.model"
+      ],
+      "explain": {
+        "short": "Foreign key referans bütünlüğünü sağlar: `orders` tablosunda, `customers`'ta karşılığı olmayan bir `customer_id` bulunamaz.",
+        "why": "Kısıt, var olmayan bir müşteriye sipariş yazılmasını ve hâlâ siparişi olan bir müşterinin silinip siparişlerin sahipsiz kalmasını engeller. Yön tektir: siparişten müşteriye. Müşterinin siparişi olup olmaması, bir müşterinin kaç siparişi olduğu ya da sütunun NULL olabilmesi bu kısıtın konusu değildir. Kargo şirketi, sistemde kayıtlı olmayan bir şubeye gönderi kabul etmez; ama her şubeye mutlaka gönderi gelmesini de şart koşmaz.",
+        "others": {
+          "A": "Kısıt yalnızca siparişin geçerli bir müşteriyi göstermesini ister; siparişsiz müşteri tamamen geçerlidir.",
+          "B": "Benzersizliği UNIQUE kısıtı sağlar; bir müşterinin birçok siparişi olabilmesi zaten foreign key'in tipik kullanımıdır.",
+          "D": "Bu ancak ON DELETE CASCADE açıkça yazılırsa olur; varsayılan davranış, siparişi olan müşterinin silinmesini reddetmektir.",
+          "E": "Foreign key sütunu NULL olabilir; zorunlu olması için ayrıca NOT NULL gerekir."
+        },
+        "tip": "Misafir siparişi gibi 'sahibi olmayabilir' durumlarında sütunu NULL bırakmak foreign key ile uyumludur; uydurma bir 0 değeri yazmak değildir."
+      }
+    },
+    {
+      "id": "db-a-06",
+      "n": 6,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki veride sorgu hangi müşteri adlarını döndürür?",
+      "code": "customers: (1, Ayşe) (2, John) (3, Mehmet) (4, Elif)\norders: (10, müşteri 1, 'teslim') (11, müşteri 1, 'iptal')\n        (12, müşteri 2, 'teslim') (13, müşteri 3, 'iptal')\n\nSELECT c.name, o.id\nFROM customers c LEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'teslim'",
+      "options": {
+        "A": "Ayşe, John, Mehmet, Elif (Mehmet ve Elif için `o.id` NULL)",
+        "B": "Ayşe, Ayşe, John, Mehmet, Elif",
+        "C": "Ayşe, John, Elif (Elif için `o.id` NULL)",
+        "D": "Ayşe, Ayşe, John",
+        "E": "Ayşe, John"
+      },
+      "answer": "E",
+      "tags": [
+        "db.sql"
+      ],
+      "explain": {
+        "short": "WHERE, join'den sonra çalışır; NULL'lu satırlarda `o.status = 'teslim'` doğru olmadığı için elenir ve sorgu fiilen INNER JOIN'e döner.",
+        "why": "LEFT JOIN önce beş satır üretir: Ayşe iki kez (teslim, iptal), John (teslim), Mehmet (iptal) ve siparişsiz Elif (NULL). Sonra WHERE yalnızca durumu 'teslim' olanları bırakır: Ayşe'nin teslim siparişi ve John. Elif'in satırında durum NULL'dur ve NULL ile karşılaştırma doğru sayılmaz. Mehmet ile Elif'i NULL'la birlikte tutmak isteseydin koşulu ON içine yazman gerekirdi.",
+        "others": {
+          "A": "Bu, koşul ON içinde olsaydı çıkacak sonuçtur; WHERE ile ON karıştırılıyor.",
+          "B": "Bu filtresiz LEFT JOIN'in sonucudur; WHERE yok sayılmış.",
+          "C": "NULL'un filtreden muaf olduğu sanılıyor; `NULL = 'teslim'` doğru değil bilinmez döner ve satır elenir.",
+          "D": "WHERE müşteri düzeyinde değil satır düzeyinde çalışır; Ayşe'nin iptal siparişi ayrı satırdır ve elenir."
+        },
+        "tip": "LEFT JOIN yazıp sağ tablonun bir sütununu WHERE'de filtrelediysen, büyük olasılıkla farkında olmadan INNER JOIN yazmışsındır.",
+        "clues": [
+          "WHERE o.status = 'teslim'"
+        ]
+      }
+    },
+    {
+      "id": "db-a-07",
+      "n": 7,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "Can'ın `siparis_kalemleri` tablosunun primary key'i `(siparis_id, urun_id)`; diğer sütunları `adet` ve `urun_adi`. Bir ürünün adı 3.000 sipariş satırında geçiyor. Bu tasarımdaki normalizasyon sorunu hangisidir?",
+      "options": {
+        "A": "`adet` yalnızca `siparis_id`'ye bağlıdır, bu yüzden ayrı tabloya taşınmalıdır",
+        "B": "İki sütunlu primary key kullanılamaz; her satıra ayrı bir `id` eklenmelidir",
+        "C": "`adet` ile `urun_adi` birbirine bağlı olduğu için tablo 3NF'yi bozar",
+        "D": "`urun_adi` yalnızca `urun_id`'ye bağlı; ad 3.000 satırda tekrarlanır",
+        "E": "Bir siparişte birden çok ürün olduğu için tablo 1NF'yi bozar"
+      },
+      "answer": "D",
+      "tags": [
+        "db.model"
+      ],
+      "explain": {
+        "short": "`urun_adi` key'in tamamına değil yalnızca bir parçasına bağlı (partial dependency); bu 2NF ihlalidir ve adın her satırda tekrarlanmasına yol açar.",
+        "why": "Bir satırdaki `adet`, hangi siparişte hangi üründen kaç tane alındığını söyler; ikisini birden bilmeden belirlenemez, yani tüm key'e bağlıdır. `urun_adi` ise yalnızca ürüne bağlıdır; sipariş ne olursa olsun aynıdır. Bu yüzden ad değişince 3.000 satır güncellenmeli, biri atlanırsa aynı ürün iki farklı adla görünür. Çözüm adı `urunler` tablosuna taşımak ve buradan `urun_id` ile başvurmaktır.",
+        "others": {
+          "A": "Adet, siparişle ürünün birleşimine bağlıdır; yalnızca siparişe bağlı olsaydı bir siparişteki her ürün aynı adette olurdu.",
+          "B": "Composite primary key tamamen geçerlidir; bir surrogate `id` eklemek tekrar eden `urun_adi` sorununu çözmez.",
+          "C": "Adet ile ürün adı arasında bir bağımlılık yoktur; aynı ürün farklı adetlerle alınabilir.",
+          "E": "Her satır tek bir ürünü tutuyor; satırlara bölünmüş çoklu ürün tam olarak 1NF'nin istediği biçimdir."
+        },
+        "tip": "Composite key'li bir tabloda her sütun için 'Bunu bilmek için key'in hepsine mi ihtiyacım var?' diye sor; cevap 'hayır' ise o sütun başka tabloya aittir.",
+        "clues": [
+          "`(siparis_id, urun_id)`"
+        ]
+      }
+    },
+    {
+      "id": "db-a-08",
+      "n": 8,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "`people` tablosunda `(soyad, ad)` sırasıyla composite B-tree index var. Hangi koşulda index, aranan satırların hepsinin bulunduğu tek bir bitişik aralığa doğrudan inmeyi sağlar?",
+      "options": {
+        "A": "`WHERE ad = 'Ayşe'`",
+        "B": "`WHERE ad = 'Ayşe' OR soyad = 'Yılmaz'`",
+        "C": "`WHERE soyad LIKE '%lmaz'`",
+        "D": "`WHERE soyad = 'Yılmaz' AND ad >= 'E'`",
+        "E": "`WHERE UPPER(soyad) = 'YILMAZ' AND ad = 'Ayşe'`"
+      },
+      "answer": "D",
+      "tags": [
+        "db.index"
+      ],
+      "explain": {
+        "short": "Index önce soyada, eşit soyadlar içinde ada göre sıralıdır; soyad eşitliği ve ad aralığı tek bir bitişik parçaya karşılık gelir.",
+        "why": "Composite index telefon rehberi gibidir: önce soyada, aynı soyadlılar kendi içinde ada göre dizilir. 'Yılmaz' soyadlıların bloğuna inip orada 'E' harfinden sonrasını okumak tek bir kesintisiz aralıktır. Yalnızca ada göre arayan biri ise rehberde her soyadın içindeki 'Ayşe'leri tek tek bulmak zorundadır; bunlar dağınık yerlerdedir.",
+        "others": {
+          "A": "İlk sütun koşulda yok; aynı adlı kişiler her soyadın içine dağılmıştır, tek bir aralık oluşmaz.",
+          "B": "OR'un bir kolu yalnızca ikinci sütunu kullanıyor; o kol için tüm index ya da tablo taranmalıdır.",
+          "C": "Baştaki joker karakter yüzünden aranan değerin başı bilinmiyor; sıralı yapıda nereye ineceğin belli değildir.",
+          "E": "Index `soyad`'ın kendi değerlerine göre sıralıdır, `UPPER(soyad)`'a göre değil; fonksiyon sarılan sütunda index'e inilemez."
+        },
+        "tip": "Composite index soldan sağa kullanılır: eşitlikle verilen baştaki sütunlar, ardından en fazla bir aralık. Sütun sırasını sorgu desenine göre seç."
+      }
+    },
+    {
+      "id": "db-a-09",
+      "n": 9,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "Zeynep'in blog ana sayfası aşağıdaki gibi çalışıyor; `sorgu` her çağrıldığında veritabanına ayrı bir istek gidiyor. Sayfa bir kez açıldığında veritabanına toplam kaç sorgu gider?",
+      "code": "posts = sorgu(\"SELECT * FROM posts ORDER BY id DESC LIMIT 20\")\nfor p in posts:\n  p.author = sorgu(\"SELECT * FROM users WHERE id = ?\", p.author_id)\n  p.comments = sorgu(\"SELECT * FROM comments WHERE post_id = ?\", p.id)\nrender(posts)",
+      "options": {
+        "A": "3",
+        "B": "21",
+        "C": "41",
+        "D": "60",
+        "E": "401"
+      },
+      "answer": "C",
+      "tags": [
+        "db.query"
+      ],
+      "explain": {
+        "short": "Bir liste sorgusu, ardından 20 gönderinin her biri için iki sorgu: 1 + 20 × 2 = 41.",
+        "why": "Bu desen N+1 sorunudur: listeyi getiren bir sorgu, sonra listedeki her öğe için ayrı sorgular. Burada her gönderi için hem yazar hem yorumlar ayrı çekildiğinden döngü 40 sorgu üretir, baştaki listeyle 41 olur. Markete bir liste ile bir kez gitmek yerine her ürün için ayrı ayrı gidip gelmek gibidir; ürünler ucuz olsa da yol masrafı birikir.",
+        "others": {
+          "A": "Döngüdeki sorguların kendiliğinden birleştirileceği sanılıyor; burada her çağrı ayrı bir istektir.",
+          "B": "Döngüde yalnızca bir sorgu sayılmış; her turda iki ayrı sorgu var.",
+          "D": "Gönderilerin de tek tek çekildiği sanılmış; gönderiler baştaki tek sorguyla toplu geliyor.",
+          "E": "Yorum sorgusu yazar sorgusunun içinde iç içe sanılmış; iki sorgu aynı döngüde yan yana, çarpılmaz."
+        },
+        "tip": "Bir sayfanın kaç sorgu attığını geliştirme ortamında sayan bir log aç; sayı liste boyuyla birlikte artıyorsa N+1 vardır.",
+        "clues": [
+          "for p in posts:"
+        ]
+      }
+    },
+    {
+      "id": "db-a-10",
+      "n": 10,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "`orders` tablosunda 10 milyon satır var; `status` sütununda B-tree index var ve tablo istatistikleri güncel. Satırların %95'inin durumu `'tamamlandi'`. `WHERE status = 'tamamlandi'` sorgusunun planında optimizer index yerine tablonun tamamını sırayla okumayı seçiyor. En doğru yorum hangisidir?",
+      "options": {
+        "A": "Index bozulmuştur; yeniden oluşturulursa optimizer onu kullanır",
+        "B": "B-tree index yalnızca benzersiz değerli sütunlarda kullanılabilir",
+        "C": "Metin sütunlarındaki index'ler eşitlik aramasında kullanılamaz",
+        "D": "Optimizer yanılıyor; index'i kullanmaya zorlamak sorguyu belirgin biçimde hızlandırır",
+        "E": "Satırların çoğu dönecekse index'ten tek tek erişmek sıralı okumadan pahalıdır"
+      },
+      "answer": "E",
+      "tags": [
+        "db.index"
+      ],
+      "explain": {
+        "short": "Index, az sayıda satır seçen sorgularda kazandırır; tablonun %95'i dönecekse sıralı tam tarama daha ucuzdur ve optimizer bunu doğru seçer.",
+        "why": "Index ile okumak, her eşleşme için index'ten satırın yerini bulup tabloda o sayfaya ayrıca gitmek demektir; bu sayfalar diskte dağınıktır. 9,5 milyon satır için bu kadar dağınık erişim, tabloyu baştan sona sırayla okumaktan çok daha pahalıdır. Kütüphanedeki kitapların neredeyse hepsini isteyen biri kataloğa bakıp rafları tek tek dolaşmaz, rafları baştan sona tarar.",
+        "others": {
+          "A": "İstatistikler güncel ve seçim maliyet hesabına dayanıyor; index'i yeniden kurmak planı değiştirmez.",
+          "B": "B-tree tekrar eden değerleri de tutar; benzersizlik şartı yoktur.",
+          "C": "Metin sütunlarında B-tree index eşitlik aramasında sorunsuz kullanılır.",
+          "D": "Bu seçicilikte index'i zorlamak milyonlarca dağınık erişim üretir ve sorguyu yavaşlatır."
+        },
+        "tip": "Düşük seçicilikteki bir sütunda index ancak nadir değeri ararken işe yarar (ör. %1'lik `'iade'`); sık değeri arayan sorgular için index'e güvenme.",
+        "clues": [
+          "%95"
+        ]
+      }
+    },
+    {
+      "id": "db-a-11",
+      "n": 11,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki `musteriler` tablosunda sorgu hangi üç sayıyı döndürür?",
+      "code": "musteriler (ad, telefon, sehir):\n  (Ayşe, '555 01', İzmir)    (John, NULL, İzmir)\n  (Mehmet, '532 02', NULL)   (Elif, NULL, Ankara)\n  (Can, '544 03', Ankara)\n\nSELECT COUNT(*), COUNT(telefon), COUNT(DISTINCT sehir)\nFROM musteriler",
+      "options": {
+        "A": "5, 3, 2",
+        "B": "5, 5, 3",
+        "C": "5, 3, 3",
+        "D": "2, 3, 2",
+        "E": "5, 5, 2"
+      },
+      "answer": "A",
+      "tags": [
+        "db.sql"
+      ],
+      "explain": {
+        "short": "`COUNT(*)` satırları sayar (5), `COUNT(sütun)` NULL olmayan değerleri sayar (3), `COUNT(DISTINCT sütun)` NULL'u saymadan farklı değerleri sayar (İzmir, Ankara: 2).",
+        "why": "`COUNT(*)` satırın içeriğine bakmaz; her satır bir sayılır. Bir sütun verildiğinde ise yalnızca o sütunu dolu olan satırlar sayılır: telefonu olan Ayşe, Mehmet ve Can. `DISTINCT` farklı değerleri sayarken de NULL'u bir değer olarak görmez; Mehmet'in boş şehri ayrı bir şehir sayılmaz. Bir anket formunda 'kaç kişi katıldı' ile 'kaç kişi telefon alanını doldurdu' iki ayrı sorudur.",
+        "others": {
+          "B": "`COUNT(telefon)`'un NULL'ları da saydığı ve NULL'un ayrı bir şehir olduğu sanılıyor; iki toplama fonksiyonu da NULL'u atlar.",
+          "C": "Telefon sayımı doğru ama NULL şehir ayrı bir değer sayılmış; `COUNT(DISTINCT ...)` NULL'u saymaz.",
+          "D": "`COUNT(*)`'ın içinde NULL olan satırları atladığı sanılıyor; `COUNT(*)` her satırı sayar.",
+          "E": "Şehir sayımı doğru ama `COUNT(telefon)` NULL'ları da saymış gibi düşünülmüş."
+        },
+        "tip": "Doldurulma oranını tek sorguda görmek için `COUNT(sütun) * 1.0 / COUNT(*)` işine yarar; bu fark NULL'ların sayılmamasından gelir."
+      }
+    },
+    {
+      "id": "db-a-12",
+      "n": 12,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "Zeynep'in forumunda konu listesi her konunun yorum sayısını gösteriyor; sayı her açılışta 50 milyon satırlık `comments` tablosundan `COUNT` ile hesaplanıyor. Zeynep `topics` tablosuna bir `yorum_sayisi` sütunu ekleyip listeyi buradan okumaya karar veriyor. Bu denormalizasyonla hangi sorumluluğu üstlenmiş olur?",
+      "options": {
+        "A": "`comments` tablosundaki foreign key'i kaldırmak zorunda kalır",
+        "B": "Yorum her eklenip silindiğinde sayacı da aynı transaction'da güncellemek",
+        "C": "Tablo genişlediği için konu listesinin daha yavaş okunmasını kabul etmek",
+        "D": "Ek bir iş yok; veritabanı yeni sütunu `comments` tablosuna göre kendisi günceller",
+        "E": "Tablo 1NF'yi bozduğu için yorumları da `topics` tablosuna taşımak"
+      },
+      "answer": "B",
+      "tags": [
+        "db.model"
+      ],
+      "explain": {
+        "short": "Kopyalanmış bir değer kaynağıyla kendiliğinden senkron kalmaz; her yorum yazma ve silme işlemi sayacı da güncellemelidir.",
+        "why": "Artık yorum sayısı iki yerde yaşıyor: `comments` satırlarında ve `yorum_sayisi` sütununda. Biri değişip diğeri değişmezse liste yanlış sayı gösterir. Güncellemeyi yorumla aynı transaction'a koymak, ikisinin birlikte ya başarılı ya başarısız olmasını sağlar. Kafedeki Emre her satışta hem kasaya para koyar hem deftere yazar; birini atlarsa akşam sayım tutmaz.",
+        "others": {
+          "A": "Sayaç sütunu foreign key'i etkilemez; yorumlar hâlâ konuya bağlanabilir.",
+          "C": "Tam tersine, okuma 50 milyon satırlık sayım yerine tek bir sütun okumaya iner; kazanç budur.",
+          "D": "Sıradan bir sütunu veritabanı kendiliğinden güncellemez; bunu uygulama ya da bir trigger yapmalıdır.",
+          "E": "Tek bir sayı sütunu 1NF'yi bozmaz; yorumlar kendi tablosunda kalır."
+        },
+        "tip": "Denormalize ettiğin her alan için 'Bunu kim, ne zaman güncelliyor?' sorusunun yazılı bir cevabı olsun; yoksa sayaç yavaş yavaş kayar."
+      }
+    },
+    {
+      "id": "db-a-13",
+      "n": 13,
+      "section": "db",
+      "level": 201,
+      "passage": null,
+      "stem": "`orders.created_at` sütununda B-tree index olmasına rağmen Emre'nin sorgusunun planı aşağıdaki gibi. Sebep ve doğru düzeltme hangisidir?",
+      "code": "EXPLAIN SELECT id, total FROM orders\nWHERE date(created_at) = '2026-03-01';\n\nSeq Scan on orders\n  Filter: (date(created_at) = '2026-03-01')",
+      "options": {
+        "A": "Index saat bilgisini de tuttuğu için gün araması yapılamaz; ayrı bir gün sütunu şarttır",
+        "B": "İstatistikler eskidir; `ANALYZE` çalıştırınca optimizer index'i kullanır",
+        "C": "Index ham değerlere göre sıralı, `date()` sonucuna göre değil; koşul aralık olmalı",
+        "D": "`SELECT` listesi index'te olmayan sütun içerdiği için index kullanılamaz",
+        "E": "Tarih sütunlarında B-tree işe yaramaz; bunun yerine hash index gerekir"
+      },
+      "answer": "C",
+      "tags": [
+        "db.query",
+        "db.index"
+      ],
+      "explain": {
+        "short": "Sütun bir fonksiyona sarılınca index'teki sıralı değerlerle doğrudan eşleşilemez; `created_at >= '2026-03-01' AND created_at < '2026-03-02'` aynı satırları index ile bulur.",
+        "why": "Index `created_at` değerlerinin kendisini sıralı tutar. Koşul `date(created_at)` üzerinde olunca veritabanı her satır için fonksiyonu hesaplayıp karşılaştırmak zorunda kalır, yani tüm tabloyu okur. Aynı günü bir zaman aralığı olarak yazmak, index'te o günün başına inip sonuna kadar okumayı sağlar. Doğum tarihine göre sıralı bir listede 'mart ayında doğanları' ararken her kişinin ayını tek tek hesaplamak yerine 1 Mart ile 31 Mart arasını okursun.",
+        "others": {
+          "A": "Ayrı sütun gerekmez; günü bir zaman aralığına çevirmek (ya da ifade üzerinde index kurmak) yeterlidir.",
+          "B": "Sorun tahmin değil, koşulun biçimi; istatistik yenilense de fonksiyonlu koşul bu index'e inemez.",
+          "D": "Index'te olmayan sütunlar satıra gidilerek okunur; bu, index'le arama yapılmasını engellemez.",
+          "E": "Hash index de ham değerleri tutar ve aralık aramasını hiç desteklemez; B-tree tarih için doğru seçimdir."
+        },
+        "tip": "WHERE'de index'li bir sütunu fonksiyona, tip dönüşümüne ya da hesaba sokuyorsan dur; dönüşümü sütuna değil sabit tarafa uygula.",
+        "clues": [
+          "date(created_at)"
+        ]
+      }
+    },
+    {
+      "id": "db-a-14",
+      "n": 14,
+      "section": "db",
+      "level": 301,
+      "passage": null,
+      "stem": "Elif, hiç siparişi olmayan müşterileri bulmak için aşağıdaki sorguyu yazıyor. Siparişsiz müşteriler olduğu kesin, ama sorgu hiç satır döndürmüyor. İki sütun da aynı tamsayı tipinde ve `orders` tablosunda misafir siparişleri için `customer_id` değeri NULL olan satırlar var. Sebep hangisidir?",
+      "code": "SELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders)",
+      "options": {
+        "A": "Alt sorgu tekrar eden `customer_id` değerleri döndürdüğü için `NOT IN` hiçbir satırı eşleştiremez",
+        "B": "`customer_id` üzerinde index olmadığı için optimizer alt sorgunun sonucunu boş kabul eder",
+        "C": "Listede NULL olduğundan `id NOT IN (...)` hiçbir satır için doğru olamaz, sonuç bilinmez kalır",
+        "D": "`NOT IN` yalnızca sabit değer listeleriyle çalışır; alt sorgu kullanılınca sonuç boş döner",
+        "E": "Alt sorgu her müşteri için yeniden çalıştığından zaman aşımına uğrar ve boş sonuç döner"
+      },
+      "answer": "C",
+      "tags": [
+        "db.sql"
+      ],
+      "explain": {
+        "short": "`x NOT IN (a, b, NULL)` demek `x <> a AND x <> b AND x <> NULL` demektir; son parça hiçbir zaman doğru olmadığı için koşul hiçbir satırda sağlanmaz.",
+        "why": "SQL'de NULL 'bilinmeyen' demektir; `5 <> NULL` ifadesi yanlış değil bilinmez döner. AND ile bağlanan zincirde bir parça bilinmezse sonuç da ya yanlış ya bilinmez olur, asla doğru olmaz; WHERE de yalnızca doğru olan satırları geçirir. Kapıdaki görevliye 'Listede adı olmayanları al' dendi ama listenin bir satırı okunmuyor; görevli 'Belki o satırda senin adın yazıyordur' diye kimseyi içeri almaz. `NOT EXISTS` kullanmak ya da alt sorguda NULL'ları elemek sorunu çözer.",
+        "others": {
+          "A": "Tekrar eden değerler `NOT IN`'in sonucunu değiştirmez; liste kümesi aynı kalır.",
+          "B": "Index yalnızca hızı etkiler; optimizer index yok diye sonucu değiştiremez.",
+          "D": "`NOT IN` alt sorguyla geçerlidir ve listede NULL yoksa doğru çalışır.",
+          "E": "Zaman aşımı boş sonuç değil hata verir; ayrıca bu alt sorgu dış sorguya bağlı değildir."
+        },
+        "tip": "'Diğer tabloda karşılığı olmayanlar' sorgularında alışkanlık olarak `NOT EXISTS` ya da `LEFT JOIN ... WHERE sag.id IS NULL` kullan; NULL tuzağına düşmezler.",
+        "clues": [
+          "NOT IN",
+          "NULL olan satırlar var"
+        ]
+      }
+    },
+    {
+      "id": "db-a-15",
+      "n": 15,
+      "section": "db",
+      "level": 301,
+      "passage": null,
+      "stem": "Çok kiracılı bir uygulamada en sık sorgu `WHERE tenant_id = ? AND created_at >= ? ORDER BY created_at LIMIT 50`. John index'i `(created_at, tenant_id)` olarak kurmuş; Priya `(tenant_id, created_at)` öneriyor. Priya'nın önerisi neden daha iyidir?",
+      "options": {
+        "A": "En seçici sütun her zaman başa konmalıdır ve `tenant_id` her durumda daha seçicidir",
+        "B": "Hiçbir açıdan daha iyi değildir; optimizer index sütunlarını sorguya göre yeniden sıralar",
+        "C": "Timestamp tipindeki sütunlar composite index'in ilk sütunu olarak kullanılamaz",
+        "D": "Eşitlik sütunu başta olunca kiracının satırları bitişik ve tarihe göre sıralı durur",
+        "E": "`(tenant_id, created_at)` index'i daha az yer kaplar ve tamamen belleğe sığar"
+      },
+      "answer": "D",
+      "tags": [
+        "db.index"
+      ],
+      "explain": {
+        "short": "Eşitlik koşulu başta, aralık ve sıralama sütunu arkada olunca index'te tek bir bitişik ve zaten sıralı parça okunur; LIMIT 50 olunca 50 satırda durulur.",
+        "why": "Priya'nın index'inde bir kiracının bütün satırları yan yana ve tarih sırasındadır: o kiracının bloğuna inip tarihten itibaren 50 satır okumak yeter, ayrıca sıralama da gerekmez. John'un index'inde ise önce tarihe göre dizilim var; verilen tarihten sonraki bütün kiracıların satırları karışık durur ve doğru kiracınınkiler bulunana kadar başkalarınınki okunup atlanır. Okulda öğrenci dosyaları önce sınıfa, sonra tarihe göre dizilmişse 9-B'nin mart kayıtları bir çekmecede yan yanadır; önce tarihe göre dizilmişse mart çekmecesindeki bütün sınıfları elemek gerekir.",
+        "others": {
+          "A": "'En seçici sütun başa' kuralı bir efsanedir; belirleyici olan sorgunun eşitlik ve aralık yapısıdır.",
+          "B": "Composite index'in sırası fiziksel dizilimdir; optimizer onu değiştiremez, yalnızca kullanır ya da kullanmaz.",
+          "C": "Timestamp ilk sütun olabilir; burada sorun tipte değil, aralık sütununun eşitlik sütunundan önce gelmesindedir.",
+          "E": "İki index aynı sütunları tuttuğu için boyutları yaklaşık aynıdır; fark okunan satır sayısındadır."
+        },
+        "tip": "Composite index tasarlarken sırayı şöyle kur: önce eşitlikle filtrelenen sütunlar, sonra aralık ya da ORDER BY sütunu.",
+        "clues": [
+          "tenant_id = ?",
+          "created_at >= ?"
+        ]
+      }
+    },
+    {
+      "id": "db-a-16",
+      "n": 16,
+      "section": "db",
+      "level": 301,
+      "passage": null,
+      "stem": "Ayşe, N+1 sorununu çözmek için 50 gönderiyi yorumlarıyla birlikte `posts.*` ve `comments.*` seçen tek bir JOIN sorgusuyla çekiyor. Her gönderinin ortalama 400 yorumu ve 20 KB'lık bir `body` sütunu var. Sayfa eskisinden yavaşladı ve uygulamanın bellek kullanımı fırladı. En olası sebep hangisidir?",
+      "options": {
+        "A": "Tek sorgu her zaman N+1'den yavaştır; eski yapıya dönmek gerekir",
+        "B": "JOIN içeren sorgularda veritabanı index kullanamaz, iki tabloyu da baştan tarar",
+        "C": "Sorgu sayısı azalınca pool'daki bağlantılar boşta kalıp kopar",
+        "D": "Her yorum satırı gönderinin `body`'sini yeniden taşır; ~400 MB veri gelir",
+        "E": "JOIN maliyeti yorum sayısıyla üstel büyüdüğü için sorgu uzar"
+      },
+      "answer": "D",
+      "tags": [
+        "db.query"
+      ],
+      "explain": {
+        "short": "JOIN sonucu 50 × 400 = 20.000 satırdır ve her satır gönderinin 20 KB'lık `body`'sini yeniden içerir: yaklaşık 400 MB.",
+        "why": "Bire-çok join'de 'bir' tarafın sütunları 'çok' tarafın her satırında tekrarlanır. Gönderi gövdesi küçük olsaydı bu tekrar önemsiz kalırdı; 20 KB olunca aynı metin 400 kez ağdan gelir ve bellekte tutulur. İki sorgu kullanmak, yani önce 50 gönderi, sonra `WHERE post_id IN (...)` ile yorumlar, hem N+1'i önler hem tekrarı kaldırır. Bir sınıfın 30 öğrencisine aynı 20 sayfalık duyuruyu tek tek fotokopiyle göndermek yerine panoya bir kez asmak gibidir.",
+        "others": {
+          "A": "Tek sorgu çoğu zaman N+1'den hızlıdır; buradaki sorun sorgu sayısı değil sonucun boyutu.",
+          "B": "Join'ler `post_id` gibi sütunlardaki index'leri rahatça kullanır.",
+          "C": "Daha az sorgu bağlantıları koparmaz; bu belirtiyle de ilgisi yoktur.",
+          "E": "Satır sayısı yorum sayısıyla doğrusal artar; sorun büyüme hızı değil, her satırın şişkin olması."
+        },
+        "tip": "Eager loading seçerken 'bir' tarafı büyükse JOIN yerine ikinci bir `IN` sorgusu kullan; çoğu ORM bu iki stratejiyi ayrı ayrı sunar.",
+        "clues": [
+          "20 KB",
+          "400 yorumu"
+        ]
+      }
+    },
+    {
+      "id": "db-a-17",
+      "n": 17,
+      "section": "db",
+      "level": 301,
+      "passage": null,
+      "stem": "Emre'nin e-ticaret şemasında `orders` tablosu teslimat adresini kendisi tutmuyor; müşterinin `customer_addresses` tablosundaki adres satırını foreign key ile gösteriyor. Müşteri adresini değiştirince uygulama bu satırı yerinde güncelliyor ve müşterinin geçen yılki faturalarında da yeni adres görünmeye başlıyor. Bu durumu en iyi açıklayan ifade hangisidir?",
+      "options": {
+        "A": "Foreign key'de `ON UPDATE CASCADE` eksik olduğu için eski siparişler güncellenmemiş",
+        "B": "Şema 3NF'ye tam uymuyor; adres sütunları ayrı bir tabloya daha bölünmeli",
+        "C": "Fatura sorgusunda LEFT JOIN yerine INNER JOIN kullanıldığı için yanlış adres satırı geliyor",
+        "D": "Adres tablosunda index olmadığı için veritabanı eski değerleri okuyamıyor",
+        "E": "Teslimat adresi siparişin o anki olgusu; siparişe kopyalanması gereksiz tekrar değildir"
+      },
+      "answer": "E",
+      "tags": [
+        "db.model"
+      ],
+      "explain": {
+        "short": "Siparişin teslimat adresi, müşterinin bugünkü adresi ile aynı bilgi değildir; sipariş anındaki değer siparişin kendi olgusudur ve siparişte saklanmalıdır.",
+        "why": "Normalizasyon aynı olgunun tekrarını önler; ama 'müşterinin şu anki adresi' ile 'bu siparişin gönderildiği adres' farklı olgulardır. İlki değişebilir, ikincisi sipariş verildiği an donar. Siparişi değişebilir bir satıra bağlamak geçmişi bugünün değeriyle yeniden yazar. Bir fotoğrafın altına 'Mehmet'in o yılki evi' yazmak yerine 'Mehmet'in evi' yazarsan, Mehmet taşındığında albüm yanlış ev gösterir.",
+        "others": {
+          "A": "Sorun eski siparişlerin güncellenmemesi değil, yeni adresi göstermesi; cascade yalnızca key değişikliklerini yayar, adresin içeriğiyle ilgisi yoktur.",
+          "B": "Daha fazla bölmek tarihçeyi geri getirmez; sorun tekrarın fazlalığı değil, zamanla değişen bir değerin paylaşılması.",
+          "C": "Join türü hangi satırların geldiğini belirler; gelen adres satırının güncel olması join türünden bağımsızdır.",
+          "D": "Index okunabilecek veriyi değil hızı belirler; eski adres yerinde güncellenip silinmiştir."
+        },
+        "tip": "Fiyat, adres, vergi oranı gibi 'o an neydi' sorusunun önemli olduğu değerleri işlem satırına kopyala ya da kaynak satırları değiştirilemez, sürümlü kayıtlar olarak tut."
+      }
+    },
+    {
+      "id": "db-a-18",
+      "n": 18,
+      "section": "db",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir olay kayıt tablosuna saniyede 8.000 satır yazılıyor. Yıllar içinde farklı ekipler 9 secondary index eklemiş; index kullanım istatistikleri bunların 6'sının aylardır hiç okunmadığını gösteriyor. Insert gecikmesi, tablonun ilk günlerindekinin 4 katına çıkmış. Bu yavaşlamayı en iyi açıklayan ifade hangisidir?",
+      "options": {
+        "A": "Her insert 9 index'e de kayıt yazar; hiç okunmayan 6 index yalnızca maliyettir",
+        "B": "Index'ler okunurken tabloyu kilitlediği için insert'ler sıra bekler",
+        "C": "Index sayısı yalnızca disk alanını etkiler; yavaşlığın sebebi başka bir yerdedir",
+        "D": "Index'ler insert anında değil gece toplu güncellenir; gecikme bu işten kaynaklanır",
+        "E": "Kullanılmayan index'ler optimizer'ı şaşırtır ve her insert için yanlış plan seçilir"
+      },
+      "answer": "A",
+      "tags": [
+        "db.index"
+      ],
+      "explain": {
+        "short": "Her secondary index, her insert'te ayrıca güncellenen bir B-tree'dir; 9 index bir satır yazmayı 10 yapıya yazmaya çevirir ve okunmayanlar karşılığında hiçbir şey vermez.",
+        "why": "Satır tabloya yazılırken her index'te de doğru yere bir kayıt eklenmelidir; bu, index başına ek sayfa okuma, yazma ve zaman zaman sayfa bölünmesi demektir. Okunan index bu maliyeti sorgu hızıyla geri öder; hiç okunmayan index ise saf yüktür. Bir derneğin üye listesini dokuz ayrı defterde farklı sıralarla tutan John, her yeni üyede dokuz deftere yazar; altısına kimse bakmıyorsa o emek boşa gider.",
+        "others": {
+          "B": "Okuyan sorgular index'i paylaşımlı okur; ayrıca 6 index hiç okunmuyor, bekleme bunlardan gelemez.",
+          "C": "Index'ler yazma yolunun bir parçasıdır; sayıları arttıkça her insert'in işi de artar.",
+          "D": "Klasik B-tree index'ler satırla aynı işlemde senkron güncellenir; gece bekleyen bir toplu iş yoktur.",
+          "E": "Tek satırlık bir insert'in seçilecek bir erişim planı yoktur; maliyet plan değil, yazılan index sayısıdır."
+        },
+        "tip": "Yazma yoğun tablolarda index kullanım istatistiklerini düzenli kontrol et; aylardır okunmayan index'i kaldırmak çoğu zaman en ucuz performans kazancıdır.",
+        "clues": [
+          "9 secondary index",
+          "hiç okunmadığını"
+        ]
+      }
+    },
+    {
+      "id": "db-a-19",
+      "n": 19,
+      "section": "db",
+      "level": 301,
+      "passage": null,
+      "stem": "Gece yapılan bir toplu aktarımla `shipments` tablosu 2 bin satırdan 5 milyon satıra çıktı. Sabah, dün saniyeler süren bir rapor sorgusu dakikalar sürmeye başladı. `EXPLAIN ANALYZE` çıktısında `shipments` adımı için tahmin 1 satır, gerçek 480.000 satır; optimizer bu adımı nested loop join'in dış tarafına koymuş. En olası kök sebep hangisidir?",
+      "options": {
+        "A": "Tablo istatistikleri aktarım öncesini yansıtıyor; yanlış tahmin yanlış plana yol açtı",
+        "B": "Nested loop join her durumda yavaş bir algoritmadır; veritabanı yanlış yapılandırılmış",
+        "C": "Sorgunun kullandığı index aktarım sırasında silindiği için tablo taranıyor",
+        "D": "Sunucunun belleği yetersiz kaldığı için 480.000 satır diske taşıyor",
+        "E": "Sorgu hatalı yazılmış; 1 satır dönmesi gereken yerde 480.000 satır dönüyor"
+      },
+      "answer": "A",
+      "tags": [
+        "db.query"
+      ],
+      "explain": {
+        "short": "Optimizer 1 satır bekleyip ona uygun nested loop'u seçti; istatistikler toplu aktarımdan sonra yenilenmediği için tahmin gerçeğin yüz binlerce kat altında kaldı.",
+        "why": "Planlar, tablodaki satır sayısı ve değer dağılımı hakkındaki istatistiklerden tahmin edilir. Dış tarafta 1 satır olsaydı iç tarafı bir kez aramak harika bir plan olurdu; 480.000 satırda iç taraf 480.000 kez aranır. İstatistikleri yenilemek (`ANALYZE`) optimizer'ın gerçeği görmesini ve muhtemelen hash join seçmesini sağlar. Elif'in eski bilgiyle 'Bu akşam yemeğe iki kişi gelecek' diye tek tava hazırlaması, ama kapıya kırk kişinin gelmesi gibidir.",
+        "others": {
+          "B": "Nested loop, dış taraf küçükken en iyi algoritmadır; sorun algoritma değil, dış tarafın büyüklüğünün yanlış tahmin edilmesi.",
+          "C": "Index silinmiş olsaydı plan farklı bir erişim yolu gösterirdi; bu, 1'e karşı 480.000'lik tahmin hatasını açıklamaz.",
+          "D": "Bellek baskısı tahmin ile gerçek arasındaki bu uçurumu açıklamaz; asıl sorun yanlış seçilen plan.",
+          "E": "1 satır optimizer'ın tahminidir, sorgunun beklenen sonucu değil; gerçek veri gerçekten 480.000 satır."
+        },
+        "tip": "EXPLAIN ANALYZE'da tahmin ile gerçek arasında 10 katı aşan fark varsa önce istatistiklere bak; büyük toplu yüklemelerden sonra istatistiği elle yenilemeyi işin parçası yap.",
+        "clues": [
+          "tahmin 1 satır, gerçek 480.000 satır",
+          "2 bin satırdan 5 milyon satıra"
+        ]
+      }
+    },
+    {
+      "id": "db-a-20",
+      "n": 20,
+      "section": "db",
+      "level": 301,
+      "passage": null,
+      "stem": "Ayşe'nin 3 siparişi (toplam 300 TL) ve 2 ödemesi var. Aşağıdaki rapor sorgusu Ayşe için sipariş toplamını 600 TL, ödeme sayısını 6 gösteriyor. Sebep hangisidir?",
+      "code": "SELECT c.id, SUM(o.amount) AS siparis_toplami, COUNT(p.id) AS odeme_sayisi\nFROM customers c\nJOIN orders o   ON o.customer_id = c.id\nJOIN payments p ON p.customer_id = c.id\nGROUP BY c.id",
+      "options": {
+        "A": "`SUM` ve `COUNT` aynı sorguda olunca her biri diğerinin satırlarını da sayar",
+        "B": "İki bağımsız bire-çok join satırları çarpar: 3 sipariş × 2 ödeme = 6 satır",
+        "C": "INNER JOIN yerine LEFT JOIN kullanılmalıydı; eşleşmeyen satırlar toplamı bozuyor",
+        "D": "`payments` tablosunda Ayşe'nin ödemeleri iki kez kaydedilmiş, veri bozuk",
+        "E": "GROUP BY, SUM'dan sonra çalıştığı için ara toplamlar iki kez eklenir"
+      },
+      "answer": "B",
+      "tags": [
+        "db.sql"
+      ],
+      "explain": {
+        "short": "Siparişler ve ödemeler yalnızca müşteri üzerinden bağlı olduğu için her sipariş her ödemeyle eşleşir; 6 satırda her sipariş iki kez geçer.",
+        "why": "Join sonucu, Ayşe'nin 3 sipariş satırının her birini 2 ödeme satırının her biriyle eşleştirir ve 6 satır üretir. GROUP BY bu 6 satırı toplar: her sipariş tutarı 2 kez eklenir (600 TL) ve her ödeme 3 kez sayılır (6). Çözüm, siparişleri ve ödemeleri ayrı alt sorgularda müşteri başına toplayıp sonra birleştirmektir. Üç tişört ile iki pantolonun bütün kombinlerini sayarsan 6 kombin bulursun, ama dolapta 6 tişört yoktur.",
+        "others": {
+          "A": "Toplama fonksiyonları birbirini etkilemez; ikisi de aynı çoğaltılmış 6 satır üzerinde çalışıyor.",
+          "C": "Ayşe'nin hem siparişi hem ödemesi var; LEFT JOIN de aynı 6 satırı üretir.",
+          "D": "Kökte 2 ödeme olduğu verilmiş; ödeme sayısının 6 çıkması verinin değil join'in sonucudur.",
+          "E": "Gruplama satırları birleştirir, toplamları iki kez eklemez; çoğalma join aşamasında oluşur."
+        },
+        "tip": "Bir tabloya iki ayrı bire-çok ilişkiyi aynı sorguda join'leyip topluyorsan dur; her birini önce kendi alt sorgusunda topla.",
+        "clues": [
+          "3 siparişi",
+          "2 ödemesi",
+          "JOIN payments p ON p.customer_id = c.id"
+        ]
+      }
+    },
+    {
+      "id": "db-a-21",
+      "n": 21,
+      "section": "db",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir pazaryerinin satıcı panelindeki en sık sorgu: `WHERE store_id = ? AND status = ? ORDER BY created_at DESC LIMIT 20`. `orders` tablosunda 300 milyon satır, 5.000 mağaza ve 6 durum var; sorgu saniyede 2.000 kez geliyor ve p99 gecikme 50 ms altında kalmalı. Tabloda şu an yalnızca primary key var ve bu sorgu için tek bir index eklenecek. En uygun index hangisidir?",
+      "options": {
+        "A": "`(created_at, store_id, status)`",
+        "B": "`(store_id, status, created_at)`",
+        "C": "`(status, created_at)`",
+        "D": "`(store_id, status)`",
+        "E": "`(store_id)`"
+      },
+      "answer": "B",
+      "tags": [
+        "db.index"
+      ],
+      "explain": {
+        "short": "İki eşitlik sütunu başta, sıralama sütunu sonda olunca mağaza ve durum için satırlar bitişik ve zaten tarihe göre sıralıdır; son 20'si doğrudan okunur.",
+        "why": "Bu index'te bir mağazanın belirli durumdaki siparişleri tek bir bloktur ve blok içinde `created_at` sırasıyla durur. Veritabanı bloğun sonuna inip geriye doğru 20 satır okur ve durur; ne ek filtreleme ne sıralama gerekir. Bu, tablo büyüdükçe de sabit kalan bir maliyettir ve 50 ms hedefi için güvenli olan tek seçenektir. Bir apartmanda posta kutuları önce daireye, sonra konuya, sonra tarihe göre dizilmişse Zeynep'in en yeni faturalarını almak bir hamlede biter.",
+        "others": {
+          "A": "Aralık ya da sıralama sütunu başta olunca son siparişler tüm mağazalardan karışık gelir; doğru mağazayı bulana kadar çok sayıda satır atlanır.",
+          "C": "Mağaza koşulu index'te olmadığı için o durumdaki tüm mağazaların siparişleri taranıp elenir.",
+          "D": "Satırlar bulunur ama tarihe göre sıralı değildir; mağazanın o durumdaki bütün siparişleri okunup sıralanır.",
+          "E": "Mağazanın tüm siparişleri okunup durum filtrelenir ve sıralanır; büyük mağazalarda bu yüz binlerce satır demektir."
+        },
+        "tip": "`WHERE eşitlikler + ORDER BY + LIMIT` deseni için index'i eşitlik sütunları, ardından sıralama sütunu olarak kur; plan 'sort' adımı göstermiyorsa doğru yoldasın."
+      }
+    },
+    {
+      "id": "db-a-22",
+      "n": 22,
+      "section": "db",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir e-ticaret sitesinde ürün sayfası 6 tabloyu join'liyor (ürün, kategori, marka, fiyat, stok, satıcı) ve 40 ms sürüyor; join sütunlarında index'ler zaten var. Okumalar yazmaların 1.000 katı. Kategori ve marka adları ayda birkaç kez değişiyor ve birkaç dakika eski görünmeleri kabul; fiyat ve stok ise her zaman anlık doğru olmalı. Hedef, bu kısıtları bozmadan join sayısını azaltmak. En uygun karar hangisidir?",
+      "options": {
+        "A": "Altı tabloyu tek geniş bir tabloda birleştirip fiyat ve stoğu da oraya kopyalamak",
+        "B": "Kategori ve marka adını ürün satırına kopyalayıp değişince arkada güncellemek",
+        "C": "Ürün sayfasının tamamını bir saat boyunca cache'te tutup join'i hiç çalıştırmamak",
+        "D": "Join sütunlarının her birine ek olarak ikinci bir index daha tanımlamak",
+        "E": "Altı tabloyu ayrı sorgularla çekip birleştirme işini uygulama koduna taşımak"
+      },
+      "answer": "B",
+      "tags": [
+        "db.model"
+      ],
+      "explain": {
+        "short": "Yalnızca nadiren değişen ve kısa süre bayat kalabilen alanları denormalize etmek join'i azaltır; anlık doğru olması gereken fiyat ve stok kaynaktan okunmaya devam eder.",
+        "why": "Denormalizasyonun bedeli kopyanın bayat kalabilmesidir; bu bedel yalnızca bayatlığın kabul edildiği alanlarda ödenebilir. Kategori ve marka adı ayda birkaç kez değişiyor ve dakikalarca eski görünmesi sorun değil; bunları ürün satırına kopyalamak iki join'i kaldırır. Fiyat ve stok her an değişebilir ve yanlış gösterilmeleri satış hatasına yol açar. Can'ın kafesinde menü panosundaki ürün adları ayda bir yeniden yazılır, ama 'tükendi' etiketi anında değişmek zorundadır.",
+        "others": {
+          "A": "Fiyat ve stoğun kopyası her değişiklikte güncellenmeli; gecikirse anlık doğruluk kısıtı bozulur.",
+          "C": "Bir saatlik cache fiyat ve stoğu bir saat bayat gösterebilir; bu açıkça kabul edilmiyor.",
+          "D": "Join sütunlarında index zaten var; aynı sütuna ikinci index okumayı hızlandırmaz, yalnızca yazmayı yavaşlatır.",
+          "E": "Aynı işi altı ağ gidiş-dönüşüyle yapmak join sayısını değil yalnızca yerini değiştirir ve genellikle daha yavaştır."
+        },
+        "tip": "Denormalize edeceğin her alan için iki şey yaz: ne sıklıkla değişiyor ve ne kadar bayat kalabilir. İkisi de rahatsa kopyala, biri bile sıkıysa kaynaktan oku.",
+        "clues": [
+          "birkaç dakika eski görünmeleri kabul",
+          "her zaman anlık doğru olmalı"
+        ]
+      }
+    },
+    {
+      "id": "db-a-23",
+      "n": 23,
+      "section": "db",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir sipariş API'si 100 siparişi müşteri bilgileriyle döndürüyor: siparişler tek sorguyla çekiliyor, sonra döngüde her sipariş için müşteri ayrı bir sorguyla geliyor. Uygulama sunucusu ile veritabanı farklı veri merkezlerinde; aralarındaki gidiş-dönüş süresi 15 ms. Her sorgu veritabanında yaklaşık 2 ms sürüyor, veritabanı CPU'su %10 civarında ve endpoint 1,7 sn sürüyor. En büyük kazancı hangi değişiklik sağlar?",
+      "options": {
+        "A": "Müşteri sorgusunda kullanılan `id` sütununa ayrıca bir index eklemek",
+        "B": "Veritabanını daha fazla işlemcisi olan güçlü bir makineye taşımak",
+        "C": "Okuma sorgularını veritabanının bir read replica'sına yönlendirmek",
+        "D": "Müşterileri tek bir `WHERE id IN (...)` sorgusuyla toplu çekmek",
+        "E": "Connection pool boyutunu 10'dan 50 bağlantıya çıkarmak"
+      },
+      "answer": "D",
+      "tags": [
+        "db.query"
+      ],
+      "explain": {
+        "short": "Süre neredeyse tamamen gidiş-dönüşlerden geliyor: 101 sorgu × yaklaşık 17 ms ≈ 1,7 sn. Sorgu sayısını 2'ye indirmek süreyi 35 ms civarına çeker.",
+        "why": "Her sorgunun veritabanındaki işi 2 ms, ama yolda geçen süre 15 ms; döngü bu yolu 100 kez sırayla tekrarlıyor. Bu yüzden darboğaz veritabanının hızı değil gidiş-dönüş sayısıdır. Müşterileri tek sorguda toplu çekmek 101 yolculuğu 2'ye indirir. Mehmet'in 100 mektubu postaneye tek tek götürüp her seferinde eve dönmesi yerine hepsini tek seferde götürmesi gibidir; postanedeki memurun hızı fark yaratmaz.",
+        "others": {
+          "A": "Müşteri `id`'si zaten hızlı aranıyor; sorgu başına 2 ms içinde kazanılacak bir şey neredeyse kalmamış.",
+          "B": "Veritabanı %10 CPU ile boşta; daha güçlü makine 2 ms'yi kısaltsa da 15 ms'lik yolu kısaltmaz.",
+          "C": "Replica yükü dağıtır ama gidiş-dönüş sayısı aynı kalır; yük zaten sorun değil.",
+          "E": "Döngü sorguları sırayla, tek bağlantı üzerinden atıyor; daha fazla bağlantı bu sıralı bekleyişi kısaltmaz."
+        },
+        "tip": "Yavaş bir endpoint'te önce sorgu sayısı × gidiş-dönüş süresini hesapla; bu çarpım toplam süreye yakınsa sorun veritabanında değil sorgu sayısındadır.",
+        "clues": [
+          "gidiş-dönüş süresi 15 ms",
+          "%10"
+        ]
+      }
+    },
+    {
+      "id": "db-a-24",
+      "n": 24,
+      "section": "db",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir IoT platformunda `telemetry` tablosuna saniyede 50.000 satır yazılıyor ve tablo 30 günlük veri, yaklaşık 130 milyar satır tutuyor. Canlı panel dakikada birkaç kez `WHERE device_id = ? AND ts > now() - 1 saat` sorgusunu çalıştırıyor; bunun için `(device_id, ts)` index'i var. Analistler haftada bir, 5 farklı sütuna göre filtreleyen keyfî sorgular çalıştırmak istiyor; bu sorguların birkaç saat sürmesi kabul. Ingest hızı düşmemeli. En uygun karar hangisidir?",
+      "options": {
+        "A": "5 sütunun her birine ayrı index eklemek; analist sorguları dakikalara iner",
+        "B": "5 sütunu tek bir composite index'te toplamak; tek index olduğu için yazma maliyeti düşük kalır",
+        "C": "Ana tabloya index eklememek; analizleri ayrı bir analitik kopyada taramayla yapmak",
+        "D": "Panel sorgusu da seyrek çalıştığı için tüm index'leri kaldırıp yazma hızını en üste çıkarmak",
+        "E": "Her hafta analizden önce 5 index'i kurup analiz bitince silmek"
+      },
+      "answer": "C",
+      "tags": [
+        "db.index"
+      ],
+      "explain": {
+        "short": "Yazma yoğun tabloya ek index eklemek her insert'i pahalılaştırır; haftalık, yavaş olabilen analizler ayrı bir kopyada index'siz tarama ile karşılanabilir.",
+        "why": "Saniyede 50.000 insert'te her ek index, saniyede 50.000 ek B-tree güncellemesi demektir; ingest kısıtı bunu kaldırmaz. Analistlerin ihtiyacı ise seyrek ve gecikmeye toleranslı: birkaç saat süren bir tarama zaten kabul. Verinin düzenli dışa aktarıldığı analitik bir kopya, ana tabloya dokunmadan bu ihtiyacı karşılar. Kafenin kasası yoğun saatte tek işe odaklanır; ay sonu muhasebesi kasada değil, fişlerin kopyasıyla arka odada yapılır.",
+        "others": {
+          "A": "Her ek index her insert'e iş ekler; beş index ingest hızını belirgin biçimde düşürür.",
+          "B": "Composite index yalnızca baştaki sütunlarla filtrelenince işe yarar; keyfî sütun kombinasyonlarına yaramaz, yazma maliyeti de yine eklenir.",
+          "D": "Panel sorgusu bu index olmadan 130 milyar satırı tarar; seyrek çalışması bunu kabul edilebilir yapmaz.",
+          "E": "130 milyar satırda her hafta beş index kurmak saatlerce ağır I/O demektir; index'ler durduğu sürece her insert beş ek index'i de günceller, yani ingest tam analiz haftasında yavaşlar."
+        },
+        "tip": "Canlı yazma yolu ile analiz ihtiyacını ayır: sıcak tabloda yalnızca canlı sorgunun index'i, analiz için ayrı bir kopya.",
+        "clues": [
+          "saniyede 50.000 satır",
+          "birkaç saat sürmesi kabul",
+          "Ingest hızı düşmemeli"
+        ]
+      }
+    },
+    {
+      "id": "db-a-25",
+      "n": 25,
+      "section": "db",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir sosyal uygulamanın akışı `ORDER BY id DESC LIMIT 50 OFFSET ?` ile sayfalanıyor; `id` primary key ve tabloda 80 milyon satır var, sürekli yeni satır ekleniyor. Kullanıcılar yalnızca sonsuz kaydırmayla bir sonraki sayfaya geçiyor, rastgele sayfaya atlamıyor. 2.000. sayfa 3 sn sürüyor ve kullanıcılar kaydırırken aynı gönderiyi iki kez gördüklerini bildiriyor. En uygun değişiklik hangisidir?",
+      "options": {
+        "A": "`id` sütununa ayrıca ikinci bir B-tree index tanımlamak",
+        "B": "Son görülen `id`'yi tutup `WHERE id < ? ORDER BY id DESC LIMIT 50` ile devam etmek",
+        "C": "Sayfa boyutunu 50'den 500'e çıkarıp toplam sayfa sayısını azaltmak",
+        "D": "Toplam satır sayısını `COUNT(*)` ile önceden hesaplayıp cache'te tutmak",
+        "E": "Her satıra akıştaki konumunu (en yeni = 1) tutan bir sütun ekleyip `WHERE konum BETWEEN ? AND ?` ile sayfalamak"
+      },
+      "answer": "B",
+      "tags": [
+        "db.query",
+        "db.sql"
+      ],
+      "explain": {
+        "short": "Keyset pagination, index'te son görülen `id`'nin hemen sonrasına inip 50 satır okur; derinlik maliyeti ve yeni satırların kaydırdığı tekrarlar ortadan kalkar.",
+        "why": "2.000. sayfada OFFSET yaklaşık 100.000'dir ve veritabanı bu kadar satırı okuyup atar; sayfa derinleştikçe sorgu yavaşlar. Ayrıca okuma sırasında başa yeni gönderiler eklenince her şey kayar ve bir önceki sayfanın son gönderileri sonraki sayfada tekrar görünür. 'Son gördüğüm `id`'den küçük olanlardan 50 tane' demek, kaçıncı sayfada olursan ol aynı maliyettedir ve yeni eklemelerden etkilenmez. Kitapta kaldığın yere ayraç koymak, her seferinde baştan sayfa sayarak '2.000. sayfayı' aramaktan iyidir.",
+        "others": {
+          "A": "Primary key zaten index'li; sorun index eksikliği değil OFFSET'in atlanan satırları okuması.",
+          "C": "Derin sayfalarda atlanan satır sayısı aynı kalır ve tekrar sorunu çözülmez; yalnızca yanıtlar büyür.",
+          "D": "Toplam sayı bu sorguda hiç kullanılmıyor; cache'lemek ne derinlik maliyetini ne tekrarları etkiler.",
+          "E": "Konum en yeniye göre sayıldığı için her yeni gönderide 80 milyon satırın konumu bir artmalıdır; bu hem çok pahalı hem de kayma sorununu yerinde bırakır."
+        },
+        "tip": "Sayfaya atlama gerekmiyorsa OFFSET yerine keyset (cursor) kullan; API'de bir sonraki sayfa için son satırın key'ini cursor olarak döndür.",
+        "clues": [
+          "OFFSET ?",
+          "rastgele sayfaya atlamıyor"
+        ]
+      }
+    }
+  ]
+}

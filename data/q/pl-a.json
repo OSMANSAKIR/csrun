@@ -1,0 +1,752 @@
+{
+  "id": "pl-a",
+  "title": "Programlama dilleri ve derleyiciler · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "pl-a-01",
+      "n": 1,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "\"Derlenen dil\" ve \"yorumlanan dil\" ayrımı hakkında hangisi doğrudur?",
+      "options": {
+        "A": "Bu, dilin değil uygulamasının özelliğidir; aynı dil hem yorumlanabilir hem derlenebilir",
+        "B": "Yorumlanan bir dil statik tipli olamaz, çünkü tip denetimi için mutlaka bir derleyici gerekir",
+        "C": "Bir dil derlenen bir dilse o dil için etkileşimli bir kabuk (REPL) yazılması mümkün değildir",
+        "D": "Python yorumlandığı için kaynak kod hiçbir ara biçime çevrilmeden satır satır çalıştırılır",
+        "E": "Derlenen diller her zaman daha hızlıdır ve bu hız farkı doğrudan dilin söz diziminden gelir"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.exec"
+      ],
+      "explain": {
+        "short": "Derleme ya da yorumlama, bir dilin nasıl çalıştırıldığına dair bir uygulama seçimidir; dilin kendisinin değişmez özelliği değildir.",
+        "why": "Bir yemek tarifini düşün: Ayşe tarifi okuyup adım adım pişirir (yorumlama), John ise tarifi önceden hazır porsiyonlara çevirip dondurur (derleme). Tarif aynıdır, değişen onu kullanma biçimidir. C dili için yorumlayıcılar, Python için hem bytecode'a derleyen CPython hem JIT kullanan PyPy vardır. Bu yüzden \"X derlenen bir dildir\" demek aslında \"X'in en yaygın uygulaması derleyicidir\" demektir.",
+        "others": {
+          "B": "Tip denetimi ile çalıştırma yöntemini karıştırır; bir yorumlayıcı da çalıştırmadan önce statik tip denetimi yapabilir.",
+          "C": "Derleme ile etkileşimsizliği eşler; derlenen dillerin pek çoğunda (Haskell, Java, C# gibi) REPL bulunur.",
+          "D": "CPython kaynağı önce bytecode'a derler, sonra bu bytecode'u yorumlar; satır satır ham metin çalıştırılmaz.",
+          "E": "Hızı söz dizimine bağlar; hız uygulamaya, optimizasyona ve iş yüküne bağlıdır, JIT'li bir uygulama bazı işlerde AOT derlenmiş kodu yakalayabilir."
+        },
+        "tip": "Bir ekip arkadaşın \"Python yavaş çünkü yorumlanıyor\" dediğinde doğru soru şudur: hangi uygulama, hangi iş yükü?"
+      }
+    },
+    {
+      "id": "pl-a-02",
+      "n": 2,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "Statik tipli bir dili dinamik tipli bir dilden ayıran temel özellik hangisidir?",
+      "options": {
+        "A": "Her değişkenin tipi programcı tarafından açıkça yazılmak zorundadır",
+        "B": "Bir değişkene bir kez değer atandıktan sonra o değer değiştirilemez",
+        "C": "Farklı tipler arasında hiçbir örtük dönüşüm yapılmasına izin verilmez",
+        "D": "İfadelerin tipi program çalışmadan önce bilinir, tip hataları o aşamada yakalanır",
+        "E": "Kaynak kod çalıştırılmadan önce mutlaka hedef işlemcinin native makine koduna derlenir"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.types"
+      ],
+      "explain": {
+        "short": "Statik tiplemede tip denetimi program çalışmadan önce yapılır; dinamik tiplemede tipler çalışma sırasında, değerler üzerinden denetlenir.",
+        "why": "Bir uçuşa binmeden önce pasaport kontrolü yapılması statik tiplemeye benzer: Ayşe'nin belgesi eksikse uçağa hiç binemez. Dinamik tiplemede kontrol varış kapısında yapılır; John uçar ama sorun inişte ortaya çıkar. İki yaklaşımda da kontrol vardır, fark kontrolün ne zaman yapıldığıdır.",
+        "others": {
+          "A": "Statik tiplemeyi açık tip yazmakla karıştırır; type inference sayesinde Rust, Kotlin, Haskell gibi dillerde tiplerin çoğu yazılmaz ama yine statiktir.",
+          "B": "Tip sistemini immutability ile karıştırır; statik tipli dillerde değişkenler genelde yeniden atanabilir.",
+          "C": "Static/dynamic eksenini strong/weak ekseniyle karıştırır; C statik tiplidir ama pek çok örtük dönüşüm yapar.",
+          "E": "Tip sistemini çalıştırma yöntemiyle karıştırır; Java statik tiplidir ama bytecode'a derlenir, TypeScript ise JavaScript'e çevrilir."
+        },
+        "tip": "Static/dynamic \"ne zaman kontrol edilir\", strong/weak \"ne kadar örtük dönüşüm yapılır\" sorusudur; ikisini ayrı eksen olarak düşün."
+      }
+    },
+    {
+      "id": "pl-a-03",
+      "n": 3,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir closure'ı sıradan bir fonksiyondan ayıran özellik hangisidir?",
+      "options": {
+        "A": "Adı olmayan, satır içinde tanımlanan (anonim) bir fonksiyon olması",
+        "B": "Tanımlandığı kapsamdaki değişkenlere, o kapsam bittikten sonra da erişebilmesi",
+        "C": "Yan etkisi olmayan, aynı girdiye her zaman aynı çıktıyı veren bir fonksiyon olması",
+        "D": "Kendi kendini çağırarak bir problemi daha küçük parçalara bölebilmesi",
+        "E": "Çağrıldığı yerdeki, yani çağıran fonksiyonun yerel değişkenlerine erişebilmesi"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.paradigm"
+      ],
+      "explain": {
+        "short": "Closure, fonksiyonun tanımlandığı ortamdaki değişkenleri yanında taşıması ve o ortam sona erse bile onlara erişmeye devam etmesidir.",
+        "why": "Ayşe evden çıkarken sırt çantasına anahtarı koyar; ev kapansa da anahtar çantadadır. Closure da tanımlandığı yerdeki değişkenleri böyle bir çantada taşır. Örneğin bir sayaç üreten fonksiyon döndükten sonra bile, döndürdüğü iç fonksiyon sayaç değişkenini okuyup artırmaya devam eder.",
+        "others": {
+          "A": "Lambda ile closure'ı eşler; anonim fonksiyon dış değişken yakalamayabilir, isimli bir iç fonksiyon da closure olabilir.",
+          "C": "Closure'ı saf (pure) fonksiyonla karıştırır; closure yakaladığı değişkeni değiştirerek yan etki üretebilir.",
+          "D": "Closure'ı özyinelemeyle karıştırır; bir fonksiyonun kendini çağırması kapsamla ilgili değildir.",
+          "E": "Lexical scope yerine dynamic scope varsayar; closure çağrıldığı yeri değil tanımlandığı yeri görür."
+        },
+        "tip": "Callback, event handler ya da sayaç üreten fonksiyon yazdığında closure kullanıyorsun; yakalanan değişkenin ömrü fonksiyonun ömrüne bağlanır."
+      }
+    },
+    {
+      "id": "pl-a-04",
+      "n": 4,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "C++'ta `factorial` bir `constexpr` fonksiyondur ve `constexpr int f = factorial(10);` yazılmıştır. Bunun temel kazancı nedir?",
+      "options": {
+        "A": "`factorial` her çağrıldığında sonucu çalışma zamanında bir tabloya kaydedilir ve tekrar kullanılır",
+        "B": "Fonksiyon inline edilir ama hesaplama yine de program başlarken bir kez çalıştırılır",
+        "C": "Değer derleme sırasında hesaplanıp programa sabit olarak gömülür, çalışırken hesaplama yapılmaz",
+        "D": "Derleyici fonksiyonun gövdesini hiç incelemediği için derleme süresi belirgin şekilde kısalır",
+        "E": "Hesaplama ana akışı bekletmemek için arka planda ayrı bir thread'de yürütülür"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.compile_time"
+      ],
+      "explain": {
+        "short": "`constexpr` değişkene atanan ifade derleme zamanında hesaplanır; sonuç binary'ye hazır bir sabit olarak girer.",
+        "why": "Mehmet her sabah kahvesinin şekerini tartmak yerine şekeri önceden porsiyonlayıp kavanoza koyar; sabah sadece alıp kullanır. `constexpr` da hesabı derleme anına taşır, program çalışırken `f` zaten 3628800 olarak oradadır. Bedel, derleme süresinin bir miktar uzamasıdır.",
+        "others": {
+          "A": "Derleme zamanı hesaplamayı memoization ile karıştırır; burada çalışma zamanında hiç hesap ve tablo yoktur.",
+          "B": "Derleme zamanı hesaplamayı static başlatmayla karıştırır; `constexpr` değişkenin değeri program başlamadan önce belirlenmiştir.",
+          "D": "Tersini söyler; derleyici gövdeyi bizzat çalıştırdığı için derleme biraz uzar.",
+          "E": "Derleme zamanını eşzamanlılıkla karıştırır; ortada çalışma zamanında yürüyen bir hesap yoktur."
+        },
+        "tip": "Lookup tablosu, hash sabitleri, birim dönüşümleri gibi girdisi önceden bilinen hesapları derleme zamanına taşımak hem hızı hem hatanın erken yakalanmasını sağlar.",
+        "clues": [
+          "constexpr int f"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-05",
+      "n": 5,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "JIT (just-in-time) derleyicinin tanımlayıcı özelliği hangisidir?",
+      "options": {
+        "A": "Programı dağıtımdan önce, tek seferde hedef işlemcinin makine koduna çevirir",
+        "B": "Kodu hiç makine kodu üretmeden, komutları tek tek okuyup yürüterek çalıştırır",
+        "C": "Program çalışırken sık kullanılan kodu makine koduna çevirir, çalışma bilgisini kullanır",
+        "D": "Kaynak kodu başka bir yüksek seviyeli dile çevirir, sonra çalıştırmayı o dilin aracına bırakır",
+        "E": "Yalnızca değişen dosyaları yeniden derleyerek build süresini belirgin şekilde kısaltır"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.exec"
+      ],
+      "explain": {
+        "short": "JIT, program çalışırken sıcak (sık çalışan) kodu makine koduna derler ve o ana kadar gözlenen davranışa göre optimize edebilir.",
+        "why": "Elif yeni bir şehirde ilk günlerde her yolu haritadan bakarak yürür (yorumlama). Her gün gittiği işe giden yolu bir süre sonra ezberler ve hızla yürür (JIT). Hangi yolu ezberleyeceğine, gerçekte en çok hangisini kullandığına bakarak karar verir.",
+        "others": {
+          "A": "JIT'i AOT (ahead-of-time) derlemeyle karıştırır; JIT'te derleme çalışma sırasında olur.",
+          "B": "JIT'i saf yorumlayıcıyla karıştırır; JIT'in amacı tam da makine kodu üretmektir.",
+          "D": "JIT'i transpiler ile karıştırır; TypeScript'i JavaScript'e çevirmek gibi işler JIT değildir.",
+          "E": "JIT'i incremental compilation ile karıştırır; o bir build aracı özelliğidir, çalışma zamanıyla ilgisi yoktur."
+        },
+        "tip": "JVM, .NET ve modern JavaScript motorları yorumlayıcı ile JIT'i birlikte kullanır; bu yüzden bu ortamlarda performans ölçümünü ısınma (warm-up) sonrasında yaparsın."
+      }
+    },
+    {
+      "id": "pl-a-06",
+      "n": 6,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Python'da `\"5\" + 2` ifadesi TypeError fırlatıyor, JavaScript'te ise aynı ifade `\"52\"` üretiyor. İki dil de dinamik tipli. Bu farkı en doğru ne açıklar?",
+      "options": {
+        "A": "Python statik tiplidir; hata program çalışmadan, derleme aşamasında yakalanır",
+        "B": "Python daha güçlü (strong) tiplidir; uyumsuz tipleri örtük dönüştürmeden işlemi reddeder",
+        "C": "JavaScript yorumlanan, Python ise derlenen bir dil olduğu için iki dilde tip kuralları farklı işler",
+        "D": "Python'da `+` operatörü yalnızca sayılar için tanımlıdır, string'lerde kullanılamaz",
+        "E": "JavaScript type inference ile `2` değerinin aslında string olduğunu çıkarır"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.types"
+      ],
+      "explain": {
+        "short": "Fark strong/weak ekseninde: Python string ile sayıyı örtük dönüştürmez, JavaScript ise sayıyı string'e çevirip birleştirir (coercion).",
+        "why": "Bir kafede Can bozuk dolar verince kasiyer Ayşe \"burada lira geçer\" der ve satışı yapmaz; yan kafedeki John ise doları kafasına göre bir kurla liraya çevirip satışı yapar. İkisi de parayı ödeme anında kontrol ediyor (dinamik), ama biri örtük dönüşüme izin vermiyor (strong), diğeri veriyor (weak). Python hatayı da çalışma anında verir, derlemede değil.",
+        "others": {
+          "A": "Strong tiplemeyi statik tiplemeyle karıştırır; Python hatayı ancak o satır çalıştığında verir.",
+          "C": "Tip kurallarını çalıştırma yöntemine bağlar; aynı dil kuralları yorumlayıcıda da derleyicide de aynıdır.",
+          "D": "Python'da `+` iki string'i birleştirir; sorun string ile int'in karışmasıdır.",
+          "E": "Inference ile coercion'ı karıştırır; JavaScript çalışma anında değeri dönüştürür, tip çıkarımı yapmaz."
+        },
+        "tip": "Hata almıyorsan doğru çalışıyorsun demek değildir: weak tipli ortamlarda form verisinden gelen string sayılar sessizce birleşir, bu yüzden girişte açık dönüşüm yap.",
+        "clues": [
+          "TypeError",
+          "`\"52\"`"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-07",
+      "n": 7,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Python'da `fs = [lambda: i for i in range(3)]` tanımlandıktan sonra `[f() for f in fs]` ifadesinin sonucu nedir?",
+      "options": {
+        "A": "`[2, 2, 2]`",
+        "B": "`[0, 1, 2]`",
+        "C": "`[0, 0, 0]`",
+        "D": "`[3, 3, 3]`",
+        "E": "NameError, çünkü `i` döngü bitince artık tanımlı değildir"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.paradigm"
+      ],
+      "explain": {
+        "short": "Üç lambda da `i` değişkeninin kendisini yakalar, değerini değil; çağrıldıklarında `i`'nin son değeri olan 2'yi görürler.",
+        "why": "Zeynep üç arkadaşına \"masadaki tabelaya bak\" diye not bırakır; tabelada sırayla 0, 1, 2 yazar ama arkadaşlar akşam geldiğinde tabelada en son yazılan 2 vardır. Closure da değişkene bakan bir işaret taşır, o anki değerin fotoğrafını değil. Döngü bitince `i` 2'de kalır ve üç fonksiyon da onu okur.",
+        "others": {
+          "B": "Closure'ın değeri tanım anında kopyaladığını varsayar; Python değişkeni geç bağlar (late binding).",
+          "C": "Yalnızca ilk değerin yakalandığını sanır; hiçbir fonksiyon 0'ı saklamaz.",
+          "D": "C tarzı döngü sayacını düşünür; `range(3)` son olarak 2 üretir, `i` 3 olmaz.",
+          "E": "Kapsam bitince değişkenin yok olduğunu sanır; closure değişkeni hücre içinde canlı tutar."
+        },
+        "tip": "Her fonksiyonun o anki değeri tutması gerekiyorsa değeri açıkça bağla, örneğin `lambda i=i: i`; aynı tuzak JavaScript'te `var` ile kurulan döngülerde de çıkar.",
+        "clues": [
+          "lambda: i"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-08",
+      "n": 8,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "C'de `#define SQUARE(x) x * x` tanımlıdır. `int a = 2; int r = SQUARE(a + 1);` çalıştıktan sonra `r` kaçtır?",
+      "options": {
+        "A": "9",
+        "B": "7",
+        "C": "Derleme hatası verir, makro argümanı bir ifade olamaz",
+        "D": "Tanımsız davranıştır (undefined behavior), sonuç derleyiciye göre değişir",
+        "E": "5"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.compile_time"
+      ],
+      "explain": {
+        "short": "Makro metin olarak açılır: `a + 1 * a + 1`, yani 2 + 2 + 1 = 5.",
+        "why": "Makro, derleyiciden önce çalışan bir bul-değiştir işlemidir; Emre bir mektupta \"x\" gördüğü her yere \"a + 1\" yazıp parantez koymayı unutursa cümlenin anlamı değişir. Açılan ifadede çarpma toplamadan önce yapılır: `a + (1 * a) + 1`. Fonksiyon olsaydı önce `a + 1` hesaplanır, sonuç 9 olurdu.",
+        "others": {
+          "A": "Makroyu fonksiyon gibi düşünür; argüman önce hesaplanmaz, metin olarak yerine konur.",
+          "B": "İşlem önceliğini yok sayıp ifadeyi soldan sağa hesaplar: (2 + 1) × 2 + 1.",
+          "C": "Makronun tip ya da biçim denetimi yaptığını sanır; önişlemci herhangi bir metni argüman olarak kabul eder.",
+          "D": "`SQUARE(i++)` gibi yan etkili argümanlarla karıştırır; burada yan etki yok, sonuç her derleyicide 5'tir."
+        },
+        "tip": "Makroda her parametreyi ve tüm gövdeyi parantez içine al; C++'ta mümkünse makro yerine `constexpr` ya da inline fonksiyon kullan.",
+        "clues": [
+          "x * x"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-09",
+      "n": 9,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Java'da `new ArrayList<String>().getClass() == new ArrayList<Integer>().getClass()` ifadesi ne üretir?",
+      "options": {
+        "A": "`false`; derleyici her farklı tip argümanı için ayrı bir sınıf kopyası üretir",
+        "B": "Derleme hatası; farklı tip argümanlı generic nesneler karşılaştırılamaz",
+        "C": "`false`; tip argümanı runtime'da korunur ve iki sınıf farklı tiplerdir",
+        "D": "`true`; ama yalnızca iki liste de boş olduğu için, eleman eklenince değişir",
+        "E": "`true`; tip argümanları derlemede silinir, runtime'da ikisi de `ArrayList`'tir"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.compile_time"
+      ],
+      "explain": {
+        "short": "Java generics type erasure ile çalışır: `<String>` ve `<Integer>` yalnızca derleme zamanında denetlenir, runtime'da tek bir `ArrayList` sınıfı vardır.",
+        "why": "Bir kargo deposunda Priya kutulara \"kitap\" ya da \"oyuncak\" etiketini yalnızca paketleme masasında kontrol eder; kamyona yüklenirken etiketler sökülür ve hepsi aynı tip kutudur. Java derleyicisi de tip argümanını denetleyip gerekli cast'leri ekler, sonra bytecode'dan siler. Bu yüzden runtime'da `ArrayList<String>` ile `ArrayList<Integer>` aynı `Class` nesnesini paylaşır.",
+        "others": {
+          "A": "Type erasure'ı monomorphization ile karıştırır; ayrı kopya üretmek C++ template'lerinin ve Rust generics'in yaptığıdır.",
+          "B": "İfadenin derlenmeyeceğini sanır; iki `getClass()` sonucu da `ArrayList` üzerinden tiplenir ve karşılaştırma geçerlidir.",
+          "C": "C#'taki reified generics davranışını Java'ya taşır; Java'da tip argümanı runtime'a kadar yaşamaz.",
+          "D": "Nesnenin runtime sınıfının içeriğe göre değiştiğini sanır; sınıf nesne oluşturulduğu anda belirlenir ve sabittir."
+        },
+        "tip": "Erasure yüzünden Java'da `new T()` yazamaz, `instanceof List<String>` diyemezsin; tipe runtime'da ihtiyacın varsa `Class<T>` parametresini açıkça geçirirsin."
+      }
+    },
+    {
+      "id": "pl-a-10",
+      "n": 10,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "TypeScript'te `let x = 5;` satırından sonra `x = \"merhaba\";` yazılırsa ne olur?",
+      "options": {
+        "A": "Hata olmaz; tip yazılmadığı için `x`'in tipi `any` kabul edilir",
+        "B": "Hata olmaz; TypeScript dinamik tipli olduğu için `x`'in tipi artık `string` olur",
+        "C": "Derleme geçer ama atama satırı çalışırken TypeError fırlatılır",
+        "D": "Tip denetimi hatası verir; `x`'in tipi ilk değerden `number` çıkarılmıştır",
+        "E": "Hata olmaz; `x`'in tipi kendiliğinden `number | string` olarak genişler"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.types"
+      ],
+      "explain": {
+        "short": "Type inference, `x`'in tipini ilk değerden `number` olarak çıkarır; sonradan string atamak statik tip hatasıdır.",
+        "why": "John bir kavanoza ilk gün kahve koyar ve dolap sistemi kavanozu \"kahve\" diye etiketler; etiketi John yazmamıştır ama etiket vardır. Ertesi gün oraya tuz koymaya çalışınca sistem itiraz eder. Tip çıkarımı tipi yazma zahmetini ortadan kaldırır, denetimi değil.",
+        "others": {
+          "A": "Tip yazılmayınca `any` olacağını sanır; başlangıç değeri olan bir değişkende TypeScript tipi değerden çıkarır.",
+          "B": "TypeScript'i çıktısı olan JavaScript ile karıştırır; denetim derleme aşamasında statik olarak yapılır.",
+          "C": "Tip denetiminin runtime'da yapıldığını sanır; TypeScript tipleri JavaScript'e çevrilirken silinir, runtime'da kontrol yoktur.",
+          "E": "Tipin atamalara göre kendiliğinden genişlediğini sanır; birleşim tipi ancak açıkça yazılırsa olur."
+        },
+        "tip": "Inference'ın çıkardığı tip niyetinle uyuşmuyorsa tipi açıkça yaz; özellikle boş dizi ve `null` ile başlatılan değişkenlerde bu önemlidir.",
+        "clues": [
+          "let x = 5;"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-11",
+      "n": 11,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir Java servisinde her deploy'dan sonra ilk birkaç bin istek belirgin şekilde yavaş, sonra latency düşüp sabitleniyor. Uygulamada cache yok, veritabanı bağlantı havuzu açılışta hazırlanıyor ve GC süreleri değişmiyor. En olası açıklama hangisidir?",
+      "options": {
+        "A": "GC açılışta heap'i doldurana kadar her istekte tüm nesneleri tarıyor",
+        "B": "JVM önce bytecode'u yorumluyor; sık çalışan metotlar JIT ile derlendikçe hızlanıyor",
+        "C": "JVM ilk isteklerde Java kaynak kodunu yeniden bytecode'a derliyor",
+        "D": "İşletim sistemi bytecode'u makine koduna çevirip diske yazana kadar bekliyor",
+        "E": "JVM ilk isteklerde dinamik tip kontrolü yapıyor; kontroller tamamlanınca hızlanıyor"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.exec"
+      ],
+      "explain": {
+        "short": "Bu klasik JIT ısınmasıdır (warm-up): kod önce yorumlanır, yeterince sık çalışan metotlar optimize edilmiş makine koduna derlendikçe latency düşer.",
+        "why": "Yeni işe başlayan Can ilk hafta her işlemi kılavuza bakarak yapar, sonra en sık yaptığı işleri ezberleyip hızlanır. JVM de hangi metotların sıcak olduğunu sayaçlarla izler ve onları kademeli olarak derleyip optimize eder. Cache, bağlantı havuzu ve GC elendiği için geriye kalan en güçlü açıklama budur.",
+        "others": {
+          "A": "Kökte GC sürelerinin değişmediği söyleniyor; ayrıca GC heap'i doldurmak için tarama yapmaz.",
+          "C": "Kaynak koddan bytecode'a derleme build sırasında bir kez yapılır; JVM kaynak kod görmez.",
+          "D": "Bytecode'u makine koduna JVM'in JIT'i çevirir, işletim sistemi bu işi yapmaz.",
+          "E": "Java statik tiplidir; ısınma tip kontrolünden değil yorumlamadan derlenmiş koda geçişten gelir."
+        },
+        "tip": "JVM'de performans ölçerken ısınma turlarını ayrı tut; canlıda ise yeni instance'ı trafiğe almadan önce ısıtmak ya da kademeli trafik vermek ilk isteklerin yavaşlığını gizler.",
+        "clues": [
+          "ilk birkaç bin istek",
+          "sonra latency düşüp sabitleniyor"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-12",
+      "n": 12,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Python'da `t = (1, [2, 3])` tanımlandıktan sonra `t[1].append(4)` çalıştırılıyor. Ne olur?",
+      "options": {
+        "A": "TypeError fırlatılır, çünkü tuple'lar ve içerikleri değiştirilemez",
+        "B": "Hata olmaz ama `t` değişmez; ekleme listenin bir kopyasına yapılır",
+        "C": "Hata olmaz; `t` artık `(1, [2, 3, 4])` olur, tuple yalnızca referanslarını sabitler",
+        "D": "Hata olmaz; `t` arka planda yeni bir tuple'a bağlanır, eski tuple bellekte aynen kalır",
+        "E": "TypeError fırlatılır ama `t[1]` yine de `[2, 3, 4]` olarak değişmiş olur"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.paradigm"
+      ],
+      "explain": {
+        "short": "Tuple immutable'dır ama bu yüzeyseldir (shallow): hangi nesnelere işaret ettiği değişmez, işaret ettiği liste ise değişebilir.",
+        "why": "Mehmet'in apartmanında daire numaraları beton duvara kazınmıştır, değişmez; ama 2 numaralı dairenin içine yeni bir koltuk girebilir. Tuple da \"ikinci eleman şu liste\" bilgisini sabitler, o listenin içini değil. `append` listeyi yerinde değiştirdiği için tuple'a hiç atama yapılmaz ve hata çıkmaz.",
+        "others": {
+          "A": "Immutability'nin derin (deep) olduğunu sanır; tuple yalnızca kendi eleman referanslarını korur.",
+          "B": "Tuple'ın elemanlarını kopya olarak tuttuğunu sanır; tuple listenin kendisine referans tutar.",
+          "D": "`append`'i yeni nesne üreten bir işlem sanır; liste yerinde değişir, `t` aynı tuple'dır.",
+          "E": "`t[1] += [4]` tuzağıyla karıştırır; orada tuple'a atama denendiği için hata çıkar, `append`'de atama yoktur."
+        },
+        "tip": "Bir nesneyi thread'ler arasında güvenle paylaşmak ya da dict anahtarı yapmak istiyorsan içindeki her şeyin de immutable olduğundan emin ol; iç içe tuple ve frozenset kullan."
+      }
+    },
+    {
+      "id": "pl-a-13",
+      "n": 13,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Rust'ta generic bir `fn toplam<T: Add>(...)` fonksiyonu kod tabanında 12 farklı tiple çağrılıyor. Rust generics'i monomorphization ile derler. Bu tercihin doğrudan sonucu hangisidir?",
+      "options": {
+        "A": "Her tip için ayrı, o tipe özel optimize kod üretilir; binary ve derleme süresi büyür",
+        "B": "Tek bir kopya derlenir, çalışma anında tip etiketine bakılarak doğru işleme dallanılır",
+        "C": "Fonksiyon çalışma anında, her yeni tiple ilk çağrıldığında JIT ile ayrıca derlenir",
+        "D": "`i32` gibi değer tipleri generic koda geçerken kutulanıp (boxing) heap'e konur",
+        "E": "Tüm tipler ortak kodu paylaştığı için binary küçülür ama her çağrı dolaylı olur"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.compile_time"
+      ],
+      "explain": {
+        "short": "Monomorphization, generic fonksiyonu kullanılan her somut tip için ayrı ayrı derler: hız kazanılır, kod boyutu ve derleme süresi ödenir.",
+        "why": "Bir terzi olan Ayşe tek beden elbise dikip herkese kemerle uydurmak yerine (type erasure) her müşteriye ölçüsüne göre ayrı elbise diker (monomorphization). Elbiseler tam oturur ama kumaş ve zaman fazla harcanır. Derleyici de `toplam::<i32>`, `toplam::<f64>` gibi 12 ayrı kopya üretir; her biri inline edilebilir ve dinamik dispatch gerektirmez.",
+        "others": {
+          "B": "Monomorphization'ı tek kopya ve runtime dallanmasıyla karıştırır; bu daha çok dinamik dispatch ya da erasure tarafına aittir.",
+          "C": "Rust'ın JIT kullandığını sanır; Rust AOT derlenir, tüm kopyalar derleme zamanında üretilir.",
+          "D": "Java'nın type erasure'ının sonucunu Rust'a taşır; monomorphization'da değer tipleri olduğu gibi kalır.",
+          "E": "Erasure'ın özelliklerini monomorphization'a yükler; tek kopya ve dolaylı çağrı, kopyalamanın tersidir."
+        },
+        "tip": "Rust ya da C++'ta binary şiştiyse ve derleme yavaşsa önce çok sayıda tiple örneklenen generic'lere bak; sıcak olmayan yollarda `dyn Trait` ile tek kopyaya geçmek bir seçenektir.",
+        "clues": [
+          "monomorphization"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-14",
+      "n": 14,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ekip aynı uygulamayı hem x86 hem ARM sunuculara dağıtıyor. Go ile yazılan servis için her mimariye ayrı binary üretmeleri gerekirken, Java servisi için tek bir `.jar` dosyası iki mimaride de çalışıyor. Sebep nedir?",
+      "options": {
+        "A": "`.jar` içinde Java kaynak kodu taşınır ve her makinede açılışta yeniden derlenir",
+        "B": "Java derleyicisi işlemciye değil JVM'e yönelik bytecode üretir; çeviriyi her makinedeki JVM yapar",
+        "C": "Go statik tipli olduğu için mimariye bağımlıdır, Java'nın GC'si bu bağımlılığı kaldırır",
+        "D": "x86 ve ARM aynı komut setini kullanır; Go yalnızca işletim sistemi farkı için ayrı binary ister",
+        "E": "JVM, `.jar` içindeki x86 makine kodunu ARM üzerinde bir emülatör aracılığıyla satır satır çalıştırır"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.exec"
+      ],
+      "explain": {
+        "short": "Bytecode belirli bir işlemcinin değil sanal bir makinenin komut setidir; mimariye özgü çeviri her hedefteki JVM tarafından yapılır.",
+        "why": "John bir kitabı her ülke için ayrı ayrı çevirtmek yerine (Go: her mimariye ayrı binary) Esperanto'ya bir kez çevirir; her ülkede Esperanto bilen bir tercüman (JVM) okuyup yerel dile aktarır. Taşınabilirliğin bedeli her hedefte bir JVM bulunması ve çevirinin çalışma anında yapılmasıdır. Go ise doğrudan hedef işlemcinin makine kodunu üretir.",
+        "others": {
+          "A": "`.jar`'ın kaynak kod taşıdığını sanır; içinde derlenmiş `.class` bytecode dosyaları vardır.",
+          "C": "Tip sistemini ve GC'yi taşınabilirlikle karıştırır; Java da statik tiplidir, fark üretilen kodun hedefindedir.",
+          "D": "x86 ve ARM farklı komut setleridir; bu yüzden native binary'ler mimariye özeldir.",
+          "E": "`.jar`'da x86 kodu olduğunu sanır; bytecode hiçbir gerçek işlemcinin kodu değildir, emülasyon gerekmez."
+        },
+        "tip": "Native kütüphane (JNI) içeren bir Java bağımlılığı eklediğinde bu taşınabilirlik bozulur; çok mimarili dağıtımda bağımlılıkların native parçalarını kontrol et."
+      }
+    },
+    {
+      "id": "pl-a-15",
+      "n": 15,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "TypeScript'te `User` tipinde `age: number` alanı var ve kod `const u = (await res.json()) as User;` ile cevabı okuyor. Sunucu bir gün `age` alanını `\"42\"` string'i olarak döndürmeye başlıyor. `u.age + 1` ne üretir ve neden?",
+      "options": {
+        "A": "`43`; `as User` ifadesi gelen değeri tanımdaki tipe göre sayıya dönüştürür",
+        "B": "TypeError; JSON çözümlenirken tip uyuşmazlığı runtime'da yakalanır",
+        "C": "`\"421\"`; tipler derlemede silinir, runtime'da kontrol olmadan string birleşir",
+        "D": "Derleme hatası; derleyici sunucunun döndüreceği değerin tipini önceden bilir",
+        "E": "`NaN`; JavaScript string'i sayıya çeviremediği için sonuç sayı olmaz"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.types"
+      ],
+      "explain": {
+        "short": "TypeScript tipleri derleme sonrası silinir ve `as` yalnızca derleyiciye verilen bir sözdür; runtime'da `\"42\" + 1` string birleştirmesi `\"421\"` üretir.",
+        "why": "Zeynep bir koliye \"içinde bardak var\" etiketi yapıştırır; etiket koliyi açıp kontrol etmez, içinde tabak olsa da etiket aynı kalır. `as User` de böyle bir etikettir: derleyici sana inanır, runtime'a hiçbir kontrol kodu girmez. JavaScript `\"42\" + 1` ifadesinde sayıyı string'e çevirip birleştirir.",
+        "others": {
+          "A": "Type assertion'ı dönüşüm (cast/convert) sanır; `as` hiçbir runtime kodu üretmez.",
+          "B": "TypeScript tiplerinin runtime'da denetlendiğini sanır; `res.json()` gelen veriyi tipten habersiz çözümler.",
+          "D": "Derleyicinin ağdan gelecek veriyi bildiğini sanır; dış veri derleme zamanında bilinemez.",
+          "E": "`+` işlecinin her zaman sayısal toplama yaptığını sanır; bir taraf string olunca birleştirme yapılır."
+        },
+        "tip": "Ağdan, dosyadan ya da kullanıcıdan gelen veriyi tipe güvenip `as` ile değil, runtime şema doğrulamasıyla (ör. bir şema doğrulama kütüphanesiyle) sisteme al.",
+        "clues": [
+          "as User"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-16",
+      "n": 16,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir Java servisinde `private final List<String> items = new ArrayList<>();` alanına birden çok thread aynı anda `add` yapıyor. Ekipten biri \"alan `final`, o yüzden thread-safe\" diyor. Gerçekte durum nedir?",
+      "options": {
+        "A": "Güvenlidir; JVM `final` alanlara yapılan tüm erişimleri kendiliğinden senkronize eder",
+        "B": "Güvenlidir; `final` olarak tanımlanan liste derleyici tarafından immutable listeye çevrilir",
+        "C": "Güvensizdir; çünkü `final` alanların her thread'de ayrı bir kopyası tutulur",
+        "D": "Güvensizdir; `final` yalnızca referansı sabitler, listenin içeriği yarışa açık kalır",
+        "E": "Okumalar güvensizdir ama `add` çağrıları `final` sayesinde atomik çalışır"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.paradigm"
+      ],
+      "explain": {
+        "short": "`final`, `items` değişkeninin başka bir listeye bağlanmasını engeller; `ArrayList`'in kendisi mutable ve senkronize değildir, eşzamanlı `add` race condition doğurur.",
+        "why": "Emre'nin ofisteki dolabının yeri vidayla sabitlenmiştir (final referans), ama dolabın kapısı kilitli değildir; iki kişi aynı anda aynı rafa bir şey koymaya çalışırsa biri diğerininkini iter. Eşzamanlı `add` çağrılarında eleman kaybolabilir ya da iç dizi büyütülürken hata çıkabilir. Referansın değişmezliği ile nesnenin değişmezliği ayrı şeylerdir.",
+        "others": {
+          "A": "`final`'ı `synchronized` ile karıştırır; `final` yalnızca yeniden atamayı yasaklar.",
+          "B": "`final`'ın nesneyi immutable yaptığını sanır; immutable liste ancak açıkça oluşturulursa olur.",
+          "C": "`final`'ı `ThreadLocal` ile karıştırır; tüm thread'ler aynı liste nesnesini paylaşır.",
+          "E": "Atomikliği `final`'a bağlar; `add` birden çok adımdan oluşur ve hiçbir koruma olmadan bölünebilir."
+        },
+        "tip": "Paylaşılan koleksiyonda ya eşzamanlılığa uygun bir koleksiyon (ör. `ConcurrentLinkedQueue`) kullan ya da veriyi gerçekten immutable kurup yalnızca okuma için paylaş.",
+        "clues": [
+          "new ArrayList<>()"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-17",
+      "n": 17,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "C++'ta `constexpr int kare(int x) { return x * x; }` tanımlı. Değeri kullanıcıdan okunan bir `int n` için `int r = kare(n);` yazılıyor. Ne olur?",
+      "options": {
+        "A": "Derlenir; `kare` sıradan bir fonksiyon gibi çalışma zamanında çağrılır",
+        "B": "Derleme hatası verir; `constexpr` fonksiyona yalnızca sabit argüman verilebilir",
+        "C": "Derleyici `n`'nin olası tüm değerleri için sonucu önceden hesaplayıp tabloya koyar",
+        "D": "Derlenir ama `r` her zaman 0 olur, çünkü `n` derleme zamanında bilinmez",
+        "E": "Derlenir; ilk çağrıda hesaplanan sonuç sonraki tüm çağrılar için saklanır"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.compile_time"
+      ],
+      "explain": {
+        "short": "`constexpr` fonksiyon \"derleme zamanında hesaplanabilir\" demektir, \"hesaplanmak zorundadır\" demek değildir; argüman runtime'da biliniyorsa normal çağrı yapılır.",
+        "why": "Priya'nın pasta tarifi hem önceden hazırlanabilir hem sipariş gelince yapılabilir; misafir sayısı önceden belliyse pastayı sabahtan yapar, belli değilse sipariş gelince yapar. `constexpr` fonksiyon da girdisi derleme zamanında biliniyorsa orada, bilinmiyorsa runtime'da çalışır. Hesabı zorlayan şey sonucun `constexpr` bir değişkene atanmasıdır; `int r` sıradan bir değişkendir.",
+        "others": {
+          "B": "`constexpr` fonksiyonu C++20'deki `consteval` ile karıştırır; derleme zamanı zorunluluğu `consteval`'de vardır.",
+          "C": "Derleme zamanı hesaplamayı her girdi için önceden tablo üretmek sanır; derleyici yalnızca bilinen argümanları hesaplar.",
+          "D": "Bilinmeyen değerin varsayılan sıfıra düştüğünü sanır; değer runtime'da gerçek `n` ile hesaplanır.",
+          "E": "`constexpr`'ı memoization ile karıştırır; her çağrı yeniden hesaplanır, sonuç saklanmaz."
+        },
+        "tip": "Bir hesabın gerçekten derleme zamanında yapıldığından emin olmak istiyorsan sonucu `constexpr` değişkene ata ya da fonksiyonu `consteval` yap.",
+        "clues": [
+          "int r = kare(n);"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-18",
+      "n": 18,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir Node.js servisinde `toplam(a, b)` fonksiyonu aylarca yalnızca sayılarla çağrıldı ve hızlıydı. Yeni bir özellikle bazı çağrılarda `a` string gelmeye başladı. Sonuçlar doğru, GC süreleri değişmedi, ama sayılarla yapılan çağrılar da belirgin yavaşladı. En olası sebep nedir?",
+      "options": {
+        "A": "JavaScript her string'i sayıya çevirip saklıyor, bu saklama alanı dolunca yavaşlıyor",
+        "B": "Node.js her yeni tip gördüğünde fonksiyonun kaynak kodunu baştan parse ediyor",
+        "C": "JIT sayılara özel kod üretmişti; string gelince varsayım bozuldu, kod genel yola döndü",
+        "D": "String gelen çağrılardaki birleştirme maliyeti tüm çağrıların ortalamasını yükseltiyor",
+        "E": "Dinamik tipli olduğu için motor her çağrıda tip denetimi için derleyiciyi yeniden çalıştırıyor"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.exec"
+      ],
+      "explain": {
+        "short": "JIT, gözlediği tiplere dayanarak spekülatif, özelleşmiş makine kodu üretir; varsayım bozulunca deoptimizasyon olur ve fonksiyon daha genel, daha yavaş koda geçer.",
+        "why": "Can her gün aynı otobüsle işe gittiği için yolu ezberlemiştir; bir gün güzergâh değişince her durakta tabelalara bakmak zorunda kalır ve eski güzergâhtaki günlerde bile artık dikkatle bakar. V8 de `a`'nın hep sayı olduğunu görüp sayı toplamaya özel kod üretir ve bunu bir kontrolle korur. String gelince kontrol başarısız olur, kod atılır ve hem sayıyı hem string'i karşılayan genel bir sürüm kullanılır; sayılı çağrılar da bu genel yoldan geçer.",
+        "others": {
+          "A": "JIT'in tip özelleştirmesini bir dönüşüm cache'i sanır; motor değerleri dönüştürüp saklamaz.",
+          "B": "Parse ile derlemeyi karıştırır; kaynak kod bir kez parse edilir, yeniden yapılan şey optimizasyon kararlarıdır.",
+          "D": "Kökteki bilgiyi gözden kaçırır; yalnızca string çağrıları değil sayılı çağrılar da yavaşladı.",
+          "E": "Dinamik tiplemeyi her çağrıda derleme sanır; tipler değerlerdeki etiketlerden ucuzca okunur."
+        },
+        "tip": "Sıcak fonksiyonlara her zaman aynı tipte argüman ver (monomorphic tut); girişte tipleri normalize etmek JavaScript ve diğer JIT'li ortamlarda ucuz bir performans kazancıdır.",
+        "clues": [
+          "sayılarla yapılan çağrılar da belirgin yavaşladı"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-19",
+      "n": 19,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Java'da `Object[] arr = new String[1];` satırının ardından `arr[0] = 1;` yazılıyor. Ne olur?",
+      "options": {
+        "A": "Derleme hatası verir; derleyici `arr`'nin aslında bir `String` dizisi olduğunu görür",
+        "B": "Derlenir ve çalışır; dizi artık `Object[]` olduğu için `1` sorunsuz saklanır",
+        "C": "Derleme hatası verir; `String[]` bir `Object[]` değişkenine atanamaz",
+        "D": "Derlenir ama çalışırken `ArrayStoreException` fırlatılır; diziler kovaryanttır",
+        "E": "Derlenir ve çalışır; `1` değeri saklanırken otomatik olarak `\"1\"` string'ine çevrilir"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.types"
+      ],
+      "explain": {
+        "short": "Java dizileri kovaryanttır, bu yüzden atama derlenir; açığı kapatmak için JVM her diziye yazmayı runtime'da denetler ve `ArrayStoreException` fırlatır.",
+        "why": "Elif'in kitaplığına \"eşya rafı\" etiketi yapıştırılmıştır (statik tip `Object[]`), ama raf aslında yalnızca kitap kabul eden bir raftır (runtime tipi `String[]`). Derleyici etikete bakıp \"eşya rafına sayı konur\" der; raf ise teslim anında itiraz eder. Statik tip sistemi bu durumu yakalayamadığı için güvenlik runtime kontrolüyle sağlanır.",
+        "others": {
+          "A": "Derleyicinin değişkenin runtime tipini takip ettiğini sanır; derleyici yalnızca statik tip olan `Object[]`'i bilir.",
+          "B": "Dizinin gerçek tipinin atamayla değiştiğini sanır; nesne hâlâ `String[]`'dir ve runtime kontrolü vardır.",
+          "C": "Dizileri generics gibi değişmez (invariant) sanır; `List<String>` → `List<Object>` derlenmez ama diziler kovaryanttır.",
+          "E": "Java'yı weak tipli sanır; sayı kendiliğinden string'e çevrilmez."
+        },
+        "tip": "Generics'in invariant olması tam da bu hatayı derleme zamanına taşımak içindir; mümkünse ortak kodda dizi yerine generic koleksiyon kullan.",
+        "clues": [
+          "new String[1]"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-20",
+      "n": 20,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Mehmet'in ekibindeki bir fiyatlandırma servisi bir config nesnesini saniyede 50 bin istekte okuyor. Config günde birkaç kez dosyadan yeniden yükleniyor ve 30 alan içeriyor. Kısıtlar: okuma yolunda kilit olmayacak, bir istek alanların bir kısmını eski bir kısmını yeni config'den görmemeli, reload birkaç saniye sürebilir. En uygun tasarım hangisidir?",
+      "options": {
+        "A": "Config'i immutable bir nesne yap; reload'da yenisini baştan kur ve tek atomik referans değişimiyle yayınla",
+        "B": "Config'i tek mutable nesne olarak tut; 30 alanın her birini ayrı bir atomik değişken yap",
+        "C": "Config'i tek mutable nesne olarak tut; her okumada ve reload'da aynı mutex'i al",
+        "D": "Her istek başında config'in derin bir kopyasını al; istek boyunca o kopyayı kullan",
+        "E": "Reload'da alanları yerinde sırayla güncelle; yarım güncelleme penceresi çok kısa olduğu için kabul et"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.paradigm"
+      ],
+      "explain": {
+        "short": "Immutable snapshot ve atomik referans değişimi, kilitsiz okumayı ve tutarlı görünümü birlikte sağlar: okuyucu ya eski config'in tamamını ya yenisinin tamamını görür.",
+        "why": "Bir restoranda Ayşe menüyü masalardayken silip yeniden yazmaz; yeni menüyü mutfakta baştan basar ve tek hamlede eskisinin yerine koyar. Müşteri ya eski menüyü ya yeni menüyü okur, yarısı eski yarısı yeni bir menü görmez. Reload'un birkaç saniye sürmesi sorun değildir, çünkü yeni nesne yayınlanmadan önce kimse onu görmez; eski config'i okuyan istekler kendi referanslarıyla işlerini bitirir.",
+        "others": {
+          "B": "Tek tek atomik alanların bütünün tutarlılığını sağladığını sanır; bir istek fiyatı yeni, para birimini eski config'den okuyabilir.",
+          "C": "Tutarlılığı sağlar ama okuma yolunda kilit olmaması kısıtını çiğner ve 50 bin okuma/sn'yi tek kilide bağlar.",
+          "D": "Tutarlı görünüm için kopyalamayı gerekli sanır; saniyede 50 bin derin kopya gereksiz maliyettir ve kopyalama anında yine yarım güncelleme görülebilir.",
+          "E": "Nadir olan hatayı kabul edilebilir sayar; kök açıkça yarım görünümü yasaklıyor ve bu pencere birkaç saniyelik reload boyunca açık kalır."
+        },
+        "tip": "Okuması çok, yazması az paylaşılan durumda önce \"immutable nesne + referans değişimi\" kalıbını düşün; aynı fikir feature flag, routing tablosu ve izin listelerinde de işe yarar.",
+        "clues": [
+          "okuma yolunda kilit olmayacak",
+          "bir kısmını eski bir kısmını yeni config'den görmemeli"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-21",
+      "n": 21,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Zeynep'in ekibinin 200 bin satırlık bir Python kod tabanı var. Canlıdaki hataların çoğu `None` beklenmeyen yere geçmesinden ve yanlış alan adına erişmekten çıkıyor. Kısıtlar: yeniden yazım yok, bu hatalar deploy'dan önce yakalanmalı, iş her sprintte modül modül ilerletilebilmeli ve çalışma zamanı performansı değişmemeli. En uygun karar hangisidir?",
+      "options": {
+        "A": "Hataların en sık çıktığı servisleri statik tipli bir dilde baştan yazmaya başlamak",
+        "B": "Kritik modüllerden başlayarak type hint eklemek ve CI'da statik tip denetleyicisi çalıştırmak",
+        "C": "Type hint eklemek ve CPython'un bu ipuçlarını çalışma anında zorlamasına güvenmek",
+        "D": "Her fonksiyonun başına argüman tiplerini kontrol eden `isinstance` denetimleri eklemek",
+        "E": "Uygulamayı JIT'li bir Python yorumlayıcısına taşıyıp tip hatalarını derlemede yakalamak"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.types"
+      ],
+      "explain": {
+        "short": "Gradual typing ve CI'daki statik denetleyici (ör. mypy), yeniden yazım ve runtime maliyeti olmadan `None` ve alan adı hatalarını deploy öncesinde yakalar ve modül modül uygulanabilir.",
+        "why": "Bir apartmanda Emre bütün binayı yıkıp yeniden yapmak yerine her ay bir kata yangın sensörü takar; takılan katlardaki sorun daha yangın çıkmadan haber verir. Type hint'ler de dosya dosya eklenir; denetleyici `Optional` bir değerin kontrolsüz kullanıldığı yeri ya da olmayan bir alana erişimi kod çalışmadan bulur. CPython bu ipuçlarını runtime'da denetlemediği için performans değişmez.",
+        "others": {
+          "A": "Yeniden yazım yok kısıtını çiğner; ayrıca bir servis bitene kadar hiçbir hata erken yakalanmaz.",
+          "C": "Type hint'lerin runtime'da zorlandığını sanır; CPython onları yalnızca açıklama olarak saklar ve denetlemez.",
+          "D": "Hataları yine canlıda, çalışma anında bulur ve her çağrıya ek maliyet koyar; iki kısıtı da çiğner.",
+          "E": "JIT'i statik tip denetimi sanır; JIT hızlandırmaya odaklanır, tip hatası raporlamaz."
+        },
+        "tip": "Gradual typing'de yeni ve kritik kodu sıkı modda başlat, eski modülleri zamanla dahil et; sınırda dış veriyi bir şema doğrulayıcıyla al ki statik tipler gerçeği yansıtsın.",
+        "clues": [
+          "deploy'dan önce yakalanmalı",
+          "modül modül ilerletilebilmeli"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-22",
+      "n": 22,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Can, 1 MB flash belleği olan bir cihaz için Rust ile firmware yazıyor ve binary sınırı aştı. İncelemede, generic `fn olay_kaydet<T: Olay>(o: &T)` fonksiyonunun 40 farklı tiple örneklendiği ve kodun büyük kısmını oluşturduğu görülüyor. Bu fonksiyon saniyede bir kez çağrılıyor; sıcak yol başka yerde. `Olay` trait'i `dyn` ile kullanılmaya uygun. En uygun karar hangisidir?",
+      "options": {
+        "A": "Generic fonksiyonu aynı gövdeyi üreten bir makroya çevirmek",
+        "B": "Optimizasyon seviyesini hıza yönelik en yüksek seviyeye çıkarmak",
+        "C": "40 tipin her biri için elle ayrı, özel bir fonksiyon yazmak",
+        "D": "Fonksiyona `#[inline(always)]` ekleyip çağrı maliyetini kaldırmak",
+        "E": "Fonksiyonu `&dyn Olay` alacak şekilde değiştirip tek kopya derletmek"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.compile_time"
+      ],
+      "explain": {
+        "short": "Monomorphization 40 kopya üretiyor; `dyn Olay` ile dinamik dispatch'e geçmek tek kopya bırakır, saniyede bir çağrıda vtable maliyeti önemsizdir.",
+        "why": "Bir matbaada 40 müşteri için ayrı ayrı kalıp dökmek yerine üzerine isim yazılabilen tek bir kalıp kullanmak gibi: her baskıda isim yazmak birkaç saniye sürer ama raf alanı kurtulur. Burada kıt kaynak flash bellek, bol kaynak ise bu yoldaki işlemci zamanıdır. Dinamik dispatch'in dolaylı çağrı maliyeti sıcak yolda önemli olabilirdi, ama kök bu fonksiyonun saniyede bir çağrıldığını söylüyor.",
+        "others": {
+          "A": "Makronun kodu paylaştığını sanır; makro da her kullanım yerinde açılır, kopya sayısı azalmaz.",
+          "B": "Daha yüksek optimizasyonun binary'yi küçülttüğünü sanır; hıza yönelik seviyeler daha çok inline ve döngü açma yapıp boyutu genellikle büyütür.",
+          "C": "Monomorphization'ın derleyicinin yaptığını elle tekrarlar; yine 40 kopya olur ve bakım yükü eklenir.",
+          "D": "Inline'ı ücretsiz sanır; her çağrı yerine gövdeyi kopyalar ve boyutu daha da büyütür."
+        },
+        "tip": "Monomorphization ile dinamik dispatch arasındaki seçim bir bütçe kararıdır: sıcak yolda generic, soğuk ve çok tipli yolda `dyn` iyi bir varsayılandır.",
+        "clues": [
+          "40 farklı tiple örneklendiği",
+          "saniyede bir kez çağrılıyor"
+        ]
+      }
+    },
+    {
+      "id": "pl-a-23",
+      "n": 23,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Priya'nın ekibi bir JVM servisini serverless bir platformda çalıştırıyor. Instance'lar trafik dalgalandıkça açılıp kapanıyor ve ortalama birkaç dakika yaşıyor; ömürleri platformca belirleniyor. Kısıtlar: yeni bir instance başlatıldığı andan itibaren 300 ms içinde (trafiğe alınmadan önce yapılacak her hazırlık dahil) ilk gerçek isteğe cevap vermeli, maliyet yüzünden sürekli ayakta instance tutulamaz, en yüksek throughput'ta %15'e kadar kayıp kabul edilebilir, reflection yalnızca bilinen birkaç yerde kullanılıyor. En uygun karar hangisidir?",
+      "options": {
+        "A": "JIT derleme eşiklerini düşürüp metotların açılıştan hemen sonra derlenmesini sağlamak",
+        "B": "Instance'lara daha büyük heap verip açılıştaki GC duraklamalarını azaltmak",
+        "C": "JIT'i tamamen kapatıp servisi yalnızca yorumlayıcı modunda çalıştırmak",
+        "D": "Her instance'ı açılışta sahte isteklerle ısıtıp ancak sonra trafiğe almak",
+        "E": "Servisi AOT ile native binary'ye derleyip JVM açılışı ve JIT ısınmasından kurtulmak"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.exec"
+      ],
+      "explain": {
+        "short": "Kısa ömürlü instance'larda JIT'in ısınma yatırımı geri dönmez; AOT derlenmiş native binary hızlı açılır ve ilk istekten itibaren derlenmiş kodla çalışır, kabul edilen bedel tepe throughput'tur.",
+        "why": "Mehmet bir festivalde sadece birkaç dakika açık kalacak bir stant kuruyor; her seferinde dev bir mutfak kurup ısıtmak yerine önceden hazırlanmış yemeklerle gelir. JIT uzun koşan süreçlerde çalışma bilgisini kullanarak tepe performansa ulaşır, ama ısınma süresini birkaç dakikalık ömürde amorti edemez. Bilinen reflection kullanımı AOT için yapılandırılabildiğinden bu yol kısıtların hepsine uyar.",
+        "others": {
+          "A": "Daha erken derlemenin ısınmayı bedavaya getirdiğini sanır; derleme işi yine açılışta işlemci yer ve JVM'in başlama maliyeti kalır.",
+          "B": "Yavaşlığın sebebini GC sanır; açılış maliyeti sınıf yükleme, başlatma ve JIT'ten gelir, heap boyutu bunu çözmez.",
+          "C": "JIT'in kendisini yavaşlık kaynağı sanır; yorumlayıcı modu açılışı kısaltmaz ve tüm istekleri kalıcı olarak yavaşlatır.",
+          "D": "Isınmanın sorunu çözdüğünü sanır; JVM açılışı artı sahte isteklerle ısınma saniyeler sürer, instance başlatıldıktan sonraki 300 ms sınırı yine aşılır ve bu bedel birkaç dakikalık her instance'ta yeniden ödenir."
+        },
+        "tip": "JIT ile AOT arasındaki seçim süreç ömrüne bağlıdır: saatlerce yaşayan servislerde JIT, saniyeler ya da dakikalar yaşayan fonksiyon ve CLI araçlarında AOT genellikle kazanır.",
+        "clues": [
+          "başlatıldığı andan itibaren 300 ms içinde",
+          "trafiğe alınmadan önce yapılacak her hazırlık dahil",
+          "%15'e kadar kayıp kabul edilebilir"
+        ]
+      }
+    }
+  ]
+}

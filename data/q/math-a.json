@@ -1,0 +1,839 @@
+{
+  "id": "math-a",
+  "title": "Ayrık matematik ve olasılık · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "math-a-01",
+      "n": 1,
+      "section": "math",
+      "level": 101,
+      "passage": null,
+      "stem": "Ekibin CI kuralı şöyle: \"Bir test başarısız olursa build kırmızı olur.\" Aşağıdaki gözlemlerden hangisi bu kuralın çiğnendiğini gösterir?",
+      "options": {
+        "A": "Bütün testler geçti, build kırmızı",
+        "B": "Bütün testler geçti, build yeşil",
+        "C": "Bir test başarısız oldu, build kırmızı",
+        "D": "Bir test başarısız oldu, build yeşil",
+        "E": "Hiç test çalışmadı, build kırmızı"
+      },
+      "answer": "D",
+      "tags": [
+        "math.logic"
+      ],
+      "explain": {
+        "short": "\"p ise q\" önermesi yalnızca p doğru, q yanlışken çiğnenir: test başarısız olduğu hâlde build yeşil kalmıştır.",
+        "why": "\"Eğer p ise q\" yalnızca p gerçekleştiğinde bir söz verir; p gerçekleşmezse kural hiçbir şey iddia etmez. Annesi Ayşe'ye \"Yağmur yağarsa şemsiye al\" demiş olsun: yağmur yağmayan bir günde şemsiye alsa da almasa da sözü çiğnemiş olmaz. Sözü çiğnemenin tek yolu yağmur yağarken şemsiyesiz çıkmaktır. Burada da tek ihlal, test başarısızken build'in yeşil görünmesidir.",
+        "others": {
+          "A": "Testler geçerken build başka bir sebeple (derleme hatası, lint) kırmızı olabilir; kural testlerin geçtiği durum için bir şey söylemez.",
+          "B": "Testler geçti ve build yeşil; bu durum kurala zaten uygundur.",
+          "C": "Bu, kuralın tam olarak söylediği durumdur; ihlal değil, onaydır.",
+          "E": "Test çalışmadığında koşul hiç gerçekleşmemiştir; koşulu yanlış olan bir \"ise\" önermesi çiğnenmiş sayılmaz."
+        },
+        "tip": "Bir \"ise\" kuralını test ederken yalnızca koşulun doğru olduğu durumlara bak; asıl tehlike, hata olduğu hâlde yeşil yanan bir pipeline'dır.",
+        "clues": [
+          "çiğnendiğini"
+        ]
+      }
+    },
+    {
+      "id": "math-a-02",
+      "n": 2,
+      "section": "math",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir hash fonksiyonu 64 bitlik girdileri 32 bitlik çıktılara eşliyor. Bu fonksiyon için hangisi her durumda doğrudur?",
+      "options": {
+        "A": "Birebir (injective) olamaz; bazı farklı girdiler aynı çıktıyı paylaşır",
+        "B": "Örten (surjective) olamaz; bazı 32 bitlik çıktılar hiç üretilemez",
+        "C": "İyi tasarlanmışsa birebir olabilir; çakışma yalnızca kötü hash'te olur",
+        "D": "Tersi alınabilir, çünkü her girdinin tam olarak bir çıktısı vardır",
+        "E": "Fonksiyon sayılmaz, çünkü birden çok girdi aynı çıktıyı veriyor"
+      },
+      "answer": "A",
+      "tags": [
+        "math.sets",
+        "math.combinatorics"
+      ],
+      "explain": {
+        "short": "2^64 girdi yalnızca 2^32 çıktıya düşüyorsa güvercin yuvası ilkesi gereği bazı girdiler aynı çıktıyı paylaşmak zorundadır.",
+        "why": "Birebir olmak, farklı her girdinin farklı bir çıktıya gitmesi demektir; bunun için çıktı kümesinin en az girdi kümesi kadar büyük olması gerekir. 2^64 girdi var ama yalnızca 2^32 çıktı var, yani çıktılar girdilerden milyarlarca kat az. Bir vestiyerde 100 askı ve 150 palto varsa, görevli ne kadar özenli olursa olsun bazı askılara iki palto asılır. Hash fonksiyonunun kalitesi çakışmaları yok edemez, yalnızca çıktılara eşit yayar.",
+        "others": {
+          "B": "Örten olmak çıktı tarafıyla ilgilidir; girdi çok olduğu için her çıktıya ulaşmak mümkündür, \"hiç üretilemez\" diye bir zorunluluk yok.",
+          "C": "Çakışmaların kötü tasarımdan geldiğini sanmak yaygın bir yanılgıdır; çıktı uzayı girdiden küçükse en iyi hash'te bile çakışma kaçınılmazdır.",
+          "D": "Her girdinin tek çıktısı olması fonksiyon olmanın tanımıdır; tersinin alınabilmesi için ayrıca birebir olması gerekir.",
+          "E": "Fonksiyon olmak için her girdinin tek bir çıktısı olması yeter; birden çok girdinin aynı çıktıya gitmesi buna engel değildir."
+        },
+        "tip": "Girdi uzayı çıktı uzayından büyükse çakışma bir hata değil, matematiksel zorunluluktur; tasarımını buna göre yap (eşitlik kontrolü, çakışma çözümü).",
+        "clues": [
+          "64 bitlik girdileri 32 bitlik çıktılara"
+        ]
+      }
+    },
+    {
+      "id": "math-a-03",
+      "n": 3,
+      "section": "math",
+      "level": 101,
+      "passage": null,
+      "stem": "Beş kişilik bir ekip her sprint için 2 kişilik bir pair programming ikilisi seçiyor; ikilideki iki kişinin rolü eşit, sıranın önemi yok. Kaç farklı ikili oluşturulabilir?",
+      "options": {
+        "A": "5",
+        "B": "20",
+        "C": "25",
+        "D": "10",
+        "E": "32"
+      },
+      "answer": "D",
+      "tags": [
+        "math.combinatorics"
+      ],
+      "explain": {
+        "short": "Sıra önemsiz olduğu için bu bir kombinasyondur: C(5, 2) = 5 × 4 / 2 = 10.",
+        "why": "İlk kişiyi 5, ikinciyi kalan 4 kişiden seçince 20 sıralı seçim çıkar. Ama \"Ayşe ile Can\" ve \"Can ile Ayşe\" aynı ikilidir, yani her ikili iki kez sayılmıştır; 20'yi 2'ye bölünce 10 kalır. Bir yemek masasında beş arkadaşın tokalaşmasını düşün: her tokalaşma iki kişi arasında bir kez olur ve toplam 10 tokalaşma yapılır.",
+        "others": {
+          "A": "Kişi sayısını ikili sayısıyla karıştırmak; her kişi birden çok ikilide yer alabilir.",
+          "B": "Sıranın önemli olduğu durumu (biri yazar, biri reviewer) saymak; burada roller eşit olduğu için her ikili iki kez sayılmış olur.",
+          "C": "5 × 5 hesabı, bir kişinin kendisiyle eşleşmesine ve sıraya izin verir; ikisi de burada geçersiz.",
+          "E": "2^5, beş kişiden oluşturulabilecek tüm alt kümelerin sayısıdır; yalnızca 2 kişilik olanlar sorulmuştur."
+        },
+        "tip": "Önce \"sıra önemli mi?\" diye sor: önemliyse permütasyon, değilse aynı grubun tekrarlarını bölerek kombinasyon.",
+        "clues": [
+          "sıranın önemi yok"
+        ]
+      }
+    },
+    {
+      "id": "math-a-04",
+      "n": 4,
+      "section": "math",
+      "level": 101,
+      "passage": null,
+      "stem": "8 slotlu (index 0-7) bir ring buffer'da yazma işaretçisi 6 numaralı slotta. Sondan başa sarılarak 5 slot ilerlenirse hangi slota gelinir?",
+      "options": {
+        "A": "3",
+        "B": "11",
+        "C": "4",
+        "D": "1",
+        "E": "7"
+      },
+      "answer": "A",
+      "tags": [
+        "math.modular"
+      ],
+      "explain": {
+        "short": "Ring buffer'da yeni konum (6 + 5) mod 8 = 11 mod 8 = 3'tür.",
+        "why": "Ring buffer'da index 7'den sonra 0 gelir; bu tam olarak mod 8 aritmetiğidir. 6'dan 5 adım: 7, 0, 1, 2, 3. Duvar saati de aynı mantıkla çalışır: saat 10'da başlayan 5 saatlik bir iş saat 15'te değil, 12'lik kadranda 3'te biter. Toplamı bulup slot sayısına bölümünden kalanı almak, sarılmayı tek adımda hesaplar.",
+        "others": {
+          "B": "Toplamayı yapıp sarılmayı unutmak; 8 slotlu bir dizide 11 numaralı index yoktur.",
+          "C": "Slot sayısı yerine en büyük index'le bölmek (11 mod 7); sarılırken 0 numaralı slotu atlamak gibi tipik bir off-by-one hatası.",
+          "D": "Ondalık alışkanlıkla 11'in son basamağını almak, yani mod 8 yerine mod 10 hesaplamak.",
+          "E": "Sona gelince durmak (clamp); ring buffer sonda durmaz, başa sarılır."
+        },
+        "tip": "Döngüsel her yapıda (ring buffer, round-robin, haftanın günleri) konum = (başlangıç + adım) mod boyut; bölen her zaman eleman sayısıdır, son index değil.",
+        "clues": [
+          "Sondan başa sarılarak"
+        ]
+      }
+    },
+    {
+      "id": "math-a-05",
+      "n": 5,
+      "section": "math",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir dış servis her isteğe bağımsız olarak %10 olasılıkla timeout veriyor. Art arda üç istek timeout'a düştü. Dördüncü isteğin timeout olma olasılığı nedir?",
+      "options": {
+        "A": "%0,01",
+        "B": "%34",
+        "C": "%40",
+        "D": "%10'dan az; üç timeout'tan sonra sıra başarıya gelmiştir",
+        "E": "%10"
+      },
+      "answer": "E",
+      "tags": [
+        "math.probability"
+      ],
+      "explain": {
+        "short": "İstekler bağımsız olduğu için geçmiş sonuçlar dördüncü isteği etkilemez; olasılık yine %10'dur.",
+        "why": "Bağımsızlık, bir olayın sonucunun ötekilerin olasılığını değiştirmemesi demektir. Yazı tura atan Mehmet üç kez yazı getirdiğinde paranın \"tura borcu\" oluşmaz; dördüncü atış yine yarı yarıyadır. Üç timeout'un art arda gelmesi nadir bir olay olabilir, ama o olay zaten yaşandı; yeni istek sıfırdan %10 şansla timeout olur.",
+        "others": {
+          "A": "0,1^4 dört isteğin hepsinin timeout olma olasılığıdır; ilk üçü zaten gerçekleşmişken yalnızca dördüncü sorulmaktadır.",
+          "B": "1 − 0,9^4 ≈ %34, dört istekten en az birinin timeout olma olasılığıdır; soru tek bir isteği soruyor.",
+          "C": "Olasılıkları toplamak (4 × %10); bağımsız denemelerin olasılıkları üst üste eklenmez.",
+          "D": "Kumarbaz yanılgısı: bağımsız denemelerde şans dengelenmek için sonuçları \"telafi\" etmez."
+        },
+        "tip": "Gerçek sistemlerde art arda timeout'lar genelde bağımsızlığın bozulduğunu (servis çöktü) gösterir; ama bağımsızlık varsayımı altında geçmiş, geleceği değiştirmez.",
+        "clues": [
+          "bağımsız olarak"
+        ]
+      }
+    },
+    {
+      "id": "math-a-06",
+      "n": 6,
+      "section": "math",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir sıralama döngüsünün her turdan sonra \"dizinin ilk i elemanı sıralıdır\" özelliğini koruduğunu tümevarımla göstermek istiyorsun. Başlangıç durumunu kontrol ettikten sonra, tümevarım adımında ne göstermelisin?",
+      "options": {
+        "A": "Özellik i tur sonunda doğruysa, bir tur daha çalışınca da doğru kaldığını",
+        "B": "Özellik i + 1 tur sonunda doğruysa, i tur sonunda da doğru olduğunu",
+        "C": "Özelliğin ilk iki üç turda doğru kaldığını; sonrası aynı şekilde sürer",
+        "D": "Döngü bittiğinde dizinin tamamen sıralı olduğunu, ara turlara bakmadan",
+        "E": "Özelliğin her turda doğru olduğunu varsayıp döngü sonunda doğruluğunu"
+      },
+      "answer": "A",
+      "tags": [
+        "math.proof"
+      ],
+      "explain": {
+        "short": "Tümevarım adımı, özelliğin bir adımdan sonrakine taşındığını gösterir: P(i) doğruysa P(i + 1) de doğrudur.",
+        "why": "Tümevarım iki parçadır: başlangıçta özellik doğrudur ve doğruysa bir adım sonra da doğru kalır. Bu ikisi birlikte domino taşlarına benzer: ilk taş devrilir ve her taş devrilince bir sonrakini devirir, öyleyse hepsi devrilir. Döngü invariant'ında da \"i tur sonunda doğru\" varsayımından \"i + 1 tur sonunda doğru\" sonucunu çıkarman gerekir.",
+        "others": {
+          "B": "Yönü ters çevirmek; sondan başa gitmek, başlangıçtan ileriye doğru her turu kapsamaz.",
+          "C": "Birkaç örnekte doğru olması bir örüntü izlenimi verir ama sonraki her tur için garanti vermez.",
+          "D": "Ara turlara bakmadan son durumu iddia etmek ispat değildir; invariant tam da ara turlar üzerinden sonuca ulaşmanın yoludur.",
+          "E": "Kanıtlanacak şeyi (her turda doğru olduğunu) baştan varsaymak döngüsel bir akıl yürütmedir."
+        },
+        "tip": "Bir döngünün doğruluğunu savunurken \"bu tur başında doğruysa tur sonunda da doğru\" cümlesini kurabiliyorsan, invariant'ın sağlamdır.",
+        "clues": [
+          "tümevarım adımında"
+        ]
+      }
+    },
+    {
+      "id": "math-a-07",
+      "n": 7,
+      "section": "math",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir health check fonksiyonu `allUp()`, \"tüm sunucular ayakta\" önermesi doğruysa `true`, değilse `false` döndürüyor. Fonksiyon `false` döndürdüğünde kesin olarak ne bilirsin?",
+      "options": {
+        "A": "Hiçbir sunucu ayakta değildir",
+        "B": "En az bir sunucu ayakta değildir",
+        "C": "Sunucuların çoğunluğu ayakta değildir",
+        "D": "Tam olarak bir sunucu ayakta değildir",
+        "E": "En az bir sunucu ayakta, en az biri değildir"
+      },
+      "answer": "B",
+      "tags": [
+        "math.logic"
+      ],
+      "explain": {
+        "short": "\"Her x için P(x)\" önermesinin değili \"en az bir x için P(x) değil\"dir.",
+        "why": "\"Tüm sunucular ayakta\" iddiasını çürütmek için tek bir çökmüş sunucu yeter; kaç tanesinin çöktüğü hakkında başka bir bilgi gelmez. Öğretmen \"Bütün öğrenciler ödevini getirdi\" derken yanılıyorsa, bu yalnızca en az bir öğrencinin ödevini getirmediğini gösterir; tek kişi de olabilir, sınıfın tamamı da. Evrensel önermenin değili varlık önermesidir.",
+        "others": {
+          "A": "\"Hepsi\"nin değilini \"hiçbiri\" sanmak; tek sunucunun çökmesi de fonksiyonu false yapar.",
+          "C": "Değil alma işlemi çoğunluk hakkında bilgi vermez; tek bir sunucunun çökmesi bile yeterlidir.",
+          "D": "En az bir sunucunun çöktüğünü biliyoruz; birden fazlasının çökmüş olmasını dışlayan bir bilgi yok.",
+          "E": "Bütün sunucular çökmüş olabilir; \"en az biri ayakta\" kısmı bu yüzden kesin değildir."
+        },
+        "tip": "Monitoring'de \"hepsi sağlıklı mı?\" sorusunun `false` cevabı yalnızca \"bir sorun var\" der; kaç sunucunun etkilendiğini ayrıca ölçmen gerekir.",
+        "clues": [
+          "kesin olarak"
+        ]
+      }
+    },
+    {
+      "id": "math-a-08",
+      "n": 8,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir retry döngüsünün çıkış koşulu `!(retries < 3 && !done)` olarak yazılmış. Bu ifadenin eşdeğeri hangisidir?",
+      "options": {
+        "A": "`retries >= 3 && done`",
+        "B": "`retries >= 3 || done`",
+        "C": "`retries > 3 || done`",
+        "D": "`retries >= 3 || !done`",
+        "E": "`retries < 3 || done`"
+      },
+      "answer": "B",
+      "tags": [
+        "math.logic"
+      ],
+      "explain": {
+        "short": "De Morgan kuralıyla !(a && b) = !a || !b olur; !(retries < 3) = retries >= 3 ve !(!done) = done.",
+        "why": "De Morgan kuralı, \"ve\" ifadesinin değilini alırken her parçanın değilini alıp bağlacı \"veya\"ya çevirmeyi söyler. Kapıdaki kural \"hem bilet hem kimlik gerekir\" ise içeri alınmamak için ikisinden birinin eksik olması yeter. Burada ilk parçanın değili `retries >= 3`, ikinci parçanın değili `!!done`, yani `done` olur.",
+        "others": {
+          "A": "Değili alırken bağlacı \"ve\" olarak bırakmak, De Morgan'ın en sık yapılan hatasıdır.",
+          "C": "`<` operatörünün değilini `>` sanmak; `retries < 3` değilse `retries >= 3`'tür, 3 değeri dışarıda kalmaz.",
+          "D": "İkinci parçadaki çift değili unutmak; `!done` ifadesinin değili `done`'dır.",
+          "E": "Yalnızca ikinci parçanın değilini almak; ilk karşılaştırma da çevrilmelidir."
+        },
+        "tip": "Karmaşık bir koşulun başında `!` görürsen içeri dağıtarak sadeleştir; okunurluk artar ve off-by-one hataları görünür hâle gelir.",
+        "clues": [
+          "`!(retries < 3 && !done)`"
+        ]
+      }
+    },
+    {
+      "id": "math-a-09",
+      "n": 9,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "1.000 kullanıcılık bir ankette 600 kişi mobil uygulamayı, 500 kişi web sürümünü kullandığını söylüyor; 200 kişi ikisini de kullanıyor. İkisini de kullanmayan kaç kişi var?",
+      "options": {
+        "A": "0",
+        "B": "100",
+        "C": "200",
+        "D": "300",
+        "E": "400"
+      },
+      "answer": "B",
+      "tags": [
+        "math.combinatorics",
+        "math.sets"
+      ],
+      "explain": {
+        "short": "En az birini kullanan 600 + 500 − 200 = 900 kişidir; kalan 1.000 − 900 = 100 kişi ikisini de kullanmaz.",
+        "why": "İki grubu toplarken ikisinde birden olan 200 kişi iki kez sayılır; bu yüzden kesişimi bir kez çıkarmak gerekir (içerme-dışlama ilkesi). Bir partiye 600 kişi kekten, 500 kişi börekten yediyse ve 200 kişi ikisinden de yediyse, bir şey yiyenlerin sayısı 1.100 değil 900'dür. Toplam kullanıcıdan bu sayıyı çıkarınca hiçbirini kullanmayanlar kalır.",
+        "others": {
+          "A": "600 + 500 = 1.100 toplamı 1.000'i aştığı için herkesin kapsandığını sanmak; ortak 200 kişi iki kez sayılmıştır.",
+          "C": "\"İkisini de kullanan\" grubu \"hiçbirini kullanmayan\" grupla karıştırmak.",
+          "D": "Kesişimi iki kez çıkarmak (600 + 500 − 400 = 700); fazla sayılan kısım yalnızca bir kez düşülür.",
+          "E": "Yalnızca mobil kullanmayanları saymak (1.000 − 600); bunların bir kısmı web kullanıyor."
+        },
+        "tip": "Kullanıcı segmentlerini toplayan her raporda kesişimi sor; aksi hâlde \"toplam kullanıcı\" metriği şişer.",
+        "clues": [
+          "200 kişi ikisini de kullanıyor"
+        ]
+      }
+    },
+    {
+      "id": "math-a-10",
+      "n": 10,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir hash table 8 bucket kullanıyor ve key'i `h mod 8` ile yerleştiriyor. Bir hata yüzünden tüm key'lerin hash değeri 4'ün katı çıkıyor (4, 8, 12, 16 ...). Key'ler kaç farklı bucket'a dağılır?",
+      "options": {
+        "A": "2 (0 ve 4)",
+        "B": "4 (0, 2, 4, 6)",
+        "C": "8 (hepsi, eşit olarak)",
+        "D": "1 (yalnızca 0)",
+        "E": "6 (1, 2, 3, 5, 6, 7)"
+      },
+      "answer": "A",
+      "tags": [
+        "math.modular"
+      ],
+      "explain": {
+        "short": "4'ün katları mod 8'de yalnızca 4 ve 0 değerlerini alır; ebob(4, 8) = 4 olduğundan 8 / 4 = 2 bucket kullanılır.",
+        "why": "Sırayla bakınca 4 mod 8 = 4, 8 mod 8 = 0, 12 mod 8 = 4, 16 mod 8 = 0 olur ve bu ikili sonsuza kadar tekrar eder. Adım büyüklüğü ile bucket sayısının ortak böleni ne kadar büyükse o kadar az bucket'a uğranır. Sekiz basamaklı döner bir merdivende hep dört basamak atlayan biri yalnızca iki basamağa basar. Kalan 6 bucket boş kalır, dolu ikisinde zincirler uzar ve aramalar yavaşlar.",
+        "others": {
+          "B": "4'ün katlarını 2'nin katları gibi düşünmek; 2 ve 6 numaralı bucket'lara 4'ün hiçbir katı düşmez.",
+          "C": "Mod alma işleminin girdiyi her zaman eşit dağıttığını sanmak; girdi bir örüntü taşıyorsa mod o örüntüyü korur.",
+          "D": "8'in katlarının 0'a düştüğünü görüp 4, 12, 20 gibi değerlerin 4 numaralı bucket'a gittiğini atlamak.",
+          "E": "Oranı ters çevirmek: kullanılan bucket'ları değil, boş kalanları saymak."
+        },
+        "tip": "Bucket sayısını asal seçmek ya da hash'i iyi karıştırmak, key'lerdeki gizli adım örüntülerinin bucket'ları boş bırakmasını önler.",
+        "clues": [
+          "4'ün katı"
+        ]
+      }
+    },
+    {
+      "id": "math-a-11",
+      "n": 11,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir kupon servisi 6 haneli kodları rastgele üretiyor ve olası kodların %75'i zaten kullanılmış. Servis rastgele bir kod çekiyor, kullanılmışsa atıp yeniden çekiyor (her çekiş bağımsız). Boş bir kod bulana kadar ortalama kaç çekiş yapılır?",
+      "options": {
+        "A": "1,33",
+        "B": "2",
+        "C": "4",
+        "D": "3",
+        "E": "Tanımsız; şanssızsa hiç bitmeyebilir"
+      },
+      "answer": "C",
+      "tags": [
+        "math.probability"
+      ],
+      "explain": {
+        "short": "Her çekişte başarı olasılığı p = 0,25 olan bir denemede ilk başarıya kadar beklenen çekiş sayısı 1 / p = 4'tür.",
+        "why": "Başarı olasılığı p olan bağımsız denemeleri tekrarlarsan ortalamada 1 / p denemede ilk başarıyı görürsün (geometrik dağılım). Dört bilette bir ikramiye çıkan bir piyangoda, ikramiye çıkana kadar ortalama dört bilet açarsın: bazen ilkinde, bazen yedincide, ama uzun vadede ortalama dörttür. Burada boş kod bulma olasılığı %25, yani 1 / 0,25 = 4.",
+        "others": {
+          "A": "1 / 0,75 hesabı, başarı olasılığı yerine dolu olma olasılığını kullanmaktır.",
+          "B": "Dolu ya da boş diye iki sonuç olduğu için her çekişi yazı tura gibi %50 saymak; sonuçların olasılıkları eşit değildir.",
+          "D": "3, başarıdan önceki beklenen başarısız çekiş sayısıdır; başarılı son çekiş de sayılmalıdır.",
+          "E": "Sonsuz sürme olasılığı sıfıra yaklaşır ve beklenen değer sonludur; en kötü durum ile ortalama farklı şeylerdir."
+        },
+        "tip": "Doluluk arttıkça rastgele deneme maliyeti 1 / (boş oranı) olarak patlar: %99 dolulukta ortalama 100 deneme gerekir, kod uzayını büyütmenin zamanı gelmiştir.",
+        "clues": [
+          "%75'i zaten kullanılmış"
+        ]
+      }
+    },
+    {
+      "id": "math-a-12",
+      "n": 12,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "Can, \"n sunuculu her kümede bütün sunucular aynı sürümü çalıştırır\" iddiasını n üzerinden tümevarımla \"ispatlıyor\". Base case: n = 1'de tek sunucu kendisiyle aynı sürümdedir. Adım: n + 1 sunuculu bir kümeden ilk sunucuyu çıkar, kalan n sunucu varsayım gereği aynı sürümdedir; sonra son sunucuyu çıkar, kalan n sunucu da aynı sürümdedir; iki grup ortadaki sunucuları paylaştığı için hepsi aynı sürümdedir. İddia açıkça yanlış. İspattaki hata nerede?",
+      "options": {
+        "A": "Base case hatalı: tek sunuculu bir kümede bile sürüm tutarlılığı garanti değildir",
+        "B": "Tümevarım yalnızca sayısal formüllerde geçerlidir, sunucu kümelerine uygulanamaz",
+        "C": "Adım ters yönde kurulmuş: P(n + 1) varsayılıp P(n) gösterilmiştir",
+        "D": "\"Aynı sürümü çalıştırma\" bağıntısı geçişli olmadığı için gruplar birleştirilemez",
+        "E": "Adım n = 1'den n = 2'ye geçerken çöker: iki tek sunuculu grubun ortağı yoktur"
+      },
+      "answer": "E",
+      "tags": [
+        "math.proof"
+      ],
+      "explain": {
+        "short": "n + 1 = 2 olduğunda iki grup birer sunucudan oluşur ve hiç ortak sunucuları yoktur; adım tam bu geçişte geçersizdir.",
+        "why": "Tümevarım adımı her n için çalışmak zorundadır; tek bir geçişte bile kırılırsa domino zinciri orada kopar. İki sunuculu kümede ilkini çıkarınca {ikinci}, sonuncuyu çıkarınca {birinci} kalır ve bu iki grubun köprü kuracak ortak bir üyesi yoktur. Zeynep ile Emre'nin her biri kendisiyle aynı yaştadır, ama bu ikisinin birbiriyle aynı yaşta olduğunu göstermez. Adım n ≥ 2 için doğru olsa da, 1'den 2'ye geçemeyen bir zincir hiçbir şeyi ispatlamaz.",
+        "others": {
+          "A": "Tek sunucu yalnızca kendisiyle karşılaştırılır; base case gerçekten doğrudur.",
+          "B": "Tümevarım doğal sayılarla indekslenen her iddiaya uygulanabilir; sunucu sayısı da bir doğal sayıdır.",
+          "C": "Adım doğru yönde kurulmuştur (n'den n + 1'e); sorun yön değil, küçük n'de ortak eleman olmamasıdır.",
+          "D": "\"Aynı sürümde olma\" eşitliğe dayanır ve geçişlidir; sorun geçişlilik değil, köprü olacak ortak sunucunun bulunmamasıdır."
+        },
+        "tip": "Bir tümevarım ispatını denetlerken adımı en küçük değerlerle (n = 1, 2) elle dene; gizli varsayımlar en çok orada patlar.",
+        "clues": [
+          "ortadaki sunucuları paylaştığı için"
+        ]
+      }
+    },
+    {
+      "id": "math-a-13",
+      "n": 13,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir sosyal uygulamada kullanıcıları ayrık gruplara bölmek için bir bağıntı aranıyor: aynı gruptakiler birbiriyle ilişkili, farklı gruptakiler ilişkisiz olmalı. Her kullanıcının tek bir kayıt ülkesi var. Hangisi bu iş için uygun bir denklik bağıntısıdır?",
+      "options": {
+        "A": "En az bir ortak kanala üye olmak",
+        "B": "Birbirini takip etmek",
+        "C": "Hesabını diğerinden önce açmış olmak",
+        "D": "Aynı ülkede kayıtlı olmak",
+        "E": "Birbirine 1 km'den yakın oturmak"
+      },
+      "answer": "D",
+      "tags": [
+        "math.sets"
+      ],
+      "explain": {
+        "short": "Aynı ülkede kayıtlı olmak yansımalı, simetrik ve geçişlidir; bu yüzden kullanıcıları ülkelere göre ayrık gruplara böler.",
+        "why": "Denklik bağıntısı üç şart ister: herkes kendisiyle ilişkili (yansıma), a b ile ilişkiliyse b de a ile (simetri), a b ile ve b c ile ilişkiliyse a da c ile (geçişlilik). Ancak bu üçü sağlanınca dünya çakışmayan gruplara bölünür. Bir okulda \"aynı sınıfta olmak\" böyledir: Ayşe Can'la, Can Elif'le aynı sınıftaysa Ayşe ile Elif de aynı sınıftadır. Kayıt ülkesi de her kullanıcıya tek değer verdiği için aynı yapıdadır.",
+        "others": {
+          "A": "Geçişli değildir: Ayşe ve Can bir kanalı, Can ve Elif başka bir kanalı paylaşabilir ama Ayşe ile Elif'in ortak kanalı olmayabilir.",
+          "B": "Takip tek yönlü olabildiği için simetrik değildir; herkesin kendini takip etmesi de gerekmez.",
+          "C": "Kimse kendisinden önce hesap açmadığı için yansımalı değildir; simetrik de değildir, bu bir sıralama bağıntısıdır.",
+          "E": "Yansımalı ve simetrik olsa da geçişli değildir; 0,8 km arayla dizilmiş üç kişide ilk ve son kişi 1,6 km uzaktadır."
+        },
+        "tip": "\"Benzerlik\" bağıntıları (yakınlık, ortak ilgi) genelde geçişli değildir; gruplama için her öğeye tek bir anahtar atayan bir fonksiyon (ülke, tenant id) ara.",
+        "clues": [
+          "ayrık gruplara"
+        ]
+      }
+    },
+    {
+      "id": "math-a-14",
+      "n": 14,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "5 slotlu (index 0-4) bir ring buffer'da önceki slot `prev = (i - 1) % 5` ile hesaplanıyor. Kullanılan dilde `%` operatörü sonucun işaretini bölünenden alıyor (ör. `-7 % 3` sonucu `-1`). `i = 0` iken ne olur?",
+      "options": {
+        "A": "`prev` 4 olur; `%` her zaman 0-4 arasında bir değer verir",
+        "B": "`prev` 0 olur; negatif sonuç sıfıra yuvarlanır",
+        "C": "`prev` -1 olur; doğru hesap `(i - 1 + 5) % 5` ile 4 verir",
+        "D": "`prev` 1 olur; kalan hesaplanırken işaret atılır",
+        "E": "`prev` -1 olur; doğru hesap `abs(i - 1) % 5` ile yapılır"
+      },
+      "answer": "C",
+      "tags": [
+        "math.modular"
+      ],
+      "explain": {
+        "short": "Bu dilde `-1 % 5` sonucu -1'dir; matematikte -1 ≡ 4 (mod 5) olsa da kodun 4'e ulaşması için önce 5 eklenmelidir.",
+        "why": "Matematikteki mod işlemi sonucu her zaman 0 ile n − 1 arasında verir, ama birçok dilde `%` bir kalan (remainder) operatörüdür ve işareti bölünenden alır. Bu yüzden 0'dan bir geri gitmek -1 üretir ve dizinin dışına taşar. Saat 0'dan bir saat geri gidince 23 olduğunu biliriz; koda bunu söylemenin yolu önce bir tam tur (5) ekleyip sonra kalanı almaktır. `(i - 1 + 5) % 5` her i için 0-4 aralığında kalır.",
+        "others": {
+          "A": "Matematiksel mod ile dildeki kalan operatörünü aynı sanmak; stem bu dilde sonucun negatif olabildiğini söylüyor.",
+          "B": "Kalan operatörü yuvarlama yapmaz; -1'i olduğu gibi döndürür.",
+          "D": "İşaret atılmaz, bölünenden alınır; -1 % 5 = -1'dir.",
+          "E": "Mutlak değer -1'i 1'e çevirir; i = 0'dan önceki slot 4 olmalıyken 1 numaralı slota gidilir."
+        },
+        "tip": "Döngüsel geriye gitmeyi her zaman `(i - 1 + n) % n` biçiminde yaz; negatif index hataları sessizce yanlış slotu okur ya da programı çökertir.",
+        "clues": [
+          "işaretini bölünenden alıyor"
+        ]
+      }
+    },
+    {
+      "id": "math-a-15",
+      "n": 15,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir servis her request'e 32 bitlik rastgele bir ID veriyor (ID'ler bağımsız ve eşit olasılıklı). Kaç ID üretildiğinde en az bir çakışma olma olasılığı %50 civarına çıkar (mertebe olarak)?",
+      "options": {
+        "A": "~2^8 ≈ 256",
+        "B": "~2^16 ≈ 65 bin",
+        "C": "~2^31 ≈ 2,1 milyar",
+        "D": "~2^32 ≈ 4,3 milyar",
+        "E": "~2^32 / 365 ≈ 11,8 milyon"
+      },
+      "answer": "B",
+      "tags": [
+        "math.probability"
+      ],
+      "explain": {
+        "short": "Doğum günü paradoksuna göre N olası değerde çakışma olasılığı yaklaşık √N örnekte %50'ye ulaşır; √(2^32) = 2^16.",
+        "why": "Çakışma için yeni ID'nin belirli bir eski ID'ye değil, herhangi birine denk gelmesi yeter. k ID'de yaklaşık k² / 2 çift oluşur ve her çiftin çakışma olasılığı 1 / N'dir; k² / 2N değeri 1 civarına gelince çakışma olası hâle gelir. Sınıfta 23 kişi olduğunda iki kişinin aynı doğum gününü paylaşma olasılığının %50'yi geçmesi de bu yüzdendir. Tam değer yaklaşık 77 bin; mertebesi 2^16'dır.",
+        "others": {
+          "A": "Karekök yerine dördüncü kök almak; 256 ID'de çiftlerin sayısı (~32 bin) hâlâ 4 milyar değerin çok altındadır.",
+          "C": "Uzayın yarısının dolması gerektiğini sanmak; çakışma için yeni ID'nin herhangi bir eskisine denk gelmesi yeter, bu da çok daha erken olur.",
+          "D": "Güvercin yuvası sınırını (çakışmanın garanti olduğu nokta) %50 eşiğiyle karıştırmak.",
+          "E": "Doğum günü örneğindeki 365'i her probleme taşımak; o sayı gün sayısıdır, buradaki uzay 2^32'dir."
+        },
+        "tip": "Rastgele ID'lerde güvenli büyüklük, beklenen ID sayısının karesinden çok daha büyük bir uzaydır; 32 bitlik rastgele ID'ler birkaç on binden sonra çakışmaya başlar.",
+        "clues": [
+          "32 bitlik rastgele"
+        ]
+      }
+    },
+    {
+      "id": "math-a-16",
+      "n": 16,
+      "section": "math",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir uygulamada birbirinden bağımsız 10 feature flag var; her biri açık ya da kapalı olabiliyor. Tüm flag kombinasyonlarını tek tek test etmek isteseydin kaç konfigürasyon gerekirdi?",
+      "options": {
+        "A": "1.024",
+        "B": "100",
+        "C": "20",
+        "D": "3.628.800",
+        "E": "45"
+      },
+      "answer": "A",
+      "tags": [
+        "math.combinatorics"
+      ],
+      "explain": {
+        "short": "Her flag iki durumdan birini alır ve seçimler bağımsızdır; çarpma kuralıyla 2^10 = 1.024 kombinasyon olur.",
+        "why": "Bağımsız seçimlerin sayısı çarpılır: ilk flag için 2, ikincisi için 2, ... onuncusu için 2 seçenek vardır. Bir odada 10 ışık anahtarı olduğunu düşün; her anahtarı açık ya da kapalı bırakarak elde edebileceğin farklı aydınlatma düzeni 2 × 2 × ... × 2 = 1.024'tür. Her yeni flag test edilecek konfigürasyon sayısını ikiye katlar.",
+        "others": {
+          "B": "10² hesabı, iki durumun on flag'e değil, on durumun iki flag'e dağıldığı durumu sayar.",
+          "C": "Çarpmak yerine toplamak (10 × 2); bağımsız seçimler toplanmaz, çarpılır.",
+          "D": "10!, flag'lerin sıralanma sayısıdır; flag'lerin bir sırası yok, yalnızca açık ya da kapalı olmaları önemli.",
+          "E": "C(10, 2) = 45, flag ikililerinin sayısıdır; bu, tüm kombinasyonları değil yalnızca ikili etkileşimleri kapsar."
+        },
+        "tip": "Flag sayısı arttıkça tam kombinasyon testi imkânsızlaşır; pratikte ikili etkileşimleri kapsayan pairwise test ve eski flag'leri temizlemek kullanılır.",
+        "clues": [
+          "açık ya da kapalı"
+        ]
+      }
+    },
+    {
+      "id": "math-a-17",
+      "n": 17,
+      "section": "math",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir A/B testinde iki sürüm arasında gerçekte hiçbir fark yok, ama ekip 20 ayrı metriği her biri ayrı ayrı %5 anlamlılık eşiğiyle test ediyor. Metriklerin birbirinden bağımsız olduğunu varsay. Hangisi doğrudur?",
+      "options": {
+        "A": "Gerçek bir fark olmadığı için hiçbir metrik anlamlı çıkmaz",
+        "B": "En az bir metriğin anlamlı çıkma olasılığı %5'tir",
+        "C": "20 × %5 = %100; en az bir metrik kesinlikle anlamlı çıkar",
+        "D": "Metrik arttıkça şans hataları birbirini götürür, risk %5'in altına iner",
+        "E": "En az birinin anlamlı çıkma olasılığı yaklaşık %64'tür"
+      },
+      "answer": "E",
+      "tags": [
+        "math.probability"
+      ],
+      "explain": {
+        "short": "Hiçbirinin anlamlı çıkmama olasılığı 0,95^20 ≈ 0,36'dır; en az birinin şans eseri anlamlı çıkma olasılığı yaklaşık %64'tür.",
+        "why": "%5 eşiği, fark yokken tek bir testin şans eseri \"anlamlı\" çıkma olasılığıdır. Yirmi bağımsız test yapınca ortalamada 20 × 0,05 = 1 yanlış pozitif beklenir ve en az bir tane görme olasılığı 1 − 0,95^20 ≈ %64'e çıkar. Zar atan John \"6 gelirse şanslıyım\" dese, tek atışta şansı 1/6'dır; yirmi atışta en az bir 6 görmesi neredeyse kesindir ama bu zarın hileli olduğunu göstermez. Çok metrik test eden ekip, düzeltme yapmazsa olmayan bir etkiyi \"keşfeder\".",
+        "others": {
+          "A": "Fark olmasa da her test %5 olasılıkla yanlış alarm verir; fark yokluğu anlamlı sonucu imkânsız kılmaz.",
+          "B": "%5 tek bir testin hata oranıdır; testler çoğaldıkça en az bir hata görme olasılığı büyür.",
+          "C": "Olasılıkları toplamak; olasılık 1'i geçemez ve 20 testte hiç hata çıkmama olasılığı hâlâ yaklaşık %36'dır.",
+          "D": "Yanlış pozitifler birbirini götürmez, birikir; metrik sayısı arttıkça risk azalmaz, artar."
+        },
+        "tip": "Bir deneyde birincil metriği önceden seç; ek metrikleri keşif olarak raporla ya da çoklu karşılaştırma düzeltmesi (ör. eşiği metrik sayısına bölmek) uygula.",
+        "clues": [
+          "20 ayrı metriği"
+        ]
+      }
+    },
+    {
+      "id": "math-a-18",
+      "n": 18,
+      "section": "math",
+      "level": 301,
+      "passage": null,
+      "stem": "Ekip şu kuralın her zaman doğru olduğunu biliyor: \"Kodda null kontrolü eksikse `test_bos_sepet` başarısız olur.\" Aşağıdaki çıkarımlardan hangisi mantıksal olarak geçerlidir?",
+      "options": {
+        "A": "Test başarısız olduysa null kontrolü eksiktir",
+        "B": "Null kontrolü eklenirse test kesinlikle geçer",
+        "C": "Test geçtiyse null kontrolü eksik değildir",
+        "D": "Test geçse de null kontrolü eksik olabilir",
+        "E": "Null kontrolü varken test başarısız olursa kural çürür"
+      },
+      "answer": "C",
+      "tags": [
+        "math.logic"
+      ],
+      "explain": {
+        "short": "\"p ise q\" doğruysa karşıt tersi \"q değilse p değil\" de doğrudur: test geçtiyse null kontrolü eksik olamaz.",
+        "why": "Bir \"ise\" önermesi ile karşıt tersi (contrapositive) her zaman aynı anlamı taşır. Kural \"eksik ise başarısız\" diyor; test başarısız olmadıysa eksiklik olamaz, yoksa test başarısız olurdu. \"Yağmur yağarsa yer ıslanır\" doğruysa yer kuru olduğunda yağmur yağmadığını kesin söyleyebilirsin; ama yer ıslaksa bahçe hortumu da sebep olabilir. Testin başarısız olmasının başka sebepleri olabileceği için ters yöndeki çıkarımlar geçersizdir.",
+        "others": {
+          "A": "Sonucu doğrulayıp sebebi çıkarmak (converse); test başka bir bug yüzünden de başarısız olabilir.",
+          "B": "Öncülü olumsuzlayıp sonucu olumsuzlamak (inverse); kontrol eklense de test başka bir sebeple başarısız olabilir.",
+          "D": "Karşıt tersin geçerliliğini reddetmek; kontrol eksik olsaydı kural gereği test başarısız olurdu.",
+          "E": "Kural yalnızca kontrol eksikken ne olacağını söyler; kontrol varken testin başarısız olması kurala aykırı değildir."
+        },
+        "tip": "Yeşil bir test, yazıldığı hatanın yokluğunu kanıtlar; kırmızı bir test ise yalnızca bir şeylerin yanlış olduğunu söyler, sebebi sen araştırırsın.",
+        "clues": [
+          "her zaman doğru"
+        ]
+      }
+    },
+    {
+      "id": "math-a-19",
+      "n": 19,
+      "section": "math",
+      "level": 301,
+      "passage": null,
+      "stem": "Aşağıdaki fonksiyonun her n ≥ 0 için x^n döndürdüğünü tümevarımla ispatlamak istiyorsun. Sıradan tümevarımın adımı (P(n − 1) ⇒ P(n)) burada neden doğrudan işe yaramaz?",
+      "code": "pow(x, n):\n  if n == 0: return 1\n  h = pow(x, n div 2)\n  if n mod 2 == 0: return h * h\n  return h * h * x",
+      "options": {
+        "A": "Fonksiyon özyinelemeli; özyinelemeli her fonksiyonun ispatı güçlü tümevarım ister",
+        "B": "n için çağrı n − 1'e değil `n div 2`'ye gider; yalnızca P(n − 1)'i bilmek yetmez",
+        "C": "n tek olabilir; tek sayılarda sıradan tümevarımın adımı tanımlı değildir",
+        "D": "Çift ve tek için iki ayrı dal var; çok dallı ispatlar güçlü tümevarım ister",
+        "E": "İşe yarar; `n div 2` < n olduğu için adım doğrudan uygulanabilir"
+      },
+      "answer": "B",
+      "tags": [
+        "math.proof"
+      ],
+      "explain": {
+        "short": "Fonksiyon n için `n div 2` değerine dayanır; sıradan tümevarım yalnızca P(n − 1)'i verdiğinden P(n div 2)'yi kullanmak için güçlü tümevarım gerekir.",
+        "why": "Sıradan tümevarım \"bir önceki doğruysa bu da doğru\" der; güçlü tümevarım \"öncekilerin hepsi doğruysa bu da doğru\" der. `pow(x, 10)` hesabı `pow(x, 9)`'a değil `pow(x, 5)`'e dayanır; bu yüzden \"9 için doğru\" bilgisi işe yaramaz, \"5 için doğru\" bilgisine ihtiyaç vardır. Merdivende her basamak bir öncekine dayanırken bu fonksiyon asansör gibi yarı kata atlıyor; oraya güvenmek için alttaki tüm katların sağlam olduğunu bilmek gerekir.",
+        "others": {
+          "A": "Faktöriyel gibi n − 1'e inen özyinelemeli fonksiyonlar sıradan tümevarımla ispatlanır; belirleyici olan özyinelemenin nereye indiğidir.",
+          "C": "Tümevarım her doğal sayı için tanımlıdır; sorun n'nin tekliği değil, adımın n − 1'e değil n / 2'ye inmesidir.",
+          "D": "Dal sayısı tümevarım türünü belirlemez; iki dal da `n div 2`'ye dayandığı için güçlü tümevarım gerekir.",
+          "E": "`n div 2` < n olması güçlü tümevarımın tam gerekçesidir; sıradan tümevarım yalnızca n − 1 hakkında varsayım verir."
+        },
+        "tip": "Özyinelemeli bir algoritmanın doğruluğunu savunurken, özyinelemenin hangi daha küçük girdiye indiğine bak; n − 1 değilse güçlü tümevarımı kullan.",
+        "clues": [
+          "h = pow(x, n div 2)"
+        ]
+      }
+    },
+    {
+      "id": "math-a-20",
+      "n": 20,
+      "section": "math",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir kuyruk tüketicisi at-least-once teslimat yüzünden aynı mesajı bazen iki kez işliyor. \"Kullanıcıyı `beta_users` kümesine ekle\" işlemi bundan etkilenmiyor ama \"kullanıcının `login_count` değerini 1 artır\" işlemi çift sayıyor. Farkın matematiksel sebebi nedir?",
+      "options": {
+        "A": "Küme işlemleri atomiktir, sayaç artırma ise atomik değildir",
+        "B": "Kümeye zaten var olan bir eleman eklenince hata fırlatılır ve mesaj atlanır",
+        "C": "Kümenin eleman sayısı sınırlıdır, sayacın ise üst sınırı yoktur",
+        "D": "Birleşim idempotenttir: A ∪ {x} ∪ {x} = A ∪ {x}; toplama ise değildir",
+        "E": "Birleşim değişmelidir (commutative); toplama ise değişmeli değildir"
+      },
+      "answer": "D",
+      "tags": [
+        "math.sets"
+      ],
+      "explain": {
+        "short": "Bir elemanı kümeye ikinci kez eklemek kümeyi değiştirmez (idempotent), ama sayaca ikinci kez 1 eklemek sonucu değiştirir.",
+        "why": "Bir işlem aynı girdiyle iki kez uygulandığında sonuç bir kez uygulanmışla aynıysa idempotenttir. Küme birleşimi böyledir: Ayşe'yi davet listesine iki kez yazmak listede iki Ayşe oluşturmaz. Toplama ise öyle değildir: kumbaraya aynı parayı iki kez atarsan iki katı birikir. Tekrarlanabilen mesajları güvenle işlemenin yolu, işlemi idempotent hâle getirmektir.",
+        "others": {
+          "A": "Sorun atomiklik değil; iki işlem de tek başına atomik olsa bile tekrar eden mesajda sayaç iki kez artar.",
+          "B": "Kümeler var olan elemanı sessizce yok sayar; hata fırlatma bir API tercihidir ve buradaki farkı açıklamaz.",
+          "C": "Sınırlılık tekrar davranışıyla ilgili değil; sınırsız bir kümede de aynı elemanı iki kez eklemek etkisizdir.",
+          "E": "Toplama da değişmelidir (a + b = b + a); sıranın değil tekrarın etkisi sorulduğu için belirleyici özellik idempotenttir."
+        },
+        "tip": "At-least-once dünyasında yan etkileri \"ekle\" yerine \"şu değere getir\" ya da işlenen mesaj ID'lerinin kümesi üzerinden yaz; tekrar gelen mesaj zararsız olur.",
+        "clues": [
+          "aynı mesajı bazen iki kez"
+        ]
+      }
+    },
+    {
+      "id": "math-a-21",
+      "n": 21,
+      "section": "math",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir davet kodu şu anda 6 karakterden oluşuyor ve yalnızca küçük harf (26 sembol) kullanıyor. Olası kod sayısını en çok artıran değişiklik hangisidir?",
+      "options": {
+        "A": "Büyük harfleri de eklemek (52 sembol, 6 karakter)",
+        "B": "Uzunluğu 7 karaktere çıkarmak (26 sembol)",
+        "C": "Uzunluğu 8 karaktere çıkarmak (26 sembol)",
+        "D": "Rakamları eklemek (36 sembol, 6 karakter)",
+        "E": "Büyük harf ve rakam eklemek (62 sembol, 6 karakter)"
+      },
+      "answer": "C",
+      "tags": [
+        "math.combinatorics"
+      ],
+      "explain": {
+        "short": "Uzunluğu 8 yapmak kod sayısını 26² = 676 kat artırır; 62 sembole geçmek (62/26)^6 ≈ 184 kat, 52 sembol 2^6 = 64 kat artırır.",
+        "why": "Kod sayısı semboller^uzunluk olduğu için uzunluk üstte, sembol sayısı tabandadır. Uzunluğa eklenen her karakter toplamı sembol sayısı kadar çarpar: 2 karakter eklemek 26 × 26 = 676 kat demektir. Alfabeyi büyütmek ise her konumdaki oranı (52/26 = 2, 62/26 ≈ 2,38) 6. kuvvete taşır: 2^6 = 64, 2,38^6 ≈ 184. Bir kombinasyon kilidine yeni bir çark eklemek, mevcut çarklara birkaç rakam eklemekten genellikle çok daha fazla kombinasyon kazandırır.",
+        "others": {
+          "A": "Alfabeyi iki katına çıkarmak toplamı 2^6 = 64 kat artırır; iki karakter eklemenin 676 katının çok gerisindedir.",
+          "B": "Bir karakter eklemek 26 kat getirir; iki karakter eklemenin 676 katının yanında küçüktür.",
+          "D": "36/26 ≈ 1,38'in 6. kuvveti yaklaşık 7'dir; sembol eklemek \"daha karışık\" görünse de kazancı en küçük seçenektir.",
+          "E": "En kalabalık alfabe en güçlü görünür ama (62/26)^6 ≈ 184 kat, iki karakter eklemenin 676 katından azdır."
+        },
+        "tip": "Bir kod uzayını büyütmek gerektiğinde önce uzunluğu düşün; karakter setini genişletmek kullanılabilirliği bozar (O ile 0, l ile I karışır) ve daha az kazandırır.",
+        "clues": [
+          "en çok artıran"
+        ]
+      }
+    },
+    {
+      "id": "math-a-22",
+      "n": 22,
+      "section": "math",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir servis kullanıcıları `user_id mod 4` ile 4 shard'a dağıtıyor. Kapasite yetmeyince `user_id mod 5` ile 5 shard'a geçiliyor. `user_id`'ler ardışık ve eşit dağılımlı. Kullanıcıların yaklaşık ne kadarı geçişten sonra aynı numaralı shard'da kalır?",
+      "options": {
+        "A": "%80",
+        "B": "%0",
+        "C": "%25",
+        "D": "%50",
+        "E": "%20"
+      },
+      "answer": "E",
+      "tags": [
+        "math.modular"
+      ],
+      "explain": {
+        "short": "Yalnızca `user_id mod 4` ile `user_id mod 5`'in eşit olduğu kullanıcılar yerinde kalır; her 20 ardışık ID'de bu 4 kez olur, yani %20.",
+        "why": "4 ve 5 aralarında asal olduğu için mod 4 ve mod 5 değerlerinin ikilisi her 20 ID'de bir tekrar eder ve her ikili tam bir kez görülür. İki değerin eşit olduğu ikililer (0,0), (1,1), (2,2), (3,3) olmak üzere 4 tanedir; 4 / 20 = %20. Kalan %80'in verisi taşınmak zorundadır. Dört kişilik masalara oturan bir sınıfı beş kişilik masalara \"sıra numarası mod 5\" ile yeniden oturtursan neredeyse herkes yer değiştirir.",
+        "others": {
+          "A": "Consistent hashing'in davranışını mod'a yüklemek; orada yalnızca yaklaşık 1/5 taşınır, düz mod'da ise tersi olur.",
+          "B": "0, 1, 2, 3 gibi ID'ler ve sonra her 20'de bir aynı örüntü yerinde kalır; modül değişince hiç kimsenin kalmayacağı doğru değil.",
+          "C": "Eski shard sayısına bakıp 1/4 demek; yerinde kalma, iki mod değerinin birlikte eşit olmasına bağlıdır.",
+          "D": "Belirli bir hesap yerine \"kabaca yarısı\" sezgisi; doğru oran ikili sayımından çıkan 4/20'dir."
+        },
+        "tip": "`id mod N` ile shard'lamak, N değiştiğinde verinin büyük kısmını taşımayı gerektirir; büyümesi beklenen sistemlerde consistent hashing ya da sabit sayıda sanal shard kullan.",
+        "clues": [
+          "`user_id mod 4`",
+          "`user_id mod 5`"
+        ]
+      }
+    },
+    {
+      "id": "math-a-23",
+      "n": 23,
+      "section": "math",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ödeme servisindeki dolandırıcılık modeli gerçek dolandırıcılıkların %99'unu yakalıyor, temiz işlemlerin %1'ini de yanlışlıkla işaretliyor. İşlemlerin binde biri gerçekten dolandırıcılık. Model bir işlemi işaretledi; bu işlemin gerçekten dolandırıcılık olma olasılığı yaklaşık kaçtır?",
+      "options": {
+        "A": "%99",
+        "B": "%50",
+        "C": "%9",
+        "D": "%1",
+        "E": "%0,1"
+      },
+      "answer": "C",
+      "tags": [
+        "math.probability"
+      ],
+      "explain": {
+        "short": "100.000 işlemde 99 gerçek dolandırıcılık ve 999 yanlış alarm işaretlenir; işaretlilerin yalnızca 99 / 1.098 ≈ %9'u gerçektir.",
+        "why": "Sonucu taban oranı (binde bir) belirler. 100.000 işlem düşün: 100'ü dolandırıcılık ve 99'u yakalanır; 99.900 temiz işlemin %1'i, yani 999'u da işaretlenir. İşaretli 1.098 işlemden yalnızca 99'u gerçektir. Bir köyde tek bir hırsız ve dikkatsiz bir bekçi varsa, bekçinin \"hırsız!\" diye çağırdığı kişilerin çoğu masum komşular olur, çünkü masum komşu sayısı çok fazladır.",
+        "others": {
+          "A": "Modelin yakalama oranını (dolandırıcılıkta işaretleme olasılığı) ters koşullu olasılıkla (işaretlide dolandırıcılık olasılığı) karıştırmak.",
+          "B": "\"Ya dolandırıcılık ya değil\" diye iki sonucu eşit saymak; taban oranı ve hata oranları hesaba girmemiş.",
+          "D": "Yanlış alarm oranını cevap sanmak; %1, temiz işlemlerin işaretlenme olasılığıdır.",
+          "E": "Taban oranını cevap sanmak; işaretleme bilgisi olasılığı binde birden yaklaşık %9'a çıkarır."
+        },
+        "tip": "Nadir olayları yakalayan her sistemde (fraud, güvenlik alarmı, hastalık taraması) önce taban oranına bak; düşük yanlış alarm oranı bile işaretlenenlerin çoğunu yanlış alarm yapabilir.",
+        "clues": [
+          "binde biri"
+        ]
+      }
+    },
+    {
+      "id": "math-a-24",
+      "n": 24,
+      "section": "math",
+      "level": 401,
+      "passage": null,
+      "stem": "Elif'in ekibi bir dosya paylaşım servisinin ID şemasını seçiyor. Kısıtlar: ID'ler URL'de görünüyor ve tahmin edilememeli; üç bölgede birbirinden habersiz üretiliyor, üretim anında merkezi bir veritabanına sorulamıyor; servis ömrü boyunca toplam yaklaşık 2^32 ID üretilecek; ömür boyu en az bir çakışma olma olasılığı 2^-30'un (yaklaşık milyarda bir) altında kalmalı. Hangi şema kısıtların hepsini karşılar?",
+      "options": {
+        "A": "Rastgele 64 bitlik ID; 2^64 olası değer 2^32 ID'nin çok üstünde",
+        "B": "Her bölgede artan 62 bitlik sayaç, başında 2 bitlik bölge kodu",
+        "C": "Rastgele 80 bitlik ID; olası değerler ID sayısının 2^48 katı",
+        "D": "Rastgele 128 bitlik ID; bölgeler birbirine danışmadan üretir",
+        "E": "Rastgele 64 bitlik ID; çakışmayı unique index yakalayıp yeniden üretir"
+      },
+      "answer": "D",
+      "tags": [
+        "math.probability"
+      ],
+      "explain": {
+        "short": "Çakışma olasılığı yaklaşık n² / 2N'dir: n = 2^32 için 128 bitte 2^64 / 2^129 = 2^-65, hedefin çok altında ve şema diğer kısıtları da karşılar.",
+        "why": "Doğum günü sınırına göre n rastgele ID'de en az bir çakışma olasılığı yaklaşık n² / 2N'dir; n = 2^32 iken pay 2^64 olur. 64 bitte bu oran 2^64 / 2^65 = 1/2'ye çıkar (gerçek değer yaklaşık %40), 80 bitte 2^-17 ≈ 130 binde birdir; ikisi de milyarda bir hedefinin çok üstündedir. 128 bitte olasılık 2^-65'e iner. Bir otoparkta plaka yerine rastgele numara dağıtan Can, numara havuzunun araç sayısının değil, araç sayısının karesinin çok üstünde olması gerektiğini fark etmelidir.",
+        "others": {
+          "A": "Değer uzayını ID sayısıyla karşılaştırıp doğum günü etkisini atlamak; 2^32 ID'de 64 bitte çakışma olasılığı yaklaşık %40'tır.",
+          "B": "Bölge kodu çakışmayı önler ama artan sayaç ID'leri tahmin edilebilir yapar; URL'de ardışık ID'ler başkalarının dosyalarını taramaya davet eder.",
+          "C": "80 bit büyük görünse de çakışma olasılığı 2^64 / 2^81 = 2^-17'dir, hedeflenen 2^-30'dan yaklaşık 8 bin kat yüksektir.",
+          "E": "Unique index merkezi bir kontrol gerektirir; bölgeler üretim anında merkezi veritabanına soramadığı için bu kısıtı çiğner."
+        },
+        "tip": "Rastgele ID boyutunu seçerken \"ID sayısının karesi / değer uzayı\" oranını kabul edilebilir çakışma olasılığının altına indir; bu yüzden dağıtık sistemlerde 128 bitlik rastgele ID'ler standarttır.",
+        "clues": [
+          "tahmin edilememeli",
+          "merkezi bir veritabanına sorulamıyor",
+          "2^-30"
+        ]
+      }
+    },
+    {
+      "id": "math-a-25",
+      "n": 25,
+      "section": "math",
+      "level": 401,
+      "passage": null,
+      "stem": "Mehmet'in ekibi hesaplar arasında para aktaran gece işini denetime hazırlıyor. Kısıtlar: denetçi \"iş hangi aktarımdan sonra kesilirse kesilsin, tüm hesapların toplam bakiyesi başlangıçtaki S'ye eşittir\" cümlesinin her olası girdi için garanti edilmesini istiyor; iş her an çökebilir ve kaldığı yerden devam eder; her aktarım tek bir transaction içinde bir hesaptan tutarı düşüp aynı tutarı başka bir hesaba ekliyor; olası girdiler test edilemeyecek kadar çok. Bu garantiyi hangi yaklaşım sağlar?",
+      "options": {
+        "A": "Üretimden alınan bir milyon gerçek günü işleyip her gün sonunda toplamın S olduğunu kontrol etmek",
+        "B": "İş bitince toplamı S ile karşılaştıran bir kontrol eklemek ve tutmazsa alarm üretmek",
+        "C": "İlk birkaç aktarımda toplamın S kaldığını elle göstermek; örüntü sonraki adımlarda da sürer",
+        "D": "Toplamın her adımda S olduğunu varsayıp son adımdan sonra da S çıktığını göstermek",
+        "E": "Başta toplamın S olduğunu ve tek bir aktarımın toplamı değiştirmediğini gösterip tümevarım kurmak"
+      },
+      "answer": "E",
+      "tags": [
+        "math.proof"
+      ],
+      "explain": {
+        "short": "Başlangıçta toplam S'dir ve her atomik aktarım toplamı korur; tümevarımla iş kaçıncı aktarımdan sonra kesilirse kesilsin toplam S'dir.",
+        "why": "Garanti her girdi ve her kesinti noktası için istendiğinden örneklerle değil, bir invariant ispatıyla verilebilir. Base case: hiç aktarım yapılmadan toplam S'dir. Adım: k aktarımdan sonra toplam S ise, (k + 1)'inci aktarım bir hesaptan t düşüp diğerine t eklediği ve atomik olduğu için toplam yine S'dir. Bir kumbaradan diğerine para aktaran Zeynep'in toplam parası her aktarımdan sonra aynı kalıyorsa, kaç aktarım yaptığını bilmeden de toplamın değişmediğini söyleyebilirsin.",
+        "others": {
+          "A": "Ne kadar çok örnek denenirse denensin test, denenmeyen girdiler ve kesinti noktaları için garanti vermez; denetçi her girdi için garanti istiyor.",
+          "B": "Yalnızca işin sonunu kontrol eder; ara kesinti noktalarını kapsamaz ve sorunu önlemek yerine sonradan fark eder.",
+          "C": "Birkaç adımdaki örüntü sonraki adımlar için ispat değildir; tümevarım adımı her k için gösterilmelidir.",
+          "D": "Kanıtlanacak şeyi (her adımda S olduğunu) baştan varsaymak döngüsel bir akıl yürütmedir."
+        },
+        "tip": "\"Her durumda\" garantisi isteniyorsa test değil invariant düşün: başlangıçta doğru mu, her adım koruyor mu? İkisi de evetse aradaki her an güvendedir.",
+        "clues": [
+          "hangi aktarımdan sonra kesilirse kesilsin",
+          "test edilemeyecek kadar çok"
+        ]
+      }
+    }
+  ]
+}

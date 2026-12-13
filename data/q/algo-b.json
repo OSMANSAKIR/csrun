@@ -1,0 +1,978 @@
+{
+ "id": "algo-b",
+ "title": "Algoritmalar ve karmaşıklık · B",
+ "passages": [],
+ "questions": [
+  {
+   "id": "algo-b-01",
+   "n": 1,
+   "section": "algo",
+   "level": 101,
+   "passage": null,
+   "stem": "Ağırlıksız bir arkadaşlık grafında Ayşe'den Can'a en az aracıyla ulaşan zinciri bulmak istiyorsun. BFS bu iş için neden doğru araçtır?",
+   "options": {
+    "A": "Katman katman, kaynağa uzaklık sırasıyla gezer; bir düğüme ilk vardığı yol en az kenarlıdır",
+    "B": "Her grafta DFS'ten daha az bellek kullandığı için büyük graflarda kullanılabilecek tek seçenektir",
+    "C": "Kenar ağırlıklarını dikkate alarak en ucuz yolu öncelikli olarak seçtiği için",
+    "D": "Önce bir yolun sonuna kadar inip sonra geri döndüğü için tüm yolları karşılaştırır",
+    "E": "Döngü içeren graflarda sonlanan tek gezinme yöntemi olduğu için"
+   },
+   "answer": "A",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "BFS önce 1 adım uzaktakileri, sonra 2 adım uzaktakileri gezer; bu yüzden bir düğümü ilk gördüğü an en kısa (en az kenarlı) yolu bulmuş olur.",
+    "why": "BFS bir queue kullanır: kaynağın komşuları, sonra onların komşuları sırayla işlenir. Can'a 3. katmanda ulaşıldıysa 2 kenarlı bir yol olsaydı daha önce bulunurdu. Gölete taş atınca halkaların içten dışa yayılması gibidir; dalga Can'a ilk değdiği an en yakın yol odur.",
+    "others": {
+     "B": "Geniş graflarda BFS'in queue'su bir katmanın tamamını tutar; çoğu zaman DFS'ten fazla bellek ister.",
+     "C": "BFS ağırlık bilmez; ağırlıklı graflarda en kısa yol için Dijkstra gerekir.",
+     "D": "Bir yolun sonuna kadar inip geri dönmek DFS'in davranışıdır ve ilk bulduğu yol en kısa olmayabilir.",
+     "E": "DFS de visited işaretiyle döngülü graflarda sonlanır; fark sonlanmada değil, bulunan yolun uzunluğundadır."
+    },
+    "tip": "Ağırlıksız grafta 'en az adım' sorusu duyduğunda aklına BFS gelsin; ağırlık varsa Dijkstra'ya geç."
+   }
+  },
+  {
+   "id": "algo-b-02",
+   "n": 2,
+   "section": "algo",
+   "level": 101,
+   "passage": null,
+   "stem": "Naif özyinelemeli `fib(n) = fib(n-1) + fib(n-2)` fonksiyonu `fib(45)` için saniyelerce çalışıyor. Sonuçları bir sözlükte saklayan memoization eklenince anında bitiyor. Hızlanmanın asıl sebebi nedir?",
+   "options": {
+    "A": "Hesaplanan alt problem sayısı üstelden sabite iner; n ne olursa olsun iş miktarı aynıdır",
+    "B": "Özyineleme derinliği azalır, böylece stack'e daha az çerçeve konur",
+    "C": "Derleyici memoization gördüğünde özyinelemeyi otomatik olarak döngüye çevirir",
+    "D": "İlk `fib(45)` çağrısı aynı sürer; yalnızca aynı değerin tekrar istendiği sonraki çağrılar hızlanır",
+    "E": "Aynı alt problemler (ör. `fib(43)`) defalarca hesaplanıyordu; artık her biri bir kez hesaplanır"
+   },
+   "answer": "E",
+   "tags": [
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "Naif sürüm aynı `fib(k)` değerlerini milyonlarca kez yeniden hesaplar; memoization her `k` için hesabı bire indirir ve süre üstelden doğrusala düşer.",
+    "why": "`fib(45)` hem `fib(44)` hem `fib(43)`'ü çağırır; `fib(44)` de yine `fib(43)`'ü çağırır ve bu tekrar ağacın her seviyesinde katlanır. Memoization ile 0'dan 45'e kadar her değer bir kez hesaplanır, gerisi sözlükten okunur. Mehmet'in aynı faturayı her soruşunda yeniden toplamak yerine sonucu kenara yazması gibidir.",
+    "others": {
+     "A": "Alt problem sayısı sabite değil n'e iner; iş miktarı hâlâ n ile doğrusal büyür.",
+     "B": "Top-down memoization'da en derin çağrı zinciri yine yaklaşık n'dir; kazanç derinlikte değil tekrar eden hesaplardadır.",
+     "C": "Memoization bir saklama tekniğidir; özyinelemeyi döngüye çeviren bir derleyici optimizasyonu değildir.",
+     "D": "Tekrar eden hesaplar tek bir çağrının içinde de olur; bu yüzden ilk `fib(45)` çağrısı da hızlanır."
+    },
+    "tip": "Özyineleme ağacında aynı argümanla yapılan çağrıları görüyorsan DP kokusu var: önce memoization ekle, sonra gerekirse bottom-up tabloya çevir."
+   }
+  },
+  {
+   "id": "algo-b-03",
+   "n": 3,
+   "section": "algo",
+   "level": 101,
+   "passage": null,
+   "stem": "Greedy yaklaşımı dinamik programlamadan ayıran temel özellik hangisidir?",
+   "options": {
+    "A": "Uygulandığı her problemde optimum sonucu garanti eder",
+    "B": "Her adımda o an en iyi görüneni seçer, seçimini sonra gözden geçirmez",
+    "C": "Alt problemlerin sonuçlarını bir tabloya yazıp tekrar kullanır",
+    "D": "Problemi bağımsız parçalara bölüp sonuçları birleştirerek çözer",
+    "E": "Her adımda tüm seçenekleri deneyip sonuçlarını karşılaştırarak en iyisini alır"
+   },
+   "answer": "B",
+   "tags": [
+    "algo.paradigm"
+   ],
+   "explain": {
+    "short": "Greedy her adımda tek bir yerel seçim yapar ve geri dönmez; DP ise seçeneklerin sonuçlarını alt problemler üzerinden karşılaştırır.",
+    "why": "Greedy hızlıdır çünkü her adımda yalnızca bir yol izler; ama bu yüzden ancak 'yerel en iyi seçim global en iyiye götürür' özelliği olan problemlerde doğrudur. DP ise her seçeneğin sonucunu hesaplar ve en iyisini alır. Zeynep markette her rafta en ucuz ürünü sepete atarsa greedy davranır; toplam bütçeye göre hangi kombinasyonun en iyi olduğunu hesaplarsa DP yapar.",
+    "others": {
+     "A": "Greedy yalnızca greedy seçim özelliği olan problemlerde optimumdur; madeni para ve 0/1 knapsack gibi örneklerde yanılır.",
+     "C": "Alt problem sonuçlarını tabloda saklamak DP'nin tanımlayıcı özelliğidir.",
+     "D": "Bağımsız parçalara bölüp birleştirmek divide & conquer'ın tarifidir.",
+     "E": "Tüm seçenekleri denemek brute force ya da DP'nin işidir; greedy tam tersine tek seçeneğe bağlanır."
+    },
+    "tip": "Bir greedy çözüm yazdığında önce bir karşı örnek ara; bulamıyorsan bile doğruluğunu bir değiş tokuş argümanıyla göstermeden güvenme."
+   }
+  },
+  {
+   "id": "algo-b-04",
+   "n": 4,
+   "section": "algo",
+   "level": 101,
+   "passage": null,
+   "stem": "n×n Sudoku'da doldurulmuş bir ızgaranın kurallara uyup uymadığını kontrol etmek hızlıdır, ama boş bir ızgarayı çözmenin genel olarak hızlı bir yolu bilinmiyor. NP sınıfının pratik anlamı bu durumla nasıl örtüşür?",
+   "options": {
+    "A": "NP 'non-polynomial' demektir; polinom zamanlı bir çözümünün olmadığı kanıtlanmış problemlerin sınıfıdır",
+    "B": "NP, 'evet' cevabının kanıtı verilince polinom zamanda doğrulanabilen problemlerdir; bulmak ayrı sorudur",
+    "C": "NP problemlerinde hem çözümü bulmak hem de verilen çözümü doğrulamak üstel zaman ister",
+    "D": "NP, kesin çözümü olmayan ve yalnızca sezgisel yöntemlerle yaklaşılabilen problemlerdir",
+    "E": "NP problemlerinde verilen bir çözümü doğrulamak, çözümü sıfırdan bulmak kadar zordur"
+   },
+   "answer": "B",
+   "tags": [
+    "algo.np"
+   ],
+   "explain": {
+    "short": "NP'yi tanımlayan şey hızlı doğrulanabilirliktir: doldurulmuş Sudoku bir kanıttır ve satır, sütun, kutu kontrolüyle polinom zamanda onaylanır.",
+    "why": "NP 'nondeterministic polynomial' kısaltmasıdır, 'polinom değil' demek değildir. P'deki her problem de NP'dedir; açık soru, hızlı doğrulanabilen her problemin hızlı çözülüp çözülemediğidir (P = NP?). Elif'in arkadaşının kasa şifresini tahmin etmesi zordur, ama biri şifreyi söylerse kapağı açıp doğru olduğunu saniyede görür.",
+    "others": {
+     "A": "NP 'non-polynomial' değildir ve hiçbir NP-complete problem için polinom algoritmanın olmadığı kanıtlanmış değildir.",
+     "C": "Doğrulamanın polinom olması NP'nin tanımıdır; üstel olan, bilinen en iyi bulma yöntemleridir.",
+     "D": "NP problemlerinin kesin çözümü vardır ve bulunabilir; sorun, büyük girdilerde bilinen kesin yöntemlerin çok yavaş olmasıdır.",
+     "E": "Örnekteki asimetri tam tersini gösterir: doğrulamak kolay, bulmak zor."
+    },
+    "tip": "'Cevabı bana verseler hızlıca kontrol edebilir miyim?' sorusu NP'yi tanımanın pratik testidir."
+   }
+  },
+  {
+   "id": "algo-b-05",
+   "n": 5,
+   "section": "algo",
+   "level": 101,
+   "passage": null,
+   "stem": "Merge sort özyinelemeli bir algoritma olduğu halde memoization eklemek onu hızlandırmaz. Neden?",
+   "options": {
+    "A": "Merge sort aslında döngüyle çalışır; özyineleme yalnızca anlatım kolaylığıdır",
+    "B": "Birleştirme adımı O(1) sürdüğü için saklanacak anlamlı bir iş yoktur",
+    "C": "Alt problemler dizinin ayrık parçalarıdır; aynı alt problem ikinci kez çözülmez",
+    "D": "Merge sort greedy bir algoritmadır ve greedy algoritmalarda saklama gerekmez",
+    "E": "Memoization yalnızca sayı döndüren fonksiyonlarda kullanılabilir, dizi döndürenlerde değil"
+   },
+   "answer": "C",
+   "tags": [
+    "algo.paradigm",
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "Divide & conquer'da alt problemler birbirinden bağımsızdır ve örtüşmez; saklanan bir sonucun tekrar istenme ihtimali olmadığı için memoization kazandırmaz.",
+    "why": "Merge sort diziyi iki ayrık yarıya böler; sol yarıyı sıralamak sağ yarının işine hiç karışmaz ve aynı alt dizi bir daha sorulmaz. DP'nin kazancı, aynı alt problemin farklı yollardan tekrar tekrar gelmesinden doğar. Bir sınıfın sınav kâğıtlarını iki asistana bölüştürmek gibi: her kâğıt yalnızca bir kez okunur, not defterine 'bunu okumuştum' yazmanın faydası yoktur.",
+    "others": {
+     "A": "Merge sort doğal olarak özyinelemelidir; döngülü sürümü de aynı bağımsız parçalar üzerinde çalışır.",
+     "B": "Birleştirme adımı O(1) değil O(n)'dir; memoization'ın işe yaramamasının sebebi iş azlığı değil tekrarın olmamasıdır.",
+     "D": "Merge sort greedy değil divide & conquer'dır.",
+     "E": "Memoization her türlü dönüş değerini saklayabilir; dizi döndürmek bir engel değildir."
+    },
+    "tip": "Memoization eklemeden önce özyineleme ağacında aynı argümanın iki kez görünüp görünmediğine bak; görünmüyorsa yalnızca bellek harcarsın."
+   }
+  },
+  {
+   "id": "algo-b-06",
+   "n": 6,
+   "section": "algo",
+   "level": 101,
+   "passage": null,
+   "stem": "Halting problem'in çözülemez olması, bir statik analiz aracı yazan ekip için pratikte ne anlama gelir?",
+   "options": {
+    "A": "Her programın her girdide durup durmadığına karar veren genel bir araç olamaz; araçlar yaklaşık çalışır",
+    "B": "Sonsuz döngüler hiçbir araçla tespit edilemez; `while true` gibi en açık örnekler bile yakalanamaz",
+    "C": "Yeterince hızlı bir makinede programı sonuna kadar çalıştırarak her durumda karar verilebilir",
+    "D": "Bu yalnızca eski dillerin bir sınırıdır; güçlü tip sistemli modern dillerde bu sorun tamamen ortadan kalkar",
+    "E": "Problemin çözümü vardır ama üstel zaman alır; büyük programlarda pratik olmaz"
+   },
+   "answer": "A",
+   "tags": [
+    "algo.np"
+   ],
+   "explain": {
+    "short": "Kanıtlanan şey, tüm programlar için her zaman doğru cevap veren genel bir karar algoritmasının olmadığıdır; bu yüzden gerçek araçlar ya bazı durumları kaçırır ya da yanlış alarm verir.",
+    "why": "Çözülemezlik 'yavaş' demek değil, 'hiçbir algoritma her durumda doğru karar veremez' demektir. Yine de belirli kalıpları yakalamak mümkündür: araçlar bilinçli olarak 'emin değilim' diyebilen yaklaşık analizler yapar. Bir güvenlik görevlisinin her şüpheliyi kesin tanıyamaması gibi: açık vakaları yakalar, belirsizlerde ya ihtiyatlı davranır ya da bazılarını kaçırır.",
+    "others": {
+     "B": "Çözülemezlik genel durum içindir; `while true` gibi belirli kalıplar rahatça tespit edilir.",
+     "C": "Program sonsuza dek çalışıyorsa onu çalıştırarak 'durmayacak' cevabına hiçbir zaman varamazsın; hız bunu değiştirmez.",
+     "D": "Sonuç Turing-complete her dil için geçerlidir; tip sistemi dili kısıtlamadıkça ortadan kalkmaz.",
+     "E": "Bu, çözülemezliği zorlukla karıştırmaktır; üstel de olsa her durumda doğru çalışan bir algoritma yoktur."
+    },
+    "tip": "Bir araç 'her durumda kesin' bir semantik garanti vaat ediyorsa şüphelen; gerçekçi olanı yanlış alarm ya da kaçırma oranını açıkça söyleyendir."
+   }
+  },
+  {
+   "id": "algo-b-07",
+   "n": 7,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir kargo firmasının depoları arasındaki tek yönlü yollar ve süreleri (dakika) şöyle: A→B 4, A→C 1, C→B 2, B→D 1, C→D 5, D→E 3, B→E 7. Dijkstra ile A'dan E'ye en kısa süre kaç dakika bulunur?",
+   "options": {
+    "A": "11",
+    "B": "10",
+    "C": "9",
+    "D": "8",
+    "E": "7"
+   },
+   "answer": "E",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "En kısa yol A→C→B→D→E'dir: 1 + 2 + 1 + 3 = 7 dakika.",
+    "why": "Dijkstra önce A→C'yi (1) kesinleştirir; C üzerinden B'ye 3 dakikada ulaşılır ve doğrudan A→B'nin 4'ünü geçer. B'den D'ye 4, D'den E'ye 7 olur. Can'ın navigasyonunun ana caddeden değil iki ara sokaktan geçen rotayı daha kısa bulması gibidir: daha çok durak, daha az süre.",
+    "others": {
+     "A": "11, doğrudan A→B→E rotasıdır; en az kenarlı yolu en kısa sanmaktan gelir.",
+     "B": "10, A→C→B→E rotasıdır; C üzerinden B'ye gelip D'ye uğramadan uzun B→E yolunu seçmek demektir.",
+     "C": "9, A→C→D→E rotasıdır; C'den çıkan en kısa kenara bakmayıp doğrudan D'ye gitmektir.",
+     "D": "8, A→B→D→E rotasıdır; A→B'yi doğrudan 4 kabul edip C üzerinden 3'e inen yolu kaçırmaktır."
+    },
+    "tip": "Dijkstra'da bir düğümün geçici mesafesi daha iyi bir yol bulununca güncellenir; 'doğrudan kenar varsa o en kısadır' varsayımı en sık yapılan hatadır."
+   }
+  },
+  {
+   "id": "algo-b-08",
+   "n": 8,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Madeni paralar 1, 3 ve 4 birim. `dp[x]` = x tutarı için gereken en az madeni para sayısı, `dp[x] = 1 + min(dp[x-1], dp[x-3], dp[x-4])` ile hesaplanıyor. `dp[6]` kaçtır ve hangi seçimden gelir?",
+   "options": {
+    "A": "3; her adımda en büyük madeni para alınır: 4 + 1 + 1",
+    "B": "2; son madeni para 3 ve dp[3] = 1",
+    "C": "2; son madeni para 4 ve dp[2] = 1",
+    "D": "3; son madeni para 1 ve dp[5] = 2",
+    "E": "3; yalnızca en büyük parayla geçiş: dp[2] + 1"
+   },
+   "answer": "B",
+   "tags": [
+    "algo.dp",
+    "algo.paradigm"
+   ],
+   "explain": {
+    "short": "dp[3] = 1 olduğundan 6 = 3 + 3 iki madeni parayla ödenir; diğer geçişler dp[5] + 1 = 3 ve dp[2] + 1 = 3 verir.",
+    "why": "Tablo: dp[0]=0, dp[1]=1, dp[2]=2, dp[3]=1, dp[4]=1, dp[5]=2, dp[6]=min(dp[5], dp[3], dp[2]) + 1 = 2. DP üç olası son adımın hepsine bakar ve en ucuzunu seçer. Kasadaki John'un para üstünü 'en büyük bozuklukla başla' diye vermesi 3 madeni para harcatır; tüm seçenekleri tartan kasiyer 2'de bitirir.",
+    "others": {
+     "A": "Bu greedy sonucudur; bu para sisteminde en büyük parayla başlamak optimum değildir.",
+     "C": "dp[2] = 1 değildir; 2 birim için iki tane 1'lik gerekir, bu geçiş 3 verir.",
+     "D": "dp[5] + 1 geçişi gerçekten 3 verir ama min'in diğer adaylarına bakılmamıştır.",
+     "E": "Yalnızca en büyük madeni paranın geçişine bakmak, greedy hatasını tabloya taşımaktır."
+    },
+    "tip": "DP tablosunu elle doldururken her hücrede tüm geçişleri yaz; tek geçişe bakmak DP'yi gizli bir greedy'ye çevirir."
+   }
+  },
+  {
+   "id": "algo-b-09",
+   "n": 9,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir projede modüller arasındaki bağımlılıklar şöyle: `api` hem `auth`'a hem `db`'ye, `auth` `db`'ye, `ui` ise `api`'ye bağımlı; `log` hiçbir şeye bağımlı değil ve kimse ona bağımlı değil. Her modül, bağımlı olduğu modüllerden sonra derlenmeli. Hangi derleme sırası geçerlidir?",
+   "options": {
+    "A": "auth, db, api, ui, log",
+    "B": "db, log, auth, api, ui",
+    "C": "db, auth, ui, api, log",
+    "D": "ui, api, auth, db, log",
+    "E": "db, api, auth, log, ui"
+   },
+   "answer": "B",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "db ilk, auth db'den sonra, api auth ve db'den sonra, ui api'den sonra gelir; log bağımsız olduğu için herhangi bir yere girebilir.",
+    "why": "Bu bir topolojik sıralama problemidir: her kenar 'önce bu, sonra şu' der ve geçerli sıra hiçbir kenarı ters çevirmemelidir. Birden fazla geçerli sıra olabilir; log'un yeri serbesttir. Ev yaparken temel, duvar, çatı sırasının bozulmaması ama bahçe çitinin istenen anda yapılabilmesi gibidir.",
+    "others": {
+     "A": "auth, db'ye bağımlıdır; onu db'den önce derlemek bağımlılığı çiğner.",
+     "C": "ui, api'ye bağımlıdır; api'den önce derlenemez.",
+     "D": "Bu, kenarları ters okumaktır: 'kime bağımlı' ile 'kim bana bağımlı' karıştırılmış.",
+     "E": "api, auth'a bağımlıdır; auth'tan önce derlenemez."
+    },
+    "tip": "Derleme sistemleri, paket yöneticileri ve veritabanı migration'ları topolojik sıra kullanır; sıra bulunamıyorsa grafta döngü vardır."
+   }
+  },
+  {
+   "id": "algo-b-10",
+   "n": 10,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Zeynep tek bir toplantı odasına, saatleri sabit olan talepler arasından çakışmadan en çok sayıda toplantıyı yerleştirmek istiyor. Hangi greedy kural her girdide en çok toplantıyı garanti eder?",
+   "options": {
+    "A": "Kalanlar arasından en erken biten toplantıyı seç, onunla çakışanları ele, tekrarla",
+    "B": "Kalanlar arasından en kısa süren toplantıyı seç, onunla çakışanları ele, tekrarla",
+    "C": "Kalanlar arasından en erken başlayan toplantıyı seç, onunla çakışanları ele, tekrarla",
+    "D": "Kalanlar arasından en az toplantıyla çakışanı seç, onunla çakışanları ele, tekrarla",
+    "E": "Kalanlar arasından en uzun süren toplantıyı seç, onunla çakışanları ele, tekrarla"
+   },
+   "answer": "A",
+   "tags": [
+    "algo.paradigm"
+   ],
+   "explain": {
+    "short": "En erken biten toplantı odayı en erken boşaltır; değiş tokuş argümanıyla bu seçimin her zaman bir optimum çözüme genişletilebildiği gösterilir.",
+    "why": "Herhangi bir optimum çözümdeki ilk toplantıyı en erken biten toplantıyla değiştirirsen hiçbir çakışma oluşmaz, çünkü oda daha erken boşalır. Diğer kurallar için karşı örnek vardır: sabah 8'de başlayıp akşama kadar süren bir toplantı, en erken başlayan kuralıyla tüm günü yer. Otoparkta en kısa kalacak arabaya değil, en erken çıkacak arabaya yer vermek gibidir.",
+    "others": {
+     "B": "Kısa bir toplantı, iki uzun toplantının tam ortasına denk gelip ikisini birden eleyebilir.",
+     "C": "En erken başlayan toplantı çok uzun olabilir ve günün geri kalanını kapatır.",
+     "D": "Sezgisel olarak mantıklı görünür ama en az çakışanı seçmenin optimumu kaçırdığı bilinen karşı örnekler vardır.",
+     "E": "Uzun toplantı en çok zamanı kapattığı için sayıyı azaltır; hedefin tam tersidir."
+    },
+    "tip": "Greedy bir kural önerildiğinde en hızlı test birkaç küçük karşı örnek denemektir; en erken bitiş kuralı bu testten geçen nadir kurallardandır."
+   }
+  },
+  {
+   "id": "algo-b-11",
+   "n": 11,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir diff aracı, iki dosya sürümünün satırlarını harflerle gösteriyor: eski sürüm `B D A D C B D`, yeni sürüm `D C D C A C D`. Araç değişmeden kalan satırları en uzun ortak alt dizi (LCS, bitişik olması gerekmez) ile buluyor. Kaç satır değişmeden kalmış sayılır?",
+   "options": {
+    "A": "2",
+    "B": "4",
+    "C": "3",
+    "D": "5",
+    "E": "1"
+   },
+   "answer": "B",
+   "tags": [
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "LCS uzunluğu 4'tür; örneğin `D D C D` her iki dizide de sırası korunarak bulunur ve 5 uzunlukta ortak alt dizi yoktur.",
+    "why": "LCS tablosunda `dp[i][j]`, ilk i ve ilk j satırın en uzun ortak alt dizisidir: harfler eşitse `dp[i-1][j-1] + 1`, değilse `max(dp[i-1][j], dp[i][j-1])`. Alt dizide sıra korunur ama aradaki satırlar atlanabilir. İki arkadaşın gezdiği şehir listelerinde 'aynı sırayla ikimiz de uğradık' diyebildikleri en uzun şehir zinciri gibidir.",
+    "others": {
+     "A": "2, bitişik ortak parçaya (en uzun ortak alt dizgi) bakmaktır; LCS'de bitişiklik şart değildir.",
+     "C": "3, eski sürümü soldan okuyup her harfi yeni sürümdeki ilk uygun eşleşmeye bağlayan greedy eşleştirmenin sonucudur.",
+     "D": "5, iki sürümde ortak geçen harflerin sayısıdır; bu sayım sırayı göz ardı eder.",
+     "E": "1, satırları aynı konumda karşılaştırmaktır; bir satır eklenince her şey kayar ve bu yöntem çöker."
+    },
+    "tip": "Git'in ve diğer diff araçlarının çekirdeğinde LCS'ye dayanan fikirler vardır; 'sıra korunur, aradakiler atlanabilir' cümlesi LCS'yi alt dizgiden ayırır."
+   }
+  },
+  {
+   "id": "algo-b-12",
+   "n": 12,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Ekip, kendi vardiya planlama problemleri X'i SAT'a polinom zamanda indirgedi; yani X'in her örneğini bir SAT formülüne çevirip hazır bir SAT solver ile çözebiliyorlar. Bu indirgemeden hangi sonuç kesin olarak çıkar?",
+   "options": {
+    "A": "X NP-hard'dır; bu yüzden ekip kesin çözüm aramayı bırakıp yalnızca sezgisellere yönelmelidir",
+    "B": "X'in polinom zamanlı bir algoritması olmadığı kanıtlanmış olur",
+    "C": "SAT da X'e indirgenebilir; iki problem tam olarak aynı zorluktadır",
+    "D": "X en fazla SAT kadar zordur; bu, X'in zor olduğunu göstermez, X kolay da olabilir",
+    "E": "X P sınıfındadır, çünkü SAT solver'lar pratikte hızlı çalışır"
+   },
+   "answer": "D",
+   "tags": [
+    "algo.np"
+   ],
+   "explain": {
+    "short": "X'i SAT'a indirgemek bir üst sınır verir: X, SAT'tan zor olamaz. Zorluk kanıtı için ters yön, yani bilinen zor bir problemin X'e indirgenmesi gerekir.",
+    "why": "İndirgeme 'X'i çözmek için SAT'ı alet olarak kullanabilirim' demektir. Sıralamayı da SAT'a indirgeyebilirsin ama bu sıralamayı zorlaştırmaz. Emre'nin vida sıkmak için koca bir alet çantası taşıması işin zor olduğunu değil, çantanın yettiğini gösterir.",
+    "others": {
+     "A": "Yön ters: NP-hard demek için SAT gibi bilinen zor bir problemin X'e indirgenmesi gerekir.",
+     "B": "Bir problemi zor bir problemle çözebiliyor olmak, onun kolay bir çözümünün olmadığını göstermez.",
+     "C": "İndirgeme tek yönlüdür; ters yönün varlığı ayrıca gösterilmedikçe denklik çıkmaz.",
+     "E": "SAT solver'ların pratik başarısı en kötü durum için polinom garanti vermez; X'in P'de olduğu buradan çıkmaz."
+    },
+    "tip": "Yönü şöyle hatırla: 'zor olduğunu bildiğim şeyden yeni probleme' indirgeme zorluk kanıtıdır; 'yeni problemden hazır araca' indirgeme bir çözüm tarifidir."
+   }
+  },
+  {
+   "id": "algo-b-13",
+   "n": 13,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Aşağıdaki divide & conquer fonksiyonunun zaman karmaşıklığı nedir? (`n/2` tam sayı bölmesidir; `work()` O(1).)",
+   "code": "function solve(n):\n  if n <= 1: return\n  solve(n / 2)\n  solve(n / 2)\n  solve(n / 2)\n  for i in 1..n:\n    work()",
+   "options": {
+    "A": "O(n log n)",
+    "B": "O(n)",
+    "C": "O(n^log₂3), yaklaşık O(n^1.58)",
+    "D": "O(n²)",
+    "E": "O(3ⁿ)"
+   },
+   "answer": "C",
+   "tags": [
+    "algo.paradigm"
+   ],
+   "explain": {
+    "short": "T(n) = 3T(n/2) + O(n); alt problem sayısı yarıya inme hızından fazla arttığı için yaprak sayısı baskındır: n^log₂3 ≈ n^1.58.",
+    "why": "Özyineleme ağacının derinliği log₂n'dir ve her seviyede düğüm sayısı 3 katına çıkar; yapraklarda 3^log₂n = n^log₂3 çağrı olur. Seviyelerin işi n, 1.5n, 2.25n diye büyüdüğü için toplamı son seviye belirler. Büyük sayıları çarpan Karatsuba algoritması tam bu yapıdadır: dört yerine üç yarım boy çarpma.",
+    "others": {
+     "A": "O(n log n), iki özyinelemeli çağrılı T(n) = 2T(n/2) + O(n) içindir; üçüncü çağrı her seviyenin işini büyütür.",
+     "B": "Yalnızca en üstteki döngüyü saymaktır; alt çağrıların toplam işi bundan büyüktür.",
+     "D": "O(n²), dört yarım boy çağrıda (4T(n/2)) ortaya çıkar; üç çağrı bunun altında kalır.",
+     "E": "Girdi her çağrıda yarıya indiği için derinlik n değil log n'dir; 3ⁿ ağacı çok abartır."
+    },
+    "tip": "a·T(n/b) + O(n) kalıbında a ile b'yi karşılaştır: a = b ise n log n, a > b ise n^log_b(a), a < b ise O(n)."
+   }
+  },
+  {
+   "id": "algo-b-14",
+   "n": 14,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "John, yönlü bir bağımlılık grafında döngü aramak için DFS yazıyor ve daha önce ziyaret edilmiş bir düğüme giden her kenarda 'döngü var' diyor. Graf `a→b`, `a→c`, `b→d`, `c→d` ve DFS a'dan başlayıp önce b'ye gidiyor. Ne olur?",
+   "options": {
+    "A": "c→d kenarında yanlış alarm verir; döngü yalnızca hâlâ yığında olan bir düğüme dönen kenardır",
+    "B": "Doğru çalışır, çünkü yönlü grafta ziyaret edilmiş bir düğüme ikinci kez ulaşmak her zaman döngüdür",
+    "C": "b→d kenarında alarm verir, çünkü d'ye iki farklı düğümden kenar gelir",
+    "D": "Hiç alarm vermez; döngüyü bulmak için DFS yerine BFS kullanılmalıdır",
+    "E": "Sonsuz döngüye girer, çünkü d'ye iki yoldan ulaşılır ve visited işareti bunu engellemez"
+   },
+   "answer": "A",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "DFS d'yi b üzerinden bitirmiştir; c'den d'ye gelmek bir döngü değil, aynı düğüme ikinci bir yoldur. Döngü yalnızca DFS yığınında hâlâ açık (gri) bir düğüme dönen kenarla oluşur.",
+    "why": "Doğru yöntem üç durum tutar: hiç görülmedi, şu an yığında, tamamen bitti. Yığındaki bir atasına dönen kenar döngü kurar; bitmiş bir düğüme giden kenar ise sadece yolların birleştiğini gösterir. Ayşe'nin iki farklı arkadaşının aynı kişiyi tanıması bir çember oluşturmaz; çember için zincirin Ayşe'ye geri dönmesi gerekir.",
+    "others": {
+     "B": "Yönlü grafta iki yolun aynı düğümde birleşmesi (elmas şekli) döngü değildir; bu, yönsüz graf sezgisini yönlü grafa taşımaktır.",
+     "C": "b→d, d'nin ilk keşfidir; ayrıca bir düğüme birden fazla kenar gelmesi döngü anlamına gelmez.",
+     "D": "John'un kodu alarm verir; ayrıca yönlü grafta döngü tespiti için DFS'in gri/siyah ayrımı standart yöntemdir.",
+     "E": "visited işareti d'nin ikinci kez gezilmesini engeller; sorun sonsuz döngü değil yanlış alarmdır."
+    },
+    "tip": "Yönlü grafta döngü ararken 'visited' tek bir bool yetmez; 'yığında' ve 'bitti' durumlarını ayrı tut."
+   }
+  },
+  {
+   "id": "algo-b-15",
+   "n": 15,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "3 satır, 4 sütunluk bir ızgarada sol üst hücreden sağ alt hücreye yalnızca sağa ya da aşağı adımlarla gidiliyor. Birinci satırın ikinci hücresi engelli. DP ile kaç farklı yol bulunur?",
+   "options": {
+    "A": "10; engel köşede olmadığı için yol sayısını etkilemez",
+    "B": "7; ilk satırdaki hücreler tabloya her zaman 1 olarak yazılır",
+    "C": "6; engelin olduğu hücreden geçen yolların sayısı",
+    "D": "5; yolların yarısı engelin bir yanından, yarısı öbür yanından geçer",
+    "E": "4; ilk adım aşağı olmak zorundadır, kalan 3 sağ ve 1 aşağı adım dizilir"
+   },
+   "answer": "E",
+   "tags": [
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "Engel ilk satırda başlangıcın hemen sağında olduğu için ilk satırın geri kalanına hiç ulaşılamaz; her yol aşağı inerek başlar ve kalan 4 adımdan 1'inin aşağı olduğu 4 dizilim vardır.",
+    "why": "Engelsiz ızgarada 5 adımdan 2'si aşağıdır: C(5,2) = 10 yol. Engel, ilk satırda kendisinden sonraki hücreleri de 0 yapar, çünkü onlara yalnızca soldan gelinebilir. DP tablosunda ilk satırı körü körüne 1 ile doldurmak bu gerçeği kaçırır. Çıkmaz sokağın ilerisindeki evlere o sokaktan değil, ancak arka yoldan ulaşılabilmesi gibidir.",
+    "others": {
+     "A": "Engel, kendisinden geçen 6 yolu keser; yeri köşe olmasa da sonucu değiştirir.",
+     "B": "7, ilk satırı engelden bağımsız olarak 1 ile başlatan yaygın DP hatasının çıktısıdır.",
+     "C": "6, engelden geçen yolların sayısıdır; geçmeyenler değil, kesilenlerdir.",
+     "D": "Simetri varsayımı yanlıştır; engelin konumu yolları eşit bölmez."
+    },
+    "tip": "Izgara DP'sinde sınır satır ve sütunlarını da genel kuralla (soldan + yukarıdan) doldur; özel başlatma kısayolları engelli girdilerde hata üretir."
+   }
+  },
+  {
+   "id": "algo-b-16",
+   "n": 16,
+   "section": "algo",
+   "level": 201,
+   "passage": null,
+   "stem": "Aşağıdaki iddialardan hangisinin 'evet' cevabı, uygun bir kanıt verildiğinde polinom zamanda doğrulanabilir?",
+   "options": {
+    "A": "Bu program her girdide sonunda durur",
+    "B": "Bu graf 3 renkle hiçbir şekilde boyanamaz",
+    "C": "Bu genelleştirilmiş satranç pozisyonunda beyaz kesin kazanır",
+    "D": "Bu graf, komşular farklı renkte olacak biçimde 3 renkle boyanabilir",
+    "E": "Bu teslimat rotası, mümkün olan bütün rotalar arasında en kısa olanıdır"
+   },
+   "answer": "D",
+   "tags": [
+    "algo.np"
+   ],
+   "explain": {
+    "short": "Boyamanın kendisi kanıttır: her kenarın iki ucunun farklı renkte olduğunu kenar sayısı kadar adımda kontrol edersin.",
+    "why": "NP'deki bir 'evet' iddiası kısa ve hızlı kontrol edilen bir tanıkla gelir. 'Boyanamaz' ya da 'en kısasıdır' gibi iddialar ise bütün olasılıklar hakkında konuşur; bunlar için kısa bir tanık bilinmez. Priya'nın 'bu bulmacanın çözümü var' demesini çözümü göstererek kanıtlaması kolaydır; 'çözümü yok' demesini kanıtlamak ise çok daha zordur.",
+    "others": {
+     "A": "Her girdide durma iddiası çözülemez bir problemdir; genel olarak doğrulanabilir kısa bir kanıt yoktur.",
+     "B": "'Hiçbir şekilde boyanamaz' iddiası tüm boyamaları dışlamayı gerektirir; bunun için kısa bir kanıt bilinmez.",
+     "C": "Kazanma iddiası rakibin her hamlesine karşı bir strateji ister; bu strateji için polinom boyda bir kanıt bilinmez.",
+     "E": "Rotanın uzunluğu kolay hesaplanır ama 'en kısa' olduğu tüm diğer rotalarla karşılaştırma ister; kısa bir tanığı bilinmez."
+    },
+    "tip": "Bir iddianın 'var' mı yoksa 'yok/hepsi/en iyi' mi dediğine bak: varlık iddiaları çoğu zaman hızlı doğrulanır, evrensel iddialar doğrulanmaz."
+   }
+  },
+  {
+   "id": "algo-b-17",
+   "n": 17,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir seyahat uygulamasında bazı aktarmalar kampanya sayesinde 'para iadesi' kazandırıyor; bu kenarların maliyeti negatif (döngü yok). Ekip en ucuz rotayı Dijkstra ile hesaplıyor ve bazen daha ucuz bir rota varken pahalısını öneriyor. Sebebi nedir?",
+   "options": {
+    "A": "Priority queue negatif sayıları yanlış sıralar; bu yüzden min-heap yerine max-heap kullanmak gerekir",
+    "B": "Dijkstra çıkardığı düğümün maliyetini kesinleştirir; sonradan gelen negatif kenar daha ucuz yol açabilir",
+    "C": "Negatif kenarlar her zaman negatif döngü oluşturur; bu yüzden en ucuz rota tanımsızdır",
+    "D": "Dijkstra yalnızca yönsüz graflarda doğru çalışır; aktarmalar yönlü olduğu için yanılır",
+    "E": "Dijkstra kenarları ağırlığa göre sıralamadan işlediği için hangi kenarın önce geldiğine bağlı sonuç verir"
+   },
+   "answer": "B",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "Dijkstra'nın doğruluğu 'kuyruktan çıkan düğüme daha ucuz bir yol sonradan bulunamaz' varsayımına dayanır; negatif kenar bu varsayımı bozar.",
+    "why": "Pozitif ağırlıklarda bir yolu uzatmak maliyeti hiç azaltmaz, bu yüzden en küçük geçici değerli düğüm güvenle kesinleştirilir. Negatif kenarda ise pahalı görünen bir yol, sonraki iadeli kenar sayesinde ucuzlayabilir ama Dijkstra kesinleşmiş düğüme geri dönmez. Negatif döngü yoksa Bellman-Ford doğru sonucu verir. Mehmet'in 'en ucuz bilet bu' diyip karar vermesi, sonradan gelen iade kuponunu hesaba katmaması gibidir.",
+    "others": {
+     "A": "Min-heap negatif anahtarları da doğru sıralar; sorun veri yapısında değil, kesinleştirme varsayımındadır.",
+     "C": "Negatif kenar negatif döngü demek değildir; kökte döngü olmadığı söylendi ve en ucuz rota tanımlıdır.",
+     "D": "Dijkstra yönlü graflarda da doğru çalışır; yön değil ağırlığın işareti önemlidir.",
+     "E": "Dijkstra kenarları sıralamaz, düğümleri geçici maliyete göre işler; pozitif ağırlıklarda kenar sırası sonucu değiştirmez."
+    },
+    "tip": "Ağırlıklardan biri negatif olabiliyorsa Dijkstra'yı bırak; Bellman-Ford kullan ya da graf DAG ise topolojik sırada gevşet."
+   }
+  },
+  {
+   "id": "algo-b-18",
+   "n": 18,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Aşağıdaki memoized fonksiyon `f(1000)` için anında cevap veriyor, ama `f(100000)` çağrısı stack overflow ile çöküyor. Sebebi nedir?",
+   "code": "memo = {}\nfunction f(n):\n  if n <= 1: return n\n  if n in memo: return memo[n]\n  memo[n] = f(n - 1) + f(n - 2)\n  return memo[n]",
+   "options": {
+    "A": "memo gerçekte devreye girmiyor; çağrı sayısı üstel biçimde büyüyüp sonunda stack'i dolduruyor",
+    "B": "memo sözlüğü 100000 kayıtla belleği dolduruyor ve programın çökmesi tam olarak bundan kaynaklanıyor",
+    "C": "Sonuçlar sabit genişlikli tam sayıyı aşıyor; taşma çağrı yığınını bozuyor",
+    "D": "Sözlükte hash collision'lar artıyor ve her arama bir öncekinden daha derin çağrı yapıyor",
+    "E": "İlk çağrı zinciri f(n-1) yönünde n derinliğe iner ve stack sınırını aşar; bottom-up döngü bunu çözer"
+   },
+   "answer": "E",
+   "tags": [
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "Memoization tekrar eden işi kaldırır ama özyineleme derinliğini kaldırmaz: f(100000), f(99999), f(99998)... zinciri 100000 çerçeve açar.",
+    "why": "Memo dolmadan önce ilk iniş hep `f(n-1)` yönünde gider; bu, çağrı yığınında n tane bekleyen çerçeve demektir. Çoğu dil birkaç bin ile birkaç on bin çerçeve arasında sınır koyar. Aynı tabloyu `for i in 2..n` döngüsüyle aşağıdan yukarı doldurmak derinliği sıfıra indirir. Bir merdivenin her basamağına not bırakmak, basamakları teker teker inmen gerektiği gerçeğini değiştirmez.",
+    "others": {
+     "A": "memo çalışıyor; memo olmasaydı f(1000) bile yıllarca sürerdi. Çökmenin sebebi çağrı sayısı değil, çağrı zincirinin derinliğidir.",
+     "B": "100000 kayıtlık bir sözlük birkaç megabayttır; hata mesajı da bellek değil stack hatasıdır.",
+     "C": "Taşma sonucu yanlış sayı üretir ya da büyük tam sayıyla devam eder; stack overflow'a yol açmaz.",
+     "D": "Hash collision aramayı yavaşlatabilir ama ek özyinelemeli çağrı üretmez."
+    },
+    "tip": "Top-down DP derinliği girdi boyutuyla doğrusal büyüyorsa üretimde bottom-up yaz; özyineleme sınırını büyütmek sorunu sadece erteler."
+   }
+  },
+  {
+   "id": "algo-b-19",
+   "n": 19,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "50 kg kapasiteli bir çanta ve üç eşya var: (10 kg, 60 TL), (20 kg, 100 TL), (30 kg, 120 TL). Eşyalar bölünemiyor. 'TL/kg oranı en yüksek olanı önce al' kuralı 160 TL'lik seçim yapıyor; oysa 20 ve 30 kg'lık eşyalar birlikte 220 TL eder. Aynı kural eşyalar bölünebilseydi optimum olurdu. Fark neden doğar?",
+   "options": {
+    "A": "Oranlar yanlış hesaplanmıştır; doğru hesapta 30 kg'lık eşyanın oranı en yüksektir",
+    "B": "Doğru greedy kural en değerli eşyayı önce almaktır; oran kuralı genel olarak hatalı bir sezgiseldir",
+    "C": "Bölünebilirken kalan boşluk bir eşyanın parçasıyla dolar; bölünemezken boşluk kullanılamadan kalır",
+    "D": "Problem NP-hard olduğu için hiçbir algoritma 220 TL'yi garanti bulamaz; 160 TL kabul edilebilir",
+    "E": "Greedy kural eşyaları ağırlıklarına göre artan sırayla almalıydı; hafif eşyalar önce gelir"
+   },
+   "answer": "C",
+   "tags": [
+    "algo.paradigm"
+   ],
+   "explain": {
+    "short": "Kesirli knapsack'ta en iyi oranlı eşyadan kalan kapasite kadar almak hep mümkündür; 0/1 knapsack'ta ise ilk seçimler kalan 20 kg'ı, 30 kg'lık eşyanın sığamayacağı bir boşluğa çevirir.",
+    "why": "Greedy 10 ve 20 kg'ı alır, kalan 20 kg'a 30 kg'lık eşya sığmaz ve kapasite boş kalır. Bölünebilseydi o 20 kg'a 30 kg'lık eşyanın üçte ikisi (80 TL) girer, toplam 240 TL olurdu; bu da gerçekten en iyisidir. 0/1 durumda bir seçimin değeri sonraki seçimlerle birlikte belirlenir, bu yüzden DP gerekir. Kum bavula tam dolar, ama valizler bavulda boşluk bırakır.",
+    "others": {
+     "A": "Oranlar 6, 5 ve 4 TL/kg'dır; hesap doğru, sorun kuralın 0/1 durumda geçerli olmamasıdır.",
+     "B": "En değerliyi önce almak bu örnekte tutar ama başka örneklerde çöker; genel bir düzeltme değildir.",
+     "D": "0/1 knapsack NP-hard olsa da bu boyutta DP ya da tüm alt kümeleri denemek 220 TL'yi kesin bulur.",
+     "E": "Hafif eşyaları önce almak da değeri göz ardı eder ve kendi karşı örnekleri vardır."
+    },
+    "tip": "Greedy'nin doğru olduğu bir problemin 'bölünmez' sürümüne geçtiğinde greedy garantisi genellikle kaybolur; o noktada DP düşün."
+   }
+  },
+  {
+   "id": "algo-b-20",
+   "n": 20,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Emre, 0/1 knapsack'ı `dp[i][w]` tablosuyla O(n·W) zamanda çözdü ve 'NP-complete bir problemi polinom zamanda çözdüm, demek ki P = NP' dedi. Akıl yürütmesindeki hata nedir?",
+   "options": {
+    "A": "DP tablosu aslında O(2ⁿ) hücre içerir; çalışma süresi n'de üsteldir",
+    "B": "0/1 knapsack NP-complete değildir; yalnızca kesirli sürümü zordur",
+    "C": "DP yalnızca yaklaşık sonuç verir; kesin optimum için yine brute force gerekir",
+    "D": "Tek bir NP-complete problemi polinomda çözmek yetmez; her NP problemi için ayrı algoritma gösterilmelidir",
+    "E": "W bir sayının değeridir ve girdide log W bitle yazılır; O(n·W) girdi uzunluğuna göre üsteldir"
+   },
+   "answer": "E",
+   "tags": [
+    "algo.np",
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "O(n·W) pseudo-polynomial bir süredir: kapasiteye bir basamak eklemek tabloyu on kat büyütür, oysa girdi yalnızca bir karakter uzar.",
+    "why": "Karmaşıklık girdinin uzunluğuna göre ölçülür. W = 1.000.000.000 yazmak 10 karakter tutar ama tablo bir milyar sütun ister. W küçükken bu DP pratikte çok iyidir; ama bu, P = NP için gereken 'girdi uzunluğunda polinom' koşulunu sağlamaz. Bir çekin üzerine bir sıfır eklemek kâğıdı neredeyse hiç değiştirmez ama bozuk parayla saymayı on kat uzatır.",
+    "others": {
+     "A": "Tablo n·W hücrelidir, 2ⁿ değil; üstellik n'den değil W'nin bit uzunluğundan gelir.",
+     "B": "0/1 knapsack'ın karar sürümü NP-complete'tir; kesirli sürümü ise greedy ile polinom zamanda çözülür.",
+     "C": "Bu DP kesin optimumu verir; sorun doğrulukta değil, sürenin girdi uzunluğuna göre nasıl ölçüldüğündedir.",
+     "D": "Tek bir NP-complete problem için gerçek bir polinom algoritma bulunsaydı indirgemelerle P = NP gerçekten çıkardı."
+    },
+    "tip": "Bir algoritmanın süresinde girdideki bir sayının kendisi geçiyorsa (W, toplam, en büyük değer) dikkat et: bu pseudo-polynomial'dır ve sayılar büyüdükçe çöker."
+   }
+  },
+  {
+   "id": "algo-b-21",
+   "n": 21,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir dağıtım ekibi, depo D'den mağazalara en kısa sürede ulaşmak için yol ağının minimum spanning tree'sini (MST) çıkarıp her mağazaya ağaçtaki yoldan gitmeye karar veriyor. Ağda D–A 3, D–B 4, A–B 2 dakika. Bu yaklaşımın sorunu nedir?",
+   "options": {
+    "A": "MST yalnızca yönlü graflarda tanımlıdır; yönsüz yol ağında yanlış sonuç verir",
+    "B": "Kruskal ile Prim farklı ağaçlar üretir ve hangisinin kullanılacağı belirsiz olduğu için sonuç değişir",
+    "C": "MST kenar ağırlıklarını değil kenar sayısını küçültür; bu yüzden süreler göz ardı edilir",
+    "D": "MST toplam ağırlığı küçültür, tek tek uzaklıkları değil; D'den B'ye ağaçta 5, doğrudan 4 dakika",
+    "E": "MST'de döngü bulunduğu için aynı mağazaya birden fazla yol çıkar"
+   },
+   "answer": "D",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "MST en ağır kenar D–B'yi dışarıda bırakıp {A–B, D–A} kenarlarını seçer (toplam 5); bu ağaçta D'den B'ye yol D–A–B = 3 + 2 = 5 dakikadır, oysa doğrudan yol 4 dakikadır.",
+    "why": "MST bütün düğümleri en az toplam maliyetle birbirine bağlar: kablo döşemek ya da boru hattı kurmak için idealdir. Tek bir kaynaktan her düğüme en kısa yolu ise Dijkstra'nın kurduğu shortest path tree verir. Bir mahalleye en az kabloyla internet çekmek ile her eve santralden en hızlı ulaşmak farklı sorulardır.",
+    "others": {
+     "A": "MST yönsüz graflar için tanımlıdır; yönlü graflarda farklı bir problem (arborescence) söz konusudur.",
+     "B": "Ağırlıklar farklıysa iki algoritma aynı MST'yi bulur; sorun algoritma seçiminde değil problemin yanlış seçilmesindedir.",
+     "C": "MST ağırlıkları hesaba katar; ağaç her durumda V-1 kenarlıdır, küçültülen toplam ağırlıktır.",
+     "E": "Ağaçta döngü yoktur; her iki düğüm arasında tam bir yol vardır ve sorun o yolun en kısa olmamasıdır."
+    },
+    "tip": "'Hepsini en ucuza bağla' MST, 'buradan her yere en hızlı git' shortest path sorusudur; isimdeki 'minimum' ikisini karıştırtmasın."
+   }
+  },
+  {
+   "id": "algo-b-22",
+   "n": 22,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Can, 'en fazla k aktarmalı' en ucuz uçuşu bulmak için aşağıdaki kodu yazdı: tur sayısını k+1 ile sınırlamak en fazla k+1 uçuşu garanti etsin istedi. Ama k = 0 iken bile bazen aktarmalı bir rotanın fiyatı dönüyor. Sebebi nedir?",
+   "code": "dist = [∞ for each city]; dist[src] = 0\nrepeat k + 1 times:\n  for (u, v, price) in flights:\n    if dist[u] + price < dist[v]:\n      dist[v] = dist[u] + price\nreturn dist[dst]",
+   "options": {
+    "A": "Bellman-Ford yalnızca negatif ağırlıklarda çalışır; fiyatlar pozitif olduğunda Dijkstra kullanmak şarttır",
+    "B": "Tur sayısı k+1 değil V-1 olmalıdır; erken durmak sonucu bozar",
+    "C": "Bir turda güncellenen değer aynı turda hemen kullanılıyor; her tur önceki turun kopyasından okumalı",
+    "D": "Grafta negatif döngü olduğu için fiyatlar her turda azalmaya devam ediyor ve sonuç bozuluyor",
+    "E": "`for` döngüsü kenarları rastgele sırayla geziyor; kenarları önceden fiyata göre sıralamak sorunu çözer"
+   },
+   "answer": "C",
+   "tags": [
+    "algo.dp",
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "Tur sınırının 'en fazla k+1 uçuş' anlamına gelmesi için t. turda yalnızca t-1. turun değerleri okunmalı; yerinde güncelleme bir turda birden çok kenarın zincirlenmesine izin verir.",
+    "why": "Kenar listesinde önce src→X, sonra X→dst geliyorsa, ilk turda dist[X] güncellenir ve hemen ardından X→dst bu yeni değeri kullanır: tek turda iki uçuş. DP'nin durumu 'kaç uçuş kullanıldı' bilgisini taşımalıdır; bunu sağlamanın yolu her turun başında dist'in kopyasını alıp ondan okumaktır. Bir sınavda her öğrencinin yalnızca bir önceki turun notlarından yararlanması gerekirken, aynı turda sıradakinin cevabını kopyalaması gibidir.",
+    "others": {
+     "A": "Bellman-Ford pozitif ağırlıklarda da doğrudur; sorun algoritmanın kendisinde değil turların birbirine karışmasındadır.",
+     "B": "V-1 tur sınırsız en kısa yolu bulur; aktarma sınırı için tam da k+1 turda durmak istenir.",
+     "D": "Uçuş fiyatları pozitiftir, negatif döngü yoktur; hata kenar sırasına bağlı olarak tek turda zincirlenmeden doğar.",
+     "E": "Kenar sırası hatayı tetikleyen şeydir ama sıralama onu düzeltmez; doğru sıra tesadüfe kalır."
+    },
+    "tip": "Bir DP'yi 'adım sayısı' ile sınırlıyorsan durumda o adımı tut ya da önceki katmanı ayrı bir dizide sakla; yerinde güncelleme katmanları birbirine karıştırır."
+   }
+  },
+  {
+   "id": "algo-b-23",
+   "n": 23,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir dizide toplamı en büyük bitişik alt diziyi bulmak için divide & conquer çözümü O(n log n), Kadane algoritması ise O(n) sürer. Kadane'ın daha hızlı olmasının sebebi nedir?",
+   "options": {
+    "A": "Divide & conquer'ın yavaşlığı yalnızca özyineleme çağrılarının sabit maliyetinden gelir; asimptotik fark yoktur",
+    "B": "Kadane greedy bir algoritmadır ve greedy algoritmalar her zaman divide & conquer'dan hızlıdır",
+    "C": "Divide & conquer negatif sayılarla doğru çalışmadığı için ek kontroller yapmak zorundadır",
+    "D": "Kadane i'de biten en iyi toplamı i-1'deki değerden O(1)'de türetir; D&C her seviyede ortadan geçen toplamı yeniden tarar",
+    "E": "Kadane diziyi önce sıralayıp en büyük elemanlardan başladığı için daha az eleman inceler"
+   },
+   "answer": "D",
+   "tags": [
+    "algo.paradigm",
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "Kadane bir DP'dir: 'i'de biten en iyi toplam = max(a[i], önceki + a[i])' ile her konumu sabit işle hesaplar; D&C ise her özyineleme seviyesinde O(n) tarama yapar.",
+    "why": "D&C'de her seviyede ortadan geçen en iyi alt diziyi bulmak için iki yöne doğrusal tarama gerekir ve log n seviye vardır. Kadane bir önceki adımın sonucunu taşıdığı için aynı bilgiyi yeniden hesaplamaz. Her akşam günlük harcamanı dünkü toplamın üzerine eklemek ile her hafta bütün fişleri yeniden toplamak arasındaki fark gibidir.",
+    "others": {
+     "A": "Fark sabit çarpan değil, log n çarpanıdır; n büyüdükçe açılır.",
+     "B": "Kadane'a greedy de denebilir ama 'greedy her zaman daha hızlı' diye bir kural yoktur; hız, tekrar eden işi saklamaktan gelir.",
+     "C": "D&C negatif sayılarla doğru çalışır; yavaşlığın sebebi doğruluk kontrolleri değildir.",
+     "E": "Sıralamak bitişikliği bozar ve problemi değiştirir; Kadane diziyi bir kez soldan sağa okur."
+    },
+    "tip": "Bir D&C çözümünde birleştirme adımı her seviyede aynı bilgiyi yeniden tarıyorsa, o bilgiyi soldan sağa taşıyan bir DP'ye dönüşüp dönüşmediğine bak."
+   }
+  },
+  {
+   "id": "algo-b-24",
+   "n": 24,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Paket yöneticilerinin sürüm çözümleme problemi (tüm bağımlılık kısıtlarını sağlayan bir sürüm seçimi bulmak) genel olarak NP-complete'tir. Yine de günlük kullanımda bu araçlar binlerce paketi çoğunlukla saniyeler içinde çözer. Bu nasıl mümkündür?",
+   "options": {
+    "A": "Paket sayısı küçük olduğu için tüm sürüm kombinasyonları brute force ile denenebilir",
+    "B": "Paket yöneticileri problemin polinom zamanlı kesin bir algoritmasını kullanır ama ayrıntılarını yayımlamaz",
+    "C": "NP-complete problemler yalnızca ortalama durumda zordur; en kötü durumda kolaydır",
+    "D": "NP-completeness en kötü durumu anlatır; gerçek örnekler yapılıdır ve SAT çözücüler çoğunu hızla çözer",
+    "E": "Çözücüler kısıtların bir kısmını sessizce yok sayarak her zaman hızlı ama bazen hatalı sonuç üretir"
+   },
+   "answer": "D",
+   "tags": [
+    "algo.np"
+   ],
+   "explain": {
+    "short": "NP-complete olmak 'bazı örnekler için bilinen kesin yöntemler üstel sürer' demektir; gerçek hayattaki örnekler çoğunlukla bu kötü örneklere benzemez.",
+    "why": "Bağımlılık grafları genelde seyrek ve katmanlıdır; birim yayılımı ve öğrenen SAT teknikleri arama uzayını erkenden budar. Yine de nadiren çözücünün dakikalarca takıldığı ya da 'çözüm yok' açıklamasını zor ürettiği vakalar yaşanır; bu, zorluğun gerçek olduğunu hatırlatır. Bir labirentin en kötü hâlinin çok karmaşık olabilmesi, şehir parkındaki çit labirentini beş dakikada çözmeni engellemez.",
+    "others": {
+     "A": "Binlerce paketin her biri için birkaç sürüm bile kombinasyon sayısını astronomik yapar; brute force mümkün değildir.",
+     "B": "Böyle bir algoritma P = NP anlamına gelirdi; çözücülerin içeriği açıktır ve en kötü durumda üsteldir.",
+     "C": "Tersi doğrudur: NP-completeness en kötü durum zorluğudur, birçok örnek ortalamada kolaydır.",
+     "E": "Çözücüler kısıtları korur; çözüm bulamazlarsa hata verirler, sessizce kısıt yok saymazlar."
+    },
+    "tip": "Bir problemin NP-complete olduğunu öğrenmek 'imkânsız' değil 'en kötü durumu planla' demektir: zaman aşımı, açıklayıcı hata mesajı ve iyi bir çözücü seç."
+   }
+  },
+  {
+   "id": "algo-b-25",
+   "n": 25,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir oyunda karakterlerin rotası A* ile hesaplanıyor. Daha hızlı sonuç için sezgisel fonksiyon, hedefe kuş uçuşu uzaklığın 1.5 katı olarak değiştirildi. Artık arama daha az düğüm geziyor ama bazen belirgin biçimde uzun rotalar seçiliyor. Sebebi nedir?",
+   "options": {
+    "A": "A* hiçbir sezgiselle en kısa yolu garanti etmez; bu garanti için Dijkstra kullanmak şarttır",
+    "B": "Kuş uçuşu uzaklık engelleri hesaba katmadığı için zaten kabul edilemez bir sezgiseldir",
+    "C": "Sezgisel gerçek kalan maliyeti aşabiliyor; admissible olmayınca en kısa yol garantisi kalkar",
+    "D": "Priority queue'da eşit değerler rastgele sıralandığı için arama farklı rotalara sapıyor",
+    "E": "1.5 ile çarpmak sezgiseli tutarsız yapar ve A* sonsuz döngüye girip erken kesiliyor"
+   },
+   "answer": "C",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "A* en kısa yolu yalnızca sezgisel gerçek maliyeti hiç aşmazsa (admissible) garanti eder; 1.5 ile çarpınca bazı düğümler olduğundan pahalı görünür ve iyi bir yol erkenden elenir.",
+    "why": "Sezgisel 'en az bu kadar kaldı' diye iyimser bir tahmindir. Kuş uçuşu uzaklık engelleri yok saydığı için hiçbir zaman fazla tahmin etmez ve güvenlidir. Onu büyütmek aramayı hedefe doğru iter ve hızlandırır ama kısa bir yolu 'umutsuz' sanıp atlamaya başlar; buna weighted A* denir ve çoğu oyunda bilinçli bir hız-kalite takasıdır. Navigasyonun trafiği abartıp aslında boş olan kısa yolu hiç denememesi gibidir.",
+    "others": {
+     "A": "Admissible bir sezgiselle A* en kısa yolu garanti eder; Dijkstra, sezgiseli sıfır olan A*'tır.",
+     "B": "Engelleri yok saymak tahmini küçültür, büyütmez; kuş uçuşu tam da bu yüzden admissible'dır.",
+     "D": "Eşitlik bozma yalnızca aynı maliyetli yollar arasında seçim yapar; belirgin biçimde uzun rota üretmez.",
+     "E": "Tutarsız sezgisel düğümlerin yeniden açılmasına yol açabilir ama A* sonlanır; sorun sonsuz döngü değil fazla tahmindir."
+    },
+    "tip": "Sezgiseli büyütmek bilinçli bir takas olabilir; ama ürün 'en kısa rota' vaat ediyorsa sezgiselin gerçek maliyeti aşmadığından emin ol."
+   }
+  },
+  {
+   "id": "algo-b-26",
+   "n": 26,
+   "section": "algo",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir kod analiz ürünü için beş ekip farklı özellik öneriyor. Rice teoremi ve halting problem düşünüldüğünde, hangisi her program için hatasız ve eksiksiz biçimde gerçekleştirilebilir?",
+   "options": {
+    "A": "Bir fonksiyonun her girdide eninde sonunda döndüğünü kesin olarak doğrulayan analiz",
+    "B": "Aynı blokta koşulsuz bir `return`'den sonra gelen satırları işaretleyen kontrol",
+    "C": "Bir eklentinin hiçbir çalıştırmada kullanıcı verisini ağa göndermediğini kanıtlayan tarayıcı",
+    "D": "İki fonksiyonun tüm girdilerde aynı çıktıyı verdiğine her durumda karar veren araç",
+    "E": "Hiçbir girdinin ulaşamadığı satırların tamamını, yanlış alarm vermeden bulan araç"
+   },
+   "answer": "B",
+   "tags": [
+    "algo.np"
+   ],
+   "explain": {
+    "short": "Koşulsuz `return` sonrasını bulmak kodun yazılışına bakan sözdizimsel bir kontroldür; diğerleri programın davranışı hakkında genel semantik sorulardır ve karar verilemez.",
+    "why": "Rice teoremine göre programın davranışına dair önemsiz olmayan her özellik genel olarak karar verilemezdir: durma, eşdeğerlik, gerçekten ulaşılabilirlik, veri sızıntısı. Kaynak kodun biçimine bakan kurallar ise sonlu bir metin üzerinde çalışır ve kesin olabilir. Bir sözleşmede 'imza satırından sonra yazı var mı' kontrolü kolaydır; 'bu sözleşme her durumda adil mi' sorusunun genel bir algoritması yoktur.",
+    "others": {
+     "A": "Her girdide durmayı doğrulamak halting problem'in bir biçimidir; genel olarak karar verilemez.",
+     "C": "Verinin ağa gidip gitmemesi semantik bir özelliktir; gerçek araçlar ya yanlış alarm verir ya da bazı vakaları kaçırır.",
+     "D": "Program eşdeğerliği karar verilemez; ancak test ya da sınırlı kanıt yöntemleriyle yaklaşılabilir.",
+     "E": "'Gerçekten hiçbir girdi ulaşmıyor mu' sorusu semantiktir; sözdizimsel ölü kod tespitinin aksine eksiksiz ve hatasız yapılamaz."
+    },
+    "tip": "Bir analiz kuralı kodun nasıl yazıldığına mı yoksa nasıl davranacağına mı bakıyor? İlki kesin olabilir; ikincisinde yanlış alarm ya da kaçırma oranını kabul etmen gerekir."
+   }
+  },
+  {
+   "id": "algo-b-27",
+   "n": 27,
+   "section": "algo",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir market zinciri her gece ertesi günün teslimatlarını planlıyor: 3000 teslimat noktası, 60 araç, araç kapasiteleri ve müşterilerin seçtiği saat aralıkları var. Plan her gece 15 dakika içinde hazır olmalı. Matematiksel optimum gerekmiyor, elle yapılan mevcut plandan belirgin biçimde iyi olması yeterli; ama kapasite ve saat aralığı kısıtları kesinlikle sağlanmalı. En uygun yaklaşım hangisidir?",
+   "options": {
+    "A": "Held-Karp tarzı bir DP ile durakların tüm alt kümeleri üzerinden kesin optimumu hesaplamak",
+    "B": "Problem NP-hard olduğu için otomatik planlamayı bırakıp rotaları sürücülerin seçmesine izin vermek",
+    "C": "Kısıtları sağlayan hızlı bir başlangıç planı kurup yerel aramayla süre dolana kadar iyileştirmek",
+    "D": "Saat aralıklarını yok sayıp toplam mesafesi en kısa rotaları bulmak, gerisini sürücülere bırakmak",
+    "E": "Problemi bir MIP solver'a süre sınırı koymadan vermek ve optimum kanıtlanınca planı yayımlamak"
+   },
+   "answer": "C",
+   "tags": [
+    "algo.np"
+   ],
+   "explain": {
+    "short": "Kısıtlar sert, süre 15 dakika ve optimum şart değil: geçerli bir planla başlayıp durak taşıma, değiş tokuş, 2-opt gibi hamlelerle iyileştiren ve süre dolunca en iyisini veren bir sezgisel tam bu koşullara uyar.",
+    "why": "Araç rotalama NP-hard'dır; bu, kesin yöntemlerin bu boyutta pratik olmadığı ama iyi sezgisellerin işe yaradığı anlamına gelir. 'Her an geçerli bir planım var, kalan sürede onu iyileştiriyorum' yapısı süre sınırını garanti eder. Elif'in taşınırken kutuları önce hızlıca arabaya yerleştirip sonra kalan zamanda daha iyi sığacak şekilde yer değiştirmesi gibidir.",
+    "others": {
+     "A": "Alt küme DP'si 2^3000 durum ister; 20-25 durağın ötesinde pratik değildir.",
+     "B": "NP-hard 'çözülemez' demek değildir; iyi sezgiseller elle plandan belirgin biçimde iyi sonuç verir.",
+     "D": "Saat aralıkları sert kısıttır; onları yok saymak geçersiz plan üretir.",
+     "E": "Bu boyutta optimumun kanıtlanması saatler ya da günler sürebilir; 15 dakika sınırı çiğnenir."
+    },
+    "tip": "NP-hard bir planlama işinde ilk soru 'optimum şart mı?' olsun; değilse süre sınırlı bir sezgisel ve iyi bir başlangıç çözümü çoğu zaman en doğru karardır."
+   }
+  },
+  {
+   "id": "algo-b-28",
+   "n": 28,
+   "section": "algo",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir navigasyon servisi 2 milyon kavşaklı bir yol ağında saniyede 3000 rota sorgusuna cevap veriyor; her sorgu için p99 gecikme hedefi 50 ms ve sonuç kesin en kısa süre olmalı. Yol süreleri günde bir kez, gece güncelleniyor. Ölçümlerde tek bir Dijkstra sorgusu yaklaşık 800 ms, kuş uçuşu sezgiselli A* yaklaşık 300 ms sürüyor. En uygun karar hangisidir?",
+   "options": {
+    "A": "Ağı her gece ön işleyip (ör. contraction hierarchies) sorguda kesin en kısa yolu milisaniyelerde bulmak",
+    "B": "Floyd-Warshall ile tüm kavşak çiftleri arasındaki süreleri her gece hesaplayıp sorguda doğrudan tablodan okumak",
+    "C": "Süreleri yok sayıp BFS ile en az kavşaktan geçen yolu döndürmek; BFS Dijkstra'dan çok hızlıdır",
+    "D": "Dijkstra'yı olduğu gibi bırakıp sunucu sayısını artırarak sorgu yükünü daha çok makineye dağıtmak",
+    "E": "Kuş uçuşu sezgiselli A*'a geçmek; ölçümlere göre Dijkstra'dan neredeyse üç kat daha hızlıdır"
+   },
+   "answer": "A",
+   "tags": [
+    "algo.graph"
+   ],
+   "explain": {
+    "short": "Ağırlıklar günde bir kez değiştiği için ağır işi geceye taşıyan bir ön hesaplama mümkündür; sorgu başına iş binlerce kat azalır ve sonuç yine kesin en kısa yoldur.",
+    "why": "Kısıtların ikisi belirleyici: gecikme 50 ms ve cevap kesin olmalı. Sorgu anında arama yapan yöntemler 300-800 ms'de kalıyor; ön hesaplama ise ağa kısayol kenarları ekleyip sorguda yalnızca küçük bir alt grafı gezer. Bir kütüphanenin her gece katalog fihristini güncellemesi, gündüz her soruda rafları tek tek gezmekten iyidir.",
+    "others": {
+     "B": "2 milyon kavşak için çift sayısı 4×10^12'dir; tablo terabaytlarca yer tutar ve O(n³) hesap bir gecede bitmez.",
+     "C": "BFS süreleri yok sayar; en az kavşaklı yol en kısa süreli yol değildir ve kesinlik şartı çiğnenir.",
+     "D": "Sunucu eklemek throughput'u artırır ama tek sorgunun 800 ms gecikmesini düşürmez.",
+     "E": "A* gerçek bir iyileşmedir ama 300 ms, 50 ms hedefinin altı katıdır."
+    },
+    "tip": "Veri seyrek değişip sorgular sık geliyorsa işi sorgudan ön hesaplamaya taşı; gecikme hedefini yatay ölçekleme değil, sorgu başına iş miktarı belirler."
+   }
+  },
+  {
+   "id": "algo-b-29",
+   "n": 29,
+   "section": "algo",
+   "level": 401,
+   "passage": null,
+   "stem": "Ekip, bir yapılandırma deposundaki iki sürümün farkını gösterecek bir servis yazıyor. Dosyalar 1'er milyon satır, iki sürüm arasında genellikle birkaç yüz satır farklı; sunucuda 8 GB bellek var ve cevap birkaç saniyede dönmeli. Plan, klasik LCS tablosunu `dp[n+1][m+1]` olarak döngüyle (bottom-up) doldurmak. Bu planın en büyük riski nedir?",
+   "options": {
+    "A": "LCS iki sürüm arasındaki farkı yanlış tanımlar; satır tabanlı bir diff için başka bir benzerlik ölçütü gerekir",
+    "B": "Tabloyu doldurmak için gereken özyineleme 1 milyon derinliği aşar ve stack taşar",
+    "C": "Satırlar karşılaştırılırken hash collision yüzünden farklı satırlar eşit sayılabilir",
+    "D": "Tablo yaklaşık 10^12 hücredir; bellek ve süre yetmez, farkın boyutuyla ölçeklenen bir diff gerekir",
+    "E": "Birden fazla LCS olabildiği için aynı girdide farklı diff'ler çıkar ve kullanıcılar karışır"
+   },
+   "answer": "D",
+   "tags": [
+    "algo.dp"
+   ],
+   "explain": {
+    "short": "n·m = 10^12 hücre, hücre başına tek bayt olsa bile terabaytlar eder ve 10^12 adım saniyelere sığmaz; birkaç yüz satırlık fark için O((n+m)·D) çalışan Myers tarzı bir diff uygundur.",
+    "why": "Klasik LCS DP'si doğru ama boyutu iki girdinin çarpımıyla büyür. Fark sayısı D küçükken yalnızca köşegene yakın şeridi gezen algoritmalar milyonlarca satırı rahatça işler; Git'in varsayılan diff'i de bu fikre dayanır. Can'ın iki uzun romandaki birkaç değişikliği bulmak için her sayfayı öbürünün her sayfasıyla karşılaştırması gerekmez; sayfaları yan yana çevirip ayrışan yerlere bakar.",
+    "others": {
+     "A": "LCS satır tabanlı diff'in standart tanımıdır; sorun doğrulukta değil maliyettedir.",
+     "B": "Plan döngüyle doldurmaktır; özyineleme yoktur, dolayısıyla stack riski de yoktur.",
+     "C": "Hash ile karşılaştırma yapılsa bile eşitlik ikinci bir tam karşılaştırmayla doğrulanabilir; asıl darboğaz bu değildir.",
+     "E": "Birden çok eşit uzunlukta LCS olabilir ama araçlar tutarlı bir eşitlik bozma kuralı kullanır; bu kozmetik bir konudur."
+    },
+    "tip": "DP tablosunun boyutunu yazmadan kod yazma: iki boyutun çarpımı 10^9'u geçiyorsa ya şeritle ya doğrusal bellekli bir sürümle çalışman gerekir."
+   }
+  },
+  {
+   "id": "algo-b-30",
+   "n": 30,
+   "section": "algo",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir render çiftliği ertesi günün 200 bin işini önceden biliyor: her işin başlangıç ve bitiş saati sabit, işler bölünemez ve kaydırılamaz, bir makine aynı anda tek iş yürütür. Amaç gereken makine sayısını en aza indirmek; plan her gece birkaç saniyede üretilmeli. En uygun yaklaşım hangisidir?",
+   "options": {
+    "A": "İşleri başlangıca göre sırala; makinelerin boşalma saatlerini min-heap'te tut, en erken boşalan uygunsa ona, değilse yeni makineye ver",
+    "B": "Problem graf boyamaya denk ve NP-hard olduğu için bir ILP solver'a süre sınırıyla verip bulduğu en iyi sonucu kullan",
+    "C": "İşleri süresine göre en uzundan başlayarak sırala ve her işi sığdığı ilk makineye yerleştir",
+    "D": "İşleri rastgele sırayla ilk uygun makineye yerleştir, bunu yüz kez tekrarla ve en iyi sonucu al",
+    "E": "Makine sayısını toplam iş süresinin gün uzunluğuna bölümü olarak belirleyip işleri bu makinelere dağıt"
+   },
+   "answer": "A",
+   "tags": [
+    "algo.paradigm",
+    "algo.np"
+   ],
+   "explain": {
+    "short": "Başlangıca göre sıralı greedy, aynı anda çakışan en fazla iş sayısı kadar makine açar; bu sayı zaten alt sınır olduğu için sonuç optimumdur ve süre O(n log n)'dir.",
+    "why": "Yeni bir makine yalnızca o anda açık olan tüm makineler meşgulken açılır; yani o anda k iş gerçekten çakışıyordur ve k makineden azıyla yapılamaz. Genel graf boyama NP-hard'dır ama zaman aralıklarından oluşan graflar bu özel yapı sayesinde kolayca boyanır. Restoranda gelen her gruba önce boşalmış masayı, yoksa yeni masa vermek gibidir: açılan masa sayısı en kalabalık anın grup sayısını geçmez.",
+    "others": {
+     "B": "Genel graf boyamanın NP-hard olması aralık graflarını kapsamaz; bu özel durum polinomdur ve solver gereksiz yere yavaş, garantisiz bir yol olur.",
+     "C": "Uzun işleri önce yerleştirmek sezgisel olarak iyi görünür ama en fazla çakışma sayısından fazla makine açtığı küçük örnekler vardır.",
+     "D": "Rastgele tekrar optimumu garanti etmez; doğru sıralama tek seferde garanti verir.",
+     "E": "Toplam süre / gün uzunluğu bir alt sınırdır; işlerin saatleri sabit olduğu için eş zamanlı yoğunlukta bu kadar makine yetmeyebilir."
+    },
+    "tip": "Bir problem NP-hard bir probleme 'benziyorsa' önce girdinin özel yapısına bak: aralıklar, ağaçlar ve DAG'ler zor problemleri çoğu zaman kolaylaştırır."
+   }
+  },
+  {
+   "id": "algo-b-31",
+   "n": 31,
+   "section": "algo",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir pazarlama ekibi 40 kampanyaya toplam 2.000.000 TL bütçe dağıtacak. Her kampanya için 0 TL dahil 6 bütçe seviyesi ve her seviyenin beklenen getirisi tahmin edilmiş; tüm seviyeler 1.000 TL'nin katı. Yönetim, bu tahminlere göre kesin en yüksek toplam getiriyi istiyor ve hesap tarayıcıda bir saniyenin altında bitmeli. En uygun yaklaşım hangisidir?",
+   "options": {
+    "A": "Tüm seviye kombinasyonlarını denemek; hesap kampanyalara bölünerek kolayca paralelleştirilebilir",
+    "B": "Problem knapsack türünde ve NP-hard olduğu için kesin sonuç vaat etmeyip sezgisel bir dağıtım önermek",
+    "C": "Her kampanyada getiri/bütçe oranı en yüksek seviyeyi seçip oranı yüksek kampanyalardan başlayarak bütçeyi harcamak",
+    "D": "Kampanya × kalan bütçe tablosunu kuruş biriminde kurmak; en küçük birim en doğru sonucu verir",
+    "E": "Bütçeyi 1.000 TL birimine çevirip kampanya × kalan bütçe üzerinde DP kurmak; yaklaşık 40 × 2.000 × 6 adım"
+   },
+   "answer": "E",
+   "tags": [
+    "algo.dp",
+    "algo.np"
+   ],
+   "explain": {
+    "short": "Tüm tutarlar 1.000 TL'nin katı olduğu için bütçe 2.000 birimdir; DP yaklaşık 480 bin adımda kesin optimumu verir.",
+    "why": "Bu problem knapsack ailesindendir ve genel olarak NP-hard'dır, ama DP'nin süresi bütçenin sayısal büyüklüğüne bağlıdır. Birimi doğru seçmek bu büyüklüğü küçültür ve kesinlikten hiçbir şey kaybettirmez, çünkü hiçbir seviye 1.000 TL'nin altında ayrıntı içermez. Ayşe'nin ev bütçesini kuruş kuruş değil, harcamalar zaten yüzlük banknotlarla yapıldığı için yüzlük birimle planlaması gibidir.",
+    "others": {
+     "A": "6^40 kombinasyon yaklaşık 10^31'dir; paralelleştirmek bu sayıyı anlamlı biçimde küçültmez.",
+     "B": "NP-hard olmak bu girdide kesin çözümü engellemez; bütçe küçük birimle ifade edilebildiği için pseudo-polynomial DP yeterince hızlıdır.",
+     "C": "Oran tabanlı greedy bölünemeyen seçimlerde optimumu kaçırır; yönetim kesin optimum istiyor.",
+     "D": "Kuruş biriminde bütçe 2×10^8 olur; tablo onlarca milyar adım ister ve bir saniyeye sığmaz, üstelik ek doğruluk kazandırmaz."
+    },
+    "tip": "Pseudo-polynomial bir DP'de tablo boyutunu, verideki tutarların ortak böleniyle küçültmek çoğu zaman en ucuz optimizasyondur."
+   }
+  },
+  {
+   "id": "algo-b-32",
+   "n": 32,
+   "section": "algo",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir veri platformunun gecelik iş akışı 10 bin iş ve 40 bin bağımlılıktan oluşuyor; grafın döngüsüz olduğu (DAG) doğrulanmış ve her işin süresi geçmiş ölçümlerden biliniyor. Çalıştırıcı sınırsız paralel worker sağlıyor. Ekip her deploy'da akışın en erken ne zaman bitebileceğini ve hangi işlerin hızlandırılması gerektiğini hesaplamak istiyor. En uygun yöntem hangisidir?",
+   "options": {
+    "A": "Topolojik sırada her işin en erken bitişini hesapla (bağımlılıklarının en geç bitişi + kendi süresi); en büyük değeri veren zincir kritik yoldur",
+    "B": "En uzun yol problemi NP-hard olduğu için genetik algoritma gibi bir sezgiselle yaklaşık bir kritik yol bulmak",
+    "C": "Süreleri negatife çevirip Dijkstra ile en kısa yolu bulmak; negatif ağırlıkta en kısa yol en uzun yolu verir",
+    "D": "Tüm işlerin sürelerini toplayıp worker sayısına bölmek ve en uzun süren işleri kritik saymak",
+    "E": "BFS ile en çok iş içeren bağımlılık zincirini bulup onu kritik yol kabul etmek"
+   },
+   "answer": "A",
+   "tags": [
+    "algo.graph",
+    "algo.np"
+   ],
+   "explain": {
+    "short": "Genel graflarda en uzun yol NP-hard'dır ama DAG'de topolojik sırayla tek geçişte, O(V+E) sürede bulunur; bu da kritik yol yöntemidir.",
+    "why": "Döngü olmadığı için her iş, bütün bağımlılıkları hesaplandıktan sonra bir kez ele alınır; 'en erken bitiş' değeri bir DP gibi ileri taşınır. Sınırsız worker olduğundan toplam süreyi yalnızca bu en uzun zincir belirler ve hızlandırma o zincirdeki işlere yapılmalıdır. Düğün hazırlığında salon, davetiye ve gelinlik paralel ilerlerken düğün tarihini en uzun sıralı işler zincirinin belirlemesi gibidir.",
+    "others": {
+     "B": "NP-hard olan genel graflardaki basit en uzun yoldur; DAG yapısı problemi doğrusal zamana indirir.",
+     "C": "Dijkstra negatif ağırlıklarla doğru çalışmaz; DAG'de negatif ağırlıkla topolojik sırada gevşetmek doğru olurdu, ama Dijkstra değil.",
+     "D": "Worker sınırsız olduğunda toplam süre bağımlılık zinciriyle belirlenir; en uzun tek iş kritik yolda olmayabilir.",
+     "E": "BFS süreleri yok sayar; en çok işli zincir en uzun süreli zincir olmak zorunda değildir."
+    },
+    "tip": "'NP-hard' etiketini gördüğün problemin girdisi DAG, ağaç ya da aralık gibi özel bir yapıdaysa önce o yapının kolay bir algoritma sunup sunmadığına bak."
+   }
+  }
+ ]
+}

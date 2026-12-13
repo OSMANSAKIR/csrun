@@ -1,0 +1,861 @@
+{
+ "id": "db-b",
+ "title": "Veritabanları · B",
+ "passages": [],
+ "questions": [
+  {
+   "id": "db-b-01",
+   "n": 1,
+   "section": "db",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir banka uygulamasında para transferi `COMMIT` edildi ve kullanıcıya 'işlem tamam' yanıtı döndü. Bir saniye sonra sunucunun elektriği kesildi. ACID'deki Durability özelliği bu durumda neyi garanti eder?",
+   "options": {
+    "A": "Transfer, elektrik kesilmeden önce tüm replikalara kopyalanmış olur",
+    "B": "Transferin yarısı yapılmışsa sistem açılışta onu kendiliğinden geri alır",
+    "C": "Transfer sonrası bakiyeler tanımlı hiçbir constraint'i ihlal etmez",
+    "D": "Diğer transaction'lar transferi ancak commit edildikten sonra görür",
+    "E": "Sistem yeniden açıldığında commit edilmiş transfer yerinde durur"
+   },
+   "answer": "E",
+   "tags": [
+    "db.tx"
+   ],
+   "explain": {
+    "short": "Durability, commit onayı verilmiş bir değişikliğin çökme ya da elektrik kesintisinden sonra da kalıcı olmasıdır.",
+    "why": "Veritabanı commit'i onaylamadan önce değişikliği diskteki kalıcı bir log'a (WAL ya da redo log) yazar; elektrik kesilse bile açılışta bu log'dan değişikliği yeniden kurar. Yani 'tamam' dendiyse o iş artık geri dönmez. Noter Mehmet imzalanan sözleşmeyi deftere işledikten sonra 'tamam' der; ofisin ışıkları sönse de defterdeki kayıt yerinde durur.",
+    "others": {
+     "A": "Replikalara kopyalama replication'ın işidir ve asenkron replikasyonda bu garanti yoktur; Durability tek sunucunun yeniden açılmasıyla ilgilidir.",
+     "B": "Yarım kalan işin geri alınması Atomicity'dir; burada transfer zaten commit edilmiş.",
+     "C": "Kuralların ve constraint'lerin korunması Consistency'dir; verinin kesintiden sonra kalıp kalmamasıyla ilgili değildir.",
+     "D": "Commit edilmemiş değişikliğin başkalarına görünmemesi Isolation'ın konusudur."
+    },
+    "tip": "Durability'nin bedeli commit başına diske senkron yazmadır; commit'i hızlandırmak için bu ayarı gevşetirsen kesintide son birkaç işlemi kaybetmeyi kabul etmiş olursun.",
+    "clues": [
+     "`COMMIT` edildi",
+     "kullanıcıya 'işlem tamam' yanıtı döndü"
+    ]
+   }
+  },
+  {
+   "id": "db-b-02",
+   "n": 2,
+   "section": "db",
+   "level": 101,
+   "passage": null,
+   "stem": "Ayşe'nin transaction'ı bir ürünün fiyatını 100'den 10'a güncelledi ama henüz commit etmedi. Bu sırada John'un transaction'ı fiyatı 10 olarak okuyup sepette gösterdi. Ardından Ayşe'nin transaction'ı rollback edildi. John'un yaşadığı anomali hangisidir?",
+   "options": {
+    "A": "Dirty read: commit edilmemiş, sonradan geri alınan değeri okudu",
+    "B": "Non-repeatable read: aynı satırı iki kez okuyup farklı değer gördü",
+    "C": "Phantom read: aynı koşulla yaptığı sorguda yeni satırlar belirdi",
+    "D": "Lost update: Ayşe'nin yazdığı değeri kendi yazmasıyla ezdi",
+    "E": "Write skew: ikisi farklı satırları yazıp ortak bir kuralı bozdu"
+   },
+   "answer": "A",
+   "tags": [
+    "db.tx"
+   ],
+   "explain": {
+    "short": "Commit edilmemiş, sonradan rollback edilen bir değeri okumak dirty read'dir.",
+    "why": "John hiç var olmamış bir fiyatı gördü: 10 TL hiçbir zaman commit edilmedi ve rollback ile silindi. Bu yalnızca READ UNCOMMITTED seviyesinde mümkündür; READ COMMITTED ve üstü yalnızca commit edilmiş veriyi gösterir. Zeynep'in taslak e-postasını ekranında görüp ona göre davranmak gibi: Zeynep e-postayı göndermeden siler, sen ise hiç gönderilmemiş bir mesaja göre karar vermiş olursun.",
+    "others": {
+     "B": "John fiyatı yalnızca bir kez okudu; non-repeatable read için aynı satırın iki okuması arasında commit edilmiş bir değişiklik gerekir.",
+     "C": "Yeni satır eklenmedi; phantom, bir koşula uyan satır kümesinin değişmesidir.",
+     "D": "John hiçbir şey yazmadı; lost update iki yazmadan birinin kaybolmasıdır.",
+     "E": "Write skew iki transaction'ın da yazıp commit etmesini gerektirir; burada John yalnızca okudu, Ayşe de geri aldı."
+    },
+    "tip": "Çoğu veritabanının varsayılan seviyesi dirty read'i zaten engeller; raporları hızlandırmak için kullanılan 'kilitsiz oku' ipuçları bu anomaliye sessizce kapı açabilir.",
+    "clues": [
+     "henüz commit etmedi",
+     "rollback edildi"
+    ]
+   }
+  },
+  {
+   "id": "db-b-03",
+   "n": 3,
+   "section": "db",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir sosyal ağ, 'arkadaşlarının arkadaşları arasında aynı şirkette çalışanlar' gibi ilişkiler üzerinden 3-4 adım ilerleyen sorguları sık çalıştırıyor. Bu erişim biçimine hangi NoSQL türü en doğal biçimde uyar?",
+   "options": {
+    "A": "Key-value store, çünkü her kullanıcıyı id ile tek adımda getirir",
+    "B": "Document store, çünkü kullanıcıyı arkadaş listesiyle tek dokümanda tutar",
+    "C": "Wide-column store, çünkü büyük tabloları partition'lara bölüp ölçeklenir",
+    "D": "Graph database, çünkü ilişkileri kenar olarak saklayıp onlarda gezinir",
+    "E": "Time-series database, çünkü arkadaşlık olaylarını zamana göre sıralar"
+   },
+   "answer": "D",
+   "tags": [
+    "db.nosql"
+   ],
+   "explain": {
+    "short": "Çok adımlı ilişki gezintisi graph database'in asıl işidir; ilişkiler kayıtlı kenarlardır ve izlenerek dolaşılır.",
+    "why": "Graph database'de düğümler (kişi, şirket) ve kenarlar (arkadaş, çalışır) birinci sınıf veridir; bir düğümden komşusuna geçmek, join hesaplamak yerine kayıtlı bağlantıyı izlemektir. Bu yüzden adım sayısı arttıkça maliyet tüm verinin boyutuyla değil, gezilen komşu sayısıyla büyür. Diğer modellerde her adım ayrı bir sorgu ya da uygulamada birleştirme demektir. Mahalle muhtarı Can'ın kimin kimi tanıdığını oklarla gösteren defteri gibi: arkadaşın arkadaşına okları izleyerek ulaşırsın, bütün mahalleyi taramazsın.",
+    "others": {
+     "A": "Id ile tek kayıt getirmek hızlıdır ama her adımda uygulama ayrı istek atıp sonuçları kendisi birleştirmek zorunda kalır.",
+     "B": "Arkadaş listesini gömmek ilk adımı kolaylaştırır; sonraki her adım yeni doküman okumaları ve uygulamada birleştirme gerektirir.",
+     "C": "Wide-column store hacimde ölçeklenir ama partition key ile bilinen erişimlere göre tasarlanır; çok adımlı ilişki gezintisi için yapılmamıştır.",
+     "E": "Time-series modeli zamana bağlı ölçüm ve olayları saklar; ilişki ağında gezinmeye uygun değildir."
+    },
+    "tip": "Soru 'kim kime, kaç adımda bağlı' diye kuruluyorsa graph düşün; yalnızca 'bu id'nin verisi' diye kuruluyorsa key-value ya da document yeterlidir.",
+    "clues": [
+     "3-4 adım ilerleyen"
+    ]
+   }
+  },
+  {
+   "id": "db-b-04",
+   "n": 4,
+   "section": "db",
+   "level": 101,
+   "passage": null,
+   "stem": "Tek bir primary üzerinde çalışan bir uygulamaya iki asenkron read replica ekleniyor; uygulama SELECT'leri replikalara, yazmaları primary'ye gönderecek. Bu değişiklik doğrudan neyi ölçekler?",
+   "options": {
+    "A": "Yazma kapasitesini; her replika gelen yazmaların bir kısmını üstlenir",
+    "B": "Depolama kapasitesini; her replika verinin farklı bir bölümünü tutar",
+    "C": "Okuma tutarlılığını; replikadan okunan veri her an primary ile aynıdır",
+    "D": "Okuma kapasitesini; okumalar üç sunucuya yayılır, yazmalar yayılmaz",
+    "E": "Commit hızını; commit'ler artık replikaların onayını beklemeden biter"
+   },
+   "answer": "D",
+   "tags": [
+    "db.scale"
+   ],
+   "explain": {
+    "short": "Read replica okuma yükünü dağıtır; yazmalar hâlâ tek primary'den geçer ve her replikada tekrar uygulanır.",
+    "why": "Her replika verinin tam kopyasını tutar ve primary'deki her yazmayı kendisi de uygular; bu yüzden yazma işi azalmaz, tersine her sunucuda tekrarlanır. Kazanılan şey okuma sorgularını birden çok sunucuya dağıtabilmektir. Kütüphanede aynı kitabın üç kopyası olması gibi: üç kişi aynı anda okuyabilir ama kitaba yeni bir bölüm eklenecekse üç kopyaya da eklenmesi gerekir.",
+    "others": {
+     "A": "Tüm yazmalar yine primary'den geçer ve her replikada tekrar uygulanır; yazma kapasitesini bölmek sharding'in işidir.",
+     "B": "Replika verinin bir bölümünü değil tamamını tutar; veriyi parçalara bölmek sharding'dir.",
+     "C": "Asenkron replika primary'nin gerisinde kalabilir (replication lag); replikadan okunan veri bayat olabilir.",
+     "E": "Asenkron replikasyonda commit zaten replikaları beklemez; replika eklemek commit'i hızlandırmaz."
+    },
+    "tip": "Replika eklemeden önce yükün ne kadarının okuma olduğuna bak; yük yazma ağırlıklıysa replika primary'yi rahatlatmaz.",
+    "clues": [
+     "SELECT'leri replikalara, yazmaları primary'ye"
+    ]
+   }
+  },
+  {
+   "id": "db-b-05",
+   "n": 5,
+   "section": "db",
+   "level": 101,
+   "passage": null,
+   "stem": "MVCC (multi-version concurrency control) kullanan bir veritabanında, bir satırı güncelleyen transaction henüz commit etmemişken başka bir transaction aynı satırı okuyor. Okuyucu neden yazıcının bitmesini beklemek zorunda kalmaz?",
+   "options": {
+    "A": "Güncelleme satırın yeni sürümünü yaratır; okuyucu snapshot'ına uyan eski sürümü okur",
+    "B": "Okuyucu kilit almadan satırın o anki halini, commit edilmemiş değişiklikle birlikte okur",
+    "C": "Yazıcı değişikliği uygulamanın belleğinde tutar, veritabanına ancak commit anında gönderir",
+    "D": "Okumalar ve yazmalar farklı disklere gider; aynı satıra iki ayrı fiziksel yoldan erişilir",
+    "E": "Yazıcı satır kilidi yerine tablo kilidi alır ve tablo kilitleri okumaları hiç engellemez"
+   },
+   "answer": "A",
+   "tags": [
+    "db.concurrency"
+   ],
+   "explain": {
+    "short": "MVCC'de yazma yeni bir satır sürümü ekler; okuyucu kendi snapshot'ına uyan commit edilmiş sürümü okuduğu için yazıcıyı beklemez.",
+    "why": "MVCC'de bir satır güncellenince eski hali hemen silinmez; yanına yeni bir sürüm eklenir ve her sürüm onu hangi transaction'ın yarattığını bilir. Okuyucu commit edilmiş verinin bir fotoğrafını (snapshot) görür ve o fotoğrafa uyan sürümü seçer; yazıcının yarım işine hiç dokunmaz. Elif bir belgenin yeni taslağını yazarken Can yayınlanmış son halini okumaya devam eder; ikisi aynı kâğıdın başında sıra beklemez.",
+    "others": {
+     "B": "Commit edilmemiş değişikliği okumak dirty read'dir; MVCC tam tersine okuyucuya yalnızca commit edilmiş sürümü gösterir.",
+     "C": "Değişiklik veritabanına hemen, yeni satır sürümü olarak yazılır; beklememenin sebebi uygulamadaki bir tampon değil, eski sürümün korunmasıdır.",
+     "D": "Fiziksel depolama yolu ile ilgisi yoktur; sürümler aynı tabloda yan yana durur.",
+     "E": "Tablo kilidi daha kaba bir kilittir ve okumaları engelleyebilir; MVCC'nin özü kilit türü değil, sürüm tutmaktır."
+    },
+    "tip": "MVCC'de okuyucu ile yazıcı birbirini beklemez ama aynı satıra yazan iki transaction hâlâ birbirini bekler; MVCC yazma-yazma çakışmasını ortadan kaldırmaz.",
+    "clues": [
+     "multi-version"
+    ]
+   }
+  },
+  {
+   "id": "db-b-06",
+   "n": 6,
+   "section": "db",
+   "level": 201,
+   "passage": null,
+   "stem": "Stokta 10 ürün var. İki sipariş isteği aşağıdaki kodu READ COMMITTED seviyesinde, ek kilit kullanmadan aynı anda çalıştırıyor. Adımlar şöyle iç içe geçiyor: önce ikisi de okuyor, sonra ikisi de UPDATE yapıp commit ediyor. Sonuçta stok kaç olur ve bu hangi anomalidir?",
+   "code": "BEGIN\n  s = SELECT stock FROM products WHERE id = 7\n  UPDATE products SET stock = s - 1 WHERE id = 7\nCOMMIT",
+   "options": {
+    "A": "9; lost update, çünkü ikinci yazma birincinin azaltmasını ezdi",
+    "B": "8; anomali yok, çünkü iki UPDATE satır kilidiyle sıraya girdi",
+    "C": "9; dirty read, çünkü ikinci istek commit edilmemiş değeri okudu",
+    "D": "8; ikinci istek kilidi beklerken okuduğu `s` değeri yenilendi",
+    "E": "9; phantom read, çünkü okunan satır kümesi arada değişti"
+   },
+   "answer": "A",
+   "tags": [
+    "db.tx",
+    "db.concurrency"
+   ],
+   "explain": {
+    "short": "İkisi de 10 okuyup 9 yazdığı için bir azaltma kaybolur; bu lost update'tir.",
+    "why": "İki istek de 10 okur ve uygulamada `s - 1 = 9` hesaplar. UPDATE'ler satır kilidi yüzünden sırayla çalışır ama ikincisi de sabit 9'u yazar; birinci siparişin azaltması kaybolur. Sorun, yeni değerin veritabanında değil uygulamada, eskimiş bir okumaya göre hesaplanmasıdır. Emre ile Priya tahtadaki '10'u aynı anda görüp ayrı ayrı silip '9' yazarsa iki ürün satılmış ama tahtada tek satış görünür.",
+    "others": {
+     "B": "UPDATE'ler gerçekten sıraya girer ama ikincisi uygulamanın önceden hesapladığı 9'u yazar; kilit eskimiş okumayı düzeltmez.",
+     "C": "İkinci istek de commit edilmiş 10'u okudu; READ COMMITTED dirty read'e izin vermez.",
+     "D": "Uygulamadaki `s` bir kez okunmuş sabit bir değerdir; veritabanı onu sonradan güncellemez.",
+     "E": "Yeni satır eklenmedi; tek ve aynı satırdaki güncellemelerden biri kayboldu."
+    },
+    "tip": "Sayaç ve stok gibi alanlarda `SET stock = stock - 1` yaz; hesap satır kilidi altında veritabanında yapılır ve iki azaltma da korunur.",
+    "clues": [
+     "s - 1",
+     "önce ikisi de okuyor"
+    ]
+   }
+  },
+  {
+   "id": "db-b-07",
+   "n": 7,
+   "section": "db",
+   "level": 201,
+   "passage": null,
+   "stem": "Zeynep profilinde adını değiştirip kaydediyor; yazma primary'de commit ediliyor ve 'kaydedildi' yanıtı dönüyor. Sayfa hemen yenileniyor ama eski ad görünüyor; birkaç saniye sonra yeni ad geliyor. Loglarda yenileme sorgusunun asenkron bir read replica'da çalıştığı görülüyor. En olası sebep hangisidir?",
+   "options": {
+    "A": "Yazma aslında commit edilmedi; yanıt commit'ten önce döndürüldü",
+    "B": "Replika, primary'deki değişikliği henüz alıp uygulamamıştı (replication lag)",
+    "C": "Başka bir transaction eski adı geri yazdı, birkaç saniye sonra düzeltildi",
+    "D": "Replika index'leri tablodan ayrı ve gecikmeli güncellediği için eski index okundu",
+    "E": "Asenkron replikalar primary ile yalnızca belirli saatlerde toplu olarak eşitlenir"
+   },
+   "answer": "B",
+   "tags": [
+    "db.scale"
+   ],
+   "explain": {
+    "short": "Asenkron replika primary'nin birkaç saniye gerisinde kaldığı için yenileme eski veriyi gördü.",
+    "why": "Asenkron replikasyonda primary commit'i onaylar ve değişikliği replikalara arkasından gönderir; replika onu milisaniyelerle saniyeler arasında değişen bir gecikmeyle uygular. Bu pencerede replikaya gelen okuma eski veriyi görür. Yeni ad birkaç saniye sonra kendiliğinden geldiğine göre veri kaybolmamış, yalnızca geç ulaşmıştır. Can'ın gönderdiği kargo yola çıkmıştır ama Mehmet kapıya baktığında henüz gelmemiştir.",
+    "others": {
+     "A": "Commit edilmeseydi yeni ad birkaç saniye sonra da görünmezdi; değer kalıcı olarak gelmiş.",
+     "C": "Geri yazma olsaydı bunun izi primary'de de olurdu; loglar sorunun yalnızca replikadan okumada olduğunu gösteriyor.",
+     "D": "Index'ler tabloyla aynı değişiklik içinde güncellenir; replika da değişikliği index'iyle birlikte uygular.",
+     "E": "Replikasyon sürekli akan bir değişiklik akışıdır; saatlik eşitleme olsaydı yeni ad saniyeler içinde gelmezdi."
+    },
+    "tip": "Replika kullanan her sistemde replication lag'i metrik olarak izle; ortalaması milisaniyelerdir ama yoğun yazmada ya da uzun sorgularda saniyelere çıkabilir.",
+    "clues": [
+     "asenkron bir read replica'da",
+     "birkaç saniye sonra yeni ad geliyor"
+    ]
+   }
+  },
+  {
+   "id": "db-b-08",
+   "n": 8,
+   "section": "db",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir e-ticaret kataloğunda her ürün türünün farklı alanları var: ayakkabıda numara ve malzeme, laptop'ta RAM ve işlemci, kitapta yazar ve sayfa sayısı. Ürün sayfası ürünü id ile tek seferde, tüm alanlarıyla okuyor; liste sayfası ise `marka = X ve ram >= 16` gibi ürünün iç alanlarına göre filtreliyor. Bu ihtiyaca hangi NoSQL türü en iyi uyar?",
+   "options": {
+    "A": "Key-value store; ürünü id ile en hızlı ve en basit o getirir",
+    "B": "Document store; her ürün kendi alanlarını taşıyan bir doküman olur",
+    "C": "Graph database; ürün türleri ile alanları kenarlarla birbirine bağlanır",
+    "D": "Time-series database; ürünler eklenme zamanına göre sıralı tutulur",
+    "E": "Wide-column store; her alan ayrı bir sütuna konur, sütun eklemek ücretsizdir"
+   },
+   "answer": "B",
+   "tags": [
+    "db.nosql"
+   ],
+   "explain": {
+    "short": "Değişken yapılı ve hem id ile hem iç alanlarla sorgulanan kayıtlar için document store en uygun modeldir.",
+    "why": "Document store'da her kayıt kendi yapısını taşıyan bir dokümandır (ör. JSON); laptop dokümanında `ram`, ayakkabı dokümanında `numara` alanı olur ve ortak şema dayatılmaz. Ürün sayfası dokümanı id ile tek okumada alır; liste sayfası için de dokümanın iç alanlarına index tanımlanıp sorgu yazılabilir. Ayşe'nin her müşteri için tuttuğu dosyalar gibi: her dosyada farklı belgeler var ama dosyaların üstündeki etiketlerle 'İzmirli müşteriler'i yine bulabilir.",
+    "others": {
+     "A": "Key-value store değeri opak bir bütün olarak saklar; `ram >= 16` gibi değerin içindeki alana göre filtrelemeyi desteklemez.",
+     "C": "Burada çok adımlı ilişki gezintisi yok; sorgular tek ürün okuma ve alan filtresi üzerine.",
+     "D": "Time-series model zamana bağlı ölçümler içindir; ürün özelliklerine göre filtrelemeyi karşılamaz.",
+     "E": "Wide-column store seyrek sütunları tutabilir ama sorgular partition key üzerinden tasarlanır; başka alanlara göre serbest filtreleme verimli değildir."
+    },
+    "tip": "Değişken yapılı ama tek başına anlamlı kayıtlar (ürün, profil, ayar) document store'a iyi oturur; aynı ihtiyacı ilişkisel veritabanında bir JSON sütunuyla da karşılayabileceğini unutma.",
+    "clues": [
+     "iç alanlarına göre filtreliyor"
+    ]
+   }
+  },
+  {
+   "id": "db-b-09",
+   "n": 9,
+   "section": "db",
+   "level": 201,
+   "passage": null,
+   "stem": "İki transaction aynı anda çalışıyor ve adımları aşağıdaki sırayla iç içe geçiyor. Satır kilidi kullanan, deadlock tespiti açık bir ilişkisel veritabanında ne olur?",
+   "code": "T1: UPDATE accounts SET ... WHERE id = 1   -- satır 1'i kilitler\nT2: UPDATE accounts SET ... WHERE id = 2   -- satır 2'yi kilitler\nT1: UPDATE accounts SET ... WHERE id = 2   -- satır 2'yi bekler\nT2: UPDATE accounts SET ... WHERE id = 1   -- satır 1'i bekler",
+   "options": {
+    "A": "İkisi de süresiz bekler; ancak bağlantı zaman aşımı dolunca uygulama hata alır",
+    "B": "Veritabanı döngüyü fark edip birini hatayla geri alır; diğeri devam eder",
+    "C": "İkisi de geri alınır ve veritabanı ikisini sırayla kendiliğinden yeniden çalıştırır",
+    "D": "İkinci yazma birincinin yazmasını ezer; satır kilitleri yalnızca okumaları sıraya koyar",
+    "E": "MVCC sayesinde yazıcılar birbirini beklemez; dört UPDATE de takılmadan tamamlanır"
+   },
+   "answer": "B",
+   "tags": [
+    "db.concurrency"
+   ],
+   "explain": {
+    "short": "Karşılıklı bekleme bir deadlock'tur; veritabanı onu tespit edip bir transaction'ı kurban olarak geri alır.",
+    "why": "T1 satır 2'yi, T2 satır 1'i bekler; ikisi de diğerinin bırakmasını beklediği için kendiliğinden çözülmeyen bir döngü oluşur. Veritabanı kimin kimi beklediğini izler, döngüyü bulunca transaction'lardan birini hatayla geri alır; kilitleri serbest kalır ve diğeri devam eder. Dar bir sokakta karşılıklı gelen iki arabadan biri geri çekilmezse ikisi de orada kalır; trafik polisi birini geri gönderir.",
+    "others": {
+     "A": "Bu, deadlock tespiti olmayan bir sistemin davranışı olurdu; ilişkisel veritabanları döngüyü kendileri bulup birini kurban eder.",
+     "C": "Yalnızca bir transaction kurban edilir ve yeniden deneme veritabanının değil uygulamanın işidir.",
+     "D": "Satır kilitlerinin asıl işi yazmaları sıraya koymaktır; kilit alınmadan UPDATE yapılamaz.",
+     "E": "MVCC okuyucu ile yazıcıyı ayırır; aynı satıra yazan iki transaction yine kilit için birbirini bekler."
+    },
+    "tip": "Deadlock kurbanı olan transaction'ı uygulamada yeniden dene; sıklığını azaltmak için de satırları her yerde aynı sırayla (ör. küçük id önce) güncelle.",
+    "clues": [
+     "satır 2'yi bekler",
+     "satır 1'i bekler"
+    ]
+   }
+  },
+  {
+   "id": "db-b-10",
+   "n": 10,
+   "section": "db",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir rapor transaction'ı READ COMMITTED seviyesinde `SELECT count(*) FROM orders WHERE status = 'pending'` sorgusunu iki kez çalıştırıyor; ilki 40 döndürüyor. İki sorgu arasında başka bir transaction yeni bir 'pending' sipariş ekleyip commit ediyor; mevcut satırların hiçbiri değişmiyor. İkinci sorgu 41 döndürüyor. Bu anomali hangisidir?",
+   "options": {
+    "A": "Dirty read; rapor commit edilmemiş bir satırı saydı",
+    "B": "Lost update; raporun sayımı diğer transaction tarafından ezildi",
+    "C": "Non-repeatable read; aynı satırlar ikinci okumada farklı değer taşıdı",
+    "D": "Write skew; iki transaction ortak bir kuralı farklı satırlarla bozdu",
+    "E": "Phantom read; aynı koşula uyan satır kümesine yeni bir satır girdi"
+   },
+   "answer": "E",
+   "tags": [
+    "db.tx"
+   ],
+   "explain": {
+    "short": "Aynı koşullu sorguda başka bir transaction'ın eklediği satırın belirmesi phantom read'dir.",
+    "why": "Phantom, aynı koşulla tekrarlanan bir sorguda koşula uyan satır kümesinin başka bir transaction'ın ekleme ya da silmesiyle değişmesidir. Burada var olan 40 satırın hiçbiri değişmedi; kümeye 41. satır bir 'hayalet' gibi katıldı. Etkinlik girişinde Priya salonu sayıp 40 bulur, tekrar saydığında yeni gelen biriyle 41 bulur; içerideki kimse değişmedi, kalabalığa biri eklendi.",
+    "others": {
+     "A": "Yeni satır ikinci sorgudan önce commit edildi; rapor commit edilmiş veriyi gördü.",
+     "B": "Rapor hiçbir şey yazmadı; ortada ezilen bir yazma yok.",
+     "C": "Non-repeatable read'de var olan bir satırın değeri değişir; burada mevcut satırlar aynı kaldı, yalnızca sayıları arttı.",
+     "D": "Write skew iki transaction'ın da yazmasını gerektirir; rapor yalnızca okudu."
+    },
+    "tip": "Tek transaction içinde aynı koşula iki kez bakıp tutarlı sonuç bekleyen raporlar için snapshot ya da serializable seviye gerekir; READ COMMITTED her sorguda yeni bir an görür.",
+    "clues": [
+     "mevcut satırların hiçbiri değişmiyor",
+     "yeni bir 'pending' sipariş ekleyip"
+    ]
+   }
+  },
+  {
+   "id": "db-b-11",
+   "n": 11,
+   "section": "db",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir sipariş tablosu 8 shard'a bölünmüş; shard key sipariş tarihi ve her shard ardışık bir tarih aralığını tutuyor (range sharding). Yeni siparişler gün boyu yoğun geliyor. İzlemede bir shard'ın CPU'su %100'de, diğer yedisi neredeyse boşta. En olası sebep hangisidir?",
+   "options": {
+    "A": "8 shard bu yük için az; shard sayısı artınca yük kendiliğinden dengelenir",
+    "B": "Yeni siparişlerin hepsi en güncel tarih aralığına, yani tek shard'a düşüyor",
+    "C": "Sorgular shard'lar arası join yapıyor ve join'leri hep aynı shard yürütüyor",
+    "D": "Replication lag yüzünden diğer shard'lar yazmaları geç alıp boşta görünüyor",
+    "E": "Tarih değerleri hash'lenince çakışıyor ve kayıtlar tek shard'a yığılıyor"
+   },
+   "answer": "B",
+   "tags": [
+    "db.scale"
+   ],
+   "explain": {
+    "short": "Hep artan bir shard key ile range sharding yapılınca bütün yeni yazmalar son aralığın shard'ına düşer ve o shard sıcak nokta olur.",
+    "why": "Range sharding'de her shard bir anahtar aralığından sorumludur. Shard key zamanla hep artan bir değer olunca her yeni kayıt en son aralığa düşer; eski aralıkları tutan shard'lar yalnızca seyrek okumalar alır. Sonuç tek bir sıcak shard'dır (hot spot). Otoparkta arabaları geliş saatine göre katlara dizmek gibi: o saatte gelen herkes aynı kata gider, diğer katlar boş durur.",
+    "others": {
+     "A": "Shard eklemek aralıkları böler ama yeni yazmalar yine en güncel aralığın sahibine gider; dengesizlik shard sayısından değil anahtar seçiminden gelir.",
+     "C": "Belirtilen yük yoğun yeni sipariş yazmasıdır; ayrıca join'leri hep belirli bir shard'ın yürütmesi diye bir kural yok.",
+     "D": "Her shard kendi verisinin sahibidir; replication lag bayat okumaya yol açar, yükü bir shard'a toplamaz.",
+     "E": "Burada hash değil range sharding var; değerler hash'lenmeden aralıklara göre yerleşiyor."
+    },
+    "tip": "Zaman ya da otomatik artan id gibi hep artan anahtarlar range sharding'de sıcak nokta üretir; ya anahtarı hash'le ya da yükü dağıtan bir bileşenle (ör. müşteri id) başlat.",
+    "clues": [
+     "shard key sipariş tarihi",
+     "ardışık bir tarih aralığını"
+    ]
+   }
+  },
+  {
+   "id": "db-b-12",
+   "n": 12,
+   "section": "db",
+   "level": 201,
+   "passage": null,
+   "stem": "Sensör ölçümleri bir wide-column store'da tutuluyor: partition key `sensor_id`, clustering key `ts` (zaman). 'Sensör 42'nin son 1 saati' sorgusu milisaniyeler içinde dönüyor. Yeni bir ekran 'son 1 saatte sıcaklığı 80'i geçen tüm sensörler' sorgusunu istiyor; bu sorgu ya reddediliyor ya da çok yavaş. Sebep hangisidir?",
+   "options": {
+    "A": "Clustering key zamana göre sıralı tutulmadığı için zaman aralığı taranamıyor",
+    "B": "Wide-column store'lar filtreleme yapamaz; tüm veri uygulamaya çekilmelidir",
+    "C": "Sorgu partition key vermiyor; cevap için bütün partition'lar taranmalı",
+    "D": "Sıcaklık sütunu sayısal tutulmadığı için 80 ile karşılaştırma yapılamıyor",
+    "E": "Zaman aralığı geniş; 1 saat yerine 5 dakikalık bir sorgu hızlı dönerdi"
+   },
+   "answer": "C",
+   "tags": [
+    "db.nosql"
+   ],
+   "explain": {
+    "short": "Wide-column store'da hızlı sorgu partition key ile başlar; partition key vermeyen sorgu bütün kümeyi taramak zorundadır.",
+    "why": "Bu modelde veri partition key'e göre düğümlere dağıtılır ve partition içinde clustering key'e göre sıralı durur. 'Sensör 42'nin son 1 saati' tek partition'daki sıralı bir aralıktır; 'sıcaklığı 80'i geçen tüm sensörler' ise hangi partition'a bakılacağını söylemez, bütün partition'ları gezmeyi gerektirir. Bu yüzden wide-column store'da tablolar sorgulara göre tasarlanır ve yeni bir erişim biçimi çoğu zaman yeni bir tablo demektir. Arşivde dosyalar müşteri adına göre diziliyse Mehmet Ayşe'nin dosyasını hemen bulur; 'borcu 1.000 TL'yi geçenler' için ise bütün dolapları açması gerekir.",
+    "others": {
+     "A": "İlk sorgunun hızlı dönmesi, partition içinde zamana göre sıralı okumanın çalıştığını gösteriyor.",
+     "B": "Partition key verilen sorgularda filtreleme ve aralık okuması yapılabilir; sorun filtrelemenin kendisi değil, partition key'in eksik olması.",
+     "D": "Tip sorunu olsaydı sorgu yavaşlamaz, hata verirdi; asıl mesele hangi partition'ın okunacağının bilinmemesi.",
+     "E": "Aralık daraltılsa da partition key olmadan her partition'a bakmak gerekir; maliyet aralığın uzunluğuna değil partition sayısına bağlıdır."
+    },
+    "tip": "Wide-column store'da tasarıma 'hangi sorguları çalıştıracağım' listesiyle başla; her ana sorgu için partition key'i o sorgunun elinde olan alandan seç.",
+    "clues": [
+     "tüm sensörler"
+    ]
+   }
+  },
+  {
+   "id": "db-b-13",
+   "n": 13,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "PostgreSQL benzeri, MVCC kullanan bir veritabanında bir analist rapor aracında REPEATABLE READ seviyesinde bir transaction açıp SELECT çalıştırıyor ve oturumu kapatmadan eve gidiyor; transaction gece boyunca açık kalıyor. Gece yoğun UPDATE alan tablolar ve index'leri diskte normal gecelere göre çok büyüyor, sorgular yavaşlıyor. Sebep hangisidir?",
+   "options": {
+    "A": "Açık transaction okuduğu tablolara yazma kilidi koydu; UPDATE'ler kuyrukta birikti",
+    "B": "Açık transaction yüzünden UPDATE'ler commit edilemedi, bekleyen değişiklikler birikti",
+    "C": "SELECT'in kullandığı index'ler transaction bitene kadar güncellenmediği için bozuldu",
+    "D": "MVCC'de her UPDATE yeni sürüm yazdığı için tablolar her gece zaten bu kadar büyür",
+    "E": "Açık transaction eski sürümleri görebileceği için vacuum onları temizleyemedi"
+   },
+   "answer": "E",
+   "tags": [
+    "db.concurrency"
+   ],
+   "explain": {
+    "short": "Uzun süre açık kalan snapshot, eskimiş satır sürümlerinin temizlenmesini engeller ve tablolar ölü sürümlerle şişer.",
+    "why": "MVCC'de UPDATE eski satırı silmez, yeni bir sürüm ekler; eski sürüm, onu görebilecek hiçbir transaction kalmayınca vacuum tarafından temizlenir. REPEATABLE READ'de açılan transaction'ın snapshot'ı akşamki anı gösterir; o andan beri eskiyen her sürüm 'bu transaction belki okur' diye saklanmak zorundadır. Gece boyunca biriken ölü sürümler tabloyu ve index'leri şişirir, taramalar yavaşlar. Arşivde biri 'eski baskıların hepsine bakabilirim' dediği sürece arşivci hiçbir eski baskıyı atamaz ve raflar taşar.",
+    "others": {
+     "A": "MVCC'de SELECT yazma kilidi almaz; UPDATE'ler beklemeden çalıştı, sorun geride bıraktıkları eski sürümlerde.",
+     "B": "Okuma yapan bir transaction başkalarının commit'ini engellemez; UPDATE'ler normal biçimde commit edildi.",
+     "C": "Index'ler her UPDATE ile birlikte güncellenir; bir okuyucunun açık kalması index'i bozmaz.",
+     "D": "Normal gecelerde vacuum ölü sürümleri temizlediği için tablo bu kadar büyümez; fark, temizliği engelleyen açık transaction'dır."
+    },
+    "tip": "Uzun süre açık ya da 'idle in transaction' durumundaki oturumları izle; bunlar için zaman aşımı tanımlamak MVCC veritabanlarında şişmeye karşı ucuz bir sigortadır.",
+    "clues": [
+     "oturumu kapatmadan",
+     "gece boyunca açık kalıyor"
+    ]
+   }
+  },
+  {
+   "id": "db-b-14",
+   "n": 14,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "Hastanede her an en az bir nöbetçi doktor olmalı ve kural aşağıdaki kodla denetleniyor. Ayşe ve Can o an tek nöbetçilerken aynı anda nöbetten çıkmak istiyor; veritabanı snapshot isolation kullanıyor. İki transaction da başarıyla commit ediyor ve hiç nöbetçi kalmıyor. Bu neden oldu?",
+   "code": "BEGIN  -- snapshot isolation\n  n = SELECT count(*) FROM doctors WHERE on_call = true\n  if n >= 2:\n    UPDATE doctors SET on_call = false WHERE name = :me\nCOMMIT",
+   "options": {
+    "A": "Biri diğerinin commit edilmemiş güncellemesini okudu; bu bir dirty read'dir",
+    "B": "İkisi aynı satırı güncelledi ve ikinci yazma birinciyi ezdi; bu bir lost update'tir",
+    "C": "Snapshot isolation okunan satırları kilitler ama kilitler commit'ten önce bırakıldı",
+    "D": "İkisi aynı snapshot'ta 2 gördü ve farklı satırlara yazdı; çakışma algılanmadı",
+    "E": "Sayım sırasında yeni nöbetçi satırı eklendiği için ikinci sayım farklı çıktı (phantom read)"
+   },
+   "answer": "D",
+   "tags": [
+    "db.tx",
+    "db.concurrency"
+   ],
+   "explain": {
+    "short": "Snapshot isolation yalnızca aynı satıra yazan transaction'ları çakıştırır; aynı veriyi okuyup farklı satırlara yazan iki transaction ortak kuralı bozabilir (write skew).",
+    "why": "Snapshot isolation'da her transaction başladığı anın fotoğrafını görür: ikisi de '2 nöbetçi var' okur. Ayşe kendi satırını, Can kendi satırını günceller; aynı satıra iki yazma olmadığı için çakışma algılanmaz ve ikisi de commit eder. Her biri tek başına kurala uydu ama birlikte kuralı bozdular; buna write skew denir. Markette iki kasiyerin 'yanımda biri var nasılsa' diye aynı anda molaya çıkıp kasaları boş bırakması gibi.",
+    "others": {
+     "A": "Snapshot isolation commit edilmemiş veriyi göstermez; ikisi de commit edilmiş başlangıç durumunu okudu.",
+     "B": "Her doktor yalnızca kendi satırını güncelledi; aynı satıra yazma olmadığı için lost update yok.",
+     "C": "Snapshot isolation okumalar için kilit almaz; sorun erken bırakılan bir kilit değil, okunan verinin değişip değişmediğinin hiç denetlenmemesi.",
+     "E": "Hiç satır eklenmedi ve her transaction sayımı yalnızca bir kez yaptı; sorun tekrarlanan okumada değil."
+    },
+    "tip": "'Oku, kurala bak, sonra başka bir satıra yaz' kalıbında write skew riski vardır; ya SERIALIZABLE kullan ya da kararın dayandığı satırları `SELECT ... FOR UPDATE` ile açıkça kilitle.",
+    "clues": [
+     "n >= 2",
+     "aynı anda nöbetten çıkmak istiyor"
+    ]
+   }
+  },
+  {
+   "id": "db-b-15",
+   "n": 15,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir ödeme servisinin veritabanında primary ile tek replika arasında asenkron replikasyon var. Primary'nin diski aniden bozuluyor ve replika primary'ye terfi ettiriliyor (failover). Sonradan, müşterilere 'onaylandı' yanıtı verilmiş son birkaç saniyelik ödemelerin yeni primary'de olmadığı görülüyor. Bu kaybın sebebi hangisidir?",
+   "options": {
+    "A": "Failover sırasında yeni primary açık transaction'ların hepsini rollback etti",
+    "B": "Replika daha düşük bir isolation level kullandığı için bu kayıtları görmedi",
+    "C": "Primary commit'i replikaya ulaşmadan onayladı; gönderilmeyenler kayboldu",
+    "D": "Replika gelen değişiklikleri yalnızca bellekte tutup terfi sırasında sildi",
+    "E": "İki sunucunun saatleri farklı olduğu için son kayıtlar geçersiz sayıldı"
+   },
+   "answer": "C",
+   "tags": [
+    "db.scale"
+   ],
+   "explain": {
+    "short": "Asenkron replikasyonda commit replikayı beklemeden onaylanır; primary kaybolursa replikaya ulaşmamış onaylı kayıtlar da kaybolur.",
+    "why": "Asenkron replikasyonda primary commit'i kendi diskine yazar yazmaz onaylar ve değişikliği replikaya arkasından gönderir. Primary tam bu aralıkta kaybolursa, onaylanmış ama replikaya henüz ulaşmamış kayıtlar hiçbir yerde kalmaz. Replication lag normalde bayat okuma demektir; failover anında ise kaybolan veri demektir. Ayşe'nin defterine yazdığı ama fotokopisini henüz çekmediği sayfalar, defter kaybolunca yalnızca fotokopiye bakan herkes için hiç yazılmamış olur.",
+    "others": {
+     "A": "Açık transaction'lar hiç onaylanmamıştı; kaybolanlar müşteriye 'onaylandı' denmiş, commit edilmiş ödemeler.",
+     "B": "Isolation level replikaya hangi değişikliklerin ulaştığını değiştirmez; bu kayıtlar replikaya hiç gelmemişti.",
+     "D": "Replika aldığı değişiklikleri kendi log'una kalıcı yazar; sorun gelenlerin silinmesi değil, hiç gelmemiş olanlardır.",
+     "E": "Replikasyon saat değerleriyle değil log sırasıyla ilerler; saat farkı kayıtları geçersiz kılmaz."
+    },
+    "tip": "Onaylanmış işlemin kaybını kaldıramayan sistemlerde en az bir replikayı senkron yap; bedeli her commit'e eklenen bir ağ gidiş-dönüşüdür.",
+    "clues": [
+     "asenkron replikasyon",
+     "son birkaç saniyelik"
+    ]
+   }
+  },
+  {
+   "id": "db-b-16",
+   "n": 16,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir blog platformu document store kullanıyor ve her yazının yorumlarını yazının dokümanındaki bir diziye gömüyor. Çoğu yazıda birkaç yorum var ve sayfa tek okumayla hızlı açılıyor. Viral olan bir yazı 200.000 yorum aldıktan sonra o yazının sayfası çok yavaşlıyor, yeni yorum yazmaları gecikiyor ve sonunda doküman boyut sınırına takılıyor. Kök sebep hangisidir?",
+   "options": {
+    "A": "Yorum dizisine index konmadığı için her okumada yorumlar tek tek taranıyor",
+    "B": "Document store join yapamadığı için yorumlar her okumada yeniden birleştiriliyor",
+    "C": "Yoğun trafik replication lag'i artırdığı için sayfa güncel dokümanı bekliyor",
+    "D": "Viral yazı tek bir shard'da durduğu için o shard'ın diski doluyor",
+    "E": "Sınırsız büyüyebilen bir listenin tek bir dokümana gömülmüş olması"
+   },
+   "answer": "E",
+   "tags": [
+    "db.nosql"
+   ],
+   "explain": {
+    "short": "Sınırsız büyüyen bir listeyi tek dokümana gömmek, dokümanı her okuma ve yazmada taşınan dev bir yüke çevirir ve boyut sınırına dayandırır.",
+    "why": "Gömme, birlikte okunan ve sınırlı büyüklükteki veriler için idealdir: tek okumayla her şey gelir. Yorum sayısının ise üst sınırı yok; doküman büyüdükçe sayfayı açmak bütün yorumları taşımak, yeni yorum eklemek de aynı dev dokümanı güncellemek demektir ve aynı dokümana yazanlar birbirini bekler. Boyut sınırı da sonunda kesin bir duvar olur; yorumları yazı id'sine bağlı ayrı dokümanlarda tutup sayfa sayfa okumak sorunu çözer. Bavula her yolculukta bir şey ekleyip hiç boşaltmamak gibi: sonunda ne taşıyabilir ne de kapatabilirsin.",
+    "others": {
+     "A": "Index aramayı hızlandırır ama dokümanın büyümesini, her seferinde bütün dokümanın taşınmasını ve boyut sınırını çözmez.",
+     "B": "Gömülü yorumlar için join gerekmez; gömmenin amacı zaten join'den kaçınmaktı, sorun boyuttur.",
+     "C": "Replication lag bayat veri gösterir; boyut sınırına takılmayı ve tek bir yazıya özgü yavaşlığı açıklamaz.",
+     "D": "Bir dokümanın tek shard'da durması normaldir; takılınan sınır shard'ın diski değil, tek dokümanın boyut sınırıdır."
+    },
+    "tip": "Gömmeden önce 'bu liste sınırlı mı?' diye sor: bir siparişin kalemleri gömülür; yorumlar, loglar, takipçiler gibi sınırsız listeler ayrı dokümanlarda referansla tutulur.",
+    "clues": [
+     "200.000 yorum",
+     "bir diziye gömüyor"
+    ]
+   }
+  },
+  {
+   "id": "db-b-17",
+   "n": 17,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir wiki'de kullanıcı sayfayı açıyor, birkaç dakika düzenleyip kaydediyor; iki kişinin aynı sayfayı aynı anda düzenlemesi nadir. Ekip iki yol düşünüyor: sayfa açılınca `SELECT ... FOR UPDATE` ile satırı kilitleyip kayda kadar transaction'ı açık tutmak, ya da bir `version` sütunu tutup `UPDATE ... WHERE id = ? AND version = ?` ile kaydetmek. İkinci yol neden daha uygundur?",
+   "options": {
+    "A": "Optimistic yöntem çakışmanın hiç oluşmamasını garanti eder; kilit ise yalnızca ihtimali azaltır",
+    "B": "`FOR UPDATE` kilidi lost update'i önleyemez; yalnızca aynı satırın okumalarını sıraya koyar",
+    "C": "Kilit dakikalarca transaction ve bağlantı tutar; sürüm kontrolü kimseyi bekletmez",
+    "D": "Version sütunu veritabanında MVCC'yi açar; böylece UPDATE hiçbir satır kilidi almadan çalışır",
+    "E": "Optimistic yöntem kayıtta hiç yazma kilidi almadığı için kayıt işlemi belirgin biçimde hızlanır"
+   },
+   "answer": "C",
+   "tags": [
+    "db.concurrency"
+   ],
+   "explain": {
+    "short": "Çakışma nadirken kullanıcı düşünürken kilit tutmak boşa bir bedeldir; version kontrolü yalnızca gerçek çakışmayı kayıt anında yakalar.",
+    "why": "Pessimistic yolda satır, kullanıcı sayfayı açtığı andan kaydedene kadar kilitli kalır: dakikalarca açık bir transaction, meşgul bir veritabanı bağlantısı ve kullanıcı sekmeyi kapatırsa ortada kalan bir kilit. Optimistic yolda herkes serbestçe düzenler; kayıt anında `version` hâlâ okunan değerse güncelleme yapılır ve sürüm artırılır, değilse etkilenen satır sayısı 0 döner ve kullanıcıya 'sayfa sen düzenlerken değişti' denir. Emre ile Elif'in ortak belgede sırayla 'kalem bende' demesi yerine ikisinin de yazıp kaydederken çakışma varsa uyarı alması gibi.",
+    "others": {
+     "A": "Çakışma yine olabilir; optimistic yöntem onu engellemez, kayıt anında fark edip geç kalan kaydı reddeder.",
+     "B": "`FOR UPDATE` yazma niyetiyle satırı kilitler ve lost update'i önler; sorunu doğruluk değil, kilidin dakikalarca tutulmasıdır.",
+     "D": "`version` sıradan bir uygulama sütunudur; MVCC'yi açıp kapatmaz ve UPDATE yine kısa süreli bir satır kilidi alır.",
+     "E": "Koşullu UPDATE de satırı bir an kilitler; kazanç kayıt hızında değil, kullanıcı düşünürken kimsenin beklememesindedir."
+    },
+    "tip": "Kullanıcı etkileşimi süresince veritabanı kilidi tutma; uzun 'oku-düşün-yaz' döngülerinde version sütunu ve etkilenen satır sayısı kontrolü kullan.",
+    "clues": [
+     "birkaç dakika düzenleyip",
+     "aynı anda düzenlemesi nadir"
+    ]
+   }
+  },
+  {
+   "id": "db-b-18",
+   "n": 18,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "Sipariş servisi tek bir veritabanı transaction'ı içinde sırasıyla şunları yapıyor: siparişi INSERT ediyor, müşteriye 'siparişiniz alındı' e-postasını gönderiyor, stoktan düşüyor ve commit ediyor. Stok düşme adımı constraint hatası verince transaction rollback ediliyor. Veritabanında sipariş yok ama müşteri e-postayı almış. Neden?",
+   "options": {
+    "A": "E-posta servisi, düşük isolation level yüzünden commit edilmemiş siparişi okudu",
+    "B": "Rollback yalnızca hata veren adımı geri alır; önceki adımlar tamamlanmış sayılır",
+    "C": "Rollback yalnızca veritabanı değişikliklerini geri alır; giden e-posta geri gelmez",
+    "D": "E-posta kaydı asenkron replikaya yazıldığı için rollback replikaya ulaşmadı",
+    "E": "Atomicity yalnızca tek tabloya yazan transaction'larda geçerlidir, burada iki tablo var"
+   },
+   "answer": "C",
+   "tags": [
+    "db.tx"
+   ],
+   "explain": {
+    "short": "Atomicity veritabanının içindeki değişiklikleri kapsar; transaction içinde dışarıya yapılmış bir yan etki rollback ile geri gelmez.",
+    "why": "Rollback, transaction'ın veritabanına yazdığı her şeyi geri alır; siparişin yok olması bunu gösteriyor. E-posta göndermek ise dış dünyada olan bir yan etkidir; mektup postaya verildikten sonra veritabanı onu geri çağıramaz. Bu yüzden dış etkiler commit'ten sonra yapılmalı ya da transaction içinde yalnızca bir 'gönderilecek' kaydı (outbox) yazılıp commit'ten sonra ayrı bir süreçle gönderilmelidir. Mehmet sözleşme imzalanmadan müşteriye 'imzaladık' diye mesaj atarsa, sözleşme iptal olunca mesajı geri alamaz.",
+    "others": {
+     "A": "E-postayı siparişi okuyan ayrı bir servis değil, transaction'ın kendisi gönderdi; isolation ile ilgisi yok.",
+     "B": "Rollback transaction'ın bütün veritabanı değişikliklerini geri alır; sipariş satırının da yok olması bunu gösteriyor.",
+     "D": "E-posta veritabanına ya da replikaya yazılan bir kayıt değil, dışarıya giden bir istektir.",
+     "E": "Atomicity aynı veritabanındaki birden çok tabloyu kapsar; sorun tablo sayısı değil, veritabanı dışındaki yan etki."
+    },
+    "tip": "Transaction içinde e-posta, HTTP çağrısı ya da kuyruğa mesaj gibi geri alınamayan işler yapma; outbox kalıbıyla commit edilmiş kaydı sonradan gönder.",
+    "clues": [
+     "e-postasını gönderiyor",
+     "rollback ediliyor"
+    ]
+   }
+  },
+  {
+   "id": "db-b-19",
+   "n": 19,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir mesajlaşma uygulaması mesajları `message_id`'nin hash'ine göre 16 shard'a dağıtıyor. Yük shard'lara eşit yayılıyor ama en sık sorgu olan 'bir sohbetin son 50 mesajı' yavaş ve shard sayısı arttıkça daha da yavaşlıyor. Shard key'i `conversation_id` yapmanın bu sorguya etkisi için hangisi doğrudur?",
+   "options": {
+    "A": "Bir sohbetin mesajları tek shard'da toplanır; sorgu 16 shard yerine tek shard'a gider",
+    "B": "Yük shard'lara daha eşit yayılır; her shard daha az veri taşıdığı için sorgu hızlanır",
+    "C": "Sorgu yine bütün shard'lara gider ama sonuçlar sıralı geldiği için birleştirme ucuzlar",
+    "D": "Etkisi olmaz; yavaşlık shard key'den değil, mesaj tablosundaki eksik index'ten gelir",
+    "E": "Hash'ten range sharding'e geçilmiş olur; sohbetler id sırasıyla shard'lara yerleşir"
+   },
+   "answer": "A",
+   "tags": [
+    "db.scale"
+   ],
+   "explain": {
+    "short": "Shard key en sık sorgunun elindeki alan olunca o sorgu tek shard'da biter; burada o alan `conversation_id`'dir.",
+    "why": "`message_id` hash'i bir sohbetin mesajlarını bütün shard'lara serper; 'son 50 mesaj' için her shard'a sorgu gider, sonuçlar birleştirilir (scatter-gather) ve en yavaş shard bütün isteği bekletir. `conversation_id` ile bir sohbetin bütün mesajları aynı shard'da durur ve sorgu tek yere gider. Eşit dağılım tek başına yetmez; birlikte okunan veri bir arada da durmalıdır. Bir sohbetin mektuplarını 16 postaneye rastgele dağıtırsan Can her seferinde 16 postaneyi gezmek zorunda kalır.",
+    "others": {
+     "B": "Eşit dağılım zaten var; sorunun kaynağı dağılım değil, tek sorgunun bütün shard'lara dokunması.",
+     "C": "`conversation_id` ile sohbet tek shard'dadır; sorgu bütün shard'lara gitmez.",
+     "D": "Shard sayısı arttıkça yavaşlaması sorgunun her shard'a dağıldığını gösterir; index tek shard içindeki aramayı hızlandırır, dağılmayı çözmez.",
+     "E": "Shard key'i değiştirmek dağıtım stratejisini değiştirmez; `conversation_id` de hash'lenerek dağıtılabilir."
+    },
+    "tip": "Shard key seçerken iki soruyu birlikte sor: yük eşit yayılıyor mu ve en sık sorgu tek shard'da bitiyor mu? Yalnızca ilkine bakmak scatter-gather üretir.",
+    "clues": [
+     "shard sayısı arttıkça daha da yavaşlıyor",
+     "bir sohbetin son 50 mesajı"
+    ]
+   }
+  },
+  {
+   "id": "db-b-20",
+   "n": 20,
+   "section": "db",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir ekip, saniyede yüz binlerce küçük olay yazıp nadiren okuyan bir sistemi B-tree kullanan ilişkisel bir veritabanından LSM-tree tabanlı bir wide-column store'a taşıyor. İki sistem de aynı tek sunucuda ve aynı diskte çalışıyor; yazma throughput'u belirgin biçimde artıyor. Bu farkın temel sebebi hangisidir?",
+   "options": {
+    "A": "Yeni sistem yazmaları diske yazmadan onaylıyor; kalıcılıktan feragat ediyor",
+    "B": "Şemasız olduğu için her yazmada tip ve constraint denetimi yapılmıyor",
+    "C": "Veri kendiliğinden düğümlere dağılıyor; her yazma başka bir makineye gidiyor",
+    "D": "Index tutmadığı için yazma başına yapılan iş önemli ölçüde azalıyor",
+    "E": "Yazmaları bellekte toplayıp diske sıralı ekliyor, yerinde güncellemiyor"
+   },
+   "answer": "E",
+   "tags": [
+    "db.nosql"
+   ],
+   "explain": {
+    "short": "LSM-tree yazmaları bellekte biriktirip diske sıralı dosyalar halinde ekler; B-tree'nin dağınık, yerinde sayfa güncellemelerini yapmaz.",
+    "why": "B-tree'ye her ekleme, anahtarın ait olduğu sayfayı bulup yerinde güncellemeyi gerektirir; dağınık anahtarlarda bu diskte rastgele okuma ve yazma demektir. LSM-tree yazmayı sıralı bir commit log'a ve bellekteki sıralı bir tabloya ekler, tablo dolunca diske tek parça sıralı bir dosya olarak döker; diskler sıralı yazmada çok daha hızlıdır. Bedeli okumadadır: bir anahtar birden çok dosyada aranabilir ve dosyalar arka planda compaction ile birleştirilir. Defterin ortasına sıkıştırarak yazmak yerine her notu sona eklemek gibi: yazmak hızlı, aramak biraz daha zahmetli.",
+    "others": {
+     "A": "LSM tabanlı sistemler de yazmayı önce kalıcı bir commit log'a ekler; hız kalıcılıktan vazgeçmekten gelmez.",
+     "B": "Tip ve constraint denetimi küçük bir işlemci maliyetidir; throughput'taki büyük fark diske erişim biçiminden gelir.",
+     "C": "İki sistem de aynı tek sunucuda çalışıyor; fark dağıtımdan gelemez.",
+     "D": "LSM-tree de veriyi anahtara göre sıralı tutar; fark index olup olmamasında değil, nasıl güncellendiğindedir."
+    },
+    "tip": "Yazma ağırlıklı, nadiren okunan yüklerde (log, olay, ölçüm) LSM tabanlı motorlar avantajlıdır; okuma ağırlıklı ve sık güncellenen kayıtlarda B-tree genellikle daha dengelidir.",
+    "clues": [
+     "saniyede yüz binlerce küçük olay yazıp nadiren okuyan",
+     "aynı tek sunucuda"
+    ]
+   }
+  },
+  {
+   "id": "db-b-21",
+   "n": 21,
+   "section": "db",
+   "level": 401,
+   "passage": null,
+   "stem": "B2B bir fatura SaaS'ı tek veritabanına sığmıyor ve sharding'e geçiyor. Kısıtlar: 20.000 müşteri şirket (tenant) var ve en büyüğü toplam verinin %1'inden az; neredeyse tüm sorgular tek bir tenant'ın verisine bakıyor; fatura, fatura kalemleri ve ödeme kaydı aynı transaction'da birlikte yazılmalı; tenant'lar arası raporlar gece ayrı bir analitik sistemde çalışıyor. Shard key için en uygun seçim hangisidir?",
+   "options": {
+    "A": "`invoice_id` hash'i; faturalar shard'lara mümkün olan en eşit biçimde yayılır",
+    "B": "Fatura tarihine göre aralıklar; eski aylar ucuz, yeni aylar hızlı donanımda durur",
+    "C": "Tenant'ın ülkesi; aynı ülkedeki tenant'lar aynı shard'da bir arada tutulur",
+    "D": "`tenant_id`; bir tenant'ın bütün tabloları aynı shard'da, transaction tek shard'da",
+    "E": "Her tabloya kendi anahtarı: faturalar `invoice_id`, ödemeler `payment_id` ile"
+   },
+   "answer": "D",
+   "tags": [
+    "db.scale"
+   ],
+   "explain": {
+    "short": "Sorgular ve transaction'lar tenant sınırını aşmadığı için `tenant_id` ile shard'lamak her işi tek shard'da tutar.",
+    "why": "`tenant_id` ile shard'lanınca bir tenant'ın faturası, kalemleri ve ödemesi aynı shard'da durur; transaction tek shard'da yerel olarak commit edilir ve sorgu tek shard'a gider. 20.000 tenant olması ve en büyüğünün verinin %1'inden az tutması, tenant'lar hash'le dağıtıldığında yükün dengeli kalacağını gösterir. Tenant'lar arası raporların ayrı sistemde olması bu seçimin tek zayıf yanını da ortadan kaldırır. Apartman yönetiminde her dairenin bütün evrakını tek klasörde tutmak gibi: her işlem yalnızca bir klasörü açar.",
+    "others": {
+     "A": "Faturalar eşit yayılır ama aynı faturanın kalemleri ve ödemesi başka shard'lara düşebilir; yazmalar dağıtık transaction'a, tenant sorguları bütün shard'lara gider.",
+     "B": "Hep artan tarih bütün yeni yazmaları son aralığın shard'ına yığar; bir tenant'ın sorgusu da birçok shard'a dağılır.",
+     "C": "Ülkelere göre dağılım çok çarpıktır; büyük bir ülke tek shard'ı ezerken diğerleri boş kalır.",
+     "E": "Birlikte yazılan kayıtlar farklı anahtarlarla farklı shard'lara düşer; tek transaction kuralı dağıtık transaction gerektirir."
+    },
+    "tip": "Çok kiracılı sistemlerde `tenant_id` doğal shard key'dir; bir tenant ileride tek başına bir shard'ı aşacak kadar büyürse onu kendine ait bir shard'a taşımak yaygın bir çıkış yoludur.",
+    "clues": [
+     "neredeyse tüm sorgular tek bir tenant'ın verisine bakıyor",
+     "aynı transaction'da birlikte yazılmalı",
+     "en büyüğü toplam verinin %1'inden az"
+    ]
+   }
+  },
+  {
+   "id": "db-b-22",
+   "n": 22,
+   "section": "db",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir konser bilet sitesinde satış açıldığında saniyede 5.000 koltuk ayırma isteği geliyor; 12 uygulama sunucusu varsayılan READ COMMITTED seviyesindeki tek bir ilişkisel veritabanına bağlı. Kurallar: bir koltuk asla iki kişiye ayrılmamalı; ayrılan koltuk ödeme için 10 dakika tutulmalı; ödeme dış bir sağlayıcıda 30 saniyeye kadar sürebiliyor. Koltuk ayırma için en uygun yöntem hangisidir?",
+   "options": {
+    "A": "Koltuğu SELECT ile okuyup boşsa UPDATE ile ayırmak, ikisini tek transaction'da yapmak",
+    "B": "Koltuğu `SELECT ... FOR UPDATE` ile kilitleyip ödeme bitene kadar transaction'ı açık tutmak",
+    "C": "Her uygulama sunucusunda koltuk başına bir mutex tutup ayırmayı onun altında yapmak",
+    "D": "Koltuğu yalnızca boşsa ya da tutma süresi dolmuşsa ayıran koşullu bir UPDATE çalıştırmak",
+    "E": "Boş koltukları read replica'dan okuyup primary'ye yalnızca ayırma yazmasını göndermek"
+   },
+   "answer": "D",
+   "tags": [
+    "db.concurrency"
+   ],
+   "explain": {
+    "short": "Koşullu UPDATE, kontrol ile yazmayı tek atomik adımda yapar; kilit milisaniyeler sürer ve 10 dakikalık tutma bir sütun değeriyle ifade edilir.",
+    "why": "`UPDATE seats SET status = 'held', hold_until = ? WHERE id = ? AND (status = 'free' OR (status = 'held' AND hold_until < now()))` gibi bir ifade, 'boş mu' kontrolü ile 'ayır' yazmasını birleştirir. Aynı koltuğa iki istek gelirse satır kilidi onları sıraya koyar; ikincisi koşulu güncel satırda yeniden değerlendirir, 0 satır günceller ve 'koltuk dolu' yanıtı alır. Tutma süresi açık bir transaction değil bir sütundaki son kullanma zamanıdır; süresi dolan koltuk aynı koşulla kendiliğinden yeniden satılabilir. Vestiyerde numaralı askıya montunu asan, askının boş olup olmadığını ayrıca sormaz; doluysa zaten asamaz.",
+    "others": {
+     "A": "READ COMMITTED'da iki transaction da koltuğu boş okuyup ikisi de UPDATE edebilir; okuma ile yazma arasındaki pencere çift satış üretir.",
+     "B": "Kilit dış ödeme süresince tutulur; bu yükte binlerce açık transaction bağlantı havuzunu tüketir, ödeme takılırsa koltuk kilitli kalır.",
+     "C": "Mutex yalnızca kendi sunucusundaki thread'leri sıraya koyar; 12 sunucu birbirinin mutex'ini görmez.",
+     "E": "Replika primary'nin gerisinde kalabilir; üstelik okuma ile yazma arasındaki yarış yine çözülmez."
+    },
+    "tip": "'Oku, kontrol et, yaz' adımlarını tek bir koşullu yazmaya indirebiliyorsan indir; etkilenen satır sayısı sana yarışı kazanıp kazanmadığını söyler.",
+    "clues": [
+     "12 uygulama sunucusu",
+     "30 saniyeye kadar sürebiliyor",
+     "asla iki kişiye ayrılmamalı"
+    ]
+   }
+  },
+  {
+   "id": "db-b-23",
+   "n": 23,
+   "section": "db",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir enerji şirketi 2 milyon sayaçtan 10 saniyede bir ölçüm topluyor (saniyede yaklaşık 200.000 yazma). Kısıtlar: sorgular her zaman 'şu sayacın şu zaman aralığındaki ölçümleri' biçiminde; join ve çok satırlı transaction gerekmiyor; veri 90 gün sonra silinmeli; kapasite sunucu ekleyerek yatayda büyüyebilmeli. Hangi tasarım en uygundur?",
+   "options": {
+    "A": "Tek primary'li ilişkisel veritabanı, `(meter_id, ts)` index'i ve okumalar için read replica'lar",
+    "B": "Document store'da her sayaç için tek doküman ve ölçümleri o dokümandaki bir diziye eklemek",
+    "C": "Wide-column store, partition key `(meter_id, gün)`, clustering key `ts` ve 90 günlük TTL",
+    "D": "Graph database'de her ölçümü bir düğüm yapıp ardışık ölçümleri kenarlarla birbirine bağlamak",
+    "E": "Key-value store'da anahtar `meter_id`, değer olarak sayacın bütün ölçüm geçmişini tutan liste"
+   },
+   "answer": "C",
+   "tags": [
+    "db.nosql"
+   ],
+   "explain": {
+    "short": "Yoğun yazma, tek erişim kalıbı, yatay büyüme ve süreli silme birlikte wide-column store'u ve sayaç-gün partition'ını işaret eder.",
+    "why": "Wide-column store yazmaları partition key'e göre düğümlere dağıtır ve düğüm ekledikçe kapasite artar; LSM tabanlı motoru yoğun ve küçük yazmalara uygundur. Partition key'e günü eklemek bir sayacın verisini günlük, sınırlı parçalara böler; clustering key `ts` sayesinde 'şu sayaç, şu aralık' sorgusu birkaç partition'da sıralı bir okumadır. TTL de 90 günlük silmeyi ayrı bir temizlik işi olmadan çözer. Arşivi sayaç ve gün klasörlerine ayırıp her klasörü saat sırasıyla doldurmak gibi: her soru yalnızca ilgili klasörleri açar.",
+    "others": {
+     "A": "Bütün yazmalar tek primary'den geçer; read replica yazma kapasitesini artırmaz ve sunucu ekleyerek büyüme kısıtı karşılanmaz.",
+     "B": "Dizi sınırsız büyür; her yeni ölçüm büyüyen dokümanı günceller ve doküman boyut sınırına dayanır.",
+     "D": "Ölçümler arasında gezinilecek bir ilişki ağı yok; zaman aralığı sorgusu için graph modeli gereksiz bir yüktür.",
+     "E": "Her yeni ölçüm bütün geçmişi okuyup geri yazmayı gerektirir; değer büyüdükçe yazma maliyeti patlar ve her aralık sorgusu tüm geçmişi okur."
+    },
+    "tip": "Zaman serisi verisinde partition key'e bir zaman kovası (gün, saat) ekle; aksi halde tek bir cihazın partition'ı yıllar boyunca sınırsız büyür.",
+    "clues": [
+     "saniyede yaklaşık 200.000 yazma",
+     "sunucu ekleyerek yatayda büyüyebilmeli",
+     "90 gün sonra silinmeli"
+    ]
+   }
+  },
+  {
+   "id": "db-b-24",
+   "n": 24,
+   "section": "db",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir e-ticaret sitesinde ödeme sonrası kullanıcı 'sipariş özeti' sayfasına yönlendiriliyor; sayfa okumalarını asenkron read replica'lardan yapıyor. Replication lag genelde 50 ms ama kampanya saatlerinde 3 saniyeye çıkıyor ve bu sırada kullanıcıların %4'ü 'sipariş bulunamadı' görüp tekrar ödeme yapıyor. Kısıtlar: okumalar yazmaların 30 katı ve primary bütün okumaları kaldıramaz; yazma gecikmesi artırılamaz. En uygun çözüm hangisidir?",
+   "options": {
+    "A": "Bütün replikaları senkron replikasyona geçirip replikaların hiç geride kalmamasını sağlamak",
+    "B": "Kullanıcının yeni siparişini okurken primary'ye ya da ona yetişmiş replikaya gitmek",
+    "C": "Bütün okumaları primary'ye taşıyıp replikaları yalnızca yedek olarak bekletmek",
+    "D": "Replika sayısını iki katına çıkarmak; replika başına okuma azalınca lag kapanır",
+    "E": "Lag'i azaltmak için replikalarda isolation level'ı READ UNCOMMITTED'a düşürmek"
+   },
+   "answer": "B",
+   "tags": [
+    "db.scale"
+   ],
+   "explain": {
+    "short": "Sorun yalnızca kullanıcının kendi yazdığını okuduğu ekranda; o okumayı taze kaynağa yönlendirmek (read-your-writes) kısıtları bozmadan çözer.",
+    "why": "Bütün okumaların taze olması gerekmiyor; yalnızca kullanıcının az önce yaptığı ödemeyi gördüğü sayfa için read-your-writes garantisi lazım. Bu tek okumayı primary'ye ya da commit konumuna yetiştiği bilinen bir replikaya yönlendirmek primary'ye okumaların çok küçük bir kısmını ekler ve yazma yolunu hiç değiştirmez. Geri kalan okumaların neredeyse tamamı replikalarda kalır. Ayşe kargo şubesine paket bıraktıktan hemen sonra 'paketim kayıtta mı?' diye sorduğunda merkezin gecikmeli listesine değil, paketi teslim alan gişeye bakılır.",
+    "others": {
+     "A": "Senkron replikasyon her commit'e replika onayını ekler; yazma gecikmesinin artmaması kısıtını doğrudan bozar.",
+     "C": "Primary'nin bütün okumaları kaldıramayacağı açıkça belirtilmiş; 30 kat okuma yükü primary'yi ezer.",
+     "D": "Lag'in kaynağı primary'den akan yazma hacmidir; replika eklemek okuma yükünü böler ama gecikme penceresini ortadan kaldırmaz.",
+     "E": "Isolation level replikanın değişikliği ne zaman aldığını değiştirmez; replikaya henüz ulaşmamış veri hiçbir seviyede görünmez."
+    },
+    "tip": "Replication lag'i sıfırlamaya çalışmak yerine hangi okumaların gerçekten taze veri istediğini bul; genelde bunlar kullanıcının kendi değişikliğini gördüğü birkaç ekrandır.",
+    "clues": [
+     "primary bütün okumaları kaldıramaz",
+     "yazma gecikmesi artırılamaz"
+    ]
+   }
+  },
+  {
+   "id": "db-b-25",
+   "n": 25,
+   "section": "db",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir cüzdan uygulaması kampanyada her müşteriye en fazla bir kez 100 TL bonus veriyor. Kod tek transaction içinde `SELECT count(*) FROM bonuses WHERE customer_id = ? AND campaign_id = ?` çalıştırıp sonuç 0 ise INSERT yapıyor. Kısıtlar: 8 uygulama sunucusu var; mobil uygulama ağ hatasında isteği otomatik tekrar gönderebiliyor; veritabanı varsayılan READ COMMITTED'da ve kampanya günü yük yüksek. Bazı müşterilere iki bonus yazılmış. En uygun düzeltme hangisidir?",
+   "options": {
+    "A": "`(customer_id, campaign_id)` üzerine UNIQUE constraint koyup ihlali 'zaten alındı' saymak",
+    "B": "Transaction'ı REPEATABLE READ seviyesine çıkarmak; böylece sayım transaction boyunca sabit kalır",
+    "C": "Mobil uygulamada bonus butonunu ilk dokunuştan sonra devre dışı bırakıp tekrar gönderimi önlemek",
+    "D": "Sayım sorgusunu bir read replica yerine her zaman doğrudan primary üzerinde çalıştırmak",
+    "E": "Her uygulama sunucusunda müşteri başına bir mutex ile sayımı ve INSERT'i sıraya koymak"
+   },
+   "answer": "A",
+   "tags": [
+    "db.tx"
+   ],
+   "explain": {
+    "short": "UNIQUE constraint 'en fazla bir bonus' kuralını veritabanının kendisine taşır; kaç sunucudan, hangi sırayla gelirse gelsin ikinci kayıt reddedilir.",
+    "why": "Sorun okuma ile yazma arasındaki pencere: iki istek aynı anda 0 sayar ve ikisi de INSERT eder. Kontrol uygulamada kaldıkça bu pencere kapanmaz; UNIQUE constraint ise ikinci INSERT'i, hangi sunucudan gelirse gelsin, veritabanı seviyesinde reddeder. Uygulama bu hatayı 'bonus zaten verildi' diye yorumlayınca otomatik tekrar gönderilen istekler de zararsız hale gelir. Sinemada koltuk numarası sistemde bir kez satılabilir; iki gişe aynı anda denese de ikinci bilet basılmaz.",
+    "others": {
+     "B": "REPEATABLE READ okunan veriyi sabitler ama iki transaction'ın birbirinden habersiz yeni satır eklemesini engellemez; ikisi de 0 görüp ekler.",
+     "C": "Ağ hatasındaki otomatik tekrar ve farklı cihazlardan gelen istekler butonu atlar; kural istemcide değil veritabanında korunmalı.",
+     "D": "Sorun bayat okuma değil; primary'de de iki eşzamanlı istek aynı anda 0 sayar.",
+     "E": "Mutex yalnızca kendi sunucusundaki istekleri sıraya koyar; aynı müşterinin iki isteği farklı sunuculara düşebilir."
+    },
+    "tip": "Bir iş kuralı 'en fazla bir tane' diyorsa onu bir UNIQUE constraint ile ifade et; uygulamadaki ön kontrol yalnızca kullanıcıya güzel mesaj göstermek içindir.",
+    "clues": [
+     "8 uygulama sunucusu",
+     "otomatik tekrar gönderebiliyor",
+     "sonuç 0 ise INSERT"
+    ]
+   }
+  }
+ ]
+}

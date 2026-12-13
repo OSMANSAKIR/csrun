@@ -1,0 +1,685 @@
+{
+  "id": "pl-b",
+  "title": "Programlama dilleri ve derleyiciler · B",
+  "passages": [],
+  "questions": [
+    {
+      "id": "pl-b-01",
+      "n": 1,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir fonksiyonun içinde tanımlanan yerel bir tamsayı değişkeni stack'te tutuluyor. Bunun sonucu hangisidir?",
+      "options": {
+        "A": "Garbage collector onu bir sonraki turda bulup toplayana kadar bellekte kalır",
+        "B": "Aynı process'teki bütün thread'ler onu ortak bir değişken olarak görür",
+        "C": "Fonksiyon çalışırken kapladığı alan ihtiyaca göre büyütülebilir",
+        "D": "Programın sonuna kadar bellekte kalır, yalnızca değeri sıfırlanır",
+        "E": "Fonksiyon döndüğünde alanı kendiliğinden geri alınır"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "Stack frame fonksiyon dönünce bütünüyle atılır; içindeki yerel değişkenlerin alanı da onunla birlikte geri alınır.",
+        "why": "Her fonksiyon çağrısı stack'in üstüne bir çerçeve (frame) koyar ve yerel değişkenler bu çerçevenin içindedir. Fonksiyon dönünce stack pointer geri çekilir ve çerçevenin tamamı tek hamlede geçersiz olur. Ayşe'nin toplantı masasındaki not kâğıtları gibi: toplantı bitince masa topluca temizlenir, kimse kâğıtları tek tek toplamaz. Bu yüzden stack'teki yerel değişken için ne `free` çağrısına ne de GC'ye gerek vardır.",
+        "others": {
+          "A": "GC heap'teki nesnelerle uğraşır; stack'teki yerel değişkenin ömrünü çağrının kendisi belirler.",
+          "B": "Her thread'in kendi stack'i vardır; yerel değişken başka thread'lerle kendiliğinden paylaşılmaz.",
+          "C": "Çerçevenin boyutu genellikle derleme anında belirlenir; çalışırken büyüyen veri heap'e konur.",
+          "D": "Programın sonuna kadar yaşayan değişkenler global ya da static alandadır; yerel değişken çağrı bitince ortadan kalkar."
+        },
+        "tip": "Fonksiyon döndükten sonra yerel bir değişkenin adresini kullanmaya devam eden kod (dangling pointer) tam da bu kural yüzünden bozulur."
+      }
+    },
+    {
+      "id": "pl-b-02",
+      "n": 2,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "Derleyici hattında parser'ın görevi hangisidir?",
+      "options": {
+        "A": "Token dizisini gramere göre denetleyip programın yapısını gösteren ağacı (AST) kurmak",
+        "B": "Kaynak metni karakter karakter okuyup anahtar kelime, sayı, operatör ve isim gibi token'lara ayırmak",
+        "C": "Ayrı derlenmiş dosyalardaki fonksiyon çağrılarını gerçek adreslere bağlamak",
+        "D": "Kullanılmayan kodu silip döngüleri hızlandırarak programı optimize etmek",
+        "E": "Programı satır satır okuyup her ifadeyi okuduğu anda çalıştırmak"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.compiler"
+      ],
+      "explain": {
+        "short": "Parser, lexer'ın ürettiği token'ları gramer kurallarına göre gruplayıp sözdizimi ağacını kurar.",
+        "why": "Lexer `x`, `=`, `3`, `+`, `4` gibi kelimeleri çıkarır; parser bu kelimelerin geçerli bir cümle oluşturup oluşturmadığına bakar ve 'bu bir atama, sağ tarafı bir toplama' gibi yapıyı ağaç olarak kurar. Dilbilgisi dersine benzer: Mehmet önce kelimeleri tanır (lexer), sonra cümlenin öznesini ve yüklemini bulur (parser). Tip denetimi, optimizasyon ve kod üretimi gibi sonraki aşamalar hep bu ağaç üzerinde çalışır.",
+        "others": {
+          "B": "Metni token'lara ayırmak lexer'ın işidir; parser lexer'ın çıktısını girdi olarak alır.",
+          "C": "Çağrıları adreslere bağlamak derlemeden sonra çalışan linker'ın işidir.",
+          "D": "Optimizasyon, AST ya da ara gösterim kurulduktan sonra ayrı bir aşamada yapılır.",
+          "E": "İfadeleri hemen çalıştırmak interpreter'ın işidir; parser yalnızca yapıyı çıkarır, çalıştırmaz."
+        },
+        "tip": "`unexpected token` ya da `expected ;` gibi hatalar parser'dan gelir: kelimeler tanınmıştır ama cümle kurulamamıştır."
+      }
+    },
+    {
+      "id": "pl-b-03",
+      "n": 3,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "DFA'yı (deterministic finite automaton) tanımlayan özellik hangisidir?",
+      "options": {
+        "A": "Her durumda, her giriş sembolü için gidilecek tek bir sonraki durum belirlidir",
+        "B": "NFA'nın tanıyamadığı dilleri de tanıyabilen daha güçlü bir makinedir",
+        "C": "Girdiyi okurken bir stack kullanarak iç içe yapıları sayabilir",
+        "D": "Birden fazla kabul durumu olamaz, yalnızca tek bir kabul durumu vardır",
+        "E": "Aynı anda birden çok durumda bulunabildiği için girdiyi daha hızlı işler"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "DFA'da her durum ve her giriş sembolü için gidilecek tek bir sonraki durum vardır; seçim ya da tahmin yoktur.",
+        "why": "Deterministic kelimesi tam olarak bunu söyler: Elif bir DFA'yı elle izlerken hiçbir adımda 'şuraya mı gitsem, buraya mı' diye düşünmez, tabloya bakar ve tek satırı izler. NFA ise aynı sembolle birden çok duruma gidebilir ya da sembol okumadan (ε) geçiş yapabilir. Yine de ikisi aynı dil sınıfını, yani düzenli dilleri tanır; her NFA eşdeğer bir DFA'ya çevrilebilir.",
+        "others": {
+          "B": "Her NFA'nın eşdeğer bir DFA'sı vardır; ikisi tam olarak aynı dilleri, düzenli dilleri tanır.",
+          "C": "Stack kullanan makine pushdown automaton'dur; DFA'nın içinde bulunduğu durum dışında belleği yoktur.",
+          "D": "Bir DFA'nın birden çok kabul durumu olabilir; tek kabul durumu şartı yoktur.",
+          "E": "Aynı anda birden çok durumda bulunabilmek NFA'nın özelliğidir ve onu daha hızlı yapmaz."
+        },
+        "tip": "Regex motorları çoğu zaman regex'i önce NFA'ya, gerekirse DFA'ya çevirir; DFA her karakteri tek adımda işlediği için tarama süresi girdi uzunluğuyla doğrusal kalır."
+      }
+    },
+    {
+      "id": "pl-b-04",
+      "n": 4,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "Reference counting ile çalışan bir bellek yönetiminin temel işleyişi hangisidir?",
+      "options": {
+        "A": "Belirli aralıklarla kök değişkenlerden başlayıp erişilebilen nesneleri işaretler, kalanları siler",
+        "B": "Nesneleri yaşlarına göre gruplar ve genç nesnelerin bulunduğu bölgeyi daha sık tarar",
+        "C": "Programcının her nesne için işi bitince açıkça `free` çağırmasını bekler",
+        "D": "Nesneleri yalnızca program kapanırken topluca serbest bırakır",
+        "E": "Her nesneyi gösteren referans sayısını tutar, sayı sıfıra inince nesneyi hemen bırakır"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "Reference counting her nesne için kaç referans olduğunu sayar ve sayaç sıfıra düştüğü anda nesneyi serbest bırakır.",
+        "why": "Bir referans kopyalanınca sayaç artar, bir referans kaybolunca azalır. Kütüphanedeki kitap gibi düşün: kitabı ödünç alan herkes listeye yazılır, son kişi de iade edince kitap rafa kaldırılır; kimsenin bütün binayı aramasına gerek kalmaz. Bu yüzden serbest bırakma anı bellidir ve toplama turu yoktur; bedeli her atamada sayacı güncellemek ve birbirini gösteren nesneleri kendi başına toplayamamaktır.",
+        "others": {
+          "A": "Köklerden başlayıp işaretlemek tracing GC'nin (mark-and-sweep) yöntemidir; referans saymaz.",
+          "B": "Nesneleri yaşa göre gruplamak, tracing GC'nin generational türünün yaptığı iyileştirmedir.",
+          "C": "Her nesne için elle `free` çağırmak manuel bellek yönetimidir; reference counting bunu otomatik yapar.",
+          "D": "Reference counting nesneyi son referans kaybolduğu anda bırakır, program sonunu beklemez."
+        },
+        "tip": "Sayaç sıfıra hemen düştüğü için dosya ya da soket gibi kaynakların kapanma zamanı tahmin edilebilir; ama birbirini gösteren nesneler sayacı hiç sıfıra indiremez."
+      }
+    },
+    {
+      "id": "pl-b-05",
+      "n": 5,
+      "section": "pl",
+      "level": 101,
+      "passage": null,
+      "stem": "Derleyicinin optimizasyon aşaması hangi kurala uymak zorundadır?",
+      "options": {
+        "A": "Kaynak koddaki mantık hatalarını bulup programcının niyetine göre düzeltmek",
+        "B": "Programcının yazdığı işlem sırasını ve her ara değişkeni birebir korumak",
+        "C": "Gözlemlenebilir davranışı değiştirmeden kodu hızlandırmak ya da küçültmek",
+        "D": "Kodu her durumda kısaltmak; çalışma hızı ikinci planda kalabilir",
+        "E": "Algoritmanın karmaşıklık sınıfını her zaman bir alt sınıfa indirmek"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.compiler"
+      ],
+      "explain": {
+        "short": "Optimizasyon, programın dışarıdan görülen sonucunu (çıktı, yan etkiler) aynı bırakmak şartıyla kodu yeniden düzenleyebilir.",
+        "why": "Buna 'as-if' kuralı denir: derleyici işlemleri yeniden sıralayabilir, ara değişkenleri silebilir, fonksiyonları satır içine alabilir; yeter ki program yazıldığı gibi çalışmış gibi aynı çıktıyı versin. Bir aşçının tarifteki adımları daha verimli bir sırayla yapması gibi: John'un tabağına gelen yemek aynıysa mutfakta hangi sırayla doğrandığı önemli değildir. Bu yüzden derleyici hatalı mantığı düzeltmez, yalnızca var olan davranışı daha ucuza üretir.",
+        "others": {
+          "A": "Derleyici programcının niyetini bilemez; mantık hatası olan kod optimize edildikten sonra da aynı yanlış sonucu verir.",
+          "B": "Sonuç değişmediği sürece derleyici işlemleri yeniden sıralayabilir ve gereksiz ara değişkenleri silebilir.",
+          "D": "Optimizasyon hedefe göre hız ile boyut arasında seçim yapar; loop unrolling gibi teknikler kodu bilerek büyütür.",
+          "E": "Derleyiciden algoritmanın karmaşıklık sınıfını değiştirmesi beklenmez; doğru algoritmayı seçmek programcının işidir."
+        },
+        "tip": "Release build'de bir hata kayboluyor ya da ortaya çıkıyorsa, kod çoğunlukla dilin tanımsız davranışına yaslanıyordur; derleyici yalnızca tanımlı davranışı korumayı taahhüt eder."
+      }
+    },
+    {
+      "id": "pl-b-06",
+      "n": 6,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "`^(ab|c)*d$` düzenli ifadesi aşağıdaki dizgilerden hangisiyle baştan sona eşleşir?",
+      "options": {
+        "A": "`abacd`",
+        "B": "`cabcd`",
+        "C": "`aabcd`",
+        "D": "`ababc`",
+        "E": "`abdc`"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "`cabcd` dizgisi `c`, `ab`, `c` parçalarına ve sondaki `d`'ye ayrılabilir; diğerleri bu parçalara ayrılamaz.",
+        "why": "`(ab|c)*` grubu her turda ya iki harflik `ab` bloğunu ya da tek bir `c`'yi tüketir; ardından zorunlu bir `d` ve dizginin sonu gelir. `cabcd` için sıra c → ab → c → d olur ve geriye karakter kalmaz. Can'ın Lego kutusunda yalnızca 'ab' ve 'c' parçaları varmış gibi düşün: yapı tam bu parçalarla kurulamıyorsa eşleşme yoktur.",
+        "others": {
+          "A": "`|` en düşük öncelikli operatördür; ifade `a(b|c)` değil, `ab` ya da `c` demektir, bu yüzden `ac` bloğu kullanılamaz.",
+          "C": "Parantezli `(ab)` bir karakter sınıfı `[ab]` değildir; tek başına bir `a` kullanılamaz.",
+          "D": "Sondaki `d` zorunludur; grup yıldızlı olsa da `d` olmadan eşleşme tamamlanmaz.",
+          "E": "`$` dizginin `d`'den hemen sonra bitmesini ister; `d`'den sonra gelen `c` eşleşmeyi bozar."
+        },
+        "tip": "Bir regex'i okurken önce önceliği netleştir: yan yana yazma (birleştirme) `|`'dan önce bağlanır, yani `ab|c` her zaman `(ab)|(c)` demektir.",
+        "clues": [
+          "(ab|c)"
+        ]
+      }
+    },
+    {
+      "id": "pl-b-07",
+      "n": 7,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki kod iki kez çalıştırılıyor: önce `Nokta` bir class (reference type), sonra bir struct (value type) olarak tanımlanıyor. Değişkenlerin hepsi değiştirilebilir. İki durumda yazdırılan değerler nedir?",
+      "code": "p = Nokta(x: 1)\nq = p\nq.x = 5\nyazdır(p.x)",
+      "options": {
+        "A": "class: 1, struct: 1",
+        "B": "class: 5, struct: 1",
+        "C": "class: 1, struct: 5",
+        "D": "class: 5, struct: 5",
+        "E": "class: 5, struct: 0"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "Class'ta `q = p` aynı nesneyi gösteren ikinci bir referans oluşturur, struct'ta ise değerin bağımsız bir kopyasını.",
+        "why": "Reference type'ta değişken nesnenin kendisini değil adresini tutar; `q = p` sonrasında iki isim aynı nesneyi gösterir ve `q` üzerinden yapılan değişiklik `p`'den de görünür. Value type'ta atama değeri kopyalar, `q` kendi `x`'ine sahip olur. Ayşe'nin ev adresini John'a vermesiyle (class) ona evin maketini vermesi (struct) arasındaki fark gibi: adresi alan John duvarı boyarsa Ayşe'nin evi değişir, maketi boyarsa değişmez.",
+        "others": {
+          "A": "Class ataması nesneyi kopyalamaz; `q` ile `p` aynı nesne olduğu için `p.x` 5 olur.",
+          "C": "Davranışlar ters çevrilmiş: paylaşım reference type'ta, bağımsız kopya value type'ta olur.",
+          "D": "Struct ataması değeri kopyalar; `q.x` değişse de `p`'nin kendi kopyası 1 olarak kalır.",
+          "E": "Kopya yeni ve boş bir değer değildir; `p`'nin o anki içeriğini, yani `x = 1`'i taşır."
+        },
+        "tip": "Bir fonksiyona nesne verip içeride değiştirdiğinde dışarıda da değişiyorsa reference semantiğiyle çalışıyorsun; savunmacı kopya (defensive copy) bu yüzden vardır."
+      }
+    },
+    {
+      "id": "pl-b-08",
+      "n": 8,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir lexer boşluk içermeyen `sayac>=10` girdisini okuyor. Dilde hem `>` hem `>=` geçerli operatörlerdir. Lexer hangi token dizisini üretir?",
+      "options": {
+        "A": "`sayac`, `>`, `=`, `10`",
+        "B": "`s`, `a`, `y`, `a`, `c`, `>=`, `10`",
+        "C": "`sayac>=10` (tek bir token)",
+        "D": "`sayac`, `>=10`",
+        "E": "`sayac`, `>=`, `10`"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.compiler"
+      ],
+      "explain": {
+        "short": "Lexer her adımda geçerli olan en uzun token'ı alır (maximal munch); bu yüzden `>=` tek bir operatör olarak okunur.",
+        "why": "Lexer `sayac` harflerini bir isim (identifier) olarak toplar; `>` gördüğünde bir sonraki karaktere de bakar ve `>=` geçerli bir token olduğu için daha uzun olanı seçer. Ardından gelen rakamlar tek bir sayı token'ı olur. Emre'nin 'kahvaltı' kelimesini 'kahve' ve 'altı' diye bölmemesi gibi, okuyucu tanıdığı en uzun parçayı tercih eder. Boşluk token'ları ayırmaya yardım eder ama zorunlu değildir; sınırı karakter türlerinin değişmesi de belirler.",
+        "others": {
+          "A": "Lexer en uzun eşleşmeyi seçer; `>` ve `=` hep ayrı alınsaydı `>=` operatörü hiçbir zaman tanınamazdı.",
+          "B": "İsimler harflere bölünmez; ardışık harf ve rakamlar tek bir identifier token'ı oluşturur.",
+          "C": "Boşluk olmaması tek token demek değildir; harften operatör karakterine geçiş zaten bir token sınırıdır.",
+          "D": "Operatör ile sayı farklı karakter türleridir; `>=10` diye birleşik bir token oluşmaz."
+        },
+        "tip": "Eski C++ sürümlerinde `vector<vector<int>>` yazınca `>>` tek token okunduğu için hata çıkması, maximal munch kuralının bilinen bir yan etkisidir."
+      }
+    },
+    {
+      "id": "pl-b-09",
+      "n": 9,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki DFA yalnızca `0` ve `1` karakterlerinden oluşan dizgileri okuyor. Hangi dizgileri kabul eder?",
+      "code": "durum = A              // başlangıç ve tek kabul durumu: A\nfor c in girdi:\n  if c == '1':\n    durum = (durum == A) ? B : A\n  // '0' okunursa durum değişmez\nkabul = (durum == A)",
+      "options": {
+        "A": "Çift sayıda `1` içeren dizgiler",
+        "B": "`1` ile biten dizgiler",
+        "C": "Uzunluğu çift olan dizgiler",
+        "D": "Ardışık iki `1` içeren dizgiler",
+        "E": "En az bir `0` içeren dizgiler"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "Her `1` durumu A ile B arasında değiştirir, `0` dokunmaz; sonda A'da olmak `1` sayısının çift olması demektir.",
+        "why": "Makine yalnızca tek bir şeyi hatırlar: şimdiye kadar görülen `1`'lerin sayısı tek mi çift mi. Işık düğmesi gibi: Zeynep düğmeye her bastığında (`1`) ışık durum değiştirir, başka bir şey yaptığında (`0`) değişmez; ışığın başladığı konumda kalması basış sayısının çift olmasına bağlıdır. Boş dizgi ve `0000` da kabul edilir, çünkü sıfır çift bir sayıdır.",
+        "others": {
+          "B": "`1` dizgisi `1` ile biter ama reddedilir, `11` ise kabul edilir; son karakter tek başına belirleyici değildir.",
+          "C": "`0` durumu değiştirmediği için uzunluk sayılmaz; `01` iki karakterlidir ama reddedilir.",
+          "D": "Makine `1`'lerin yan yana olup olmadığını izlemez; `101` ardışık `1` içermez ama kabul edilir.",
+          "E": "`0`'lar sonucu hiç etkilemez; `0` içermeyen `11` kabul edilirken `01` reddedilir."
+        },
+        "tip": "Bir DFA'nın hangi dili tanıdığını bulmak için her durumun neyi hatırladığını tek cümleyle yaz; burada A 'şu ana kadar çift', B 'şu ana kadar tek' demektir."
+      }
+    },
+    {
+      "id": "pl-b-10",
+      "n": 10,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki kodda `sayacYap` döndükten sonra yapılan `s()` çağrıları 1 ve 2 yazdırıyor. Bu davranış için `sayac` değişkeni nerede tutulmalıdır?",
+      "code": "fonk sayacYap():\n  sayac = 0\n  fonk arttir():\n    sayac = sayac + 1\n    return sayac\n  return arttir\ns = sayacYap()\nyazdır(s(), s())     // 1 2",
+      "options": {
+        "A": "Stack'te; tamsayılar value type olduğu için her zaman stack'te kalır",
+        "B": "Stack'te; her `s()` çağrısı `sayacYap`'ın frame'ini yeniden kurar",
+        "C": "Register'da; derleyici sık kullanılan sayıları belleğe hiç yazmaz",
+        "D": "Heap'te (closure ortamında); `sayacYap` döndükten sonra da yaşamalı",
+        "E": "Global alanda; closure'lar yalnızca global değişkenlere erişebilir"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "`sayac` onu tanımlayan çağrıdan daha uzun yaşadığı için stack frame'de kalamaz; closure ile birlikte heap'e taşınır.",
+        "why": "Bir değişkenin nerede duracağını tipi değil ömrü belirler. `sayacYap` döndüğünde stack frame'i atılır ama dönen `arttir` fonksiyonu `sayac`'ı okumaya ve değiştirmeye devam eder; bu yüzden derleyici ya da runtime onu heap'teki bir ortam nesnesine koyar (escape analysis bunu tespit eder). Mehmet otelden çıkarken bavulunu emanete bırakır: oda (frame) boşaltılır ama bavul (sayac) emanette yaşamaya devam eder.",
+        "others": {
+          "A": "Value type olmak stack'te kalmayı garanti etmez; bir closure'a ya da heap nesnesine giren tamsayı da heap'te yaşar.",
+          "B": "Frame her çağrıda yeniden kurulsaydı `sayac` her seferinde 0'dan başlar ve iki kez 1 yazdırılırdı.",
+          "C": "Register'lar fonksiyon dönüşünden sonra değeri koruyamaz; çağrıdan uzun yaşayan bir değer register'da tutulamaz.",
+          "E": "Closure'lar yerel değişkenleri de yakalar; her `sayacYap` çağrısı kendi ayrı `sayac`'ını üretir."
+        },
+        "tip": "Go'da `go build -gcflags=-m` hangi değişkenlerin heap'e kaçtığını (escapes to heap) gösterir; sıcak yoldaki gereksiz heap ayırmaları sık görülen bir performans sorunudur."
+      }
+    },
+    {
+      "id": "pl-b-11",
+      "n": 11,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir dilde çarpma çıkarmadan önce gelir ve çıkarma soldan birleşir (left-associative). Parser `a - b - c * d` ifadesi için nasıl bir AST kurar?",
+      "options": {
+        "A": "Kök `*`; sol alt ağaç `a - b - c`, sağ alt ağaç `d`",
+        "B": "Kök ilk `-`; sol alt ağaç `a`, sağ alt ağaç `b - c * d`",
+        "C": "Kök `*`; çarpma önce yapıldığı için ağacın en üstünde durur",
+        "D": "Kök yok; parantez olmadığı için token'lar düz bir liste kalır",
+        "E": "Kök ikinci `-`; sol alt ağaç `a - b`, sağ alt ağaç `c * d`"
+      },
+      "answer": "E",
+      "tags": [
+        "pl.compiler"
+      ],
+      "explain": {
+        "short": "Önce yapılan işlem ağacın daha derinindedir; en son yapılan ikinci çıkarma köke çıkar ve ifade `(a - b) - (c * d)` olur.",
+        "why": "AST'de bir düğüm, çocukları hesaplandıktan sonra çalışır; bu yüzden en son yapılacak işlem köktedir. Öncelik `c * d`'yi ayrı bir alt ağaç yapar, sol birleşme de `a - b`'yi önce gruplar; ikisi en sonda ikinci `-` ile birleşir. Bir bina gibi düşün: Ayşe'nin evinde ilk dökülen temel en alttadır, en son yapılan çatı en üstte.",
+        "others": {
+          "A": "Öncelik yok sayılıp soldan sağa okunmuş; bu `((a - b) - c) * d` olurdu, oysa çarpma çıkarmadan önce bağlanır.",
+          "B": "Bu gruplama çıkarmayı sağdan birleştirir; `a - (b - c * d)` ile `(a - b) - c * d` farklı sayılar verir.",
+          "C": "Önce yapılan işlem kökte değil derinde durur; kök, en son yapılan işlemdir.",
+          "D": "Parantez olmasa da öncelik ve birleşme kuralları ağacın yapısını belirler; AST düz bir liste değildir."
+        },
+        "tip": "Bir ifade beklenmedik sonuç veriyorsa AST'sini çizip en altta hangi işlemin olduğuna bakmak, öncelik hatasını bulmanın en hızlı yoludur."
+      }
+    },
+    {
+      "id": "pl-b-12",
+      "n": 12,
+      "section": "pl",
+      "level": 201,
+      "passage": null,
+      "stem": "Varsayılan (greedy) niceleyicilerle çalışan bir regex motoru `<.*>` ifadesini `<b>kalın</b>` metninde arıyor. `.` her karakterle eşleşiyor. İlk eşleşme hangisidir?",
+      "options": {
+        "A": "`<b>kalın</b>`",
+        "B": "`<b>`",
+        "C": "`<b>kalın`",
+        "D": "`b>kalın</b`",
+        "E": "Eşleşme yok; `.*` sondaki `>`'yı da yutar ve geri vermez"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "Greedy `.*` önce metnin sonuna kadar her şeyi alır, sonra `>` bulana kadar geri verir ve en sondaki `>`'da durur.",
+        "why": "Motor `<`'yu eşledikten sonra `.*` metnin geri kalanını yutar; ardından bir `>` gerektiği için karakterleri birer birer geri vererek (backtracking) dener ve en sondaki `>`'da başarır. Böylece eşleşme mümkün olan en uzun parça olur. John'a büfede 'istediğin kadar al' denince tabağı doldurup sonra sığmayanı geri bırakması gibi: en azı değil, sığan en çoğu alır.",
+        "others": {
+          "B": "`<b>` lazy niceleyicinin (`<.*?>`) sonucudur; greedy `.*` mümkün olan en uzun eşleşmeyi bulur.",
+          "C": "Eşleşme `>` ile bitmek zorundadır; `kalın`'dan sonra gelen `<` bunu karşılamaz.",
+          "D": "Eşleşme `<` ile başlamak zorundadır; motor ilk `<`'dan başlar ve onu da dahil eder.",
+          "E": "Greedy niceleyici gerektiğinde karakter geri verir; hiç geri vermemek possessive niceleyicilerin davranışıdır."
+        },
+        "tip": "Etiket ya da alan ayıklarken `.*` yerine `[^>]*` gibi dar bir karakter sınıfı ya da `.*?` kullanmak hem doğru hem daha hızlı sonuç verir."
+      }
+    },
+    {
+      "id": "pl-b-13",
+      "n": 13,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ekip dosya handle'larını, nesne yok edilirken çalışan finalizer içinde kapatıyor. Reference counting kullanan bir runtime'dan yalnızca tracing GC kullanan bir runtime'a geçtikten sonra 'çok fazla açık dosya' hataları başlıyor; kod değişmedi. En olası sebep hangisidir?",
+      "options": {
+        "A": "Tracing GC döngüsel referansları toplayamadığı için dosya nesneleri bellekte sızmaya başladı",
+        "B": "Tracing GC nesneleri heap yerine stack'te tuttuğu için finalizer'lar çağrılamıyor",
+        "C": "Nesne erişilemez olunca değil, sonraki toplama turunda bulunur; finalizer geç çalışır",
+        "D": "Tracing GC nesneleri yalnızca program kapanırken topluca serbest bırakır",
+        "E": "Dosya nesneleri reference type olduğu için her atamada yeni bir handle açılıyor"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "Tracing GC çöpü periyodik turlarda bulur; dosya nesnesi erişilemez olduktan çok sonra toplanabilir, bu yüzden finalizer'daki kapatma gecikir.",
+        "why": "Reference counting'de son referans kaybolduğu anda sayaç sıfırlanır ve finalizer hemen çalışır; ekip farkında olmadan bu zamanlamaya güveniyordu. Tracing GC ise bellek baskısı oluşunca tur atar; bellekte bol yer varsa erişilemez dosya nesneleri uzun süre toplanmadan bekler ve işletim sisteminin açık dosya sınırı bellekten önce dolar. Elif'in sitesinde boş şişeler biri gördüğü anda değil haftalık toplama gününde alınıyorsa, arada kapı önü şişeyle dolabilir.",
+        "others": {
+          "A": "Döngüleri toplayamayan reference counting'dir; tracing GC erişilebilirliğe baktığı için döngüleri de toplar.",
+          "B": "Tracing GC heap'teki nesneleri yönetir; nesneleri stack'e taşımaz ve finalizer çağrısını engellemez.",
+          "D": "Tracing GC program çalışırken düzenli turlar atar; sorun hiç toplamaması değil, ne zaman toplayacağının belirsizliğidir.",
+          "E": "Referans kopyalamak yeni dosya açmaz; aynı handle'ı gösteren ikinci bir referans oluşturur."
+        },
+        "tip": "Bellek dışındaki kaynakları (dosya, soket, veritabanı bağlantısı) GC'nin zamanlamasına bırakma; `try-with-resources`, `using` ya da `with` gibi deterministik kapatma yapılarını kullan."
+      }
+    },
+    {
+      "id": "pl-b-14",
+      "n": 14,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Ayşe C ile iki dosyalı bir program yazıyor: `main.c` bir başlık dosyasında bildirilen `hesapla` fonksiyonunu çağırıyor, fonksiyonun tanımı ise `hesap.c` içinde. Derleme komutuna yalnızca `main.c`'yi veriyor ve `undefined reference to hesapla` hatası alıyor. Hatanın kaynağı ve sebebi hangisidir?",
+      "options": {
+        "A": "Lexer; `hesapla` tanınmayan bir anahtar kelime olarak okunuyor",
+        "B": "Parser; fonksiyon çağrısının sözdizimi gramere uymuyor",
+        "C": "Tip denetimi; `hesapla`'nın dönüş tipi derleyici tarafından bilinmiyor",
+        "D": "Linker; tanımı içeren object dosyası bağlama adımına hiç verilmedi",
+        "E": "Çalışma anı; fonksiyon belleğe yüklenirken adresi bulunamadı"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.compiler"
+      ],
+      "explain": {
+        "short": "`main.c` bildirim sayesinde sorunsuz derlenir; tanımı arayıp bulamayan, object dosyalarını birleştiren linker'dır.",
+        "why": "Derleyici her kaynak dosyayı ayrı çevirir; başlık dosyasındaki bildirim 'böyle bir fonksiyon bir yerde var' sözü olduğu için `main.c` hatasız bir object dosyasına dönüşür ve içinde `hesapla` için çözülmemiş bir referans kalır. Linker bu referansı bağlamak için tanımı içeren object dosyasını arar; komuta `hesap.c` verilmediği için bulamaz. Can'ın bir mektubu 'Zeynep'e' diye yazması gibi: zarf geçerlidir (derleme başarılı) ama postacı adres defterinde Zeynep'i bulamazsa mektup teslim edilemez.",
+        "others": {
+          "A": "`hesapla` anahtar kelime değil, geçerli bir identifier'dır; lexer onu sorunsuz token'a çevirir.",
+          "B": "Çağrının sözdizimi geçerlidir; parser hatası olsaydı `undefined reference` değil `expected ...` türü bir mesaj görülürdü.",
+          "C": "Bildirim başlık dosyasından geldiği için derleyici dönüş tipini bilir; hata derlemeden değil bağlama adımından gelir.",
+          "E": "Bağlama başarısız olduğu için çalıştırılabilir dosya hiç oluşmaz; program çalışma aşamasına gelmeden hata verilir."
+        },
+        "tip": "Mesajda `undefined reference` ya da `unresolved external symbol` görüyorsan koda değil derleme komutuna ve eksik kütüphane bağlantısına bak.",
+        "clues": [
+          "undefined reference to hesapla"
+        ]
+      }
+    },
+    {
+      "id": "pl-b-15",
+      "n": 15,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Can'ın ekibi bir yapılandırma dosyasındaki parantezlerin keyfi derinlikte dengeli olduğunu klasik (backreference ve özyineleme eklentisi olmayan) bir regex ile doğrulamaya çalışıyor; yazdıkları her ifade daha derin bir girdide yanılıyor. Bunun temel sebebi hangisidir?",
+      "options": {
+        "A": "Parantezler regex'te özel karakter olduğu için kaçış (escape) düzgün yapılmamıştır",
+        "B": "Klasik regex sonlu durumlu bir makineye denktir; keyfi derinliği saymaya yetmez",
+        "C": "Regex motorları çok satırlı girdide parantezleri her satırda ayrı değerlendirir",
+        "D": "Greedy niceleyiciler kapanış parantezlerini fazla yutar, lazy kullanılmalıdır",
+        "E": "Regex tek tek karakterleri tanıyamaz, önce bir tokenizer gerekir"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "Dengeli parantez için açık parantez sayısını sınırsızca hatırlamak gerekir; sonlu sayıda durumu olan bir otomat bunu yapamaz.",
+        "why": "Klasik regex'in gücü bir DFA kadardır ve DFA'nın belleği yalnızca içinde bulunduğu durumdur. 10 derinliği saymak için 10'dan fazla durum gerekir; kaç durum seçersen seç, bir derinlik fazlası onu aşar. Kapıdaki görevlinin elinde yalnızca beş jeton olması gibi: içeri giren altıncı kişiyi sayamaz. İç içe yapılar için stack kullanan bir parser, yani context-free grammar gerekir.",
+        "others": {
+          "A": "Kaçış eksikliği tek bir ifadeyi bozar; kaçış düzgün yapılsa bile keyfi derinlik klasik regex ile tanınamaz.",
+          "C": "Sorun satır ayrımı değildir; tek satırlık girdide de derinlik arttıkça ifade yanılır.",
+          "D": "Greedy ya da lazy seçimi neyin eşleşeceğini değiştirir, tanınabilen dil sınıfını değiştirmez.",
+          "E": "Regex parantez karakterlerini rahatça tanır; eksik olan karakteri tanımak değil, iç içe sayıyı hatırlamaktır."
+        },
+        "tip": "JSON, HTML ya da bir programlama dili gibi iç içe yapıları gerçek bir parser ile ayrıştır; regex'i token düzeyindeki işler (sayı, isim, tarih biçimi) için kullan."
+      }
+    },
+    {
+      "id": "pl-b-16",
+      "n": 16,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Emre'nin programı 1 milyon düğümlü bir bağlı listeyi özyinelemeli bir fonksiyonla gezince stack overflow ile çöküyor; aynı düğümleri bir döngüyle ve heap'teki açık bir listeyle (explicit stack) gezince sorun çıkmıyor. Farkın sebebi hangisidir?",
+      "options": {
+        "A": "Stack heap'ten yavaş olduğu için runtime uzun süren özyinelemeyi zaman aşımıyla keser",
+        "B": "Thread stack'inin boyutu baştan sınırlı ve küçüktür; heap gerektikçe çok daha fazla büyür",
+        "C": "Heap'teki düğümleri GC sürekli topladığı için listede yeni yer açılır",
+        "D": "Özyinelemeli çağrılar çerçevelerini heap'te açar ve heap'i doldurur",
+        "E": "Stack'teki çerçeveler thread'ler arasında paylaşıldığı için birbirinin üzerine yazar"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "Her çağrı stack'e bir çerçeve ekler ve thread stack'i genelde birkaç MB ile sınırlıdır; aynı bilgi heap'te tutulunca bu sınıra takılmaz.",
+        "why": "1 milyon derinlikte özyineleme 1 milyon çerçeve (dönüş adresi, parametreler, yerel değişkenler) demektir; çerçeve başına birkaç düzine bayt bile birkaç MB'lık thread stack'ini aşar. Döngü sürümünde tek bir çerçeve vardır ve bekleyen işler heap'teki listeye konur; heap ise program ihtiyaç duydukça büyüyebilir. Zeynep'in cebine sığmayan fişleri yanındaki çantaya koyması gibi: cep küçük ve sabittir, çanta genişler.",
+        "others": {
+          "A": "Stack erişimi genelde heap'ten hızlıdır; çöküşün sebebi süre değil alanın tükenmesidir.",
+          "C": "Gezinti boyunca düğümler hâlâ kullanımdadır; GC canlı nesneleri toplamaz ve yer açmaz.",
+          "D": "Çağrı çerçeveleri heap'te değil stack'te açılır; tükenen alan da stack'tir.",
+          "E": "Her thread'in kendi stack'i vardır; çerçeveler thread'ler arasında paylaşılmaz."
+        },
+        "tip": "Derinliği girdiye bağlı olan özyinelemeyi (ağaç, graf, bağlı liste) production kodunda açık bir stack ile döngüye çevirmek, beklenmedik büyüklükteki girdide çökmenin en basit önlemidir."
+      }
+    },
+    {
+      "id": "pl-b-17",
+      "n": 17,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "John, 1 milyar sayıyı toplayan bir döngünün süresini ölçüyor; toplam hiçbir yerde kullanılmıyor ya da yazdırılmıyor. Debug build 2 saniye, optimizasyonlu release build 0 ms gösteriyor. En olası açıklama hangisidir?",
+      "options": {
+        "A": "İşlemci cache'i döngüyü ilk turdan sonra saklayıp sonucu yeniden kullandı",
+        "B": "Release build döngüyü bütün çekirdeklere bölüp paralel çalıştırdı",
+        "C": "Release modda zamanlayıcının çözünürlüğü düştüğü için süre sıfır göründü",
+        "D": "Sonuç kullanılmadığından derleyici döngüyü ölü kod sayıp sildi",
+        "E": "Linker döngüyü ayrı bir kütüphaneye taşıdığı için süre ölçüme girmedi"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.compiler"
+      ],
+      "explain": {
+        "short": "Döngünün gözlemlenebilir hiçbir etkisi olmadığı için optimizer onu ölü kod olarak silebilir; ölçülen şey boş koddur.",
+        "why": "Toplam yazdırılmadığı, döndürülmediği ve başka bir yan etkisi olmadığı için programın dışarıdan görülen davranışı döngü olsa da olmasa da aynıdır; as-if kuralı derleyiciye döngüyü silme izni verir. Paralel çalışsa bile 1 milyar toplama sıfır süre almazdı; sıfır sonuç işin hiç yapılmadığını gösterir. Mehmet'in kimsenin okumayacağı bir raporu hiç yazmaması gibi: çıktıyı kimse görmüyorsa iş yapılmaz.",
+        "others": {
+          "A": "Cache veriye erişimi hızlandırır, toplama işlemlerini ortadan kaldırmaz; 1 milyar toplama yine zaman alır.",
+          "B": "Derleyiciler varsayılan ayarlarla kendiliğinden thread açıp döngüyü çekirdeklere dağıtmaz; dağıtsa da 1 milyar toplama sıfır süreye inmezdi.",
+          "C": "Zamanlayıcı çözünürlüğü build moduna göre değişmez; saniyeler süren bir iş sıfır görünmez.",
+          "E": "Linker kodu başka kütüphaneye taşımaz, yalnızca object dosyalarını birleştirir; taşınan kod da çağrılınca süre harcar."
+        },
+        "tip": "Mikro benchmark yazarken sonucu kullan ya da benchmark kütüphanesinin `DoNotOptimize`/`blackhole` gibi aracını kullan; yoksa ölçtüğün şey derleyicinin sildiği boşluktur.",
+        "clues": [
+          "toplam hiçbir yerde kullanılmıyor"
+        ]
+      }
+    },
+    {
+      "id": "pl-b-18",
+      "n": 18,
+      "section": "pl",
+      "level": 301,
+      "passage": null,
+      "stem": "Elif'in kullandığı regex motoru ifadeyi önceden tam bir DFA'ya derliyor. `(a|b)*a` birkaç durumla derlenirken `(a|b)*a(a|b){20}` milyonlarca durum üretiyor ve bellek kullanımı fırlıyor. Sebep hangisidir?",
+      "options": {
+        "A": "`{20}` niceleyicisi motorun ifadeyi her tekrar için yeniden derlemesine yol açar",
+        "B": "DFA backtracking yaptığı için çağrı stack'i her `(a|b)` tekrarında büyür",
+        "C": "Son 21 karakterin hangilerinin `a` olduğunu hatırlamak gerekir; bu 2^21 olasılıktır",
+        "D": "Motor her niceleyici tekrarı için ayrı bir thread açtığından durumlar çoğalır",
+        "E": "İfadenin eşleştiği dizgi sayısı sonsuz olduğu için DFA da sınırsız büyür"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "İfade 'sondan 21. karakter `a`' demektir; DFA bunun için son 21 karakterin `a`/`b` desenini hatırlamak zorunda kalır, bu da 2^21 mertebesinde durum eder.",
+        "why": "NFA bu ifadeyi 'bu `a` sondan 21. olacak' diye tahmin ederek birkaç düzine durumla tanır; DFA ise tahmin edemez ve o anda hangi NFA durumlarında olunabileceğini tek bir durum olarak saklar. Bu ifade için olası durum kümeleri son 21 karakterdeki her `a`/`b` dizilişine karşılık gelir, yani yaklaşık 2 milyon. Priya hangi kapının doğru olduğunu bilmediği için her kapı birleşimine ayrı anahtar taşıyorsa, anahtar sayısı kapı sayısıyla üstel artar. `(a|b)*a` ise yalnızca son karakteri hatırlamayı gerektirir.",
+        "others": {
+          "A": "Niceleyici ifade bir kez derlenirken açılır; tekrar tekrar derleme yoktur.",
+          "B": "Backtracking DFA'nın değil, alternatifleri geri dönerek deneyen motorların davranışıdır; DFA her karakteri tek geçişle işler.",
+          "D": "DFA tek bir durum değişkeniyle çalışır; niceleyiciler thread açmaz.",
+          "E": "`(a|b)*a` de sonsuz sayıda dizgiyle eşleşir ama birkaç durumla tanınır; sonsuz dil sonsuz DFA gerektirmez."
+        },
+        "tip": "RE2 gibi motorlar bu yüzden DFA'yı tembel (lazy) kurar ve durum önbelleği bir sınırı aşınca NFA simülasyonuna döner; böylece hem doğrusal süre hem sınırlı bellek korunur."
+      }
+    },
+    {
+      "id": "pl-b-19",
+      "n": 19,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Zeynep'in mobil uygulamasının runtime'ı reference counting kullanıyor ve cycle collector yok. Harita ekranı açılınca bir timer kuruyor ve timer'ı kendi bir alanında saklıyor; timer'a verilen closure her saniye ekranın `konumuGuncelle()` metodunu çağırıyor. Kullanıcı ekranı her açıp kapattığında bellek yaklaşık 8 MB artıyor ve hiç düşmüyor; profiler kapanan ekran nesnelerinin hâlâ canlı olduğunu gösteriyor. Ekranın class olması ve timer kullanması değişmeyecek. En doğru düzeltme hangisidir?",
+      "options": {
+        "A": "Ekran kapanırken runtime'ın garbage collector'ını elle tetikleyip döngüyü toplatmak",
+        "B": "Timer'ı arka plan thread'ine taşıyıp ana thread'in üzerindeki yükü azaltmak",
+        "C": "Bellek uyarısı geldiğinde uygulamanın bütün görsel cache'lerini boşaltmak",
+        "D": "Closure ekranı weak yakalasın; ekran yok olurken timer da iptal edilsin",
+        "E": "Closure'ı her saniye yeniden oluşturup eskisinin sayacını sıfırlatmak"
+      },
+      "answer": "D",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "Ekran → timer → closure → ekran halkası sayaçların sıfıra inmesini engelliyor; closure'daki weak referans halkayı kırar, timer iptali de boşta çalışmasını önler.",
+        "why": "Ekran timer'ı güçlü tutuyor, timer closure'ı, closure da ekranı; ekran kapanınca dışarıdan referans kalmasa da halkadaki her nesnenin sayacı en az 1'dir ve hiçbiri serbest bırakılmaz. Weak referans sayacı artırmaz; böylece ekranın sayacı sıfıra inebilir, closure da bir sonraki çalışmasında ekranın gittiğini görüp hiçbir şey yapmaz. Ayşe ile John'un birbirinin evinin anahtarını taşıması gibi: ikisi de anahtar iade edilmeden taşınamaz; birinin anahtar yerine yalnızca adresi not alması (weak) düğümü çözer.",
+        "others": {
+          "A": "Bu runtime'da tracing GC yok; reference counting halkadaki nesneleri elle tetiklenen bir anda da serbest bırakamaz.",
+          "B": "Timer'ın hangi thread'de çalıştığı referans halkasını değiştirmez; ekran yine canlı kalır.",
+          "C": "Cache'i boşaltmak başka belleği serbest bırakır ama halkadaki ekranlar sızmaya devam eder.",
+          "E": "Yeni closure da ekranı güçlü yakalarsa halka aynen kurulur; sayaçlar elle sıfırlanmaz, yalnızca referans sayısına göre değişir."
+        },
+        "tip": "Bir nesnenin sakladığı callback, timer ya da delegate o nesneyi geri gösteriyorsa, reference counting kullanan ortamlarda (Swift, Objective-C, C++ `shared_ptr`) weak yakalamayı varsayılan düşün.",
+        "clues": [
+          "cycle collector yok"
+        ]
+      }
+    },
+    {
+      "id": "pl-b-20",
+      "n": 20,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Can'ın ekibi, müşterilerin kendi filtre regex'lerini yazabildiği çok kiracılı bir log arama servisi kuruyor. Kısıtlar: bir müşterinin sorgusu diğerlerini yavaşlatmamalı; backreference ve lookaround desteği gerekmiyor; satırlar en fazla 4 KB; her sorgu saniyede 100 bin satır taramalı. En uygun karar hangisidir?",
+      "options": {
+        "A": "Yaygın backtracking motorunu kullanıp derlenmiş regex'leri önbellekte tutmak",
+        "B": "Girdi uzunluğuyla doğrusal süre garanti eden otomata tabanlı bir motor seçmek",
+        "C": "Satırlar 4 KB ile sınırlı olduğu için backtracking motorunu olduğu gibi korumak",
+        "D": "Her regex'i yayına almadan önce müşteriye örnek satırlarla test ettirmek",
+        "E": "Regex'leri SQL `LIKE` kalıplarına çevirip aramayı veritabanına bırakmak"
+      },
+      "answer": "B",
+      "tags": [
+        "pl.automata"
+      ],
+      "explain": {
+        "short": "Kullanıcıdan gelen regex'te asıl risk üstel backtracking'dir; backreference gerekmediği için doğrusal süreli, otomata tabanlı bir motor bu riski kökten kaldırır.",
+        "why": "Backtracking motorlarında `(a+)+$` gibi bir ifade birkaç bin karakterlik bir satırda bile sayısız yol denemeye girer ve tek bir kötü sorgu bir CPU çekirdeğini dakikalarca kilitleyebilir (ReDoS). Otomata tabanlı motorlar her karakteri bir kez işler; süre satır uzunluğuyla doğrusal kalır. Bu motorların vazgeçtiği şey backreference ve lookaround'dur ve kısıtlar bunlara ihtiyaç olmadığını söylüyor. Gişede her araca bir kez bakan bir görevli gibi: kuyruk ne kadar karışık olursa olsun bekleme süresi öngörülebilir.",
+        "others": {
+          "A": "Önbellek derleme maliyetini düşürür; üstel süre derlemede değil eşleştirme sırasında oluşur.",
+          "C": "Üstel karmaşıklıkta 4 KB çok büyüktür; birkaç düzine karakter bile saniyelerce sürebilir.",
+          "D": "Müşterinin seçtiği örnek satırlar kötü durumu tetikleyen girdiyi içermeyebilir; test bu riski güvenceye almaz.",
+          "E": "`LIKE` yalnızca basit joker karakterleri destekler; müşterilerin istediği regex gücünü karşılamaz."
+        },
+        "tip": "Kullanıcıdan gelen regex'i her zaman güvenilmeyen girdi say; doğrusal süreli bir motor kullanamıyorsan en azından eşleştirme başına zaman ve adım sınırı koy.",
+        "clues": [
+          "backreference ve lookaround desteği gerekmiyor"
+        ]
+      }
+    },
+    {
+      "id": "pl-b-21",
+      "n": 21,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Mehmet'in ekibi, pazarlamacıların `yas > 30 ve (sehir == \"İzmir\" veya puan >= 80)` gibi kurallar yazabildiği bir araç geliştiriyor. Kısıtlar: iç içe parantez ve operatör önceliği desteklenecek; hatalı kuralda hatanın satır ve sütununu gösteren anlaşılır bir mesaj verilecek; kurallar dışarıdan geldiği için keyfi kod çalıştırılamamalı; birkaç bin kural var ve performans kritik değil. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "Kuralı host dilin `eval` fonksiyonuna verip dönen sonucu kullanmak",
+        "B": "Kuralları tek bir büyük regex ile doğrulayıp yakalama gruplarıyla parçalamak",
+        "C": "Lexer ve recursive-descent parser ile kuralı AST'ye çevirip ağacı yorumlamak",
+        "D": "Metni `ve`/`veya` kelimelerinden bölüp parçaları soldan sağa değerlendirmek",
+        "E": "Her kuralı doğrudan makine koduna çeviren bir JIT derleyici yazmak"
+      },
+      "answer": "C",
+      "tags": [
+        "pl.compiler"
+      ],
+      "explain": {
+        "short": "Küçük bir lexer ve recursive-descent parser önceliği ve iç içeliği doğru kurar, konumlu hata mesajı verir ve yalnızca izin verilen işlemleri çalıştırır.",
+        "why": "Parser her token'ın konumunu bildiği için 'satır 1, sütun 14: `)` bekleniyordu' gibi bir mesaj üretebilir; AST'yi yorumlayan kod da yalnızca karşılaştırma ve mantık operatörlerini tanıdığı için dışarıdan gelen kural keyfi kod çalıştıramaz. Birkaç bin kural için ağacı yorumlamak fazlasıyla hızlıdır. Ayşe'nin siparişleri serbest metin yerine alanları belli bir formla alması gibi: form hem hatanın yerini gösterir hem de beklenmeyen bir şeyin içeri sızmasını engeller.",
+        "others": {
+          "A": "`eval` kuralı tam yetkili kod olarak çalıştırır; dışarıdan gelen bir kural dosya silebilir ya da veri sızdırabilir.",
+          "B": "Parantezler keyfi derinlikte iç içe olabilir ve klasik regex bunu tanıyamaz; hatanın yerini anlamlı bildirmek de zordur.",
+          "D": "Düz bölme parantezleri ve önceliği yok sayar; `ve`'nin `veya`'dan önce bağlanması gibi kurallar bozulur.",
+          "E": "Performans kritik değilken JIT büyük karmaşıklık ve güvenlik yüzeyi ekler; hata mesajı ve öncelik kısıtlarını da kendiliğinden çözmez."
+        },
+        "tip": "Kendi küçük dilin gerektiğinde önce gramerini birkaç satırla yaz; her gramer kuralına bir fonksiyon düşen recursive-descent parser, çoğu iş kuralı dili için en okunaklı çözümdür."
+      }
+    },
+    {
+      "id": "pl-b-22",
+      "n": 22,
+      "section": "pl",
+      "level": 401,
+      "passage": null,
+      "stem": "Priya'nın ekibi ağ paketlerini işleyen ve şu an C ile yazılmış bir servisi yeniden yazacak. Kısıtlar: p99 gecikme bütçesi 1 ms ve bellek yönetiminden kaynaklı duraklama kabul edilmiyor; geçmişte use-after-free ve double free açıkları yaşanmış; ekip bu hata sınıfının çalışma anından önce, derleme sırasında yakalanmasını istiyor. Bellek yönetimi için en uygun model hangisidir?",
+      "options": {
+        "A": "Ownership ve borrow kurallarını derleme zamanında denetleyen bir dil kullanmak",
+        "B": "Tracing GC'li bir runtime'a geçip serbest bırakmayı tamamen GC'ye bırakmak",
+        "C": "C'de kalıp elle `malloc`/`free` yönetimini daha sıkı kod incelemesiyle sürdürmek",
+        "D": "Bütün nesneleri çalışma anında reference counting ile yönetmek",
+        "E": "Heap'i hiç kullanmayıp bütün paketleri stack'te sabit boyutlu dizilerde tutmak"
+      },
+      "answer": "A",
+      "tags": [
+        "pl.memory"
+      ],
+      "explain": {
+        "short": "Ownership modeli her değerin tek sahibini ve ödünç alma kurallarını derleyiciye denetletir; use-after-free ve double free derlenmeyen koda dönüşür, GC duraklaması da olmaz.",
+        "why": "Her değerin tek bir sahibi vardır; sahip kapsamdan çıkınca değer o anda serbest bırakılır, yani GC turu ve duraklama yoktur. Sahiplik başka yere taşındıktan sonra eski değişkeni kullanmak ya da bir referans yaşarken değeri bırakmak derleme hatası verir; böylece iki hata sınıfı da production'a ulaşmadan yakalanır. Kiralık araba gibi düşün: anahtar aynı anda tek kişidedir, John anahtarı Can'a verdiyse artık arabayı süremez ve bunu kapıdaki görevli (derleyici) yola çıkmadan engeller.",
+        "others": {
+          "B": "Tracing GC use-after-free'yi önler ama toplama turları 1 ms bütçeyi aşabilen duraklamalar getirir ve kısıta aykırıdır.",
+          "C": "Geçmişteki açıklar zaten bu yöntemle oluştu; kod incelemesi bu hata sınıfını derleme zamanında garanti altına almaz.",
+          "D": "Reference counting hatayı çalışma anında yönetir, derleme zamanında yakalamaz; ayrıca döngüler sızar ve her kopyada sayaç maliyeti vardır.",
+          "E": "Paket boyutları ve sayıları değişkendir; her şeyi stack'te tutmak gerçekçi değildir ve stack'teki verinin adresi yine sarkık (dangling) kalabilir."
+        },
+        "tip": "Ownership'in bedeli öğrenme eğrisi ve çift yönlü liste ya da graf gibi yapıları kurarken borrow checker'la uğraşmaktır; duraklamanın ve bellek hatalarının pahalı olduğu sistem yazılımlarında bu bedel genellikle karşılanır."
+      }
+    }
+  ]
+}

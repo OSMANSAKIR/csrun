@@ -1,0 +1,857 @@
+{
+  "id": "dist-a",
+  "title": "Dağıtık sistemler ve sistem tasarımı · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "dist-a-01",
+      "n": 1,
+      "section": "dist",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir web servisinin 'stateless' tasarlanması, onu yatay ölçeklemeyi (instance ekleyerek büyütmeyi) neden kolaylaştırır?",
+      "options": {
+        "A": "Stateless servis hiç veri saklamadığı için veritabanına ihtiyaç duymaz, her instance tek başına çalışır",
+        "B": "Her instance yalnızca kendi kullanıcılarına hizmet verdiği için load balancer'a gerek kalmaz",
+        "C": "Stateless servis isteği daha az bellekle işlediği için tek makinede çok daha fazla request kaldırır",
+        "D": "Instance'lar oturum bilgisini sürekli birbirine kopyaladığı için hangisine gidildiği önemsizleşir",
+        "E": "Gereken durum dış bir depoda durduğu için herhangi bir instance herhangi bir isteği karşılayabilir"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "Sunucu istekler arasında kullanıcıya dair bir şey hatırlamadığı için instance'lar birbirinin yerine geçebilir; eklemek, çıkarmak ya da birini kaybetmek kimseyi etkilemez.",
+        "why": "Stateless serviste oturum, sepet gibi bilgiler ya istekle birlikte gelir (ör. token) ya da paylaşılan bir depoda (veritabanı, Redis) durur. Bu yüzden load balancer isteği hangi instance'a gönderirse göndersin sonuç aynıdır ve yeni instance eklemek doğrudan kapasite ekler. Bir bankanın gişeleri gibi düşün: Ayşe'nin hesabı merkezi sistemde olduğu için hangi gişeye giderse gitsin işlemi yapılır; hesap bir memurun defterinde dursaydı hep o memuru beklemek zorunda kalırdı.",
+        "others": {
+          "A": "Stateless'ı 'hiç veri yok' sanmak; durum ortadan kalkmaz, instance'ın belleğinden paylaşılan bir depoya taşınır.",
+          "B": "Tam tersi; stateless olunca istekler herhangi bir instance'a dağıtılabilir ve load balancer tam bunun için kullanılır. Kullanıcıyı tek instance'a bağlamak sticky session'dır.",
+          "C": "Kazancı tek makine verimliliği sanmak; stateless olmak bellek kullanımını garanti azaltmaz, asıl kazanç instance'ların birbirinin yerine geçebilmesidir.",
+          "D": "Instance'lar arası durum kopyalama stateful kümeleme tarifidir; stateless instance'lar birbirinden habersizdir ve tam da bu yüzden kolay çoğaltılır."
+        },
+        "tip": "Yeni instance eklendiğinde ya da biri yeniden başladığında 'oturumum kapandı', 'sepetim boşaldı' şikayeti geliyorsa servis gizlice stateful'dur; o durumu paylaşılan bir depoya taşı.",
+        "clues": [
+          "yatay ölçeklemeyi"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-02",
+      "n": 2,
+      "section": "dist",
+      "level": 101,
+      "passage": null,
+      "stem": "Cache-aside (lazy loading) kalıbında bir okuma isteği aradığı veriyi cache'te bulamadığında (cache miss) ne olur?",
+      "options": {
+        "A": "Cache veriyi veritabanından kendisi çekip uygulamaya döner; uygulama veritabanıyla hiç konuşmaz",
+        "B": "İstek hata ile döner; veri ancak bir sonraki yazma işleminde cache'e konur",
+        "C": "Uygulama veriyi veritabanından okur, cache'e yazar ve sonucu döner",
+        "D": "Uygulama veriyi veritabanından okur ama cache'e yazmaz; cache yalnızca yazmalarda dolar",
+        "E": "Cache ilgili tablonun tamamını veritabanından toplu yükler ve isteği ondan sonra yanıtlar"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "Cache-aside'da cache pasif bir depodur; miss olunca veriyi veritabanından okuyup cache'e koyan uygulamanın kendisidir.",
+        "why": "Kalıbın adı buradan gelir: cache uygulamanın 'kenarında' durur, mantık uygulamadadır. Akış önce cache'e bakmak, yoksa veritabanından okumak, sonucu cache'e yazmak ve dönmektir; böylece cache yalnızca gerçekten istenen verilerle dolar. Mehmet'in masasındaki not defteri gibi: bir telefon numarası defterde yoksa rehbere kendisi bakar ve bir dahaki sefere diye deftere yazar; defter kendiliğinden rehberi açmaz.",
+        "others": {
+          "A": "Read-through ile karıştırmak; veriyi cache katmanının kendisinin yüklediği kalıp read-through'dur, cache-aside'da bu işi uygulama yapar.",
+          "B": "Miss'i hata sanmak; miss normal bir durumdur ve veri o an veritabanından okunarak isteğe yanıt verilir.",
+          "D": "Cache'in yalnızca yazma yolunda dolduğu write-through düşüncesiyle karıştırmak; cache-aside'ın temel adımı tam da miss sonrası cache'e yazmaktır.",
+          "E": "Miss'i toplu ön yükleme (warm-up) ile karıştırmak; cache-aside yalnızca istenen anahtarı yükler, tabloyu değil."
+        },
+        "tip": "Kodda 'get, miss ise veritabanından oku, set' üçlüsünü görüyorsan cache-aside'dır; read-through'da bu adımları cache kütüphanesi ya da katmanı üstlenir."
+      }
+    },
+    {
+      "id": "dist-a-03",
+      "n": 3,
+      "section": "dist",
+      "level": 101,
+      "passage": null,
+      "stem": "CAP teoremine göre, düğümler arasında bir network partition (ağ bölünmesi) olduğunda replikalı bir veri sistemi hangi seçimle karşı karşıyadır?",
+      "options": {
+        "A": "Ya consistency ya da partition tolerance'tan vazgeçmek; availability her durumda korunabilir",
+        "B": "Ya düşük latency ya da yüksek throughput sağlamak; bölünmede ikisi birden sağlanamaz",
+        "C": "Ya bazı isteklere yanıt vermeyip tutarlılığı korumak ya da yanıt verip bayat veri riskini almak",
+        "D": "Ya yazmaları ya da okumaları durdurmak; bölünme sürdükçe ikisine aynı anda izin verilemez",
+        "E": "Üç özelliği birden korumak; asıl seçim yalnızca bölünme olmadığı zamanlarda yapılır"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "Bölünmede taraflar birbirinin yazmalarını göremez; sistem ya yanıt vermemeyi (consistency) ya da eski olabilecek veriyle yanıt vermeyi (availability) seçer.",
+        "why": "Bölünme olunca bir düğüm, öbür taraftaki son yazmaları bilemez. İsteğe 'emin değilim' deyip yanıt vermezse tutarlılık korunur ama availability gider; elindeki veriyle yanıt verirse availability korunur ama veri bayat olabilir. İki şubeli bir kütüphane düşün: hat kesildiğinde Can'ın istediği kitabın son kopyasının öbür şubede ödünç verilip verilmediği bilinmez; şube ya ödünç vermeyi durdurur ya da verip aynı kopyanın iki kez verilmesi riskini alır.",
+        "others": {
+          "A": "Partition tolerance'ı vazgeçilebilir bir özellik sanmak; ağ bölünmesi kendiliğinden yaşanır, yok sayılamaz. Seçim consistency ile availability arasındadır.",
+          "B": "CAP'i performans ödünleşimi sanmak; latency bölünme olmayan durumdaki ödünleşimdir (PACELC), throughput ise CAP'in konusu değildir.",
+          "D": "CAP'i okuma-yazma ayrımı sanmak; mesele hangi işlemin durduğu değil, yanıtın en güncel veriyi yansıtıp yansıtmadığıdır.",
+          "E": "Tam tersi; üçünü birden sağlayamamak tam bölünme sırasında geçerlidir. Bölünme yokken consistency ve availability birlikte sağlanabilir."
+        },
+        "tip": "Bir veri deposu için 'CP mi AP mi' sorusu aslında 'ağ bölününce ne yapıyor' sorusudur; dağıtık ortamda bölünmeyi seçmemek diye bir seçenek yoktur.",
+        "clues": [
+          "network partition"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-04",
+      "n": 4,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir ürün servisi write-through cache kullanıyor: her fiyat güncellemesi aynı işlemde hem veritabanına hem cache'e yazılıyor. Ayşe bir ürünün fiyatını 100 TL'den 120 TL'ye güncelliyor; bir saniye sonra John aynı ürünü okuyor. Arada başka işlem ya da hata yoksa John'un okumasında ne olur?",
+      "options": {
+        "A": "Cache miss olur, çünkü güncelleme eski kaydı silmiştir; 120 TL veritabanından okunur",
+        "B": "Cache hit olur ve 120 TL döner; okuma için veritabanına gidilmez",
+        "C": "Cache hit olur ama 100 TL döner; yeni fiyat ancak TTL dolunca cache'e gelir",
+        "D": "Cache atlanır ve 120 TL doğrudan veritabanından okunur; write-through okumaları cache'lemez",
+        "E": "Okuma iki kaynağı karşılaştırmak için hem cache'e hem veritabanına gider ve 120 TL döner"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "Write-through'da yazma yolu cache'i de güncellediği için hemen sonraki okuma yeni değeri doğrudan cache'ten alır.",
+        "why": "Write-through'un amacı cache ile veritabanını yazma anında birlikte güncel tutmaktır; güncelleme bittiğinde cache'te zaten 120 TL vardır. John'un okuması cache'te hit olur ve veritabanına hiç gitmez. Zeynep'in dükkanı gibi: fiyatı değiştirirken hem kasadaki defteri hem vitrindeki etiketi aynı anda değiştirir; müşteri vitrine bakınca doğru fiyatı görür, deftere bakmaya gerek kalmaz.",
+        "others": {
+          "A": "Cache-aside'daki 'yazınca anahtarı sil' yaklaşımıyla karıştırmak; o kalıpta sonraki okuma miss olurdu, write-through ise değeri silmek yerine günceller.",
+          "C": "Cache'in yalnızca TTL ile tazelendiğini sanmak; write-through yeni değeri yazma anında cache'e koyar, TTL'i beklemez.",
+          "D": "Write-through'u okuma yolunda da bir kural sanmak; okumalar cache'ten yapılır, kalıbın tanımladığı şey yazmanın nereye gittiğidir.",
+          "E": "Okumanın tutarlılık için iki kaynağı da kontrol ettiğini sanmak; böyle olsaydı cache'in okuma yükünü azaltma amacı ortadan kalkardı."
+        },
+        "tip": "Write-through yazmadan hemen sonraki okumaların hit olmasını sağlar; bedeli her yazmanın iki sisteme gitmesi ve hiç okunmayacak verinin de cache'e girmesidir.",
+        "clues": [
+          "hem veritabanına hem cache'e yazılıyor"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-05",
+      "n": 5,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir sosyal ağda Elif profil fotoğrafını değiştiriyor ve istek başarılı dönüyor. Sayfayı hemen yenilediğinde eski fotoğrafı görüyor, birkaç saniye sonra yeni fotoğraf beliriyor. Ürün ekibi, diğer kullanıcıların yeni fotoğrafı birkaç saniye geç görmesini sorun saymıyor; yalnızca Elif'in kendi değişikliğini hemen görmesini istiyor. Bu isteği karşılayan en zayıf (en ucuz) garanti hangisidir?",
+      "options": {
+        "A": "Linearizability: her kullanıcının her okumada tamamlanmış en son yazmayı görmesi",
+        "B": "Monotonic reads: aynı kullanıcının önceden gördüğünden daha eski bir değer görmemesi",
+        "C": "Read-your-writes: kullanıcının kendi yaptığı yazmayı sonraki okumalarında görmesi",
+        "D": "Eventual consistency: yazmalar durunca tüm replikaların sonunda aynı değere ulaşması",
+        "E": "Atomicity: fotoğraf güncellemesinin ya tamamen uygulanması ya da hiç uygulanmaması"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "İstenen tam olarak 'kendi yazdığını gör' garantisidir; başka kullanıcılar için gecikmeye izin verildiği için daha güçlü bir modele gerek yoktur.",
+        "why": "Read-your-writes yalnızca yazmayı yapan kullanıcıya söz verir: kendi değişikliğini bir daha kaybetmeyecek. Bu, Elif'in okumalarını bir süre leader'a ya da yazmasını almış bir replikaya yönlendirmekle ucuzca sağlanır. Can bir kafede siparişini değiştirdiğinde kendi fişinde yeni siparişi görmek ister; mutfaktaki herkesin aynı saniyede haberdar olması şart değildir.",
+        "others": {
+          "A": "Gereğinden güçlü garantiyi seçmek; linearizability sorunu çözer ama herkes için en güncel değeri ister, oysa diğer kullanıcılar için gecikme kabul.",
+          "B": "Monotonic reads'i read-your-writes ile karıştırmak; Elif hiç yeni fotoğrafı görüp sonra eskiye dönmedi, sürekli geride kalan bir replikadan okusa da bu garanti ihlal olmaz.",
+          "D": "Eventual consistency'nin ihlal edildiğini sanmak; yeni fotoğraf birkaç saniye sonra geldiği için sistem zaten eventual consistent'tır, sorun bu değildir.",
+          "E": "ACID'deki atomicity ile tutarlılık modellerini karıştırmak; güncelleme yarım kalmamış, sadece okuma eski bir kopyadan yapılmıştır."
+        },
+        "tip": "'Kaydettim ama sayfayı yenileyince eski hâli geldi' şikayeti read-your-writes eksikliğidir; çoğu sistem bunu yazmadan sonraki kısa bir süre kullanıcının okumalarını leader'a yönlendirerek çözer.",
+        "clues": [
+          "yalnızca Elif'in kendi değişikliğini hemen görmesini"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-06",
+      "n": 6,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Leaderless bir key-value deposunda her anahtar N = 5 replikada tutuluyor. Bir yazma, W = 2 replika onaylayınca başarılı sayılıyor. Bir okumanın, başarılı olmuş en son yazmayı tutan en az bir replikaya mutlaka denk gelmesi için okumanın beklediği replika sayısı R en az kaç olmalıdır?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4",
+        "E": "5"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.replication",
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "Okuma ve yazma kümelerinin her zaman kesişmesi için R + W > N gerekir: R + 2 > 5, yani R en az 4.",
+        "why": "En kötü durumda yazma yalnızca 2 replikaya ulaşmıştır ve geri kalan 3 replika eski değeri tutar. Okuma tam o 3 replikayı seçerse yeni değeri kaçırır; 4. replika ise mutlaka yazılmış olanlardan biridir. 5 kişilik bir grupta duyuruyu yalnızca 2 kişi biliyorsa ve kimin bildiğini bilmiyorsan, en kötü ihtimalle bilmeyen 3 kişiye sorduktan sonra 4. kişi kesin bilenlerdendir.",
+        "others": {
+          "A": "Tek replikaya bakmanın yeterli olduğunu sanmak; W = 2 iken 3 replika hâlâ eski değeri tutuyor olabilir.",
+          "B": "R'yi W'ye eşitlemenin yeterli olduğunu sanmak; 2 + 2 = 4, N'den küçük olduğu için iki küme tamamen ayrık olabilir.",
+          "C": "Okumada çoğunluğun her zaman yettiğini sanmak; çoğunluk kuralı yazma da çoğunluk olduğunda işler, burada 3 + 2 = 5 ve kesişim garanti değildir.",
+          "E": "Tüm replikaları okumak gerektiğini sanmak; bu da çalışır ama sorulan en küçük değer değildir ve bir replika çökünce okumalar durur."
+        },
+        "tip": "Quorum ayarında hesap tek satırdır: R + W > N. Yazmayı ucuzlatırsan (küçük W) okumayı pahalılaştırmak zorunda kalırsın.",
+        "clues": [
+          "N = 5",
+          "W = 2"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-07",
+      "n": 7,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir cache kümesinde anahtarlar 4 node'a dağıtılıyor ve kümeye 5. node ekleniyor. Hash değerlerinin düzgün dağıldığını varsayın. Anahtarların yaklaşık yüzde kaçı başka bir node'a taşınır: (1) yerleşim `hash(key) mod N` ile yapılıyorsa, (2) çok sayıda virtual node içeren consistent hashing ile yapılıyorsa?",
+      "options": {
+        "A": "(1) yaklaşık %20 · (2) yaklaşık %20",
+        "B": "(1) yaklaşık %25 · (2) yaklaşık %20",
+        "C": "(1) yaklaşık %80 · (2) yaklaşık %80",
+        "D": "(1) yaklaşık %80 · (2) yaklaşık %20",
+        "E": "(1) yaklaşık %100 · (2) yaklaşık %25"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "mod N'de anahtar ancak h mod 4 ile h mod 5 tesadüfen eşitse yerinde kalır (yaklaşık %20), yani %80'i taşınır; consistent hashing'de yeni node yalnızca kendi payını, beşte birini alır.",
+        "why": "h mod 4 ve h mod 5 değerleri her 20 sayıda bir tekrarlanır ve yalnızca 0, 1, 2, 3 kalanlarında eşittir; bu yüzden 20 anahtardan 4'ü yerinde kalır. Consistent hashing'de ise yeni node halkadaki bazı aralıkları devralır; çok sayıda virtual node ile beş node eşit pay aldığı için toplamın beşte biri yeni node'a geçer, gerisi hiç kıpırdamaz. 4 kasalı bir markette sırayı 'bilet no mod kasa sayısı' ile dağıtırsan 5. kasa açılınca neredeyse herkes kasa değiştirir; oysa her kasadan birkaç kişiyi yeni kasaya yollamak yeterdi.",
+        "others": {
+          "A": "Consistent hashing'in avantajını mod N'ye de atfetmek; mod N'de N değişince neredeyse her anahtarın kalanı değişir.",
+          "B": "mod N'de yalnızca bir eski node'un payının taşındığını sanmak; kalan hesabı N değişince bütün anahtarlar için yeniden yapılır.",
+          "C": "Consistent hashing'in de halkayı baştan dağıttığını sanmak; yeni node sadece komşu aralıkları alır, diğer anahtarların yeri değişmez.",
+          "E": "Yeni node'un bir eski node'un payını (1/4) tamamen devraldığını ve mod N'de hiçbir anahtarın yerinde kalmadığını sanmak; paylar beşe eşit bölünür ve mod N'de yaklaşık %20 yerinde kalır."
+        },
+        "tip": "mod N ile node eklemek cache'i bir anda neredeyse tamamen soğutup veritabanına dalga gönderir; dağıtık cache client'larının consistent hashing kullanmasının sebebi budur.",
+        "clues": [
+          "hash(key) mod N"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-08",
+      "n": 8,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir haber sitesinde en çok okunan makale cache-aside ile 60 saniye TTL'le cache'leniyor. Makale saniyede 3.000 kez isteniyor ve veritabanından üretilmesi 400 ms sürüyor. TTL her dolduğunda veritabanı CPU'su birkaç saniyeliğine %100'e çıkıyor; cache sunucusunda bol boş bellek var. Sorunu doğrudan çözen değişiklik hangisidir?",
+      "options": {
+        "A": "TTL'i 10 saniyeye indirip cache'teki makalenin daha sık ve küçük adımlarla tazelenmesini sağlamak",
+        "B": "Miss olduğunda anahtar başına tek isteği veritabanına gönderip diğerlerini onun sonucunu beklemeye almak",
+        "C": "Uygulama sunucusu sayısını artırıp gelen istekleri daha çok instance arasında paylaştırmak",
+        "D": "Veritabanı connection pool'unu büyütüp aynı anda gelen sorguların sırada beklemeden çalışmasını sağlamak",
+        "E": "Cache sunucusunun belleğini artırıp makalenin eviction ile cache'ten düşmesini engellemek"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "TTL dolunca değer yeniden üretilene kadar gelen yaklaşık 1.200 isteğin hepsi aynı sorguyu atıyor (cache stampede); anahtar başına tek sorguya izin vermek bunu bire indirir.",
+        "why": "400 ms'lik üretim süresinde saniyede 3.000 istekten yaklaşık 1.200'ü miss görür ve her biri veritabanına aynı sorguyu yollar. Request coalescing (single-flight) ya da anahtar başına bir kilitle yalnızca ilk istek sorguyu çalıştırır, diğerleri onun sonucunu paylaşır. Ofiste kahve bittiğinde 20 kişinin aynı anda makineye koşması yerine Emre demlerken diğerlerinin beklemesi gibi.",
+        "others": {
+          "A": "Daha sık tazelemenin yükü dağıtacağını sanmak; aynı yığılma 60 saniye yerine her 10 saniyede bir yaşanır, sorun sıklaşır.",
+          "C": "Darboğazı uygulama katmanında sanmak; daha çok instance aynı anda daha çok sorguyu veritabanına gönderir.",
+          "D": "Darboğazı bağlantı sayısında sanmak; havuzu büyütmek aynı sorgunun yüzlerce kopyasını aynı anda çalıştırıp CPU'yu daha da zorlar.",
+          "E": "Makalenin bellek yetersizliğinden düştüğünü sanmak; kökte bellek bol ve düşüş TTL'den kaynaklanıyor."
+        },
+        "tip": "Popüler bir anahtarın TTL'inin dolması bir yük olayıdır; single-flight, süre dolmadan arka planda yenileme ve TTL'e rastgele sapma eklemek standart korumalardır.",
+        "clues": [
+          "TTL her dolduğunda",
+          "bol boş bellek"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-09",
+      "n": 9,
+      "section": "dist",
+      "level": 201,
+      "passage": null,
+      "stem": "Leader-follower replication kullanan bir sistemde replication asenkron: leader yazmayı kendi diskine yazınca client'a başarı dönüyor, follower'lara sonra gönderiyor. Leader, Can'ın siparişi için başarı döndükten 50 ms sonra, sipariş hiçbir follower'a ulaşmadan kalıcı olarak çöküyor ve bir follower yeni leader seçiliyor. Can'ın siparişine ne olur?",
+      "options": {
+        "A": "Yeni leader eski leader'ın log'unu ağ üzerinden okuyup siparişi kendi kaydına ekler",
+        "B": "Client başarı yanıtı aldığı için sipariş zaten tüm replikalarda kalıcı olarak kayıtlıdır",
+        "C": "Seçim, eski leader'ın onayladığı yazmalar kopyalanana kadar bekletildiği için sipariş korunur",
+        "D": "Sipariş yeni leader'da bulunmaz; client başarı almış olsa da bu yazma kaybolmuştur",
+        "E": "Follower'lar client isteklerini de kaydettiği için yeni leader siparişi kendisi yeniden üretir"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.replication"
+      ],
+      "explain": {
+        "short": "Asenkron replication'da 'başarı' yalnızca leader'ın diskine yazıldı demektir; leader kopyalamadan kaybolursa onaylanmış yazma da kaybolur.",
+        "why": "Follower'lar siparişi hiç görmediği için yeni leader'ın geçmişinde o kayıt yoktur. Eski leader bir gün geri dönse bile, yeni leader'ın geçmişiyle çelişen bu yazma genellikle atılır. Bir şubedeki memurun işlemi kendi defterine yazıp merkeze bildiremeden ayrılması gibi: Mehmet makbuzunu almıştır ama merkezin kayıtlarında öyle bir işlem yoktur.",
+        "others": {
+          "A": "Çöken leader'ın verisine hâlâ erişilebileceğini sanmak; kökte leader kalıcı olarak kaybolmuş, okunacak bir log yok.",
+          "B": "Başarı yanıtını tüm replikalara yazıldı sanmak; asenkron modda onay yalnızca leader'ın kendi yazmasını kapsar.",
+          "C": "Failover'ın kopyalama bitene kadar beklediğini sanmak; kopyalanacak kaynak zaten çökmüş ve kökte yeni leader seçilmiş.",
+          "E": "Follower'ların client isteklerini doğrudan aldığını sanmak; leader-follower modelinde yazmalar yalnızca leader'a gelir, follower'lar onun gönderdiğini uygular."
+        },
+        "tip": "Asenkron replication'da failover, son onaylanmış birkaç yazmayı kaybetme riski taşır; bu kabul edilemiyorsa en az bir follower'a senkron yazman gerekir.",
+        "clues": [
+          "asenkron",
+          "hiçbir follower'a ulaşmadan"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-10",
+      "n": 10,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir servis cache-aside kullanıyor; güncellemelerde önce cache'teki anahtarı siliyor, ardından veritabanını güncelliyor. Okumalar ve yazmalar aynı tek veritabanı sunucusuna, cache işlemleri tek bir cache sunucusuna gidiyor. Zaman zaman, güncelleme başarıyla bittiği ve veritabanında yeni değer durduğu hâlde cache'te eski değer TTL dolana kadar (1 saat) kalıyor. Loglara göre silme komutları her seferinde başarılı ve sorun yalnızca anahtarın yoğun okunduğu anlarda görülüyor. En olası sebep hangisidir?",
+      "options": {
+        "A": "Silme ile veritabanı güncellemesi arasında gelen bir okuma miss görüyor, eski değeri okuyup cache'e geri yazıyor",
+        "B": "Cache, silinen anahtarı kendi başına veritabanından yeniden yükleyip TTL süresince tutmaya devam ediyor",
+        "C": "Silme komutu bir sonraki expiry döngüsüne kadar ertelendiği için anahtar fiilen hemen silinmiyor",
+        "D": "Yoğun okunan anahtarları LRU politikası koruduğu için açıkça gönderilen silme komutu uygulanmıyor",
+        "E": "İki eşzamanlı güncellemeden geç kalanı veritabanına eski değeri yazdığı için cache de eskiyi alıyor"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "Klasik cache-aside yarışı: anahtar silindikten sonra ama veritabanı güncellenmeden önce gelen okuma eski değeri cache'e geri koyar ve bu değer TTL boyunca kalır.",
+        "why": "Sıra şöyle işler: yazan istek anahtarı siler, okuyan istek miss görür ve veritabanından henüz değişmemiş değeri okur, yazan istek veritabanını günceller, okuyan istek elindeki eski değeri cache'e yazar. Bu pencere yalnızca okuma yoğunken dolar; bu yüzden sorun ara sıra görülür. Ayşe vitrindeki fiyat etiketini söküp depoya yeni etiketi almaya gittiğinde, arada gelen bir çalışanın eski fiyat listesine bakıp vitrine eski etiketi geri asması gibi.",
+        "others": {
+          "B": "Cache-aside'ı read-through sanmak; bu kalıpta cache kendi başına veritabanını okumaz, cache'e değeri yazan her zaman uygulamadır.",
+          "C": "Açık silmeyi TTL ile dolan anahtarların tembel temizliğiyle karıştırmak; silme komutu anında uygulanır, loglar da başarılı olduğunu gösteriyor.",
+          "D": "Eviction ile açık silmeyi karıştırmak; LRU yalnızca bellek dolunca neyin atılacağına karar verir, gönderilen silme komutunu engellemez.",
+          "E": "Sorunu veritabanındaki lost update sanmak; kökte veritabanında yeni değerin durduğu açıkça söyleniyor, bayatlık yalnızca cache'te."
+        },
+        "tip": "Cache-aside'da sıra 'önce veritabanını güncelle, sonra cache'i sil' olmalı; bu yarışı tamamen bitirmez ama pencereyi çok daraltır, kalan riski kısa bir TTL sınırlar.",
+        "clues": [
+          "önce cache'teki anahtarı siliyor, ardından veritabanını güncelliyor",
+          "yoğun okunduğu anlarda"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-11",
+      "n": 11,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir e-ticaret uygulaması load balancer arkasında 6 instance ile çalışıyor; LB sticky session kullanıyor ve kullanıcının sepeti, bağlı olduğu instance'ın belleğinde tutuluyor. İki şikayet var: bir instance çöktüğünde o instance'taki kullanıcıların sepeti boşalıyor; autoscaling yeni instance eklediğinde yeni instance uzun süre neredeyse boş kalırken eski instance'lar yüklü kalmaya devam ediyor. İki belirtiyi birlikte en iyi açıklayan hangisidir?",
+      "options": {
+        "A": "Sepet instance'ın belleğine bağlı; kullanıcılar taşınamadığı için durum instance'la gidiyor, yük de yeniden dağılmıyor",
+        "B": "LB'nin round-robin algoritması yeni instance'ları sıraya geç alıyor; sepet kaybı ise bundan bağımsız bir bellek sızıntısı",
+        "C": "Instance'lar arası sepet senkronizasyonu yavaş olduğu için yeni instance, veriyi alana kadar trafik almıyor",
+        "D": "Sağlık kontrolü yeni instance'ı uzun süre hazır saymadığı için trafik gitmiyor; sepetler de TTL ile siliniyor",
+        "E": "Yeni instance'ın cache'i soğuk olduğu için LB onu bilerek az kullanıyor; sepetler de soğuk cache yüzünden kayboluyor"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "İki belirti de aynı kökten gelir: durum instance'ın belleğinde olduğu için kullanıcı o instance'a mahkûmdur; instance ölünce durum gider, yeni instance da mevcut kullanıcıları devralamaz.",
+        "why": "Sticky session, durumu instance'ta tutmanın zorunlu sonucudur: kullanıcı başka instance'a giderse sepeti orada yoktur. Bu yüzden LB mevcut oturumları taşıyamaz; yeni instance yalnızca yeni gelen kullanıcıları alır ve eskiler yüklü kalır. Sepet paylaşılan bir depoya (Redis, veritabanı) taşınırsa her iki sorun birlikte kaybolur. Kişisel dolabı olan bir spor salonu düşün: John'un eşyaları 3 numaralı dolapta duruyorsa hep oraya gitmek zorundadır; dolap kırılırsa eşyalar gider, yeni dolaplar açılsa da kimse eşyasını taşıyamaz.",
+        "others": {
+          "B": "İki belirtiye iki ayrı sebep aramak; ortak kök daha basit ve tutarlı bir açıklamadır, round-robin de yeni instance'ı sıraya geç almaz.",
+          "C": "Instance'lar arasında senkronizasyon olduğunu varsaymak; sepet yalnızca tek instance'ın belleğinde, kopyalanan bir şey yok.",
+          "D": "Sorunu sağlık kontrolü ayarına bağlamak; yeni instance trafik alıyor ama yalnızca yeni oturumları, ayrıca TTL çöken instance'taki kaybı açıklamaz.",
+          "E": "Soğuk cache'i suçlamak; LB cache sıcaklığına bakmaz ve sepet bir cache değil, kalıcı olması beklenen kullanıcı durumudur."
+        },
+        "tip": "Sticky session çoğu zaman bir çözüm değil, instance'ta durum tutulduğunun belirtisidir; durumu dışarı taşıdığında autoscaling ve rolling deploy kendiliğinden sorunsuz hâle gelir.",
+        "clues": [
+          "sticky session",
+          "instance'ın belleğinde tutuluyor"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-12",
+      "n": 12,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "İki veri deposu karşılaştırılıyor. X, her yazmayı üç bölgedeki replikaların onayını bekledikten sonra kabul ediyor; yazma latency'si 120 ms. Y, yazmayı yerel bölgede onaylayıp diğer bölgelere arka planda gönderiyor; latency 5 ms, ama başka bölgeden okuyan biri değişikliği bir süre göremeyebiliyor. Bu fark ağ bölünmesi olmayan normal çalışmada ölçülüyor. PACELC bu farkı nasıl adlandırır?",
+      "options": {
+        "A": "İkisi de CAP'e göre CP sistemdir; aradaki fark yalnızca donanım ve ağ hızından gelir",
+        "B": "Bölünme yokken X latency yerine consistency'yi (EC), Y consistency yerine latency'yi (EL) seçiyor",
+        "C": "X availability'yi, Y ise partition tolerance'ı seçiyor; PACELC tam olarak bu ikisi arasındaki tercihi anlatır",
+        "D": "X bölünme sırasında consistency'yi (PC), Y bölünme sırasında availability'yi (PA) seçiyor",
+        "E": "Aradaki fark throughput farkıdır; PACELC'teki L harfi yük (load) dengelemeyi temsil eder"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "PACELC'in ikinci yarısı (Else: Latency ya da Consistency), bölünme yokken bile replikaları beklemenin latency'ye mal olduğunu söyler; X EC, Y EL tarafındadır.",
+        "why": "PACELC şöyle okunur: bölünme (P) varsa availability ile consistency arasında seç; yoksa (E) latency ile consistency arasında seç. CAP yalnızca bölünme anını konuşur; oysa sistemlerin çoğu zamanı bölünmesiz geçer ve günlük deneyimi bu ikinci tercih belirler. Priya üç şehirdeki ortağının onayını almadan sözleşme imzalamıyor, yavaş ama herkes aynı metni biliyor; Emre önce imzalayıp sonra haber veriyor, hızlı ama ortakları bir süre eski metni sanıyor.",
+        "others": {
+          "A": "Farkı donanıma bağlamak; 120 ms'yi doğuran şey bölgeler arası onayı beklemek, yani bilinçli bir tasarım tercihidir.",
+          "C": "CAP harflerini yanlış eşlemek; partition tolerance seçilen bir özellik değildir ve bu ölçüm bölünme olmadan yapılmıştır.",
+          "D": "Normal çalışmadaki davranıştan bölünme davranışını çıkarmak; kök bölünme anında ne olduğunu söylemiyor, ölçülen fark 'else' tarafına aittir.",
+          "E": "L harfini yanlış yorumlamak; L latency'dir ve fark tek bir yazmanın ne kadar beklediğiyle ilgilidir, toplam iş miktarıyla değil."
+        },
+        "tip": "Bir veri deposunu seçerken 'bölünmede ne yapıyor' kadar 'normal günde her yazma kaç replikayı bekliyor' diye de sor; faturayı çoğu zaman ikincisi keser.",
+        "clues": [
+          "ağ bölünmesi olmayan normal çalışmada"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-13",
+      "n": 13,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Leaderless bir depoda N = 3, W = 2, R = 2 ayarlı, yani R + W > N. Bir ağ kesintisi sırasında depo, yazmaları kabul etmeye devam etmek için anahtarın asıl üç replikası yerine geçici olarak başka düğümlere yazıyor; kesinti bitince bu düğümler veriyi asıl replikalara aktaracak (sloppy quorum ve hinted handoff). Kesinti biter bitmez Zeynep, kesinti sırasında başarıyla yazılmış bir değeri okuyor ve eski değeri görüyor. En doğru açıklama hangisidir?",
+      "options": {
+        "A": "R + W > N olduğu için bu imkânsızdır; eski değer ancak depodaki bir yazılım hatasıyla görülebilir",
+        "B": "Yazma asıl replikalara değil geçici düğümlere gittiği için okuma quorum'u onunla kesişmeyebilir",
+        "C": "R = 2 yetersizdir; R + W > N kuralı kesişimi yalnızca okuma tüm replikalara gittiğinde garanti eder",
+        "D": "W = 2 yazmanın onaydan sonra asenkron uygulandığı anlamına gelir; her okuma bir süre eski değeri görebilir",
+        "E": "Hinted handoff, değeri asıl replikalara aktarırken eski sürümle değiştirdiği için yeni değer kaybolmuştur"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.replication",
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "R + W > N garantisi okuma ve yazmanın aynı N replika kümesinde yapıldığını varsayar; sloppy quorum'da yazma bu kümenin dışına gittiği için kesişim garantisi aktarım bitene kadar geçerli değildir.",
+        "why": "Kesinti sırasında yazmayı onaylayan iki düğüm anahtarın asıl replikaları değildi. Zeynep'in okuması asıl replikalardan ikisine gider ve bunlar yeni değeri henüz almamıştır; hinted handoff veriyi aktardığında okuma yeni değeri görmeye başlar. Mehmet'in mektubu, kendi kapısı kilitli olduğu için komşusuna bırakılmış gibi: postacı 'teslim edildi' der ama Mehmet kendi posta kutusuna bakınca komşu getirene kadar mektubu bulamaz.",
+        "others": {
+          "A": "Kuralı koşulsuz garanti sanmak; R + W > N yalnızca iki kümenin aynı N replika içinden seçildiği durumda kesişim sağlar.",
+          "C": "Kesişim için tüm replikaları okumak gerektiğini sanmak; normal durumda 2 + 2 > 3 kesişimi zaten garanti eder, sorun R'nin küçüklüğü değil.",
+          "D": "W'nin anlamını karıştırmak; W = 2, yazmanın onaydan önce iki replikada uygulandığı anlamına gelir.",
+          "E": "Handoff'un veriyi bozduğunu sanmak; sorun aktarımın henüz bitmemiş olmasıdır, değer kaybolmamış, sadece yerinde değildir."
+        },
+        "tip": "Sloppy quorum yazma availability'sini artırır ama kesinti sırasında ve hemen sonrasında quorum okumasının en güncel değeri göreceği garantisini askıya alır; bunu bilerek aç.",
+        "clues": [
+          "asıl üç replikası yerine geçici olarak başka düğümlere yazıyor"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-14",
+      "n": 14,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir yorum servisi okumaları her istekte rastgele seçilen bir replikadan yapıyor; replikalar leader'ın birkaç saniye gerisinde olabiliyor. Mehmet sayfayı yeniliyor ve yeni bir yorum görüyor; tekrar yenilediğinde yorum kayboluyor, bir sonrakinde yeniden beliriyor. Mehmet yorumu yazan kişi değil. Okuma yükü tek bir leader'ın kaldıramayacağı kadar yüksek ve yazma latency'si artırılamaz. Bu davranışı engellemenin en hedefli yolu hangisidir?",
+      "options": {
+        "A": "Read-your-writes sağlamak: kullanıcının kendi yazdığı yorumları bir süre leader'dan okutmak",
+        "B": "Tüm okumaları leader'a yönlendirip replikaları yalnızca yedek olarak tutmak",
+        "C": "Replication'ı senkron yapıp her yazmanın tüm replikalara ulaşmasını beklemek",
+        "D": "Yorumlara zaman damgası ekleyip istemcide en yeniden eskiye sıralayarak göstermek",
+        "E": "Monotonic reads sağlamak: kullanıcının okumalarını hep aynı replikaya yönlendirmek"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "Görünüp kaybolma, aynı kullanıcının önce güncel sonra geride bir replikadan okumasıdır; monotonic reads tam olarak 'gördüğünden geriye gitme' garantisidir.",
+        "why": "Replikalar farklı hızlarda ilerlediği için rastgele seçim Mehmet'i bir istekte önde, sonrakinde geride bir replikaya götürür ve zaman geriye akıyormuş gibi görünür. Kullanıcıyı aynı replikaya sabitlemek ya da gördüğü sürümü hatırlayıp daha geride bir replikadan okutmamak bunu çözer; diğer replikalar okuma yükünü taşımaya devam eder. Gazeteyi her sabah farklı bayiden alan Elif bazen dünün gazetesini bulur; hep aynı bayiden alsa en azından geriye gitmez.",
+        "others": {
+          "A": "Read-your-writes ile karıştırmak; bu garanti yalnızca yazan kişiyi korur, Mehmet ise yorumu yazmadı.",
+          "B": "Sorunu çözen ama kısıtı çiğneyen yolu seçmek; kökte okuma yükünün tek leader'a sığmadığı söyleniyor.",
+          "C": "Sorunu çözen ama kısıtı çiğneyen yolu seçmek; senkron replication yazma latency'sini artırır, bu da kökte yasaklanmış.",
+          "D": "Sıralamayı görünürlük sanmak; geride kalan replikada yorum hiç yoktur, istemcide sıralamak eksik veriyi geri getirmez."
+        },
+        "tip": "'Bazen görünüyor bazen görünmüyor' şikayeti genellikle replikalar arasında rastgele okumadır; en ucuz çözüm kullanıcıyı bir replikaya sabitlemektir.",
+        "clues": [
+          "rastgele seçilen bir replikadan",
+          "Mehmet yorumu yazan kişi değil"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-15",
+      "n": 15,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir ürün detay API'sinin yanıtları cache-aside ile cache'leniyor; cache anahtarı isteğin query string dahil tam URL'si. Trafiğin çoğu, her alıcıya farklı bir `ref` parametresi ekleyen e-posta kampanyalarından geliyor (`/products/42?ref=a81f3c`). Cache'te bol boş bellek var, TTL 10 dakika, ürün bilgisi günde bir kez güncelleniyor ve yanıt kullanıcıya göre değişmiyor. Buna rağmen hit oranı %3. En olası sebep hangisidir?",
+      "options": {
+        "A": "Her `ref` değeri ayrı bir anahtar oluşturduğu için aynı ürünün anahtarları neredeyse hiç tekrar etmiyor",
+        "B": "TTL çok kısa olduğu için değerlerin süresi, aynı ürün yeniden istenmeden önce doluyor ve cache boşalıyor",
+        "C": "Bellek dolduğu için LRU eviction yeni yazılan anahtarları hemen cache'ten atıyor",
+        "D": "Cache-aside ilk istekte cache'i doldurmadığı için her ürünün ilk birkaç isteği miss oluyor",
+        "E": "Ürün bilgisi her güncellendiğinde anahtarlar invalidate edildiği için cache sürekli boşalıyor"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "Anahtar yanıtı değiştirmeyen bir parametreyi içerdiği için aynı veri binlerce farklı anahtar altında saklanıyor ve neredeyse her istek ilk kez görülen bir anahtara gidiyor.",
+        "why": "Cache yalnızca aynı anahtar tekrar istendiğinde işe yarar. `ref` her alıcıda farklı olduğu için 42 numaralı ürün için bile her istek yeni bir anahtardır; yanıt aynı olsa da cache bunu bilemez. Çözüm anahtarı yanıtı gerçekten etkileyen parçalardan, burada yalnızca ürün kimliğinden kurmak. Kütüphanede aynı kitabı her okurun adıyla ayrı rafa koymak gibi: Can kitabı ararken kendi adının rafına bakar ve hep boş bulur.",
+        "others": {
+          "B": "TTL'i suçlamak; ürün bilgisi günde bir kez değişiyor ve popüler bir ürün 10 dakikada defalarca istenir, anahtar aynı olsaydı hit olurdu.",
+          "C": "Belleği suçlamak; kökte bol boş bellek olduğu söyleniyor, eviction devreye girmez.",
+          "D": "Cache-aside'ın davranışını yanlış bilmek; ilk miss'te değer cache'e yazılır, ikinci istekten itibaren hit beklenir.",
+          "E": "Invalidation'ı suçlamak; güncelleme günde bir kez, bu %97 miss'i açıklayamaz."
+        },
+        "tip": "Hit oranı düşükse önce anahtar kardinalitesine bak: anahtarda kullanıcı, oturum, zaman damgası ya da takip parametresi varsa cache fiilen devre dışıdır.",
+        "clues": [
+          "query string dahil tam URL'si",
+          "her alıcıya farklı bir `ref` parametresi"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-16",
+      "n": 16,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir cache kümesi 4 fiziksel node ile consistent hashing kullanıyor; her node halkaya yalnızca tek bir nokta olarak yerleştirilmiş. İzlemede bir node'un anahtarların yaklaşık %45'ini, bir diğerinin %8'ini tuttuğu görülüyor. Hash fonksiyonu anahtarları halka üzerinde düzgün dağıtıyor ve istekler anahtarlar arasında eşit dağılıyor. Dengesizliğin sebebi ve standart çözüm hangisidir?",
+      "options": {
+        "A": "Hash fonksiyonu yeterince iyi değil; kriptografik bir hash'e geçmek node'ların payını kendiliğinden eşitler",
+        "B": "Tek noktalar halkayı eşitsiz aralıklara bölüyor; her node'u çok sayıda virtual node ile yerleştirmek payları eşitler",
+        "C": "Consistent hashing doğası gereği dengesizdir; `hash(key) mod N`'ye dönmek tek kalıcı çözümdür",
+        "D": "Bazı anahtarlar çok popüler; bu anahtarları birden çok node'a kopyalamak yükü ve dengesizliği giderir",
+        "E": "Node sayısı az; tek bir node daha eklemek dengesizliği kendiliğinden ortadan kaldırır"
+      },
+      "answer": "B",
+      "tags": [
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "Node başına tek nokta varken her node'un payı, rastgele düşen dört noktanın arasındaki aralık kadardır ve bu aralıklar çok farklı olabilir; çok sayıda virtual node bu rastgeleliği ortalar.",
+        "why": "Halkaya rastgele atılan dört nokta halkayı nadiren dört eşit parçaya böler; anahtarlar düzgün dağılsa da büyük aralığa düşen node fazla anahtar alır. Her fiziksel node'u halkaya yüzlerce noktayla yerleştirince her node'un payı birçok küçük aralığın toplamı olur ve ortalamaya yaklaşır. Bir pastayı gözü kapalı dört kesikle bölersen dilimler çok farklı çıkar; pastayı yüz küçük parçaya bölüp herkese rastgele yirmi beşer parça verirsen paylar neredeyse eşitlenir.",
+        "others": {
+          "A": "Sorunu hash kalitesinde aramak; kökte hash'in düzgün dağıttığı söyleniyor, dengesizlik anahtarların değil node noktalarının yerleşiminden geliyor.",
+          "C": "Consistent hashing'i özünde dengesiz sanmak; virtual node'larla dengelenir, mod N ise node eklenip çıkarılınca anahtarların çoğunu taşır.",
+          "D": "Hot key sorunuyla karıştırmak; burada ölçülen istek değil anahtar sayısı ve istekler eşit dağılıyor.",
+          "E": "Daha fazla node'un kendiliğinden denge getireceğini sanmak; tek noktalı beş node da halkayı eşit olmayan beş aralığa böler."
+        },
+        "tip": "Consistent hashing kullanan hemen her sistem node başına onlarca ya da yüzlerce virtual node koyar; ayrıca güçlü bir makineye daha çok virtual node vererek ağırlıklı dağıtım yapılabilir.",
+        "clues": [
+          "yalnızca tek bir nokta olarak",
+          "düzgün dağıtıyor"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-17",
+      "n": 17,
+      "section": "dist",
+      "level": 301,
+      "passage": null,
+      "stem": "Leader-follower bir kümede leader, ağ bölünmesi yüzünden diğer düğümlerden kopuyor ama bazı client'larla bağlantısı sürüyor ve onlardan yazma kabul etmeye devam ediyor. Diğer taraf bir follower'ı yeni leader seçiyor ve o da yazma kabul ediyor. Bölünme bittiğinde bazı kayıtların iki farklı ve çelişen sürümü bulunuyor. Kök neden ve onu önleyen mekanizma hangisidir?",
+      "options": {
+        "A": "Eski leader devrildiğini bilmeden yazma aldı; yazmaları çoğunluk onayına ya da fencing token kontrolüne bağlamak önler",
+        "B": "Yeni leader seçimi çok hızlı yapıldı; failover zaman aşımını uzatmak iki leader oluşmasını her koşulda tamamen önler",
+        "C": "Client'lar yanlış düğüme bağlandı; DNS kayıtlarının TTL'ini kısaltmak çelişkili yazmaları önler",
+        "D": "İki leader'ın saatleri farklıydı; saatleri NTP ile senkronize etmek çelişkili sürümlerin oluşmasını önler",
+        "E": "Birleştirme yanlış yapıldı; çelişkiler en yeni zaman damgasını seçerek veri kaybı olmadan çözülebilir"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.replication"
+      ],
+      "explain": {
+        "short": "Bu bir split brain'dir: iki düğüm aynı anda kendini leader sanıp yazma kabul etti. Yazmanın çoğunluk onayı istemesi ya da eski epoch'tan gelen yazmaların reddedilmesi azınlıktaki eski leader'ı etkisiz kılar.",
+        "why": "Eski leader kendi bakış açısından hiçbir şey olmadığını sanır ve yazma almaya devam eder. Yazma için çoğunluk onayı gerekiyorsa azınlıkta kalan eski leader hiçbir yazmayı tamamlayamaz; her seçimde artan bir epoch numarası (fencing token) kullanılırsa depolama katmanı eski numaralı yazmaları reddeder. Görevden alınan bir müdürün haberi olmadan imza atmaya devam etmesi gibi: çözüm, her imzada güncel yetki numarasının kontrol edilmesidir.",
+        "others": {
+          "B": "Zaman aşımlarının split brain'i bitirdiğini sanmak; uzun bir GC duraklaması ya da ağ gecikmesi her zaman zaman aşımından uzun sürebilir, bu yalnızca olasılığı azaltır.",
+          "C": "Sorunu istemci yönlendirmesine bağlamak; client hangi düğüme bağlanırsa bağlansın, kendini leader sanan düğüm yazmayı kabul ettiği sürece çelişki oluşur.",
+          "D": "Çelişkiyi saat farkı sanmak; saatler kusursuz olsa da iki leader aynı kayda farklı yazmalar kabul ederdi.",
+          "E": "Last-write-wins'i kayıpsız sanmak; en yeni zaman damgasını seçmek diğer taraftaki onaylanmış yazmaları sessizce siler."
+        },
+        "tip": "Leader seçimi kullanan her sistemde 'eski leader geri gelirse ne yazabilir' sorusunu sor; cevap 'hiçbir şey' değilse fencing token eksiktir.",
+        "clues": [
+          "yazma kabul etmeye devam ediyor"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-18",
+      "n": 18,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir API, kullanıcı başına dakikada 100 istek sınırını her instance'ın belleğindeki sayaçlarla uyguluyor. Servis, round-robin load balancer arkasında autoscaling ile 3 ile 30 arasında instance'a ölçekleniyor ve instance'lar gün içinde sık sık eklenip çıkarılıyor. Sınır müşterilere sözleşmeyle taahhüt edilmiş ve %5'ten fazla aşılmamalı; istek başına birkaç milisaniyelik ek latency kabul edilebilir. En uygun karar hangisidir?",
+      "options": {
+        "A": "Her instance'taki sınırı, 100'ü o anki instance sayısına bölerek dinamik olarak ayarlamak",
+        "B": "LB'yi kullanıcı kimliğine göre sticky yapıp her kullanıcının sayacını tek bir instance'ta tutmak",
+        "C": "Sınırı sunucu yerine istemci tarafında, mobil ve web uygulamalarının içinde uygulatmak",
+        "D": "Instance'ların sayaçlarını dakikada bir birbirine yayınlayıp toplamı yerel olarak hesaplamak",
+        "E": "Sayaçları tüm instance'ların eriştiği paylaşımlı bir depoda atomik artırma ile tutmak"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.scaling"
+      ],
+      "explain": {
+        "short": "Sayaç instance'a bağlı kaldıkça toplam görülemez; tek bir paylaşımlı sayacı atomik artırmak, instance sayısı ne olursa olsun sınırı doğru uygular ve birkaç ms'lik bedeli kabul edilmiş.",
+        "why": "Round-robin'de bir kullanıcının istekleri tüm instance'lara dağılır; her instance kendi 100'ünü saydığı için 30 instance'ta kullanıcı dakikada 3.000 isteğe kadar çıkabilir. Paylaşımlı bir depoda (ör. Redis) kullanıcı başına sayacı atomik artırmak, isteği hangi instance alırsa alsın aynı sayacı günceller; eklenip çıkarılan instance'lar sayacı etkilemez. Bir konser salonunun beş kapısında ayrı ayrı sayım yapmak yerine tüm kapıların aynı turnike sayacına bağlanması gibi: Zeynep hangi kapıdan girerse girsin salon kapasitesi doğru tutulur.",
+        "others": {
+          "A": "Yükün kullanıcı başına eşit bölüneceğini sanmak; bir kullanıcının dakikada 100 isteği 30 instance'a eşit dağılmaz, sayı sürekli değişir ve hata %5'i rahatça aşar.",
+          "B": "Sticky'nin sayacı koruduğunu sanmak; instance eklenip çıkarıldıkça kullanıcılar başka instance'a kayar ve sayaçları sıfırdan başlar.",
+          "C": "Güven sınırını unutmak; istemci değiştirilebilir ya da API doğrudan çağrılabilir, sözleşmeli bir sınır istemciye bırakılamaz.",
+          "D": "Periyodik senkronizasyonun yeterli olduğunu sanmak; bir dakikalık gecikme içinde kullanıcı her instance'tan ayrı ayrı 100 istek geçirebilir."
+        },
+        "tip": "Instance'ın belleğindeki her sayaç, kilit ya da kuyruk ölçeklemede gizli bir durumdur; rate limit, oturum ve benzeri durumu paylaşılan bir depoya taşımak stateless ölçeklemenin ön koşuludur.",
+        "clues": [
+          "her instance'ın belleğindeki sayaçlarla",
+          "sık sık eklenip çıkarılıyor",
+          "birkaç milisaniyelik ek latency kabul edilebilir"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-19",
+      "n": 19,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir haber sitesinin ana sayfası onlarca kaynaktan derlenerek üretiliyor; üretim 2 saniye sürüyor ve sonuç tek bir cache anahtarında tutuluyor. Anahtar saniyede 50.000 kez okunuyor. İçeriğin 30 saniyeye kadar eski olması kabul, ama ana sayfa yanıtlarının p99 latency'si 100 ms'yi geçmemeli. İçerik kaynakları değişiklik olayı yayınlamıyor. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "TTL'i 30 saniye yapıp miss olduğunda her isteğin sayfayı kendisinin üretmesine izin vermek",
+        "B": "TTL'i 30 saniye yapıp miss olduğunda tek isteğin sayfayı üretmesini, diğerlerinin onu beklemesini sağlamak",
+        "C": "Değer 25 saniyeyi geçince de onu sunmaya devam edip arka planda tek bir yenileme başlatmak",
+        "D": "TTL'i kaldırıp içerik kaynaklarından biri değiştiğinde anahtarı silerek sayfayı yeniden üretmek",
+        "E": "Cache'i kaldırıp sayfayı her istekte üretmek için uygulama instance sayısını artırmak"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "Stale-while-revalidate: kullanıcı hiçbir zaman 2 saniyelik üretimi beklemez, yenileme tek bir arka plan işinde yapılır ve en eski içerik yaklaşık 27 saniyelik kalır.",
+        "why": "Değer 25 saniyeyi geçtiğinde ilk istek arka planda tek bir yenileme tetikler, o ve sonraki istekler mevcut değerle hemen yanıtlanır; 2 saniye sonra yeni değer yerine konur. Böylece içerik 30 saniyeyi aşmaz, veritabanı ve kaynaklar tek üretim görür, p99 korunur. Fırıncı Emre vitrindeki ekmek bitmeden yenisini fırına sürer; müşteri hiç boş vitrin görmez, en fazla birkaç dakikalık ekmek alır.",
+        "others": {
+          "A": "Stampede'i göz ardı etmek; her TTL bitişinde 2 saniye boyunca gelen yaklaşık 100.000 istek aynı sayfayı üretmeye çalışır.",
+          "B": "Single-flight'ın yeterli olduğunu sanmak; yük sorunu çözülür ama her 30 saniyede bekleyen istekler 2 saniye gecikir, bu isteklerin %5'inden fazlasıdır ve p99'u bozar.",
+          "D": "Olay tabanlı invalidation'ı varsaymak; kökte kaynakların değişiklik olayı yayınlamadığı söyleniyor, silmeyi tetikleyecek bir şey yok.",
+          "E": "Cache'i ölçeklemeyle ikame etmek; her istek 2 saniye süren bir üretimse p99 100 ms'yi asla tutmaz ve saniyede 50.000 üretim gerekir."
+        },
+        "tip": "Pahalı ve popüler bir anahtarda kullanıcıyı yenilemeyi beklemekten kurtar: yumuşak bir son kullanma süresiyle eskiyi sunarken arka planda tazele, sert sınırı kabul edilen bayatlığın altında tut.",
+        "clues": [
+          "üretim 2 saniye sürüyor",
+          "p99 latency'si 100 ms'yi geçmemeli",
+          "değişiklik olayı yayınlamıyor"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-20",
+      "n": 20,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir konser bilet platformu iki bölgede çalışıyor ve üçüncü bir konumda da bir düğümü var. Her koltuk yalnızca bir kez satılabilir; aynı koltuğun iki kişiye satılması hukuki sorun yaratıyor. Bölgeler arası bağlantı yılda birkaç kez kopuyor; bu sürede bir bölgede satışların durması kabul edilebilir. Satın alma adımına 100-150 ms ek latency eklenmesi sorun değil. Koltuk rezervasyonu için en uygun tasarım hangisidir?",
+      "options": {
+        "A": "Her bölge kendi replikasına yazsın; çakışan rezervasyonlar sonradan last-write-wins ile çözülsün",
+        "B": "Her bölge satışa devam etsin; bağlantı dönünce çift satılan koltuklar için müşterilere iade yapılsın",
+        "C": "Koltuk durumunu 5 saniyelik bir cache'ten okuyup boş görünen koltuğu doğrudan satmak",
+        "D": "Satışı çoğunluk onayı isteyen consensus tabanlı tek kayıt üzerinden yapıp azınlıkta kalan tarafta durdurmak",
+        "E": "Satılan koltuk sayısını bölgeler arasında birleştirilebilen bir CRDT sayacıyla tutmak"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "Çift satış kesinlikle yasak, bölünmede satışın durması ve ek latency kabul: bu tam bir CP tercihidir ve çoğunluk onaylı bir consensus kaydı tam bunu sağlar.",
+        "why": "Her koltuk satışı çoğunluk onayı alınca kesinleşirse aynı koltuk için iki satışın birden onaylanması imkânsızdır, çünkü iki çoğunluk her zaman kesişir. Bölünmede azınlıkta kalan taraf çoğunluğa ulaşamadığı için satış yapamaz; kökte bu kabul edilmiş. Bölgeler arası tek bir onay turu tipik olarak 100 ms civarındadır; bu da kökte kabul edilen ek latency'ye sığar. Bir apartman yönetim kurulunun 'üyelerin çoğunluğu imzalamadan karar geçmez' kuralı gibi: iki grup aynı anda çelişen iki karar alamaz.",
+        "others": {
+          "A": "Last-write-wins'i çakışma çözümü sanmak; sonradan bir satışı silmek çift satışı engellemez, sadece bir müşterinin biletini sessizce iptal eder.",
+          "B": "Availability'yi her şeyin önüne koymak; kökte çift satışın hukuki sorun olduğu ve bölünmede satışın durabileceği söyleniyor.",
+          "C": "Cache'i güvenilir durum kaynağı sanmak; 5 saniye içinde iki kişi aynı koltuğu boş görüp satın alabilir.",
+          "E": "CRDT'nin her kısıtı koruduğunu sanmak; sayaç birleşir ama 'bu koltuk tek kişiye' gibi bir benzersizlik kuralını bölünme sırasında uygulayamaz."
+        },
+        "tip": "'Asla iki kez olmamalı' cümlesi duyduğunda (koltuk, stok, bakiye, kullanıcı adı) o işlem için bölünmede durmayı göze alan consistency gerekir; kalan özellikler için daha gevşek modeller seçilebilir.",
+        "clues": [
+          "yalnızca bir kez satılabilir",
+          "satışların durması kabul edilebilir",
+          "100-150 ms ek latency"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-21",
+      "n": 21,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ödeme defteri leader-follower replication ile çalışıyor: leader ve iki follower aynı bölgede farklı veri merkezlerinde (aralarında gidiş-dönüş 1 ms), üçüncü bir follower başka bir bölgede (gidiş-dönüş 80 ms). Gereksinimler: herhangi tek bir düğüm kalıcı olarak kaybedilse bile onaylanmış hiçbir yazma kaybolmamalı; herhangi bir follower çöktüğünde yazmalar durmamalı; yazma onayı 20 ms'yi geçmemeli. Hangi replication ayarı uygundur?",
+      "options": {
+        "A": "Tüm follower'lara asenkron replication; leader kendi diskine yazınca client'a onay versin",
+        "B": "Tüm follower'lara senkron replication; üç follower da yazınca client'a onay verilsin",
+        "C": "Yalnızca diğer bölgedeki follower'a senkron replication, aynı bölgedekilere asenkron",
+        "D": "Aynı bölgedeki iki follower'dan herhangi biri yazınca onay verilsin, diğerlerine asenkron",
+        "E": "Tüm follower'lara asenkron replication ve her gece başka bölgeye tam yedek alınsın"
+      },
+      "answer": "D",
+      "tags": [
+        "dist.replication"
+      ],
+      "explain": {
+        "short": "Onaydan önce her yazma en az iki düğümde (leader ve yakın bir follower) olur, yakın follower'lardan biri çökse de diğeri onay verir ve gidiş-dönüş 1 ms'dir; üç gereksinimi birden yalnızca bu ayar karşılar.",
+        "why": "Onaylanan her yazma leader'a ek olarak en az bir follower'da kalıcıdır; leader kaybolursa o follower'dan devam edilir, hiçbir onaylı yazma kaybolmaz. Yakın follower'lardan biri çökerse diğeri onay vermeye devam eder, uzak follower'ın durumu yazmaları hiç etkilemez. Bir sözleşmeyi imzalayan Elif'in, aynı binadaki iki tanıktan hangisi önce gelirse onun da imzasını alması gibi: hem kayıt iki kişide olur hem de bir tanık yoksa iş durmaz.",
+        "others": {
+          "A": "Hızı güvenceye tercih etmek; leader onaydan hemen sonra kaybolursa kopyalanmamış yazmalar gider.",
+          "B": "En güvenli ayarın en iyisi olduğunu sanmak; uzak follower yüzünden onay en az 80 ms sürer ve herhangi bir follower çökünce yazmalar durur.",
+          "C": "Bölge kaybına karşı korunmayı kısıtların önüne koymak; 80 ms'lik gidiş-dönüş 20 ms bütçesini aşar ve o tek follower çökünce yazmalar durur.",
+          "E": "Yedeği replication'ın yerine koymak; gece yedeği gün içindeki onaylı yazmaları korumaz."
+        },
+        "tip": "'Onaylanan yazma kaybolmasın' gereksinimi en az bir follower'a senkron yazmayı gerektirir; 'herhangi birini' bekleyen semi-sync ayarı, tek follower'a bağımlı kalmadan bunu sağlar.",
+        "clues": [
+          "onaylanmış hiçbir yazma kaybolmamalı",
+          "herhangi bir follower çöktüğünde yazmalar durmamalı",
+          "20 ms'yi geçmemeli"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-22",
+      "n": 22,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir sosyal medya uygulamasında 20 node'lu, consistent hashing kullanan bir dağıtık cache var; her node saniyede en fazla 40.000 isteği kaldırabiliyor ve şu an node'lar ortalama %30 dolulukta. Ünlü bir hesabın profili birden saniyede 90.000 kez okunmaya başlıyor ve bu anahtarın düştüğü node aşırı yükleniyor. Profil verisinin birkaç saniye eski görünmesi kabul. En uygun karar hangisidir?",
+      "options": {
+        "A": "Kümeye 20 node daha ekleyip anahtarların halka üzerinde daha fazla node'a yayılmasını sağlamak",
+        "B": "Virtual node sayısını artırıp halkadaki payların node'lar arasında daha dengeli dağılmasını sağlamak",
+        "C": "Bu anahtar için cache'i atlayıp profil okumalarını doğrudan veritabanına yönlendirmek",
+        "D": "Consistent hashing yerine `hash(key) mod N` kullanarak anahtarı daha boş bir node'a taşımak",
+        "E": "Uygulama sunucularında bu anahtarı birkaç saniyelik TTL ile yerel bellekte de cache'lemek"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.scaling",
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "Tek bir anahtar her zaman tek bir node'a düşer ve 90.000 istek 40.000'lik kapasiteyi aşar; yükü o node'dan almanın yolu anahtarı uygulama sunucularında yerel olarak kopyalamaktır, birkaç saniyelik bayatlık da kabul.",
+        "why": "Hot key sorununda dağıtım algoritması ne kadar iyi olursa olsun aynı anahtarın bütün istekleri aynı node'a gider. Her uygulama sunucusu profili birkaç saniyelik TTL ile kendi belleğinde tutarsa cache node'una sunucu başına birkaç saniyede bir istek gider; 90.000 okuma yerel bellekten karşılanır. Ünlü bir şefin tek tarifini herkes aynı kütüphane kitabından okumak isterse sıra biter mi bitmez; tarifin fotokopisini her masaya koymak sırayı ortadan kaldırır.",
+        "others": {
+          "A": "Daha çok node'un hot key'i dağıtacağını sanmak; anahtar yine tek bir node'a düşer ve o node'un kapasitesi değişmez.",
+          "B": "Hot key'i payların dengesizliğiyle karıştırmak; virtual node'lar anahtar sayısını dengeler, tek anahtarın yükünü bölmez.",
+          "C": "Yükü daha zayıf bir katmana kaydırmak; cache'in 40.000'i kaldıramadığı yerde veritabanı 90.000 okumayı hiç kaldıramaz.",
+          "D": "Anahtarı taşımayı çözüm sanmak; hangi node'a giderse gitsin 90.000 istek tek node'un kapasitesini aşar, mod N ayrıca diğer anahtarların çoğunu yerinden oynatır."
+        },
+        "tip": "İzlemede tek bir cache node'u kızarırken diğerleri boşsa önce en çok okunan anahtarlara bak; hot key'e çare, onu yerel cache ya da kopyalarla birden çok yere çoğaltmaktır.",
+        "clues": [
+          "saniyede en fazla 40.000",
+          "saniyede 90.000 kez",
+          "birkaç saniye eski görünmesi kabul"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-23",
+      "n": 23,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Leaderless bir depoda her anahtar N = 3 replikada tutuluyor. Gereksinimler: başarılı bir yazmadan sonraki her okuma, o yazmayı tutan en az bir replikaya denk gelmeli (R + W > N); replikalardan herhangi biri çöktüğünde hem okumalar hem yazmalar başarılı olmaya devam etmeli. İş yükünün %95'i okuma olduğu için ekip okumaların olabildiğince az replika beklemesini istiyor. Hangi ayar uygundur?",
+      "options": {
+        "A": "W = 3, R = 1",
+        "B": "W = 1, R = 3",
+        "C": "W = 2, R = 2",
+        "D": "W = 1, R = 1",
+        "E": "W = 2, R = 1"
+      },
+      "answer": "C",
+      "tags": [
+        "dist.replication",
+        "dist.consistency"
+      ],
+      "explain": {
+        "short": "Bir replika çöktüğünde 2 replika kalır, yani hem W hem R en fazla 2 olabilir; R + W > 3 için de ikisinin 2 olması gerekir. Okuma hızı isteği bu iki sert kısıtın önüne geçemez.",
+        "why": "Çökme toleransı her iki tarafı da en fazla 2 ile sınırlar; tutarlılık ise toplamın en az 4 olmasını ister. Bu iki koşulu birlikte sağlayan tek ayar W = 2, R = 2'dir. 'Okumalar az beklesin' bir tercih, diğer ikisi ise gereksinim; tercih gereksinimi çiğneyemez. Üç kişilik bir ekipte bir kişi izne çıktığında iş durmasın istiyorsan hiçbir karar için üç imza şartı koyamazsın.",
+        "others": {
+          "A": "Okuma hızı tercihini kısıtların önüne koymak; W = 3 iken tek replika çökünce hiçbir yazma tamamlanamaz.",
+          "B": "Yazmayı ucuzlatıp okumayı tüm replikalara bağlamak; tek replika çökünce okumalar durur, üstelik yük okuma ağırlıklı.",
+          "D": "Kesişim kuralını göz ardı etmek; 1 + 1 = 2 ≤ 3, okuma yazılmamış bir replikaya denk gelebilir.",
+          "E": "Çoğunluk yazmanın tek başına yettiğini sanmak; 2 + 1 = 3, N'yi aşmadığı için okuma yazmayı almamış tek replikaya gidebilir."
+        },
+        "tip": "N = 3'te bir düğümlük çökme toleransı ve güçlü okuma istiyorsan seçenek W = 2, R = 2'dir; okumayı hızlandırmak istersen N'yi büyütmek gerekir.",
+        "clues": [
+          "N = 3",
+          "hem okumalar hem yazmalar başarılı olmaya devam etmeli"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-24",
+      "n": 24,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir e-ticaret şirketi alışveriş sepetlerini üç bölgede tutuyor. Bölgeler arası bağlantı koptuğunda da her bölge sepete ürün eklemeyi kabul etmeli. Müşterinin eklediği bir ürünün sessizce kaybolması kabul edilmez; buna karşılık silinmiş bir ürünün birleştirmeden sonra nadiren sepette yeniden görünmesi kabul edilebilir, çünkü müşteri ödemeden önce sepeti görüp düzeltebiliyor. En uygun tasarım hangisidir?",
+      "options": {
+        "A": "Sepeti tek bir leader bölgede tutup diğer bölgelerden gelen yazmaları oraya yönlendirmek",
+        "B": "Her bölge yazsın; çakışmada zaman damgası en yeni olan sepet sürümü kazansın (last-write-wins)",
+        "C": "Bir yazmayı ancak üç bölgenin çoğunluğu onaylarsa kabul edip sepeti hep tutarlı tutmak",
+        "D": "Bağlantı koptuğunda sepeti salt okunur yapıp bağlantı dönünce yazmaları yeniden açmak",
+        "E": "Her bölge yazsın; çakışan sürümler eklenen ürünlerin birleşimini koruyan bir kuralla birleşsin"
+      },
+      "answer": "E",
+      "tags": [
+        "dist.consistency",
+        "dist.replication"
+      ],
+      "explain": {
+        "short": "Bölünmede yazma availability'si zorunlu, eklemelerin kaybı yasak, silinenin geri dönmesi kabul: bu AP bir tasarım ve eklemeleri birleştirerek çakışma çözümü gerektirir.",
+        "why": "Bağlantı koptuğunda her bölgenin ekleme kabul etmesi gerektiği için her bölge yazabilir olmalı; sonra iki bölgenin sepeti farklılaşır. Birleştirirken iki taraftaki eklemelerin birleşimini almak hiçbir eklemeyi kaybetmez; bunun bilinen yan etkisi, bir tarafta silinen ürünün öbür taraftaki eski sürüm yüzünden geri gelmesidir ve kökte bu kabul edilmiş. Can ile Elif ortak bir alışveriş listesine ayrı ayrı ürün yazdığında listeleri birleştirmek gibi: kimsenin yazdığı kaybolmaz, en fazla Can'ın sildiği süt Elif'in listesinden geri gelir.",
+        "others": {
+          "A": "Tek leader'ın tutarlılık getirdiğini düşünüp kısıtı unutmak; bağlantı koptuğunda leader'a ulaşamayan bölgeler ekleme kabul edemez.",
+          "B": "Last-write-wins'i zararsız sanmak; daha eski zaman damgalı sürümdeki eklemeler sessizce kaybolur, bu tam da yasaklanan şey.",
+          "C": "Çoğunluk onayını her zaman doğru sanmak; azınlıkta kalan bölge çoğunluğa ulaşamaz ve ekleme kabul edemez.",
+          "D": "Bölünmede güvenli tarafta kalmak; salt okunur sepet, eklemelerin her bölgede kabul edilmesi şartını çiğner."
+        },
+        "tip": "Bölünmede yazmaya devam edilecekse çakışma kaçınılmazdır; asıl tasarım kararı çakışmayı nasıl birleştireceğindir ve 'en son kazansın' çoğu zaman veri kaybı demektir.",
+        "clues": [
+          "bağlantı koptuğunda da her bölge sepete ürün eklemeyi kabul etmeli",
+          "sessizce kaybolması kabul edilmez",
+          "nadiren sepette yeniden görünmesi kabul edilebilir"
+        ]
+      }
+    },
+    {
+      "id": "dist-a-25",
+      "n": 25,
+      "section": "dist",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir fiyatlandırma servisi 120 instance ile çalışıyor; her instance, fiyat kurallarını kendi belleğinde cache'liyor çünkü kural kontrolü isteğin sıcak yolunda ve istek başına ek bir ağ çağrısı kabul edilmiyor. Kurallar günde birkaç kez değişiyor ve bir değişiklik en geç 2 saniye içinde tüm instance'lara yansımalı. Kuralların asıl kaydı saniyede en fazla 50 okuma kaldırabilen bir depoda. En uygun yaklaşım hangisidir?",
+      "options": {
+        "A": "Yeni kuralları değişiklik anında pub/sub ile tüm instance'lara itmek, ayrıca dakikada bir arka planda yeniden yüklemek",
+        "B": "Yerel cache TTL'ini 2 saniye yapıp süre dolunca her instance'ın kuralları depodan yeniden okumasını sağlamak",
+        "C": "Yerel cache'i kaldırıp her istekte kuralları doğrudan kural deposundan okumak",
+        "D": "Kuralları yalnızca açılışta yükleyip her değişiklikte tüm instance'ları yeniden başlatmak",
+        "E": "Yerel cache'ler yerine tüm instance'ların paylaştığı tek bir uzak cache kullanıp onun TTL'ini 2 saniye yapmak"
+      },
+      "answer": "A",
+      "tags": [
+        "dist.caching"
+      ],
+      "explain": {
+        "short": "Değişiklik nadir ama hızlı yayılmalı: olayı itmek (push) depoya yük bindirmeden saniyenin altında yayar, dakikalık arka plan yenilemesi de kaçan mesajlara karşı ucuz bir güvencedir.",
+        "why": "Kurallar mesajın içinde geldiği için değişiklik anında depoya ek okuma gitmez ve 120 instance birkaç yüz milisaniyede güncellenir. Dakikada bir arka planda yapılan yedek yenileme, istek yolunu beklemeden depoya yalnızca saniyede yaklaşık 2 okuma bindirir. Okul müdürünün ders programı değişince her sınıfa anons yapması gibi: öğrencilerin her iki saniyede bir panoya koşmasına gerek kalmaz, yine de herkes günde birkaç kez panoya bakıp anonsu kaçırmadığından emin olur.",
+        "others": {
+          "B": "Polling'in hesabını yapmamak; 120 instance'ın her 2 saniyede bir okuması saniyede 60 okuma eder ve 50'lik depo sınırını aşar.",
+          "C": "Cache'i tamamen bırakmak; istek başına ağ çağrısı kökte yasak, üstelik depo bu trafiği kaldıramaz.",
+          "D": "Yeniden başlatmayı yayma yöntemi sanmak; 120 instance'ı yeniden başlatmak 2 saniyede bitmez ve her seferinde kapasite düşer.",
+          "E": "Paylaşımlı cache'in her sorunu çözdüğünü sanmak; her istekte uzak cache'e gitmek kökte yasaklanan ek ağ çağrısıdır."
+        },
+        "tip": "Nadiren değişen ama hızla yayılması gereken veride (feature flag, yapılandırma, kurallar) değişikliği it; periyodik yenilemeyi yalnızca kaçan mesaj için güvenlik ağı olarak tut.",
+        "clues": [
+          "istek başına ek bir ağ çağrısı kabul edilmiyor",
+          "en geç 2 saniye içinde",
+          "saniyede en fazla 50 okuma"
+        ]
+      }
+    }
+  ]
+}

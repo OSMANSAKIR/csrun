@@ -1,0 +1,555 @@
+{
+ "id": "sec-b",
+ "title": "Güvenlik · B",
+ "passages": [],
+ "questions": [
+  {
+   "id": "sec-b-01",
+   "n": 1,
+   "section": "sec",
+   "level": 101,
+   "passage": null,
+   "stem": "Mehmet, tablodaki bir alanı SHA-256 ile hash'lemekle AES ile şifrelemek arasındaki temel farkı soruyor. Hangisi bu farkı doğru anlatır?",
+   "options": {
+    "A": "Hash tek yönlüdür ve anahtarı yoktur; şifreleme anahtarla geri açılmak için tasarlanır",
+    "B": "Hash'in çıktısı anahtar bilinirse geri çevrilir; şifrelemenin çıktısı hiç çevrilemez",
+    "C": "İkisi de geri açılabilir; hash yalnızca daha kısa çıktı ürettiği için daha hızlıdır",
+    "D": "Hash veriyi gizli tutar, şifreleme ise yalnızca verinin değişmediğini gösterir",
+    "E": "Hash her çalıştırmada farklı çıktı verir, şifreleme aynı girdiye hep aynı çıktıyı verir"
+   },
+   "answer": "A",
+   "tags": [
+    "sec.crypto"
+   ],
+   "explain": {
+    "short": "Hash anahtarsız, tek yönlü bir özettir; şifreleme ise anahtarı olanın geri açabilmesi için yapılır.",
+    "why": "SHA-256 bir girdiden sabit boyda bir özet üretir ve bu özetten girdiyi geri hesaplamanın bir yolu yoktur, çünkü ortada anahtar yoktur. AES ise anahtarla şifreler ve aynı anahtarla açar; amacı veriyi saklayıp sonra geri okumaktır. Parmak izi ile kilitli kutu gibi: Ayşe'nin parmak izinden Ayşe'yi geri üretemezsin ama kapıdaki izin onun olup olmadığını kontrol edersin; kutuyu ise anahtarı olan açar.",
+    "others": {
+     "B": "Rolleri ters çeviriyor: hash'in anahtarı yoktur, geri açılabilen şey şifrelemedir.",
+     "C": "Hash geri açılamaz; ikisini aynı işin hızlı ve yavaş sürümü sanmak yaygın bir karışıklıktır.",
+     "D": "Hash girdiyi gizlemek için değil özetlemek için vardır; gizliliği şifreleme sağlar.",
+     "E": "Hash deterministiktir, aynı girdiye hep aynı çıktıyı verir; şifrelemede rastgele IV yüzünden çıktı her seferinde değişebilir."
+    },
+    "tip": "Veriyi sonra okuman gerekiyorsa şifrele, yalnızca karşılaştırman gerekiyorsa hash'le."
+   }
+  },
+  {
+   "id": "sec-b-02",
+   "n": 2,
+   "section": "sec",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir web sitesinin TLS sertifikası temelde neyi sağlar?",
+   "options": {
+    "A": "Tarayıcı ile sunucu arasındaki trafiği şifreleyen oturum anahtarını içinde taşır",
+    "B": "Bir public key'i belirli bir alan adına, güvenilen bir CA'nın imzasıyla bağlar",
+    "C": "Sitenin zararlı içerik barındırmadığını bir denetçinin onayıyla belgeler",
+    "D": "Sunucunun private key'ini tarayıcıya güvenli biçimde ulaştıran bir pakettir",
+    "E": "Sitenin sahibinin yasal olarak kayıtlı bir şirket olduğunu her zaman kanıtlar"
+   },
+   "answer": "B",
+   "tags": [
+    "sec.pki"
+   ],
+   "explain": {
+    "short": "Sertifika, 'bu public key bu alan adına aittir' iddiasının bir CA tarafından imzalanmış hâlidir.",
+    "why": "Tarayıcı sunucuyla şifreli konuşmadan önce karşısındakinin gerçekten o alan adı olduğundan emin olmak ister. Sertifika alan adını ve public key'i içerir; güvenilen bir CA bunu imzaladığı için tarayıcı iddiaya inanır. Nüfus cüzdanı gibi: fotoğrafla adı devlet mühürlediği için John'un John olduğuna inanırsın, ama kimlik John'un dürüst biri olduğunu söylemez.",
+    "others": {
+     "A": "Oturum anahtarı bağlantı sırasında üretilir; sertifikada yalnızca kalıcı public key bulunur.",
+     "C": "Kilit simgesi sitenin güvenli içerikli olduğunu değil, doğru sunucuyla konuştuğunu gösterir.",
+     "D": "Private key sunucudan hiç çıkmaz; sertifika yalnızca public key'i taşır.",
+     "E": "Çoğu sertifika yalnızca alan adının denetimini doğrular; kurumun yasal kimliğini her zaman kanıtlamaz."
+    },
+    "tip": "Oltalama siteleri de geçerli sertifika alabilir; kilit simgesi 'güvenilir site' değil 'doğru alan adı' demektir."
+   }
+  },
+  {
+   "id": "sec-b-03",
+   "n": 3,
+   "section": "sec",
+   "level": 101,
+   "passage": null,
+   "stem": "Emre'nin raporlama servisi veritabanında yalnızca `orders` tablosunu okuyacak. Servisin veritabanı kullanıcısını least privilege ilkesine göre tanımlamak ne demektir?",
+   "options": {
+    "A": "Servise admin yetkisi verip kodda yalnızca okuma sorguları yazmak",
+    "B": "Servise yalnızca `orders` tablosunu okuma yetkisi olan ayrı bir kullanıcı vermek",
+    "C": "Servisin parolasını sık değiştirip yetkilerini olduğu gibi bırakmak",
+    "D": "Bütün servislerin tek bir kısıtlı veritabanı kullanıcısını ortak kullanmasını sağlamak",
+    "E": "Yetkiyi geniş verip her sorguyu loglayarak sonradan denetlemek"
+   },
+   "answer": "B",
+   "tags": [
+    "sec.practice"
+   ],
+   "explain": {
+    "short": "Least privilege, her kimliğe işini yapmaya yetecek kadar ve fazlası olmayan yetki vermektir.",
+    "why": "Servis ele geçirilirse saldırgan, servisin yapabildiği her şeyi yapabilir; kodda ne yazdığın değil kullanıcının yetkisi sınırı belirler. Yalnızca `orders` tablosunu okuyabilen bir kullanıcıyla en kötü senaryo o tablonun okunmasıdır, silme ya da diğer tablolara erişim değil. Otel kartı gibi: Can'ın kartı yalnızca kendi odasını açar, kartı kaybolsa bile bütün otel açıkta kalmaz.",
+    "others": {
+     "A": "Kodun yalnızca okuma yapması bir niyettir; servis ele geçirilince admin yetkisi saldırganın olur.",
+     "C": "Parola döndürmek sızıntının süresini kısaltır ama yetkinin genişliğini küçültmez.",
+     "D": "Ortak kullanıcı herkesin ihtiyaçlarının birleşimini taşır; her servis kendi ihtiyacından fazlasını almış olur.",
+     "E": "Loglamak olanı sonradan görmeyi sağlar; zararı baştan sınırlamaz."
+    },
+    "tip": "Yetkiyi 'ne lazım olur' diye değil 'şu an ne kullanıyor' diye ver; eksik yetki hata verir ve fark edilir, fazla yetki sessizce bekler."
+   }
+  },
+  {
+   "id": "sec-b-04",
+   "n": 4,
+   "section": "sec",
+   "level": 201,
+   "passage": null,
+   "stem": "Zeynep, Can'a yalnızca Can'ın okuyabileceği kısa bir mesaj göndermek istiyor. İkisinin de bir anahtar çifti var ve public key'leri birbirine güvenilir biçimde ulaşmış. Hangi eşleşme doğrudur?",
+   "options": {
+    "A": "Zeynep kendi private key'iyle şifreler, Can da Zeynep'in public key'iyle açar",
+    "B": "Zeynep kendi public key'iyle şifreler, Can da aynı public key'le açar",
+    "C": "Zeynep Can'ın private key'iyle şifreler, Can da kendi public key'iyle açar",
+    "D": "Zeynep Can'ın public key'iyle şifreler, Can da kendi private key'iyle açar",
+    "E": "Zeynep Can'ın public key'iyle şifreler, Can da aynı public key'le açar"
+   },
+   "answer": "D",
+   "tags": [
+    "sec.crypto"
+   ],
+   "explain": {
+    "short": "Gizlilik için alıcının public key'iyle şifrelenir; açabilen tek anahtar alıcının private key'idir.",
+    "why": "Public key herkese açıktır, bu yüzden onunla şifrelemeyi herkes yapabilir ama açmayı yalnızca eşleşen private key'in sahibi yapabilir. Mesajın yalnızca Can tarafından okunması istendiği için kilit Can'ın public key'i, anahtar Can'ın private key'idir. Postanedeki kilitli posta kutusu gibi: mektubu yarıktan herkes atar, kutuyu yalnızca anahtarı olan Can açar.",
+    "others": {
+     "A": "Bu imza mantığıdır; Zeynep'in public key'i herkeste olduğu için mesajı herkes açabilir.",
+     "B": "Zeynep'in public key'i herkeste olduğu gibi Can'ın da açmasına yaramaz; onunla şifreleneni yalnızca Zeynep açar.",
+     "C": "Can'ın private key'i yalnızca Can'dadır; Zeynep'in elinde olmaması gerekir.",
+     "E": "Simetrik şifreleme alışkanlığı: asimetrikte aynı anahtar hem kilitleyip hem açmaz."
+    },
+    "tip": "Kısa kural: gizlilik için alıcının public key'i, imza için göndericinin private key'i."
+   }
+  },
+  {
+   "id": "sec-b-05",
+   "n": 5,
+   "section": "sec",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir ödeme sağlayıcısı Ayşe'nin sunucusuna webhook gönderiyor. Her request'te, gövdenin yalnızca iki tarafın bildiği bir secret ile hesaplanmış HMAC-SHA256 değeri bir header'da geliyor. Ayşe değeri aynı secret ile yeniden hesaplıyor ve eşleştiğini görüyor. Bundan ne sonuç çıkarabilir?",
+   "options": {
+    "A": "Gövde yolda şifreli taşındı; üçüncü kişiler içeriği okuyamadı",
+    "B": "Mesajı sağlayıcının gönderdiği bir mahkemede de kanıtlanabilir",
+    "C": "Gövdeyi secret'ı bilen biri üretti ve yolda değiştirilmedi",
+    "D": "Bu request ilk kez geldi; aynı mesaj tekrar oynatılamaz",
+    "E": "Secret sızsa bile kimse geçerli sahte bir mesaj üretemez"
+   },
+   "answer": "C",
+   "tags": [
+    "sec.crypto"
+   ],
+   "explain": {
+    "short": "HMAC, mesajın secret'ı bilen biri tarafından üretildiğini ve değişmediğini gösterir; fazlasını değil.",
+    "why": "Doğru HMAC'i hesaplamak için hem gövdeyi hem secret'ı bilmek gerekir; gövdede tek bir bayt değişirse değer tutmaz. Ama secret iki tarafta da olduğu için değer 'iki taraftan biri üretti' der, hangisi olduğunu üçüncü kişiye kanıtlamaz. Mehmet ile John'un ortak bir parolası varsa, parolayı söyleyen notun ikisinden birinden geldiğini bilirsin, ama notun içeriğini başkası da okuyabilir.",
+    "others": {
+     "A": "MAC bütünlük ve kaynak doğrular, gizlilik sağlamaz; gövde açık metin olarak da gelebilir.",
+     "B": "Ayşe de aynı secret'a sahip olduğu için aynı değeri kendisi üretebilir; inkâr edilemezlik için imza gerekir.",
+     "D": "Aynı geçerli mesaj tekrar gönderilirse HMAC yine tutar; replay'e karşı zaman damgası ya da tek kullanımlık kimlik gerekir.",
+     "E": "HMAC'in bütün gücü secret'tan gelir; secret sızan herkes geçerli değer hesaplayabilir."
+    },
+    "tip": "Webhook doğrularken HMAC'in yanına bir zaman damgası koy ve eski mesajları reddet; karşılaştırmayı sabit sürede yapan fonksiyonla yap.",
+    "clues": [
+     "yalnızca iki tarafın bildiği bir secret"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-06",
+   "n": 6,
+   "section": "sec",
+   "level": 201,
+   "passage": null,
+   "stem": "John bir bulut sağlayıcısının API anahtarını yanlışlıkla public bir Git reposuna push'ladı. On dakika sonra fark edip anahtarı dosyadan silen yeni bir commit attı. Şimdi ilk yapılması gereken nedir?",
+   "options": {
+    "A": "Repoyu private yapmak; böylece anahtarı artık kimse göremez",
+    "B": "Geçmişi yeniden yazıp force push ile commit'i tamamen silmek",
+    "C": "Hiçbir şey; silme commit'i dosyanın son halinden anahtarı kaldırdı",
+    "D": "Anahtarı iptal edip yenisini üretmek, sonra erişim loglarına bakmak",
+    "E": "Anahtarı ortam değişkenine taşıyıp kodu oradan okuyacak hale getirmek"
+   },
+   "answer": "D",
+   "tags": [
+    "sec.practice"
+   ],
+   "explain": {
+    "short": "Public olmuş bir secret artık gizli değildir; tek gerçek çözüm onu geçersiz kılıp yenisini çıkarmaktır.",
+    "why": "Public repolar dakikalar içinde otomatik botlarca taranır; anahtar o on dakikada kopyalanmış olabilir ve kopyayı geri alamazsın. Anahtarı iptal etmek bütün kopyaları birden işe yaramaz hale getirir; erişim logları da o arada kullanılıp kullanılmadığını gösterir. Evin anahtarını sokakta düşürdüysen, Elif'in yapacağı ilk iş kilidi değiştirmektir; anahtarı bulup cebine koymak kimsenin kopya çıkarmadığını garanti etmez.",
+    "others": {
+     "A": "Repo private olsa da anahtarın daha önce kopyalanmış olma ihtimali ortadan kalkmaz.",
+     "B": "Geçmişi temizlemek iyi bir ikinci adımdır ama kopyalanmış anahtarı geçersiz kılmaz.",
+     "C": "Git geçmişi saklar; anahtar eski commit'te hâlâ okunabilir durumda.",
+     "E": "Bu gelecekteki sızıntıyı önler, zaten sızmış anahtarın kullanılmasını engellemez."
+    },
+    "tip": "Sızan secret için sıra hep aynıdır: iptal et, yenisini çıkar, kullanılmış mı diye bak, sonra temizle ve tekrarını önle.",
+    "clues": [
+     "public bir Git reposuna"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-07",
+   "n": 7,
+   "section": "sec",
+   "level": 201,
+   "passage": null,
+   "stem": "Elif'in sitesi masaüstü tarayıcılarda sorunsuz açılıyor, ama bir mobil uygulama ve `curl` 'sertifika doğrulanamadı' hatası veriyor. Sertifikanın süresi dolmamış, alan adı tutuyor. Sunucu yapılandırmasında yalnızca sitenin kendi (leaf) sertifikası var. En olası sebep nedir?",
+   "options": {
+    "A": "Ara (intermediate) sertifika gönderilmiyor; istemci zinciri köke bağlayamıyor",
+    "B": "Leaf sertifika self-signed; onu yalnızca masaüstü tarayıcılar kabul ediyor",
+    "C": "Sunucunun private key'i sertifikayla eşleşmiyor; bazı istemciler bunu tolere ediyor",
+    "D": "Kök sertifika sunucuya yüklenmediği için istemciler köke ulaşamıyor",
+    "E": "Sertifika masaüstüne özel bir tür; mobil istemciler için ayrı sertifika gerekiyor"
+   },
+   "answer": "A",
+   "tags": [
+    "sec.pki"
+   ],
+   "explain": {
+    "short": "Leaf'i imzalayan ara sertifika gelmeyince istemci, elindeki köklerden birine giden zinciri kuramaz.",
+    "why": "İstemci leaf sertifikadan başlayıp her adımda imzalayana giderek kendi güvendiği bir köke ulaşmak zorundadır; aradaki halkayı sunucunun göndermesi beklenir. Masaüstü tarayıcılar eksik ara sertifikayı önbellekten ya da sertifikadaki adresten kendileri bulabildiği için hata görünmez, `curl` ve çoğu mobil kütüphane bunu yapmaz. Ayşe'nin referans mektubunu John imzalamış, John'u da senin tanıdığın Mehmet onaylamış olsun; John'un onay belgesi dosyada yoksa zinciri tamamlayamazsın.",
+    "others": {
+     "B": "Self-signed bir leaf'i masaüstü tarayıcılar da reddeder; burada yalnızca bazı istemcilerin hata vermesini açıklamaz.",
+     "C": "Anahtar uyuşmazlığında handshake hiçbir istemcide tamamlanmaz; bunu tolere eden bir tarayıcı yoktur.",
+     "D": "Kök sertifika istemcinin kendi güven deposundan gelir; sunucunun onu göndermesi gerekmez.",
+     "E": "Aynı sertifika her istemcide geçerlidir; platforma özel sertifika türü yoktur."
+    },
+    "tip": "Sertifika kurarken leaf ile ara sertifikaları içeren full chain dosyasını kullan ve `curl` gibi önbelleği olmayan bir istemciyle test et.",
+    "clues": [
+     "yalnızca sitenin kendi (leaf) sertifikası var"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-08",
+   "n": 8,
+   "section": "sec",
+   "level": 201,
+   "passage": null,
+   "stem": "Emre'nin login endpoint'i hata ayıklamayı kolaylaştırmak için her başarısız girişte request gövdesinin tamamını merkezi log sistemine yazıyor. Loglara 40 kişilik bir destek ekibi erişiyor. Bu uygulamanın en ciddi güvenlik sonucu nedir?",
+   "options": {
+    "A": "Log hacmi büyüyeceği için disk dolar ve servis kesintiye uğrayabilir",
+    "B": "Başarısız denemeler ayrıntılı kayda geçtiği için brute force saldırısı kolaylaşır",
+    "C": "Başarılı girişler loglanmadığı için saldırgan içeri girerse iz kalmaz",
+    "D": "Küçük bir harf hatasıyla girilen gerçek parolalar düz metin olarak çok kişiye açılır",
+    "E": "Loglar ağda şifresiz taşındığı için trafiği dinleyen biri parolaları görür"
+   },
+   "answer": "D",
+   "tags": [
+    "sec.practice"
+   ],
+   "explain": {
+    "short": "Başarısız girişlerdeki parolalar çoğu zaman gerçek parolanın kendisi ya da bir harf farklısıdır ve loglarda düz metin durur.",
+    "why": "Kullanıcılar çoğunlukla doğru parolayı bir harf hatayla ya da başka bir sitedeki parolalarını girer; bunların düz metin kaydı, parolaları hash'leyerek sakladığın veritabanını boşa çıkarır. Loglar veritabanından çok daha geniş bir kitleye ve çoğu zaman daha uzun süre açıktır. Zeynep'in kasa şifresini yanlış tuşladığı her denemeyi bir deftere yazıp defteri resepsiyonda bırakmak gibi.",
+    "others": {
+     "A": "Hacim bir işletim sorunudur; parolaların ifşası yanında ikincil kalır.",
+     "B": "Başarısız denemeleri kaydetmek brute force'u tespit etmeye yarar, saldırıyı kolaylaştırmaz.",
+     "C": "Bu ayrı bir eksiklik olabilir ama sorulan uygulamanın sonucu değildir; kökte başarılı girişlerle ilgili bir bilgi yok.",
+     "E": "Sorun taşıma değil, parolaların loga yazılmasının kendisi; şifreli taşınsa da 40 kişi okur."
+    },
+    "tip": "Log'a yazmadan önce parola, token ve kart numarası gibi alanları kaynağında maskele; 'gövdenin tamamını logla' bir hata ayıklama alışkanlığı olarak kalmasın."
+   }
+  },
+  {
+   "id": "sec-b-09",
+   "n": 9,
+   "section": "sec",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir akıllı ev firması 200.000 cihaza yazılım güncellemesi dağıtıyor. Priya, güncellemelerin doğrulanmasında her cihaza gömülü ortak bir HMAC secret'ı yerine dijital imza kullanılmasını öneriyor. Bu önerinin asıl gerekçesi nedir?",
+   "options": {
+    "A": "HMAC çıktısı kısa olduğu için gigabaytlık dosyalarda çakışma ihtimali belirgin biçimde artar",
+    "B": "İmza dosyayı aynı zamanda şifreler; HMAC ise içeriği açıkta bırakır",
+    "C": "Secret'ı taşıyan her cihaz sahte güncelleme üretebilir; imzada cihazda yalnızca public key olur",
+    "D": "İmza doğrulaması HMAC'ten hızlı olduğu için zayıf işlemcilerde tercih edilir",
+    "E": "HMAC yalnızca ağ mesajları için tanımlıdır; dosya bütünlüğünde kullanılamaz"
+   },
+   "answer": "C",
+   "tags": [
+    "sec.crypto"
+   ],
+   "explain": {
+    "short": "HMAC'te doğrulama ve üretme aynı secret'la yapılır; imzada doğrulayan taraf üretme yeteneğine sahip olmaz.",
+    "why": "200.000 cihazdan birinin belleği okunursa ortak secret açığa çıkar ve saldırgan bütün cihazların kabul edeceği sahte güncellemeler üretebilir. İmzada cihazlar yalnızca public key taşır; o anahtarla doğrulama yapılır ama imza üretilemez, private key ise firmanın elinden çıkmaz. Noter onayı gibi: herkes mührü tanıyıp kontrol edebilir, ama mühür noterin çekmecesindedir; HMAC ise her eve mührün bir kopyasını dağıtmaktır.",
+    "others": {
+     "A": "HMAC-SHA256 çıktısı imza kadar güçlü bir bütünlük garantisi verir; dosya büyüklüğü çakışmayı pratikte etkilemez.",
+     "B": "İmza içeriği gizlemez; imzalı dosya açık okunabilir.",
+     "D": "İmza doğrulaması asimetrik bir işlem içerdiği için HMAC'ten hızlı değildir; tercih hızdan değil güven modelinden gelir.",
+     "E": "HMAC herhangi bir bayt dizisine uygulanabilir; dosyalar için de kullanılır."
+    },
+    "tip": "Doğrulayan taraf çok ve güvenilmezse imza, iki güvenilen taraf arasında hızlı doğrulama gerekiyorsa HMAC.",
+    "clues": [
+     "her cihaza gömülü ortak bir HMAC secret'ı"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-10",
+   "n": 10,
+   "section": "sec",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir şirketin iç CA'sında kök sertifikanın private key'i internete bağlı olmayan bir kasada duruyor; günlük sertifikaları kökün imzaladığı bir ara (intermediate) CA imzalıyor. Bu yapının, her sertifikayı doğrudan kök anahtarla imzalamaya göre asıl kazancı nedir?",
+   "options": {
+    "A": "Ara CA'nın anahtarı çalınırsa yalnızca o iptal edilip yenilenir; cihazlardaki kök güveni değişmez",
+    "B": "Doğrulamaya bir halka daha eklendiği için her sertifikanın kırılması iki kat zorlaşır ve pahalılaşır",
+    "C": "Ara CA'nın imzaladığı sertifikalar daha uzun anahtar kullanır, bu yüzden daha sağlamdır",
+    "D": "İstemciler doğrulama için kök yerine ara CA'ya bağlandığı için kökün yükü azalır",
+    "E": "Ara CA'nın imzaladığı sertifikaların süresi dolmaz, yenileme işi ortadan kalkar"
+   },
+   "answer": "A",
+   "tags": [
+    "sec.pki"
+   ],
+   "explain": {
+    "short": "Sürekli kullanılan anahtarı ara CA'ya bırakmak, olası bir sızıntının bedelini kökü değiştirmekten ara CA'yı değiştirmeye indirir.",
+    "why": "Kök sertifika binlerce cihazın güven deposuna kurulmuştur; kök anahtar sızarsa hepsine yeni kök dağıtmak gerekir. Günlük imzayı yapan ara CA'nın anahtarı çalınırsa, kasadaki kök ile onu iptal edip yeni bir ara CA imzalamak yeter; cihazlara dokunulmaz. Bir binanın ana anahtarını kasada tutup kat görevlilerine kat anahtarı vermek gibi: Can'ın kat anahtarı kaybolursa yalnızca o katın kilidi değişir.",
+    "others": {
+     "B": "Zincirdeki halka sayısı kriptografik gücü artırmaz; güvenlik en zayıf halka kadardır.",
+     "C": "Ara CA'nın anahtar uzunluğu kökten bağımsızdır; yapının amacı anahtar uzunluğu değildir.",
+     "D": "İmzayı istemci kendi elindeki kökle yerelde doğrular; ara CA istemcilerin bağlandığı bir sunucu değildir, kökün yükünü almaz.",
+     "E": "Her sertifikanın bir bitiş tarihi vardır; ara CA bunu değiştirmez."
+    },
+    "tip": "Kök anahtarı yalnızca ara CA imzalamak ve iptal listesi yayınlamak için, nadiren ve çevrim dışı kullan."
+   }
+  },
+  {
+   "id": "sec-b-11",
+   "n": 11,
+   "section": "sec",
+   "level": 301,
+   "passage": null,
+   "stem": "Zeynep 2 GB'lık bir yedek dosyasını, alıcının public key'iyle şifreleyen bir araçla gönderiyor. Araç dosyayı doğrudan RSA ile şifrelemek yerine rastgele bir AES anahtarı üretip dosyayı onunla şifreliyor, sonra yalnızca bu AES anahtarını alıcının public key'iyle şifreliyor. Bunun sebebi nedir?",
+   "options": {
+    "A": "RSA, AES kadar güçlü olmadığı için tek başına yeterli güvenlik sağlamaz",
+    "B": "RSA yavaştır ve bir seferde anahtar boyundan kısa veri şifreler; büyük veri simetrik şifrelenir",
+    "C": "Public key herkese açık olduğu için RSA ile şifrelenen dosyayı o anahtara sahip herkes açabilir",
+    "D": "AES anahtarı imza yerine geçer ve dosyayı kimin gönderdiğini kanıtlar",
+    "E": "Böylece alıcı dosyayı kendi private key'ine ihtiyaç duymadan açabilir"
+   },
+   "answer": "B",
+   "tags": [
+    "sec.crypto"
+   ],
+   "explain": {
+    "short": "Asimetrik şifreleme büyük veri için yavaş ve sınırlıdır; bu yüzden veriyi simetrik anahtar, anahtarı asimetrik şifreleme taşır.",
+    "why": "RSA tek işlemde anahtar boyundan küçük bir bloğu şifreler ve simetrik şifrelere göre çok yavaştır; 2 GB'ı parça parça RSA ile şifrelemek pratik değildir. AES ise bu hacmi hızla işler; geriye yalnızca AES anahtarını alıcıya güvenle ulaştırmak kalır, onu da RSA yapar. Büyük bir eşyayı Ayşe'ye kargolarken eşyayı sıradan bir kilitli sandığa koyup yalnızca sandığın küçük anahtarını Ayşe'nin kişisel kilitli zarfıyla göndermek gibi.",
+    "others": {
+     "A": "Doğru kullanılan RSA da güvenlidir; tercih güç farkından değil hız ve boyut sınırından gelir.",
+     "C": "Public key ile şifreleneni yalnızca private key açar; anahtarın açık olması şifreyi açık yapmaz.",
+     "D": "AES anahtarı gizlilik içindir; göndericinin kimliğini kanıtlamak için ayrıca imza gerekir.",
+     "E": "AES anahtarı alıcının public key'iyle şifrelendiği için onu çözmek için alıcının private key'i şarttır."
+    },
+    "tip": "Bu desene hybrid encryption denir; dosya şifreleme araçlarında da, şifreli bağlantılarda da aynı fikir karşına çıkar.",
+    "clues": [
+     "2 GB'lık"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-12",
+   "n": 12,
+   "section": "sec",
+   "level": 301,
+   "passage": null,
+   "stem": "Elif'in ekibi, analiz ekibine giden olay loglarında kullanıcı e-postalarını 'anonim' yapmak için her adresi salt'sız SHA-256 ile hash'leyip öyle yazıyor. Analiz ekibi bu sayede aynı kullanıcının olaylarını birleştirebiliyor. Bir güvenlik incelemesi bu yöntemin anonimlik sağlamadığını söylüyor. Neden?",
+   "options": {
+    "A": "E-postalar tahmin edilebilir bir kümeden gelir; aday listeyi hash'leyen biri eşleşmeyi bulur",
+    "B": "SHA-256 artık kırıldığı için hash değerinden e-posta adresi doğrudan geri hesaplanabilir hale geldi",
+    "C": "Analiz ekibi aynı anahtarla hash'i çözüp e-postayı açık hâline döndürebilir",
+    "D": "Hash her çalıştırmada farklı çıktı verdiği için loglar arasında tutarsızlık oluşur",
+    "E": "Hash çıktısı e-postadan uzun olduğu için loglardaki kişisel veri miktarı artar"
+   },
+   "answer": "A",
+   "tags": [
+    "sec.practice",
+    "sec.crypto"
+   ],
+   "explain": {
+    "short": "Hash geri çevrilemez ama girdi uzayı küçük ve tahmin edilebilirse, adayları hash'leyip karşılaştırarak girdi bulunur.",
+    "why": "Kimse SHA-256'yı tersine çevirmez; gerek de yoktur. Müşteri listesi, sızmış bir e-posta listesi ya da şirket adresleri elinde olan biri her adresi hash'ler ve logdakiyle eşleştirir; aynı girdi hep aynı hash'i verdiği için eşleşme kesindir. Kilitli bir kutuda 'Ayşe, John ya da Mehmet' yazdığını biliyorsan kutuyu açmana gerek yok; üç ismi aynı makineden geçirip çıkan sonuca bakarsın.",
+    "others": {
+     "B": "SHA-256 tersine çevrilemez durumdadır; sorun algoritmanın zayıflığı değil girdinin tahmin edilebilirliğidir.",
+     "C": "Hash'in anahtarı yoktur ve şifre çözme diye bir işlemi de yoktur; hash ile şifrelemeyi karıştırmak.",
+     "D": "Hash deterministiktir; analiz ekibinin olayları birleştirebilmesi tam da bu yüzdendir.",
+     "E": "Çıktı uzunluğu gizlilikle ilgili değildir; sorun hash'in kişiyi geri bulmaya izin vermesidir."
+    },
+    "tip": "Takma ad gerekiyorsa analiz ekibinin erişemediği bir secret ile HMAC kullan ya da e-postayı rastgele bir kimlikle eşleyen ayrı bir tablo tut; düz hash takma ad değildir.",
+    "clues": [
+     "salt'sız SHA-256"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-13",
+   "n": 13,
+   "section": "sec",
+   "level": 301,
+   "passage": null,
+   "stem": "Mehmet'in mobil uygulaması, sunucu sertifikasındaki public key'in hash'ini kendi içine gömüp yalnızca o anahtarı kabul ediyor (pinning). Sertifikanın süresi dolmadan ops ekibi aynı CA'dan yeni bir sertifika aldı ve bunun için yeni bir anahtar çifti üretti. Yeni sertifika yayına girince tarayıcılar sorunsuz çalışıyor, ama uygulamanın bütün kullanıcıları bağlanamıyor. Sebep nedir?",
+   "options": {
+    "A": "Yeni sertifikanın zinciri başka bir köke gidiyor; telefonların güven deposu bu kökü tanımıyor",
+    "B": "Eski sertifika iptal edilmediği için uygulama iki geçerli sertifika görüp bağlantıyı kesiyor",
+    "C": "Telefonlar eski sertifikayı cache'lediği için yenisinin imzasını bozuk sanıyor",
+    "D": "Pin, sertifikanın bitiş tarihini de içerdiği için yeni tarih eşleşmiyor",
+    "E": "Uygulama eski public key'i bekliyor; yeni anahtar çifti gömülü pin ile eşleşmiyor"
+   },
+   "answer": "E",
+   "tags": [
+    "sec.pki"
+   ],
+   "explain": {
+    "short": "Pin public key'e bağlı olduğu için yeni anahtar çiftiyle alınan sertifika, CA'sı aynı olsa da reddedilir.",
+    "why": "Tarayıcılar yalnızca zincire bakar: aynı CA'nın imzaladığı geçerli sertifika onlar için yeterlidir. Uygulama ise zincire ek olarak 'anahtar şu olmalı' diye kendi kuralını koymuştur; ops ekibi yeni anahtar ürettiği anda bu kural bütün kullanıcılarda tutmaz hale gelir. Can'ın kapıcısına 'yalnızca şu yüzdeki kişiyi al' demek gibi: aynı şirketten gelen yeni kurye kimliği geçerli olsa da yüzü farklı olduğu için kapıda kalır.",
+    "others": {
+     "A": "Sertifika aynı CA'dan alındı ve tarayıcılar sorunsuz çalışıyor; zincir ve kök tarafında sorun yok.",
+     "B": "Bir sunucu her bağlantıda tek bir sertifika sunar; eski sertifikanın iptal edilmemiş olması bağlantıyı bozmaz.",
+     "C": "İstemciler sunucu sertifikasını bağlantılar arasında saklayıp yenisinin yerine koymaz; her bağlantıda sunulanı doğrular.",
+     "D": "Public key pin'i yalnızca anahtarın hash'idir; bitiş tarihi gibi sertifika alanlarını içermez."
+    },
+    "tip": "Pinning yapıyorsan uygulamaya bir yedek anahtarın pin'ini de koy ya da CA'nın anahtarını pin'le; anahtar değişimini önce uygulama güncellemesiyle hazırla.",
+    "clues": [
+     "yeni bir anahtar çifti üretti"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-14",
+   "n": 14,
+   "section": "sec",
+   "level": 401,
+   "passage": null,
+   "stem": "Emre'nin şirketinde 30 servis aynı veritabanı kullanıcısını kullanıyor; parolası, 60 kişinin erişebildiği ortak bir klasördeki `.env` dosyasında duruyor. Bu klasöre erişimi olan bir geliştirici dün kötü koşullarda ayrıldı. Kısıtlar: servisler farklı ekiplerde ve hepsini aynı anda yeniden deploy etmek mümkün değil; kesinti kabul edilmiyor; benzer bir olay bir daha 60 kişiyi ilgilendirmemeli. En uygun karar hangisi?",
+   "options": {
+    "A": "Ortak parolayı hemen değiştirip yeni `.env` dosyasını aynı klasöre koymak",
+    "B": "Ayrılan geliştiricinin klasör erişimini kaldırıp parolayı olduğu gibi bırakmak",
+    "C": "`.env` dosyasını ortak bir anahtarla şifreleyip anahtarı ekiplere ayrıca iletmek",
+    "D": "Veritabanına yalnızca şirket ağından bağlanılmasını sağlayıp mevcut ortak parolayı korumak",
+    "E": "Her servise secret manager'dan ayrı kullanıcı verip hepsi geçince ortak kullanıcıyı kapatmak"
+   },
+   "answer": "E",
+   "tags": [
+    "sec.practice"
+   ],
+   "explain": {
+    "short": "Servis başına ayrı kimlik, ortak parolayı kesintisiz emekliye ayırmayı ve gelecekteki sızıntıların etki alanını daraltmayı birlikte sağlar.",
+    "why": "Ortak parolayı bir anda değiştirmek, aynı anda deploy edilemeyen 30 servisi kırar; hiç değiştirmemek ise ayrılan kişinin elindeki kopyayı geçerli bırakır. Servis başına kullanıcı açınca ekipler kendi takvimlerinde geçer, son servis geçtiğinde ortak kullanıcı kapatılır ve eski kopya değersizleşir. Parolalar secret manager'dan servise verildiği için artık 60 kişinin görebildiği bir dosya da kalmaz. Apartmanın tek ortak kapı kartını iptal etmeden önce her daireye kendi kartını vermek gibi: kimse kapıda kalmaz, eski kart da sonunda çöpe gider.",
+    "others": {
+     "A": "Aynı anda deploy edilemeyen servisler eski parolayla kalır ve kesinti olur; yeni parola da yine 60 kişiye açıktır.",
+     "B": "Erişimi kaldırmak gelecekteki okumayı engeller; ayrılan kişinin daha önce aldığı kopya geçerliliğini korur.",
+     "C": "Anahtar yine herkese dağıtıldığı için açık aynı kalır; asıl parola da değişmediği için eski kopya çalışmaya devam eder.",
+     "D": "Ağ kısıtı geçiş süresince iyi bir ek önlem olabilir ama parolayı geçersiz kılmaz ve 60 kişilik paylaşımı çözmez."
+    },
+    "tip": "Paylaşılan bir secret'ı döndürmenin kesintisiz yolu, önce yeni kimlikleri yanına eklemek, sonra eskisini kapatmaktır; tek bir ortak kimlik bu yüzden baştan kaçınılacak şeydir.",
+    "clues": [
+     "hepsini aynı anda yeniden deploy etmek mümkün değil",
+     "60 kişinin erişebildiği"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-15",
+   "n": 15,
+   "section": "sec",
+   "level": 401,
+   "passage": null,
+   "stem": "Priya'nın bakımını yaptığı açık kaynak kütüphanenin CI pipeline'ı, fork'lardan gelenler dahil her pull request'te testleri çalıştırıyor. Paketi kayıt sistemine yayınlamak için gereken token yalnızca `main`'e merge sonrası lazım, ama şu an bütün job'lara ortam değişkeni olarak veriliyor. Kütüphanenin haftada bir milyon indirmesi var. Priya bir threat modeling oturumunda riskleri sıralıyor. En büyük risk hangisi?",
+   "options": {
+    "A": "Çok sayıda PR paralel koştuğunda CI kotası dolar ve yeni sürümlerin yayını gecikir",
+    "B": "Herkesin açabildiği bir fork PR'ı, testlere token'ı dışarı gönderen kod koyabilir",
+    "C": "Bir bağımlılığın yeni sürümü testleri bozar ve hatalı bir paket yayınlanabilir",
+    "D": "Testler her PR'da yeniden koştuğu için kaynak kodun tamamı CI loglarına düşer",
+    "E": "Token'ın süresi dolarsa merge sonrası yayın adımı sessizce başarısız olabilir"
+   },
+   "answer": "B",
+   "tags": [
+    "sec.practice"
+   ],
+   "explain": {
+    "short": "Güvenilmeyen herkesin kodu, en değerli secret'ın bulunduğu ortamda çalışıyor; bu, yetki gerektirmeyen ve bir milyon kullanıcıya uzanan bir saldırı yolu.",
+    "why": "Threat modeling'de önce güven sınırlarına bakılır: fork PR'ını internetteki herkes açabilir, yani testlerin içindeki kod güvenilmeyen koddur. Bu kod, yayın token'ının durduğu job'da çalıştığı için token'ı kendi sunucusuna gönderebilir; saldırgan da kütüphanenin zararlı bir sürümünü yayınlayıp haftada bir milyon kuruluma ulaşır. Diğer seçenekler ya güvenilirlik sorunudur ya da hiç gerçekleşmez. Zeynep'in evine gelen her misafiri, kasanın şifresinin yazılı olduğu odada tek başına bırakması gibi.",
+    "others": {
+     "A": "Kota bir işletim sorunudur; kimsenin bir şey çalmasına ya da zararlı paket yayınlamasına yol açmaz.",
+     "C": "Bu bir kalite sorunudur ve testlerin varlık nedenidir; saldırganın kontrolünde bir yol açmaz.",
+     "D": "Açık kaynak kütüphanenin kodu zaten herkese açıktır; loglara düşmesi gizli bir şey sızdırmaz.",
+     "E": "Süresi dolan token yayını durdurur ve fark edilir; asıl tehlike token'ın yanlış ellere geçmesidir."
+    },
+    "tip": "Yayın token'ını yalnızca `main` üzerinde koşan ayrı bir job'a ver ve güvenilmeyen kodu çalıştıran job'larda hiçbir secret bulunmasın; least privilege pipeline'lar için de geçerlidir.",
+    "clues": [
+     "fork'lardan gelenler dahil",
+     "bütün job'lara ortam değişkeni olarak veriliyor"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-16",
+   "n": 16,
+   "section": "sec",
+   "level": 401,
+   "passage": null,
+   "stem": "Zeynep'in şirketinde 400 iç servis birbirine mTLS ile bağlanıyor; sertifikalar iç CA'dan elle alınıyor ve iki yıl geçerli. Geçen ay süresi dolan tek bir sertifika gözden kaçtı ve ödeme akışı saatlerce durdu. Ayrıca bir servisin private key'i sızarsa o sertifikayı bütün servislerde hızla geçersiz kılacak işleyen bir mekanizma yok. Platform ekibi 3 kişi ve elle yürüyen bir süreç istemiyor. En uygun karar hangisi?",
+   "options": {
+    "A": "Sertifika süresini on yıla çıkarıp yenileme sayısını ve buna bağlı kesinti riskini azaltmak",
+    "B": "Bütün servislerde tek bir wildcard sertifika kullanıp tek bir tarihi takip etmek",
+    "C": "Sertifikaları birkaç günlük yapıp her serviste otomatik yenileyen bir agent çalıştırmak",
+    "D": "Bitiş tarihlerini bir tabloda tutup her ay ekipten birinin kontrol etmesini sağlamak",
+    "E": "İç ağ güvenli sayıldığı için servisler arasındaki sertifika doğrulamasını kapatmak"
+   },
+   "answer": "C",
+   "tags": [
+    "sec.pki"
+   ],
+   "explain": {
+    "short": "Otomatik yenileme süre dolması kesintisini ortadan kaldırır, kısa ömür de sızan bir anahtarın değerini birkaç güne indirerek eksik iptal mekanizmasının yerini tutar.",
+    "why": "Kesintinin sebebi insanın unutmasıydı; yenilemeyi bir agent yapınca unutulacak bir şey kalmaz, 3 kişilik ekip de elle iş yapmaz. İptal mekanizması olmadığında sızan bir anahtar, sertifikası bitene kadar kullanılabilir; bu süre iki yıl yerine birkaç gün olunca etkisi kendiliğinden sınırlanır. Otel kartı gibi: Mehmet'in kartı her sabah otomatik yenileniyorsa, kaybolan bir kart en fazla bir gün işe yarar ve resepsiyonun kartı iptal etmeyi unutması felakete dönmez.",
+    "others": {
+     "A": "Yenileme sayısı azalır ama unutma riski kalır; sızan bir anahtar da on yıl geçerli olur.",
+     "B": "Tek anahtar 400 servise dağılır; birinden sızınca hepsi açıkta kalır, yenileme günü de hepsi birden kırılabilir.",
+     "D": "Bu, ekibin istemediği elle süreçtir ve geçen ayki unutmayı yapan da aynı insan faktörüdür.",
+     "E": "Doğrulamayı kapatmak mTLS'nin kimlik garantisini yok eder; ağa giren herkes istediği servis gibi davranabilir."
+    },
+    "tip": "Sertifika ömrünü kısaltmak ve yenilemeyi otomatikleştirmek birlikte gelir; biri olmadan diğeri ya kesinti ya da uzun ömürlü risk demektir.",
+    "clues": [
+     "elle yürüyen bir süreç istemiyor",
+     "işleyen bir mekanizma yok"
+    ]
+   }
+  },
+  {
+   "id": "sec-b-17",
+   "n": 17,
+   "section": "sec",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir lojistik firması 5.000 dizüstüne kendi kök sertifikasını kurup bir TLS inceleme proxy'si devreye alıyor: proxy her HTTPS bağlantısını açıp içeriği tarıyor ve tarayıcıya, ziyaret edilen site adına anında ürettiği bir sertifika sunuyor. Bu sertifikaları imzalayan CA private key'i proxy sanal makinesinde düz bir dosya olarak duruyor ve makineye bakım için dış bir tedarikçi de uzaktan erişebiliyor. Bu tasarımdaki en büyük risk nedir?",
+   "options": {
+    "A": "Proxy'nin sertifikaları tanınmayan bir köke bağlandığı için çalışanlar her sitede uyarı görür",
+    "B": "Proxy trafiği iki kez şifreleyip açtığı için şifreleme zayıflar ve dinlenebilir hale gelir",
+    "C": "Proxy her site için yeni sertifika ürettiği için CA'nın imza kotası dolup bağlantılar kesilir",
+    "D": "Kök sertifika dizüstülere dağıtıldığı için onu kopyalayan biri bu cihazların trafiğini çözebilir",
+    "E": "Anahtarı ele geçiren, dizüstülerin her site için geçerli sayacağı sahte sertifikalar üretebilir"
+   },
+   "answer": "E",
+   "tags": [
+    "sec.pki"
+   ],
+   "explain": {
+    "short": "Dizüstüler bu CA'ya kök olarak güvendiği için onun private key'i, o cihazlarda her alan adı adına geçerli sertifika üretme yetkisidir.",
+    "why": "Güven zincirinde kök neyi imzalarsa cihaz ona inanır; proxy'nin işi de zaten her site için sahte ama geçerli görünen sertifika üretmektir. Anahtar korumasız bir dosyada durduğu ve dış bir tedarikçi makineye girebildiği için, anahtarı kopyalayan biri proxy'den bağımsız olarak, örneğin bir otel ağında, bu 5.000 cihazın banka ve e-posta trafiğine fark edilmeden araya girebilir. Belediyenin bütün kapılara uyan ana anahtarını bekçi kulübesinde çiviye asmak gibi: kulübeye giren herkes şehrin her kapısını açar.",
+    "others": {
+     "A": "Kök sertifika dizüstülere kurulduğu için proxy'nin sertifikaları geçerli sayılır ve uyarı çıkmaz.",
+     "B": "Trafiğin proxy'de açılıp yeniden şifrelenmesi şifreleme gücünü azaltmaz; risk açılan noktayı ve anahtarı kimin tuttuğudur.",
+     "C": "CA'nın imza kotası diye bir sınır yoktur; imzalamak yerel bir hesaplamadır.",
+     "D": "Kök sertifika yalnızca public key taşır ve kopyalanması zararsızdır; tehlikeli olan private key'dir."
+    },
+    "tip": "Kendi kök CA'nı cihazlara kurduğun an onun private key'i şirketin en değerli secret'ı olur; HSM'de tut ve erişimi en az kişiyle sınırla.",
+    "clues": [
+     "düz bir dosya olarak duruyor",
+     "dış bir tedarikçi de uzaktan erişebiliyor"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1005 @@
+{
+  "id": "ml-a",
+  "title": "Yapay zekâ ve makine öğrenmesi · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "ml-a-01",
+      "n": 1,
+      "section": "ml",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir e-ticaret şirketinin elinde 2 milyon müşterinin alışveriş geçmişi var; hiçbir müşteri için \"hangi gruba ait\" bilgisi yok. Amaç, benzer alışkanlıklara sahip müşterileri kendiliğinden gruplara ayırmak. Bu iş hangi öğrenme türüne girer?",
+      "options": {
+        "A": "Supervised learning; geçmiş alışveriş kayıtları modelin öğreneceği etiket görevini görür",
+        "B": "Reinforcement learning; model her gruplama denemesinden sonra ödül alarak öğrenir",
+        "C": "Supervised regression; her müşteri için sürekli bir grup puanı tahmin edilir",
+        "D": "Semi-supervised learning; verinin bir kısmı etiketli olduğu için iki yaklaşım birleşir",
+        "E": "Unsupervised learning; etiket olmadan verideki benzerliklerden grup yapısı çıkarılır"
+      },
+      "answer": "E",
+      "tags": [
+        "ml.basics"
+      ],
+      "explain": {
+        "short": "Doğru cevabı söyleyen bir etiket yok, model grupları verinin kendi benzerliklerinden bulacak; bu unsupervised learning'dir (clustering).",
+        "why": "Supervised learning'de her örneğin yanında öğrenilecek doğru cevap (etiket) bulunur; burada böyle bir cevap yok. Ayşe'ye etiketsiz bir kutu düğme verip \"benzerleri bir araya koy\" dersen renge ve boyuta bakıp kendi gruplarını oluşturur; kimse ona doğru grupları önceden söylememiştir. Müşteri segmentasyonu da tam olarak budur: model alışveriş örüntülerindeki benzerliğe göre kümeler çıkarır.",
+        "others": {
+          "A": "Girdiyi etiketle karıştırmak; alışveriş geçmişi modelin girdisidir, tahmin edilecek doğru grup bilgisi hiçbir yerde yok.",
+          "B": "Her öğrenmeyi ödül-ceza sanmak; reinforcement learning bir ajanın ortamda eylem yapıp ödül topladığı durumlar içindir, burada ortam ya da eylem yok.",
+          "C": "Gruplamayı sayı tahmini sanmak; regression etiketli bir sürekli değer ister, burada ne etiket ne de tahmin edilecek bir sayı var.",
+          "D": "Kökteki koşulu atlamak; semi-supervised için az da olsa etiketli veri gerekir, oysa hiçbir müşteri etiketli değil."
+        },
+        "tip": "Kendine sor: \"Modele doğru cevabı gösteren bir sütun var mı?\" Yoksa unsupervised bir iş yapıyorsun; segmentasyon ve anomali arama tipik örneklerdir.",
+        "clues": [
+          "hiçbir müşteri için \"hangi gruba ait\" bilgisi yok"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-02",
+      "n": 2,
+      "section": "ml",
+      "level": 101,
+      "passage": null,
+      "stem": "Zeynep elindeki veriyi train, validation ve test olarak üçe bölüyor. Test setinin asıl görevi hangisidir?",
+      "options": {
+        "A": "Tüm kararlar bittikten sonra modelin yeni veride ne kadar iyi olacağını tarafsızca tahmin etmek",
+        "B": "Hiperparametre denemelerini birbiriyle karşılaştırıp en iyi ayarı seçmek için kullanılmak",
+        "C": "Train seti küçük kaldığında eğitime eklenip modelin daha çok örnek görmesini sağlamak",
+        "D": "Her epoch sonunda loss'u ölçüp learning rate'i otomatik olarak yeniden ayarlamak",
+        "E": "Modelin train örneklerini ne kadar iyi ezberlediğini ölçüp eğitimi buna göre yönlendirmek"
+      },
+      "answer": "A",
+      "tags": [
+        "ml.data"
+      ],
+      "explain": {
+        "short": "Test seti, model ve ayarlar kesinleştikten sonra bir kez kullanılan, \"gerçek hayatta ne olacak\" sorusunun tarafsız cevabıdır.",
+        "why": "Train seti öğrenmek, validation seti seçim yapmak, test seti ise son ölçümü almak içindir. Can bir sınava hazırlanırken çözdüğü deneme sorularıyla çalışır ve hangi yöntemin işe yaradığına karar verir; asıl sınavın soruları ise ancak sınav günü açılır. Test setini eğitim ya da seçim sırasında kullanırsan, sınav sorularını önceden görmüş gibi olursun ve skor artık yeni veriyi temsil etmez.",
+        "others": {
+          "B": "Validation ile testi karıştırmak; ayar seçmek validation setinin işidir, test bu seçime karışırsa iyimser skor verir.",
+          "C": "Test verisini eğitime katmak; o zaman model ölçüldüğü veriyi görmüş olur ve skor anlamını yitirir.",
+          "D": "Eğitim sırasındaki izlemeyi test sanmak; eğitime geri bildirim veren her ölçüm validation tarafında yapılır.",
+          "E": "Ezberi ölçmek için ayrı bir sete gerek olduğunu sanmak; train skoru zaten train üzerinde ölçülür, testin anlamı modelin görmediği veride olmasıdır."
+        },
+        "tip": "Test setini kasada sakla: model ve tüm ayarlar donana kadar dokunma, sonra bir kez aç."
+      }
+    },
+    {
+      "id": "ml-a-03",
+      "n": 3,
+      "section": "ml",
+      "level": 101,
+      "passage": null,
+      "stem": "Can'ın modeli train setinde %99, validation setinde %71 doğruluk veriyor. Validation seti aynı veriden rastgele ayrılmış ve sınıflar dengeli. Bu tablo en çok neye işaret eder?",
+      "options": {
+        "A": "Underfitting; model verideki örüntüyü yakalayamayacak kadar basit kalmıştır",
+        "B": "Data drift; validation verisi zaman içinde train verisinden uzaklaşmıştır",
+        "C": "Learning rate çok küçüktür; model henüz yakınsamadığı için validation skoru düşüktür",
+        "D": "Overfitting; model train örneklerini ezberlemiş, genel kuralı öğrenememiştir",
+        "E": "Class imbalance; doğruluk metriği iki setteki farklı sınıf oranları yüzünden yanıltıcıdır"
+      },
+      "answer": "D",
+      "tags": [
+        "ml.fitting"
+      ],
+      "explain": {
+        "short": "Train skoru neredeyse kusursuz, görülmemiş veride ise ciddi düşüş var; bu, overfitting'in klasik görüntüsüdür.",
+        "why": "Overfitting'de model genel kuralın yanında train verisine özgü gürültüyü de öğrenir. Mehmet sürücü kursunda hep aynı güzergâhta direksiyon çalışırsa o yolu ezbere sürer, ama farklı bir sokağa girince bocalar. Train ile validation arasındaki büyük fark, modelin yeni örneklere genelleyemediğini gösterir.",
+        "others": {
+          "A": "Belirtiyi tersine okumak; underfitting'de model train setinde de kötüdür, oysa burada train skoru %99.",
+          "B": "Rastgele bölünmüş veride dağılım farkı aramak; iki set aynı veriden rastgele ayrıldığı için zamana bağlı bir kayma beklenmez.",
+          "C": "Yavaş yakınsamayı sebep sanmak; model yakınsamamış olsaydı train skoru da düşük kalırdı.",
+          "E": "Kökteki bilgiyi atlamak; sınıflar dengeli ve iki set aynı dağılımdan geldiği için doğruluk burada yanıltıcı değildir."
+        },
+        "tip": "Teşhis için iki sayıya birlikte bak: train iyi ve validation kötüyse overfitting, ikisi de kötüyse underfitting.",
+        "clues": [
+          "train setinde %99, validation setinde %71"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-04",
+      "n": 4,
+      "section": "ml",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir hastane, mamografi görüntülerinden kanser şüphesi taşıyanları işaretleyen bir ön tarama modeli kullanacak. İşaretlenen her hastayı zaten bir doktor ayrıca inceleyecek; asıl korku, gerçek bir kanser vakasının hiç işaretlenmeden gözden kaçması. Bu durumda öncelikle hangi metrik yüksek tutulmalı?",
+      "options": {
+        "A": "Precision; işaretlenen hastaların ne kadarının gerçekten hasta olduğunu ölçer",
+        "B": "Accuracy; doğru tahminlerin tüm tahminlere oranı her durumda en güvenilir ölçüdür",
+        "C": "Recall; gerçekten hasta olanların ne kadarının yakalandığını ölçer",
+        "D": "Specificity; sağlıklı kişilerin ne kadarının doğru biçimde temiz bulunduğunu ölçer",
+        "E": "Training loss; modelin eğitimde yaptığı hata azaldıkça sahadaki başarı da garanti olur"
+      },
+      "answer": "C",
+      "tags": [
+        "ml.eval"
+      ],
+      "explain": {
+        "short": "Kaçırılan vaka (false negative) en pahalı hata olduğu için gerçek hastaların ne kadarının yakalandığını ölçen recall öne çıkar.",
+        "why": "Recall, gerçekten pozitif olanlardan kaçını bulduğunu; precision ise pozitif dediklerinden kaçının gerçekten pozitif olduğunu sorar. Elif evden çıkarken prizleri kontrol ediyorsa \"açık kalan her prizi yakalamak\" ister; birkaç kapalı prizi boşuna kontrol etmesi sorun değildir. Burada da yanlış alarmın bedeli bir doktor incelemesi, kaçırılan vakanın bedeli ise bir hayat olabilir.",
+        "others": {
+          "A": "İki metriği karıştırmak; precision yanlış alarmları azaltmaya odaklanır, kaçırılan vakaları ölçmez.",
+          "B": "Accuracy'yi evrensel sanmak; hastalık nadir olduğunda herkese \"sağlıklı\" diyen model bile yüksek accuracy alır.",
+          "D": "Doğru sınıfı yanlış taraftan ölçmek; specificity sağlıklıların doğru ayrılmasını ölçer, gözden kaçan hastaları değil.",
+          "E": "Eğitim hatasını saha başarısı sanmak; düşük training loss overfitting ile de elde edilebilir ve kaçırma oranını göstermez."
+        },
+        "tip": "\"Hangi hata daha pahalı?\" diye sor: kaçırmak pahalıysa recall, boşuna alarm pahalıysa precision.",
+        "clues": [
+          "asıl korku, gerçek bir kanser vakasının hiç işaretlenmeden gözden kaçması"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-05",
+      "n": 5,
+      "section": "ml",
+      "level": 101,
+      "passage": null,
+      "stem": "Gradient descent her adımda parametreleri gradient'in tersi yönünde hareket ettirir. Neden ters yön?",
+      "options": {
+        "A": "Gradient loss'un en hızlı azaldığı yönü gösterir; ters yön aşırı büyük adımları dengeler",
+        "B": "Gradient loss'un en hızlı arttığı yönü gösterir; tersine gitmek loss'u en hızlı düşürür",
+        "C": "Ters yön yalnızca bir gelenektir; gradient yönünde gitmek de loss'u aynı hızla düşürür",
+        "D": "Ters yöne gitmek parametreleri küçültür; amaç ağırlıkları her zaman sıfıra yaklaştırmaktır",
+        "E": "Gradient yalnızca loss'un büyüklüğünü verir; yön bilgisi learning rate'in işaretinden gelir"
+      },
+      "answer": "B",
+      "tags": [
+        "ml.optim"
+      ],
+      "explain": {
+        "short": "Gradient, loss'u en hızlı artıran yönü gösterir; loss'u azaltmak istediğimiz için tam tersine adım atarız.",
+        "why": "Gradient, her parametreyi biraz artırınca loss'un nasıl değiştiğini söyleyen bir yön vektörüdür ve en dik yokuş yukarı yönü işaret eder. Sisli bir dağda vadiye inmeye çalışan John ayağıyla zemini yoklar, en dik yükselen tarafı bulur ve tam ters yöne adım atar. Gradient descent de bunu her adımda tekrarlar; adımın boyunu learning rate belirler.",
+        "others": {
+          "A": "Yönü ters hatırlamak; gradient zaten azalan yönü gösterseydi onun tersine gitmek loss'u artırırdı.",
+          "C": "İşareti keyfi sanmak; gradient yönünde gitmek loss'u artırır, bu yüzden yön seçimi sonucun kendisidir.",
+          "D": "Gradient descent'i regularization ile karıştırmak; ağırlıkları sıfıra çekmek L2 cezasının işidir, gradient yönüyle ilgisi yok.",
+          "E": "Gradient'i tek bir sayı sanmak; gradient her parametre için ayrı türev içeren bir vektördür ve yönü kendisi taşır."
+        },
+        "tip": "Formülü akılda tutmanın kısa yolu: yeni ağırlık = eski ağırlık − learning rate × gradient; eksi işareti \"yokuş aşağı\" demektir."
+      }
+    },
+    {
+      "id": "ml-a-06",
+      "n": 6,
+      "section": "ml",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir LLM'e gönderilen metin, model tarafından işlenmeden önce token'lara bölünür. Token için en doğru tanım hangisidir?",
+      "options": {
+        "A": "Her zaman tek bir karakter; model metni harf harf okuyup her harfe ayrı kimlik verir",
+        "B": "Her zaman tam bir kelime; boşluklarla ayrılan her parça tam olarak bir token sayılır",
+        "C": "Bir cümle; model metni noktalardan böler ve her cümleyi tek bir birim olarak işler",
+        "D": "Kelime, kelime parçası ya da noktalama olabilen, modelin sözlüğünde kimliği olan birim",
+        "E": "Bir isteğin tamamı; modele giden her mesaj, uzunluğundan bağımsız olarak tek token sayılır"
+      },
+      "answer": "D",
+      "tags": [
+        "ml.llm"
+      ],
+      "explain": {
+        "short": "Token, modelin sözlüğündeki bir metin parçasıdır; sık kelimeler tek token olabilir, nadir ya da uzun kelimeler birkaç parçaya bölünür.",
+        "why": "Tokenizer metni, eğitim sırasında oluşturulmuş sabit bir sözlükteki parçalara ayırır ve her parçayı bir sayıya çevirir. Mehmet bir yapboz kutusunda hazır parçalarla resim kurar: büyük ve sık kullanılan şekiller tek parçadır, ender ayrıntılar birkaç küçük parçadan oluşur. \"evlerimizden\" gibi ekli bir Türkçe kelime bu yüzden genellikle birden fazla token tutar.",
+        "others": {
+          "A": "Token'ı karakterle eşitlemek; harf harf bölmek dizileri çok uzatır, pratik tokenizer'lar daha büyük parçalar kullanır.",
+          "B": "Token'ı kelimeyle eşitlemek; uzun ya da nadir kelimeler birden çok token'a bölünür, noktalama da ayrı token olabilir.",
+          "C": "Birimi fazla büyük düşünmek; cümleler sonsuz çeşitlilikte olduğu için sabit bir sözlükte cümle tutulamaz.",
+          "E": "Token'ı istek sayısıyla karıştırmak; uzunluk ve maliyet hesabı mesaj başına değil, token başına yapılır."
+        },
+        "tip": "Context window sınırı ve faturalama token üzerinden hesaplanır; Türkçe gibi eklemeli dillerde aynı içerik İngilizceye göre çoğu zaman daha çok token tutar."
+      }
+    },
+    {
+      "id": "ml-a-07",
+      "n": 7,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Elif'in ağ trafiği veri setinde bağlantıların %99,5'i normal, %0,5'i saldırı. Ekip arkadaşının modeli test setinde %99,5 accuracy veriyor. Elif modelin istisnasız her bağlantıya \"normal\" dediğini fark ediyor. Bu modelin saldırı sınıfı için recall değeri nedir?",
+      "options": {
+        "A": "%99,5",
+        "B": "%50",
+        "C": "%0,5",
+        "D": "%0",
+        "E": "Tanımsız, çünkü model hiç pozitif tahmin yapmıyor"
+      },
+      "answer": "D",
+      "tags": [
+        "ml.eval"
+      ],
+      "explain": {
+        "short": "Hiçbir saldırı yakalanmadığı için recall = 0 / (0 + tüm saldırılar) = %0.",
+        "why": "Recall, gerçek pozitiflerin ne kadarının yakalandığıdır: TP / (TP + FN). Model hiç \"saldırı\" demediği için TP sıfır, bütün saldırı bağlantıları FN olur. Kapıdaki görevli Can herkese \"geç\" diyorsa gelenlerin %99,5'i zaten masum olduğu için çoğu zaman haklı görünür, ama tek bir hırsızı bile durdurmamıştır. Yüksek accuracy burada yalnızca sınıf dengesizliğini yansıtıyor.",
+        "others": {
+          "A": "Accuracy ile recall'u aynı sanmak; %99,5 yalnızca çoğunluk sınıfının oranıdır.",
+          "B": "İki sınıfın ortalamasını almak; normal sınıfta %100, saldırıda %0 recall'un ortalaması (macro recall) saldırı sınıfının recall'u değildir.",
+          "C": "Sınıf oranını metrik sanmak; %0,5 saldırıların veri setindeki payıdır, modelin yakalama oranı değildir.",
+          "E": "Recall'u precision ile karıştırmak; paydası TP + FP olduğu için tanımsız kalan precision'dır, recall'un paydası gerçek saldırı sayısıdır ve sıfır değildir."
+        },
+        "tip": "Dengesiz veride önce \"her şeye çoğunluk sınıfı diyen model\"in skorunu hesapla; modelin bunu geçmesi gerekir, yoksa hiçbir şey öğrenmemiştir.",
+        "clues": [
+          "istisnasız her bağlantıya \"normal\" dediğini"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-08",
+      "n": 8,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Ayşe'nin tarif sitesinde kullanıcı \"ıspanaklı börek\" arıyor. Sitede bu ifadenin geçtiği tarif yok, ama \"pazılı börek\" var. Kelime eşleştiren eski arama bu tarifi bulamıyordu; büyük bir metin derleminden öğrenilmiş embedding'lerle yapılan yeni arama onu ilk sırada getiriyor. Bunun sebebi hangisi?",
+      "options": {
+        "A": "Embedding araması iki ifadede ortak olan \"börek\" kelimesini tam eşleşmeyle bulup öne alır",
+        "B": "Embedding'ler kelimeleri alfabetik sıraya göre dizer; yakın yazılan kelimeler yakın düşer",
+        "C": "Benzer bağlamlarda geçen kelimeler vektör uzayında yakın düşer; ıspanak ile pazı da yakındır",
+        "D": "Embedding modeli harf dizilerini karşılaştırır; iki kelimedeki \"-lı\" eki aynı olduğu için eşleşir",
+        "E": "Embedding araması sonuçları tıklanma sayısına göre sıralar; pazılı börek en popüler tarif olduğu için gelir"
+      },
+      "answer": "C",
+      "tags": [
+        "ml.nn"
+      ],
+      "explain": {
+        "short": "Embedding'ler anlamı vektöre taşır: benzer bağlamlarda kullanılan ıspanak ve pazı birbirine yakın vektörler alır, bu yüzden aynı kelime geçmese de eşleşirler.",
+        "why": "Bir embedding modeli, kelimeleri birlikte geçtikleri bağlamlara göre konumlandırır; \"yıka, doğra, kavur, börek içi\" gibi ortak bağlamlar ıspanak ile pazıyı yan yana getirir. Arama, sorgu vektörüne en yakın tarif vektörlerini bulur. Zeynep markette ıspanak bulamayınca manava \"buna benzer ne var?\" diye sorar ve pazı önerisi alır; manav harflere değil, mutfakta nasıl kullanıldığına bakmıştır.",
+        "others": {
+          "A": "Embedding'i kelime eşleşmesi sanmak; \"börek\" geçen yüzlerce tarif var, pazılıyı öne çıkaran ortak kelime değil anlamsal yakınlıktır.",
+          "B": "Vektör uzayını sözlük sırası sanmak; embedding'lerde konum alfabeden değil kullanım bağlamından gelir.",
+          "D": "Embedding'i yazım benzerliği sanmak; ek benzerliği \"kıymalı\" ya da \"peynirli\" ile de aynıdır, ıspanakla pazıyı ayırt edemez.",
+          "E": "Embedding'i popülerlik sıralaması sanmak; embedding benzerliği tıklama verisi kullanmaz, sorgu ile tarif arasındaki anlam yakınlığını ölçer."
+        },
+        "tip": "Semantic search, öneri sistemleri ve RAG'deki getirme adımı aynı fikre dayanır: anlamca yakın olan, vektörce de yakındır.",
+        "clues": [
+          "\"ıspanaklı börek\"",
+          "\"pazılı börek\""
+        ]
+      }
+    },
+    {
+      "id": "ml-a-09",
+      "n": 9,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Mehmet, bir abonenin önümüzdeki ay aboneliğini iptal edip etmeyeceğini tahmin eden bir model kuruyor. Özellikler: destek_talebi_sayısı, son_giriş_tarihi, aylık_ücret ve hesap_kapanış_nedeni. İptal edenlerle etmeyenler veri setinde yaklaşık eşit sayıda. Model test setinde %99 doğruluk veriyor. En olası sorun hangisi?",
+      "options": {
+        "A": "Overfitting; özellik sayısı az olduğu için model train setini ezberlemiştir",
+        "B": "Learning rate çok yüksek seçildiği için model test verisine aşırı uyum sağlamıştır",
+        "C": "Data leakage; hesap_kapanış_nedeni ancak iptal gerçekleştikten sonra doldurulan bir alandır",
+        "D": "destek_talebi_sayısı iptalle güçlü ilişkili olduğu için sızıntıdır; hedefle ilişkili her özellik atılmalı",
+        "E": "Class imbalance; iptal edenler az olduğu için doğruluk metriği yapay olarak şişmiştir"
+      },
+      "answer": "C",
+      "tags": [
+        "ml.data"
+      ],
+      "explain": {
+        "short": "hesap_kapanış_nedeni tahmin anında bilinemeyecek, hedefin sonucunda oluşan bir bilgidir; model cevabı bu sütundan okuyor.",
+        "why": "Data leakage, eğitimde modelin gerçek kullanımda erişemeyeceği bir bilgiyi görmesidir. Kapanış nedeni yalnızca hesabı kapanan müşterilerde dolu olduğu için \"bu alan boş değilse iptal\" kuralı neredeyse kusursuz çalışır. Bu, Ayşe'nin sınav sonuç listesine bakarak kimin geçeceğini \"tahmin etmesine\" benzer. Canlıda bu alan iptal öncesinde hep boş olacağı için model işe yaramaz.",
+        "others": {
+          "A": "Ezberi az özelliğe bağlamak; dört özellikle aşırı bir ezber beklenmez, %99'u açıklayan şey sızan bilgidir.",
+          "B": "Learning rate'in test verisine uyum sağladığını sanmak; model test verisini hiç görmez, learning rate ise yalnızca eğitim adımlarını etkiler.",
+          "D": "Güçlü sinyali sızıntı sanmak; destek talepleri tahmin anında bilinir ve meşru bir özelliktir, sızıntıyı belirleyen ilişkinin gücü değil bilginin zamanıdır.",
+          "E": "Kökteki bilgiyi atlamak; iki sınıf eşit sayıda olduğu için her şeye tek cevap veren model %50 alırdı, %99'u dengesizlik açıklayamaz."
+        },
+        "tip": "Her özellik için sor: \"Tahmini yapacağım anda bu değer elimde olacak mı?\" Cevap hayırsa o sütun sızıntıdır.",
+        "clues": [
+          "hesap_kapanış_nedeni",
+          "%99 doğruluk"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-10",
+      "n": 10,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Can aynı modeli üç farklı learning rate ile eğitip loss eğrilerine bakıyor. Denemelerden birinde loss ilk adımlardan itibaren aşağı yukarı sıçrayarak büyüyor ve birkaç yüz adımda NaN oluyor. Bu davranışın en olası sebebi hangisi?",
+      "options": {
+        "A": "Learning rate çok büyük; adımlar minimumun üzerinden atlayıp her seferinde daha uzağa düşüyor",
+        "B": "Learning rate çok küçük; model minimuma çok yavaş ilerlediği için loss sayısal taşma yapıyor",
+        "C": "Model overfitting yapıyor; train loss'un giderek büyümesi ezberlemenin klasik belirtisidir",
+        "D": "Model local minimuma takılmış; loss bu noktada salınarak kontrolsüz biçimde büyüyor",
+        "E": "Veri seti çok büyük; her adımda görülen örnek arttıkça toplam loss da doğal olarak artar"
+      },
+      "answer": "A",
+      "tags": [
+        "ml.optim"
+      ],
+      "explain": {
+        "short": "Çok büyük adımlar vadinin dibini aşıp karşı yamaçta daha yükseğe çıkar; her adımda bu büyüyerek tekrarlanınca loss patlar ve NaN olur.",
+        "why": "Learning rate, gradient yönünde atılan adımın boyudur. Eğim dikse ve adım büyükse, parametre minimumun öbür tarafına geçip öncekinden daha yüksek bir noktaya düşer; bir sonraki gradient daha büyük olduğu için adım daha da büyür. Emre küçük bir çukurun dibine varmak için dev adımlar atarsa her seferinde karşı kenarı aşar ve giderek uzaklaşır. Çözüm learning rate'i düşürmek ya da gradient clipping kullanmaktır.",
+        "others": {
+          "B": "Etkiyi tersine kurmak; küçük learning rate loss'u yavaş ama istikrarlı düşürür, patlamaya yol açmaz.",
+          "C": "Overfitting'i train loss'la eşleştirmek; overfitting'de train loss düşer, kötüleşen validation skorudur.",
+          "D": "Local minimumu patlamayla karıştırmak; local minimumda loss bir değerde takılır, sonsuza büyümez.",
+          "E": "Veri boyutunu sebep sanmak; loss genelde örnek başına ortalama alınır ve veri büyüdü diye adım adım artmaz."
+        },
+        "tip": "Yeni bir model eğitirken birkaç learning rate'i 10'ar kat arayla dene; patlayanın bir altı genellikle iyi bir başlangıçtır.",
+        "clues": [
+          "aşağı yukarı sıçrayarak büyüyor",
+          "NaN"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-11",
+      "n": 11,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Emre bir sohbet uygulamasında konuşmanın başında modele \"Yanıtları her zaman resmi dille ver\" talimatını veriyor. Uygulama, toplam uzunluk modelin sınırını aşınca en eski mesajları otomatik olarak siliyor. Konuşma çok uzadıktan sonra model gündelik dille cevap vermeye başlıyor. En olası açıklama hangisi?",
+      "options": {
+        "A": "Model her mesajdan sonra ağırlıklarını güncelliyor; yeni konuşma tarzını öğrendikçe talimatı unutuyor",
+        "B": "Talimatlar yalnızca ilk yanıt için geçerlidir; model her yanıtta yalnızca son mesajı görür",
+        "C": "Model hallucination yapıyor; uzun konuşmalarda kendine yeni bir talimat uydurup ona uyuyor",
+        "D": "Temperature konuşma uzadıkça otomatik olarak yükseldiği için model talimattan sapıyor",
+        "E": "Konuşma context window'u aştı; ilk talimat silinen eski mesajlarla birlikte artık modele gitmiyor"
+      },
+      "answer": "E",
+      "tags": [
+        "ml.llm"
+      ],
+      "explain": {
+        "short": "Model yalnızca o anda context window'una sığan metni görür; talimat kırpılan kısımda kaldığı için model ondan habersizdir.",
+        "why": "LLM'ler konuşmayı hatırlamaz; her istekte uygulama konuşma geçmişini yeniden gönderir ve model yalnızca bu metne bakar. Metin context window'a sığmayınca uygulama en eski mesajları atıyor, ilk talimat da onlarla gidiyor. Zeynep bir toplantıya ortasında katılırsa açılıştaki \"herkes resmi konuşsun\" uyarısını duymamıştır. Bu yüzden kalıcı talimatlar system prompt'ta tutulur ve kırpma sırasında korunur.",
+        "others": {
+          "A": "Modelin sohbet sırasında öğrendiğini sanmak; kullanımda ağırlıklar değişmez, model yalnızca kendisine gönderilen metni kullanır.",
+          "B": "Modelin geçmişi hiç görmediğini sanmak; uygulama geçmişi her istekte gönderir, sorun yalnızca sığmayan kısmın atılmasıdır.",
+          "C": "Her tutarsızlığı hallucination'a bağlamak; burada model uydurmuyor, talimat ona hiç ulaşmıyor.",
+          "D": "Ayarların kendiliğinden değiştiğini sanmak; temperature istekte gönderilen sabit bir parametredir, konuşma uzadı diye artmaz."
+        },
+        "tip": "Uzun sohbetlerde kalıcı kuralları her istekte en başa koy ve kırpmayı en eski kullanıcı mesajlarından yap, talimatlardan değil.",
+        "clues": [
+          "en eski mesajları otomatik olarak siliyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-12",
+      "n": 12,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir emlak sitesi, geçmişte satılmış 50 bin evin metrekare, oda sayısı, semt ve satış fiyatı kayıtlarıyla, yeni ilana çıkan bir evin satış fiyatını tahmin etmek istiyor. Bu problem en doğru nasıl sınıflandırılır?",
+      "options": {
+        "A": "Unsupervised clustering; evler benzerliklerine göre gruplanır ve grup ortalaması fiyat olarak verilir",
+        "B": "Supervised classification; her ev \"pahalı\" ya da \"ucuz\" etiketlerinden birine atanır",
+        "C": "Supervised regression; geçmiş satış fiyatları etiket olur ve sürekli bir değer tahmin edilir",
+        "D": "Reinforcement learning; model her fiyat tahmininden sonra satış gerçekleşirse ödül alır",
+        "E": "Dimensionality reduction; tüm özellikler tek bir fiyat boyutuna indirgenerek sonuç bulunur"
+      },
+      "answer": "C",
+      "tags": [
+        "ml.basics"
+      ],
+      "explain": {
+        "short": "Her örneğin yanında doğru cevap (satış fiyatı) var ve tahmin edilen şey sürekli bir sayı; bu supervised regression'dır.",
+        "why": "Supervised mı, değil mi sorusunu etiketin varlığı, regression mı, classification mı sorusunu ise etiketin türü belirler. Burada her geçmiş satışta gerçek fiyat kayıtlı, yani etiket var; fiyat da kategori değil, sürekli bir sayı. John bir arabanın değerini galeride geçmiş satışlara bakarak tahmin ederken \"pahalı/ucuz\" demez, bir rakam söyler.",
+        "others": {
+          "A": "Etiketi görmezden gelmek; satış fiyatı elde varken onu kullanmamak bilgiyi çöpe atmaktır, gruplama da fiyatı doğrudan tahmin etmez.",
+          "B": "Sayıyı kategoriye çevirmek; istenen bir fiyat tahmini, iki sınıfa ayırmak istenen çıktıyı vermez.",
+          "D": "Geri bildirimi ödül sanmak; burada ortamla etkileşen bir ajan yok, geçmiş verideki doğru cevaplardan öğreniliyor.",
+          "E": "Boyut indirgemeyi tahmin sanmak; dimensionality reduction veriyi sıkıştırır, etiketli bir hedef değeri öğrenmez."
+        },
+        "tip": "İki soru sor: \"Etiket var mı?\" (supervised) ve \"Etiket sayı mı, kategori mi?\" (regression ya da classification)."
+      }
+    },
+    {
+      "id": "ml-a-13",
+      "n": 13,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Priya'nın çok sayıda polinom özelliği kullanan regresyon modeli overfitting yapıyor: train hatası çok düşük, validation hatası yüksek. Loss'a L2 regularization ekleyip katsayıyı (λ) makul bir değere çıkarıyor. Train ve validation hatasında en olası değişim hangisidir?",
+      "options": {
+        "A": "Train hatası biraz artar, validation hatası düşer; ağırlıklar küçülüp model sadeleşir",
+        "B": "İkisi de düşer; regularization modele ek bilgi kattığı için her sette iyileşme sağlar",
+        "C": "Train hatası düşer, validation hatası artar; ceza terimi modeli daha esnek yapar",
+        "D": "İkisi de değişmez; L2 yalnızca eğitimi hızlandırır, tahminlerin kendisine dokunmaz",
+        "E": "Validation hatası düşer, train hatası da sıfıra iner; model hem ezberler hem genelleştirir"
+      },
+      "answer": "A",
+      "tags": [
+        "ml.fitting"
+      ],
+      "explain": {
+        "short": "L2 büyük ağırlıkları cezalandırarak modeli sadeleştirir; train verisine daha az sıkı oturur ama yeni veride daha iyi genelleştirir.",
+        "why": "L2 regularization loss'a ağırlıkların karelerinin toplamını ekler, böylece model gürültüyü yakalamak için gereken aşırı büyük katsayılardan vazgeçer. Bunun bedeli train verisine biraz daha gevşek oturmaktır, kazancı ise görülmemiş veride daha kararlı tahmindir. Can bir terziye \"bugünkü duruşuma milimetrik dik\" demek yerine \"biraz pay bırak\" derse o günkü provada kusursuz olmaz ama ceket her gün rahat eder.",
+        "others": {
+          "B": "Regularization'ı bilgi eklemek sanmak; L2 bir kısıttır, train verisine uyumu azaltır ve train hatası genelde artar.",
+          "C": "Etkiyi tersine kurmak; ceza terimi modeli esnetmez, kısıtlar.",
+          "D": "L2'yi bir hız ayarı sanmak; ağırlıkları değiştirdiği için tahminleri doğrudan etkiler.",
+          "E": "Ezber ile genellemenin aynı anda artacağını sanmak; sıfır train hatası tam ezber demektir ve L2 tam olarak bunu engeller."
+        },
+        "tip": "λ'yı validation hatasına bakarak seç: çok küçükse overfitting sürer, çok büyükse model underfitting'e düşer.",
+        "clues": [
+          "L2 regularization"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-14",
+      "n": 14,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir spam filtresi 1.000 e-postalık test setinde çalıştırılıyor; bunların 100'ü gerçekten spam. Filtre toplam 80 e-postayı spam olarak işaretliyor ve bunların 60'ı gerçekten spam. Filtrenin precision ve recall değerleri nedir?",
+      "options": {
+        "A": "Precision 0,60, recall 0,75",
+        "B": "Precision 0,80, recall 0,60",
+        "C": "Precision 0,75, recall 0,60",
+        "D": "Precision 0,75, recall 0,80",
+        "E": "Precision 0,94, recall 0,60"
+      },
+      "answer": "C",
+      "tags": [
+        "ml.eval"
+      ],
+      "explain": {
+        "short": "Precision = 60 / 80 = 0,75 (işaretlenenlerin isabeti); recall = 60 / 100 = 0,60 (gerçek spam'lerin yakalananı).",
+        "why": "TP = 60, FP = 80 − 60 = 20, FN = 100 − 60 = 40. Precision işaretlenenlere bakar: 60 / (60 + 20) = 0,75. Recall gerçek spam'lere bakar: 60 / (60 + 40) = 0,60. Ayşe çarşıda 80 kavun seçip 60'ı tatlı çıkarsa isabeti %75'tir; tezgâhtaki 100 tatlı kavunun 60'ını almışsa yakalama oranı %60'tır.",
+        "others": {
+          "A": "İki metriğin paydalarını yer değiştirmek; precision işaretlenen sayısına, recall gerçek pozitif sayısına bölünür.",
+          "B": "İşaretlenen sayısını gerçek spam sayısına bölmek; 80 / 100 hiçbir metrik değildir, yalnızca işaretleme hacmini verir.",
+          "D": "Recall yerine işaretleme oranını yazmak; 80 / 100 yanlış alarmları da sayar, recall yalnızca doğru yakalanan 60'ı kullanır.",
+          "E": "Accuracy'yi precision sanmak; (60 + 880) / 1.000 = 0,94 tüm doğru kararların oranıdır, işaretlenenlerin isabeti değildir."
+        },
+        "tip": "Önce dört kutuyu (TP, FP, FN, TN) doldur, sonra formüle geç; karışıklığın çoğu bu adımı atlamaktan çıkar.",
+        "clues": [
+          "100'ü gerçekten spam",
+          "80 e-postayı spam olarak işaretliyor",
+          "60'ı gerçekten spam"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-15",
+      "n": 15,
+      "section": "ml",
+      "level": 201,
+      "passage": null,
+      "stem": "John üç katmanlı bir neural network kuruyor, ama katmanlar arasına hiç aktivasyon fonksiyonu koymuyor; her katman girdiyi bir ağırlık matrisiyle çarpıp bias ekliyor. Bu ağ hangi tür ilişkileri öğrenebilir?",
+      "options": {
+        "A": "Katman sayısı birden fazla olduğu için her türlü doğrusal olmayan ilişkiyi öğrenebilir",
+        "B": "Yalnızca doğrusal ilişkileri; ardışık doğrusal katmanlar tek bir doğrusal katmana indirgenir",
+        "C": "Öğrenme gerçekleşmez; aktivasyon olmadan gradient hesaplanamaz, ağırlıklar güncellenmez",
+        "D": "Yalnızca sınıflandırma yapabilir; sürekli değer tahmini için aktivasyon fonksiyonu gerekir",
+        "E": "Doğrusal olmayan ilişkileri de öğrenir ama yavaş; aktivasyon yalnızca eğitimi hızlandırır"
+      },
+      "answer": "B",
+      "tags": [
+        "ml.nn"
+      ],
+      "explain": {
+        "short": "Doğrusal dönüşümlerin bileşkesi yine doğrusaldır; aktivasyonsuz üç katman tek bir katmanla aynı gücü taşır.",
+        "why": "Her katman y = Wx + b biçiminde; iki katmanı art arda koyunca W2(W1x + b1) + b2 = (W2W1)x + (W2b1 + b2) çıkar, bu da tek bir doğrusal katmandır. Derinliğin işe yaraması için katmanlar arasında ReLU gibi doğrusal olmayan bir fonksiyon gerekir. Mehmet bir fotoğrafı üç kez art arda büyütüp döndürse sonuç tek bir büyütme ve döndürmeyle de elde edilir; eğri bir şekil asla ortaya çıkmaz.",
+        "others": {
+          "A": "Derinliği tek başına güç kaynağı sanmak; doğrusal olmayan bir adım yoksa katmanlar tek katmana çöker.",
+          "C": "Aktivasyonu türev için zorunlu sanmak; doğrusal katmanların gradient'i rahatça hesaplanır ve ağ doğrusal bir model olarak öğrenir.",
+          "D": "Görev türünü aktivasyona bağlamak; doğrusal bir ağ regresyonu zaten doğal olarak yapar, kısıtlanan görev türü değil ilişkinin biçimidir.",
+          "E": "Aktivasyonu hız ayarı sanmak; aktivasyon modelin ifade gücünü belirler, onsuz eğri bir sınır hiç öğrenilemez."
+        },
+        "tip": "Bir ağın \"derin\" olmasını sağlayan şey katman sayısı değil, katmanlar arasındaki doğrusal olmayan aktivasyonlardır.",
+        "clues": [
+          "hiç aktivasyon fonksiyonu koymuyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-16",
+      "n": 16,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Zeynep bir marketin günlük satışlarını tahmin eden bir model kuruyor. Üç yıllık günlük veriyi rastgele karıştırıp %80 train, %20 test olarak bölüyor; test hatası çok düşük çıkıyor. Model canlıda gelecek haftaları tahmin etmeye başlayınca hata birkaç kat artıyor. Kod ve veri hattı offline ile birebir aynı; canlı haftalarda olağan dışı bir olay yok ve satış örüntüsü önceki yıllarla aynı. En olası sebep hangisi?",
+      "options": {
+        "A": "Test seti küçük kaldı; %20 yerine %50 ayrılsaydı canlıdaki hata önceden görülürdü",
+        "B": "Model underfitting yapıyor; daha karmaşık bir model canlıda da düşük hata verirdi",
+        "C": "Canlı veri daha gürültülü; gerçek dünya verisi her zaman test verisinden kirlidir",
+        "D": "Learning rate fazla yüksekti; model eğitimin sonunda minimum etrafında salınıyordu",
+        "E": "Rastgele bölme test günlerinin komşularını train'e koydu; model geleceği gördü"
+      },
+      "answer": "E",
+      "tags": [
+        "ml.data"
+      ],
+      "explain": {
+        "short": "Zaman serisini rastgele bölünce test gününün komşu günleri, hatta sonraki günleri train'de kalır; model offline'da geleceği bilerek \"tahmin\" eder.",
+        "why": "Satışlar ardışık günlerde birbirine çok benzer; 14 Mart test setindeyse 13 ve 15 Mart train'de olduğu için model onu komşularından kolayca çıkarır. Canlıda ise yarının sağında hiçbir gün yoktur. Can bir maçın skorunu, ertesi günün gazetesini okumuşken \"tahmin\" ederse kusursuz görünür; gerçek bir tahmin ancak geleceği görmeden yapılır. Zaman serilerinde train geçmişten, test ondan sonraki dönemden seçilmelidir.",
+        "others": {
+          "A": "Sorunu test büyüklüğüne bağlamak; sızıntılı bölme %50'de de aynı iyimser sonucu verir, sorun oranda değil bölme biçimindedir.",
+          "B": "Belirtiyi yanlış okumak; underfitting offline test hatasını da yüksek gösterirdi, oysa test hatası çok düşük.",
+          "C": "Her düşüşü gürültüye bağlamak; kök, canlı örüntünün önceki yıllarla aynı olduğunu söylüyor, birkaç katlık fark gürültüyle açıklanmaz.",
+          "D": "Eğitim ayarını sebep sanmak; salınan bir model offline testte de kötü sonuç verirdi, iki ortam arasındaki farkı açıklamaz."
+        },
+        "tip": "Zaman içeren her veride önce \"tahmin anında hangi günler bilinir?\" diye sor ve bölmeyi takvime göre yap.",
+        "clues": [
+          "rastgele karıştırıp",
+          "gelecek haftaları tahmin etmeye"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-17",
+      "n": 17,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Can'ın görüntü sınıflandırma modelinde train hatası %18, validation hatası %19. Aynı işi yapan deneyimli bir insan %3 hatayla çalışıyor. Ekip \"daha fazla veri toplayalım\" diyor. Bu durum için en doğru değerlendirme hangisi?",
+      "options": {
+        "A": "Model overfitting yapıyor; daha fazla veri ve güçlü regularization sorunu çözer",
+        "B": "Underfitting var; ek veri az fayda eder, kapasite ya da özellikler artırılmalı",
+        "C": "Model ideal durumda; train ve validation hataları yakın olduğu için iyileştirme gerekmez",
+        "D": "Validation setinde sızıntı var; iki hatanın bu kadar yakın olması bunun kanıtıdır",
+        "E": "Veri fazla gürültülü; insan seviyesine yaklaşmak imkânsız olduğu için sorun veridedir"
+      },
+      "answer": "B",
+      "tags": [
+        "ml.fitting"
+      ],
+      "explain": {
+        "short": "Model train setinde bile insandan çok kötü; sorun genelleme değil öğrenme kapasitesi (yüksek bias), ek veri bunu düzeltmez.",
+        "why": "Train hatası ile insan seviyesi arasındaki fark (%15) bias'ı, train ile validation arasındaki fark (%1) variance'ı gösterir. Bias büyükse model örüntüyü zaten yakalayamıyordur; daha çok örnek göstermek, aynı şeyi bir türlü öğrenemeyen birine daha fazla ders vermek gibidir. Emre bisikletle yarışlarda geride kalıyorsa sorun pratik azlığı değil vites eksikliği olabilir. Daha büyük bir model, daha iyi özellikler ya da daha uzun eğitim denenmelidir.",
+        "others": {
+          "A": "Belirtiyi ters okumak; overfitting'de train hatası düşük, validation hatası yüksek olur, burada ikisi de yüksek ve birbirine yakın.",
+          "C": "Yakınlığı başarı sanmak; iki hatanın yakın olması yalnızca genellemenin iyi olduğunu söyler, %18 hata insanın altı katıdır.",
+          "D": "Yakın skorları sızıntı sanmak; sızıntı validation skorunu şüpheli derecede iyi gösterir, burada her iki skor da kötü.",
+          "E": "Sorunu veriye atmak; insan aynı veriyle %3 hata yapabildiğine göre veri öğrenilebilir durumda."
+        },
+        "tip": "Önce train hatasını hedefe yaklaştır (bias), sonra train ile validation arasındaki açığı kapat (variance); ek veri yalnızca ikincisine ilaçtır.",
+        "clues": [
+          "train hatası %18, validation hatası %19",
+          "%3 hatayla"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-18",
+      "n": 18,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir modelin çıktısı 0 ile 1 arasında bir olasılık; şu an 0,5'in üstü \"pozitif\" sayılıyor. Ekip eşiği 0,8'e çıkarıyor, model ve veri aynı kalıyor. Precision ve recall nasıl değişir?",
+      "options": {
+        "A": "İkisi de artar; daha emin tahminler her metrikte daha iyi sonuç verir",
+        "B": "Precision düşer, recall artar; eşik yükselince model daha çok örneği pozitif sayar",
+        "C": "Recall düşer ya da aynı kalır, precision genellikle artar; daha az ama daha emin pozitif denir",
+        "D": "İkisi de değişmez; eşik modelin içini değil, yalnızca çıktının sunuluşunu etkiler",
+        "E": "Recall artar, precision değişmez; eşik yalnızca kaçırılan pozitiflerin sayısını etkiler"
+      },
+      "answer": "C",
+      "tags": [
+        "ml.eval"
+      ],
+      "explain": {
+        "short": "Eşik yükselince yalnızca en emin örnekler pozitif kalır: yanlış alarmlar azalır (precision genelde artar) ama bazı gerçek pozitifler de kaçırılır (recall düşer).",
+        "why": "Eşik bir kapı yüksekliğidir: yükseldikçe daha az örnek geçer. Geçenler daha emin olduğu için arasındaki yanlış alarm oranı genelde düşer; ama sınırdaki gerçek pozitifler de dışarıda kalır ve recall'un paydası (gerçek pozitif sayısı) sabit olduğu için recall artamaz. Bir kulüpte kapı görevlisi Mehmet kuralları sıkılaştırırsa içerideki herkes gerçekten davetli olur, ama davetli olduğu halde geri çevrilenler de artar.",
+        "others": {
+          "A": "Bedava iyileşme beklemek; eşik ayarı iki hata türü arasında takastır, aynı model için ikisini birden artırmaz.",
+          "B": "Eşiğin yönünü ters kurmak; eşik yükseldikçe daha az örnek pozitif sayılır.",
+          "D": "Eşiği görsel bir ayar sanmak; model aynı kalsa da hangi örneklerin pozitif sayılacağı değişir, metrikler bu kararlara göre hesaplanır.",
+          "E": "Kaçırılan pozitiflerin azalacağını sanmak; eşik yükselince kaçırılanlar artar, yani recall düşer."
+        },
+        "tip": "Eşiği işin maliyetine göre seç; precision-recall eğrisini çizip hangi noktada çalışacağına ürün ekibiyle birlikte karar ver.",
+        "clues": [
+          "eşiği 0,8'e çıkarıyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-19",
+      "n": 19,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Mehmet bir regresyon modelinde iki özellik kullanıyor: yaş (18–90) ve yıllık gelir (50.000–5.000.000 TL). Ham değerlerle gradient descent çok yavaş ilerliyor; learning rate'i büyütünce loss patlıyor. Özellikleri standardize edince (ortalama 0, standart sapma 1) aynı model hızla yakınsıyor. Bunun sebebi hangisi?",
+      "options": {
+        "A": "Standardizasyon veriye yeni bilgi ekler; model geliri artık daha doğru yorumlayabilir",
+        "B": "Büyük sayılar float yuvarlama hatası üretir; asıl sorun hesaplamanın hassasiyetiydi",
+        "C": "Standardizasyon overfitting'i önler; yakınsamanın hızlanması bir regularization etkisidir",
+        "D": "Ölçek farkı loss yüzeyini dar vadiye çevirir; tek bir learning rate iki yöne uymaz",
+        "E": "Standardizasyon gradient'i sıfıra yaklaştırır; küçük gradient her zaman daha hızlı öğrenme demektir"
+      },
+      "answer": "D",
+      "tags": [
+        "ml.optim"
+      ],
+      "explain": {
+        "short": "Ölçekleri çok farklı özellikler loss yüzeyini uzun ve dar bir vadiye çevirir; tek bir learning rate gelir yönünde patlatırken yaş yönünde sürünür.",
+        "why": "Gelirin değerleri yaşın on binlerce katı olduğu için loss, gelir ağırlığına karşı çok duyarlı, yaş ağırlığına karşı ise çok duyarsızdır. Gelir yönünde kararlı kalacak kadar küçük bir learning rate, yaş yönünde neredeyse hiç ilerletmez; büyütünce de gelir yönünde salınım başlar. Elif aynı pedal kuvvetiyle hem dik bir yokuşta hem düz yolda bisiklet sürmeye çalışsa birinde fazla, ötekinde az gelir. Standardizasyon iki yönü aynı ölçeğe getirip vadiyi yuvarlak bir çanağa çevirir.",
+        "others": {
+          "A": "Ölçeklemeyi bilgi eklemek sanmak; standardizasyon doğrusal bir yeniden ölçeklemedir, verideki bilgi aynı kalır.",
+          "B": "Sorunu sayısal hassasiyete yüklemek; milyonlar float için küçük sayılardır, yavaşlık hassasiyetten değil eğrilik farkından gelir.",
+          "C": "Ölçeklemeyi regularization sanmak; standardizasyon modeli kısıtlamaz, yalnızca optimizasyon yüzeyini düzeltir.",
+          "E": "Küçük gradient'i iyi sanmak; gradient'in küçülmesi tek başına daha yavaş adım demektir, kazanç yönlerin dengelenmesinden gelir."
+        },
+        "tip": "Gradient tabanlı her modelde (lineer modeller, neural network'ler) özellikleri ölçekle; ölçek parametrelerini de yalnızca train setinden hesapla.",
+        "clues": [
+          "yaş (18–90)",
+          "yıllık gelir (50.000–5.000.000 TL)"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-20",
+      "n": 20,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Ayşe internete erişimi olmayan bir LLM'den, yalnızca kendi bilgisiyle, bir konu hakkında akademik kaynak istiyor. Model yazar adı, dergi ve yıl içeren, biçimce kusursuz beş kaynak veriyor; bunların ikisi gerçekte hiç yayımlanmamış. Bu davranışın temel sebebi hangisi?",
+      "options": {
+        "A": "Model arka planda hatalı sitelere ulaşıp oradaki sahte kaynakları kopyalamıştır",
+        "B": "Model bilmediği konularda bilerek yanlış bilgi verir; bu bir güvenlik önlemidir",
+        "C": "Context window doldu; model ilk kaynakları hatırlayıp geri kalanını tamamladı",
+        "D": "Bu kaynaklar eğitim verisinde vardı ama sonradan kaldırıldı; model eski bilgiyi aktarıyor",
+        "E": "Model olası görünen metni üretir; ürettiğinin doğruluğunu kendisi denetlemez"
+      },
+      "answer": "E",
+      "tags": [
+        "ml.llm"
+      ],
+      "explain": {
+        "short": "LLM bir sonraki token'ı olasılığa göre üretir; kaynak biçimini çok iyi öğrendiği için gerçeğine benzeyen ama var olmayan kaynaklar üretebilir.",
+        "why": "Model eğitimde milyonlarca kaynakça görüp \"yazar, yıl, dergi\" kalıbını çok iyi öğrenmiştir; bir kaynak sorulduğunda bu kalıba uyan en olası devamı yazar. Olasılık, doğrulukla aynı şey değildir ve model ürettiği kaynağın bir veritabanında var olup olmadığını kontrol etmez. Priya yarım hatırladığı bir şarkının sözlerini ritme uydurarak tamamlarsa kulağa doğru gelir ama sözler uydurmadır. Bu yüzden LLM'in verdiği her kaynak bağımsız olarak doğrulanmalıdır.",
+        "others": {
+          "A": "Modelin her zaman internete baktığını sanmak; kök internet erişimi olmadığını söylüyor, kaynaklar modelin kendi üretimi.",
+          "B": "Hallucination'ı kasıtlı sanmak; model doğru ile uydurmayı ayırt edip bilerek yalan söylemez, ikisini aynı mekanizmayla üretir.",
+          "C": "Kısa bir cevabı context sınırına bağlamak; beş kaynaklık bir yanıt context window'u doldurmaz.",
+          "D": "Uydurmayı silinmiş gerçek bilgi sanmak; kaynaklar hiç yayımlanmamış, yani model var olmayan bir şeyi üretmiş."
+        },
+        "tip": "LLM çıktısını bir taslak gibi kullan; kaynak, sayı ve alıntı gibi doğrulanabilir her iddiayı ayrıca kontrol et ya da RAG ile gerçek belgelere dayandır.",
+        "clues": [
+          "internete erişimi olmayan",
+          "ikisi gerçekte hiç yayımlanmamış"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-21",
+      "n": 21,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir sigorta şirketinin RAG tabanlı iç destek asistanı bazı sorulara yanlış cevap veriyor. Can hatalı 50 cevabın loglarını inceliyor: 41'inde doğru cevabı içeren poliçe paragrafı index'te mevcut ama prompt'a eklenen ilk 5 parçanın arasında yok; model getirilen ilgisiz parçalara dayanarak cevap yazmış. Ekip daha büyük bir dil modeline geçmeyi tartışıyor. Bu bulgulara göre önce neye odaklanılmalı?",
+      "options": {
+        "A": "Retrieval adımına; doğru parça prompt'a gelmiyorsa model onu kullanamaz",
+        "B": "Daha büyük dil modeline; büyük model eksik kalan bilgiyi kendi bilgisinden doğru tamamlar",
+        "C": "Temperature'ı düşürmeye; yanlış cevapların kaynağı modelin rastgele örnekleme yapmasıdır",
+        "D": "Context window'u büyütmeye; beş parça pencereyi doldurduğu için doğru paragraf kırpılıyor",
+        "E": "Modeli poliçelerle fine-tune etmeye; getirme hatası ancak bilgi ağırlıklara yazılınca biter"
+      },
+      "answer": "A",
+      "tags": [
+        "ml.llm"
+      ],
+      "explain": {
+        "short": "Hataların çoğunda doğru bilgi modele hiç ulaşmamış; sorun üretimde değil getirmede, bu yüzden önce retrieval düzeltilmeli.",
+        "why": "RAG iki aşamalıdır: önce soruyla ilgili parçalar aranıp getirilir, sonra model bunlara dayanarak cevap yazar. 50 hatanın 41'inde doğru paragraf getirilenler arasında yok; model önüne konan ilgisiz metne dayandığı için hata üretim adımında değil getirme adımında doğuyor. Zeynep'e bir dava için yanlış dosyalar verilirse en usta avukat bile yanlış savunma hazırlar; çözüm daha iyi avukat değil, doğru dosyayı bulan bir arşivdir. Chunk boyutu, embedding modeli, anahtar kelime ile vektör aramayı birleştirmek ya da reranking ilk bakılacak yerlerdir.",
+        "others": {
+          "B": "Model değiştirmeyi her derde deva sanmak; doğru paragraf prompt'ta yoksa büyük model de ya ilgisiz metne dayanır ya da kendi hafızasından uydurur.",
+          "C": "Hatayı örneklemeye bağlamak; temperature sıfırda da model önündeki ilgisiz parçalara dayanır ve aynı yanlış cevabı tutarlı biçimde verir.",
+          "D": "Getirmeyi kırpmayla karıştırmak; doğru paragraf ilk beşe hiç seçilmemiş, pencere büyüse de getirme sıralaması değişmez.",
+          "E": "Fine-tuning'i getirme hatasının çaresi sanmak; sorun doğru parçanın bulunamaması, sık değişen poliçeleri ağırlıklara yazmak da kaynak gösterimini kaybettirir."
+        },
+        "tip": "RAG hatalarını incelerken önce \"doğru parça getirildi mi?\" diye sor; getirme ve üretim kalitesini ayrı ölçmek emeği doğru yere yönlendirir.",
+        "clues": [
+          "index'te mevcut ama prompt'a eklenen ilk 5 parçanın arasında yok"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-22",
+      "n": 22,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Emre'nin doküman arama sistemi, 1 milyon dokümanı geçen yıl eski bir embedding modeliyle vektöre çevirip saklamış. Bu ay ekip sorguları daha yeni bir embedding modeliyle vektöre çevirmeye başlıyor; dokümanlar yeniden işlenmiyor. İki modelin vektör boyutu aynı (768). Arama sonuçları birden rastgele görünmeye başlıyor. En olası sebep hangisi?",
+      "options": {
+        "A": "Yeni model daha büyük vektörler üretiyor; vektörleri normalize etmek sorunu tek başına çözer",
+        "B": "Her model kendi vektör uzayını öğrenir; boyut aynı olsa da vektörler kıyaslanamaz",
+        "C": "768 boyut 1 milyon doküman için yetersiz; boyut artırılmadan isabetli arama yapılamaz",
+        "D": "Cosine similarity bu boyutta güvenilir çalışmaz; Euclidean mesafeye geçmek gerekir",
+        "E": "Dokümanlar bir yıl içinde eskidi; içerik güncel olmadığı için benzerlik skorları düşüyor"
+      },
+      "answer": "B",
+      "tags": [
+        "ml.nn"
+      ],
+      "explain": {
+        "short": "Her embedding modeli kendi koordinat sistemini öğrenir; eski modelin 17. boyutu ile yeni modelin 17. boyutu aynı anlamı taşımaz, bu yüzden aralarındaki benzerlik anlamsızdır.",
+        "why": "Embedding uzayındaki eksenlerin anlamı eğitimle belirlenir ve modelden modele tamamen farklıdır; boyut sayısının eşit olması yalnızca vektörlerin uzunluğunun aynı olduğunu söyler. Bu, Ayşe'nin bir şehrin adreslerini başka bir şehrin haritasında aramasına benzer: iki haritada da sokak numaraları vardır ama aynı numara aynı yeri göstermez. Model değiştirildiğinde bütün dokümanların yeni modelle yeniden embed edilmesi gerekir.",
+        "others": {
+          "A": "Sorunu yalnızca ölçek farkı sanmak; normalize etmek uzunlukları eşitler ama iki farklı uzayın eksenlerini hizalamaz.",
+          "C": "Boyutu kapasite sınırı sanmak; aynı sistem dün aynı boyutla çalışıyordu, bozulmayı model değişikliği başlattı.",
+          "D": "Metriği suçlamak; cosine similarity yüksek boyutlarda da yaygın biçimde kullanılır, ölçüt değiştirmek farklı uzayları uyumlu yapmaz.",
+          "E": "Model uyumsuzluğunu içerik eskimesi sanmak; içerik eskimesi sonuçları yavaş yavaş kötüleştirir, bir gecede rastgeleleştirmez."
+        },
+        "tip": "Vektör veritabanında her vektörün hangi embedding modeliyle üretildiğini kaydet; model değişikliği tam bir yeniden index'leme işidir.",
+        "clues": [
+          "daha yeni bir embedding modeliyle",
+          "dokümanlar yeniden işlenmiyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-23",
+      "n": 23,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Mehmet'in ekibi 200 farklı hiperparametre kombinasyonunu aynı validation setinde deneyip en iyisini seçiyor; seçilen modelin validation doğruluğu %92. Model, aynı dağılımdan gelen ve o güne kadar hiç kullanılmamış test setinde %88 veriyor. Validation seti 400, test seti 20 bin örnek. Farkın en olası sebebi hangisi?",
+      "options": {
+        "A": "Validation seti seçimde defalarca kullanıldığı için ona uyum sağlandı; %92 iyimser bir tahmin",
+        "B": "Test seti bozuk olmalı; aynı dağılımdan gelen iki set arasında 4 puan fark olamaz",
+        "C": "Model train setinde underfitting yapıyor; test skorunun daha düşük çıkmasının sebebi budur",
+        "D": "Test seti validation setinden daha zor örnekler içerir; rastgele bölmede bu her zaman olur",
+        "E": "Hiperparametre aramasında learning rate küçük kaldı; test skoru bu yüzden daha düşük çıktı"
+      },
+      "answer": "A",
+      "tags": [
+        "ml.data"
+      ],
+      "explain": {
+        "short": "200 denemeden validation'da en iyi olanı seçmek, o setin şansına da uyum sağlamaktır; bu yüzden seçilen modelin validation skoru gerçek başarısını abartır.",
+        "why": "400 örneklik bir sette tek bir modelin skoru bile şansa bağlı olarak birkaç puan oynar; 200 denemenin en iyisini seçmek, şansı en çok yaver giden modeli de seçmek demektir. Hiç kullanılmamış ve 20 bin örnekli test seti bu seçime katılmadığı için hem dürüst hem de çok daha kesin bir ölçüm verir. Zeynep aynı kısa deneme sınavını 200 farklı stratejiyle çözüp en yüksek puanı kendi seviyesi sanarsa gerçek sınavda biraz daha düşük alır.",
+        "others": {
+          "B": "Farkı imkânsız saymak; seçim sürecinin validation'ı şişirmesi beklenen bir etkidir, test setinde sorun aramak için sebep yok.",
+          "C": "Underfitting'i iki set arasındaki farkla açıklamak; underfitting her iki skoru birden düşürür, validation ile test arasında açık yaratmaz.",
+          "D": "Rastgele bölmede sistematik fark beklemek; aynı dağılımdan rastgele çekilen setler ortalamada aynı zorluktadır; fark sistematik değil şans kaynaklıdır.",
+          "E": "Eğitim ayarını sebep sanmak; learning rate iki seti eşit etkiler, birini diğerinden yüksek göstermez."
+        },
+        "tip": "Ne kadar çok deneme yaparsan validation skoruna o kadar az güven; son sözü yalnızca bir kez açılan test setine bırak.",
+        "clues": [
+          "200 farklı hiperparametre kombinasyonunu aynı validation setinde",
+          "Validation seti 400"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-24",
+      "n": 24,
+      "section": "ml",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir LLM'in ön eğitiminde (pretraining) internetten toplanmış milyarlarca cümle kullanılıyor ve hiçbir insan bu cümleleri tek tek etiketlemiyor. Yine de eğitim, modelin tahmini ile doğru cevap arasındaki hata üzerinden yapılıyor. Bu nasıl mümkün olur?",
+      "options": {
+        "A": "Unsupervised clustering yapılır; cümleler konulara göre gruplanır ve küme merkezine uzaklık hata sayılır",
+        "B": "Reinforcement learning kullanılır; insanlar her cümleden sonra puan verir ve model bu puanla eğitilir",
+        "C": "Supervised learning yapılır; cümleler önceden insanların doğru-yanlış diye etiketlediği setlerden gelir",
+        "D": "Self-supervised learning yapılır; etiket metnin kendisidir, model her konumda sonraki token'ı tahmin eder",
+        "E": "Eğitimde hata hesaplanmaz; model metinleri olduğu gibi belleğine kaydedip gerektiğinde geri çağırır"
+      },
+      "answer": "D",
+      "tags": [
+        "ml.basics",
+        "ml.llm"
+      ],
+      "explain": {
+        "short": "Metindeki bir sonraki token zaten bilindiği için her konum hazır bir etiket sunar; buna self-supervised learning denir.",
+        "why": "\"Bugün hava çok ...\" cümlesinin devamı metinde yazılıdır; model önce tahmin eder, sonra gerçek kelimeyle karşılaştırılıp hatasından öğrenir. Etiketleri bir insan değil, verinin kendi yapısı sağlar; bu sayede milyarlarca cümle elle etiketlenmeden kullanılabilir. Can bir kitabın son kelimelerini elle kapatıp tahmin etmeye çalışarak İngilizce çalışırsa kimsenin onu düzeltmesine gerek kalmaz: elini kaldırınca doğru cevap oradadır.",
+        "others": {
+          "A": "Etiketsiz eğitimi kümelemeyle eşitlemek; ön eğitimde gruplama yapılmaz, her konumda belirli bir doğru token tahmin edilir.",
+          "B": "Ön eğitimi insan geri bildirimiyle karıştırmak; insan puanları ön eğitimden sonraki uyum aşamalarında kullanılır, milyarlarca cümleye tek tek puan verilmez.",
+          "C": "Kökü atlamak; cümleler insanlar tarafından etiketlenmiyor, doğru cevabın kaynağı metnin kendisi.",
+          "E": "LLM'i bir veritabanı sanmak; model metni olduğu gibi saklamaz, tahmin hatasını azaltacak biçimde ağırlıklarını günceller."
+        },
+        "tip": "Self-supervised öğrenme, büyük etiketsiz veriden supervised tarzı bir sinyal çıkarmanın yoludur; embedding modelleri de çoğunlukla böyle eğitilir.",
+        "clues": [
+          "hiçbir insan bu cümleleri tek tek etiketlemiyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-25",
+      "n": 25,
+      "section": "ml",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ödeme şirketinde günde 2 milyon işlem var, bunların yaklaşık 200'ü dolandırıcılık. Modelin işaretlediği her işlemi bir analist elle inceliyor ve ekip günde en fazla 1.000 işlem inceleyebiliyor. Kaçırılan bir dolandırıcılık ortalama 4.000 TL'ye, bir inceleme 15 TL'ye mal oluyor. Ekip aday modelleri karşılaştırmak için tek bir ölçüt seçecek. En uygun ölçüt hangisi?",
+      "options": {
+        "A": "Accuracy; modelin tüm işlemlerde ne kadar doğru karar verdiğini tek bir sayıyla özetler",
+        "B": "Precision; kaç işlem işaretlendiğine bakmadan, işaretlediklerinde isabeti en yüksek model seçilir",
+        "C": "Recall; kaç işlem işaretlendiğine bakmadan, dolandırıcılığın en büyük kısmını yakalayan seçilir",
+        "D": "Skoru en yüksek 1.000 işlem incelendiğinde yakalanan dolandırıcılık oranı, yani recall@1000",
+        "E": "Train loss; eğitimde en düşük loss'a ulaşan model sahada da en çok dolandırıcılığı yakalar"
+      },
+      "answer": "D",
+      "tags": [
+        "ml.eval"
+      ],
+      "explain": {
+        "short": "Bağlayıcı kısıt günde 1.000 inceleme; ekip için önemli olan modelin en riskli gördüğü 1.000 işlemde kaç dolandırıcılık yakaladığıdır.",
+        "why": "Bir kaçırma, bir incelemenin 250 katından pahalı olduğu için ekip kapasitesinin tamamını kullanmak ister, ama 1.000'den fazlasını inceleyemez. Bu yüzden modeller aynı koşulda karşılaştırılmalı: her biri işlemleri riske göre sıralar, ilk 1.000'e bakılır ve yakalanan dolandırıcılık sayılır. Elif'in bir günde ancak 10 eve bakacak vakti varsa en iyi emlakçı, ilk 10 önerisinde aradığı evi en sık çıkarandır; 500 ev önerip hepsini yakalayan emlakçı ona fayda etmez.",
+        "others": {
+          "A": "Dengesiz veride accuracy'ye güvenmek; her şeye \"normal\" diyen model %99,99 accuracy alır ve tek bir dolandırıcılık yakalamaz.",
+          "B": "Hacmi yok saymak; yalnızca 5 işlem işaretleyip hepsini tutturan bir model mükemmel precision alır ama kapasitenin %99,5'ini boşa harcar.",
+          "C": "Kapasiteyi yok saymak; 50 bin işlem işaretleyen bir model yüksek recall alır ama ekip bunların ancak 1.000'ine bakabilir.",
+          "E": "Eğitim hatasını iş metriği sanmak; train loss ne genellemeyi ne de 1.000'lik kapasite içindeki başarıyı ölçer."
+        },
+        "tip": "Ölçütü işin darboğazından türet: inceleme kapasitesi sabitse modelleri o kapasitedeki precision@k ya da recall@k ile karşılaştır.",
+        "clues": [
+          "en fazla 1.000 işlem inceleyebiliyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-26",
+      "n": 26,
+      "section": "ml",
+      "level": 401,
+      "passage": null,
+      "stem": "Zeynep bir belediyenin vatandaş asistanını tasarlıyor. Asistan 1.500 yönetmelik belgesine dayanarak cevap verecek ve belgeler ayda birkaç kez değişiyor. Yanlış bilgi hukuki sorun doğurabileceği için her cevabın hangi belgeye dayandığı gösterilmeli; belgelerde karşılığı olmayan sorularda asistan uydurmak yerine bunu söylemeli. Bütçe, her belge değişiminde model eğitmeye yetmiyor. En uygun tasarım hangisi?",
+      "options": {
+        "A": "İlgili parçaları getirip prompt'a ekleyen RAG; kaynak gösterilir, bulunamazsa söylenir",
+        "B": "Tüm belgelerle modeli bir kez fine-tune etmek; yönetmelikleri öğrenen model kaynak göstermeye ihtiyaç duymaz",
+        "C": "1.500 belgenin tamamını her soruda prompt'a koymak; her şeyi gören model en doğru cevabı verir",
+        "D": "Temperature'ı sıfıra çekip modeli olduğu gibi kullanmak; deterministik çıktı uydurmayı engeller",
+        "E": "Modele \"yalnızca doğru bilgi ver\" talimatı eklemek; açık bir talimat uydurmayı tek başına durdurur"
+      },
+      "answer": "A",
+      "tags": [
+        "ml.llm"
+      ],
+      "explain": {
+        "short": "Sık değişen belgeler, kaynak gösterme ve \"bilmiyorum\" diyebilme şartlarının üçünü birden yeniden eğitim gerektirmeden karşılayan tasarım RAG'dir.",
+        "why": "RAG'de sorunun cevabı belgelerden aranır, bulunan parçalar prompt'a eklenir ve model yalnızca onlara dayanarak cevap verir; parçalar kaynak olarak gösterilir. Belge değişince yalnızca o belge yeniden index'lenir, model eğitimi gerekmez. Arama ilgili bir parça bulamazsa sistem kuralı gereği \"belgelerde bulamadım\" der; bu, modelin kendi hafızasından uydurmasını engellemenin en sağlam yoludur. Belediyedeki deneyimli memur Mehmet de vatandaşa ezberden değil, dosyayı açıp ilgili maddeyi göstererek cevap verir.",
+        "others": {
+          "B": "Fine-tuning'i sorunsuz sanmak; ayda birkaç değişiklik için bütçe yok, fine-tune edilmiş model kaynak gösteremez ve yine uydurabilir.",
+          "C": "Context window'u sınırsız sanmak; 1.500 belge pencereye sığmaz, sığsa bile her soruda maliyet ve gecikme kabul edilemez olur.",
+          "D": "Determinizmi doğrulukla karıştırmak; temperature 0 aynı soruya aynı cevabı verir ama o cevap yine uydurma olabilir.",
+          "E": "Talimatı yeterli sanmak; model doğruyu uydurmadan ayıran bir bilgiye sahip olmadığı için \"doğru söyle\" demek uydurmayı durdurmaz."
+        },
+        "tip": "Hukuki ya da finansal risk olan asistanlarda RAG, kaynak gösterme ve \"bulamadım\" yolunu birlikte tasarla; ilk ikisi tek başına yetmez.",
+        "clues": [
+          "ayda birkaç kez değişiyor",
+          "uydurmak yerine bunu söylemeli",
+          "model eğitmeye yetmiyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-27",
+      "n": 27,
+      "section": "ml",
+      "level": 401,
+      "passage": null,
+      "stem": "Can'ın ekibinin kredi modeli, başvuranın 12 ay içinde temerrüde düşüp düşmeyeceğini tahmin ediyor; gerçek sonuç ancak 12 ay sonra belli oluyor. Model 6 ay önce canlıya alındı. Bu ay şirket yeni bir kampanyayla daha genç ve ilk kez kredi kullanan bir kitleye ulaşmaya başladı. Modelin bu yeni kitlede güvenilirliğini yitirip yitirmediğine dair en erken uyarıyı hangi izleme verir?",
+      "options": {
+        "A": "Canlıdaki accuracy'yi her gün hesaplamak ve düşüş başladığı gün alarm vermek",
+        "B": "Girdi ve skor dağılımlarını eğitim verisiyle karşılaştırıp kaymayı izlemek",
+        "C": "Modeli her gün yeni başvurularla yeniden eğitmek; böylece ayrıca izlemeye gerek kalmaz",
+        "D": "Eğitimdeki test skorunu düzenli olarak yeniden hesaplayıp sabit kaldığını doğrulamak",
+        "E": "Servisin latency ve hata oranını izlemek; servis sorunsuz yanıt veriyorsa model de doğrudur"
+      },
+      "answer": "B",
+      "tags": [
+        "ml.data"
+      ],
+      "explain": {
+        "short": "Etiketler 12 ay gecikmeli geldiği için doğruluk henüz ölçülemez; girdi ve skor dağılımındaki kayma (drift), modelin tanımadığı bir bölgeye girildiğinin en erken işaretidir.",
+        "why": "Model, eğitimde gördüğü başvuru profillerinde güvenilirdir; genç ve kredi geçmişi olmayan başvurular yaş, kredi geçmişi süresi gibi özelliklerin dağılımını hemen değiştirir. Bu değişim etiket beklemeden, ilk günden ölçülebilir; skor dağılımı da kayıyorsa model alıştığından farklı kararlar veriyor demektir. Yeni bir şehirde araba kullanan John'un kaza yapıp yapmadığını bir yıl sonra öğreniriz, ama yolların ve trafik işaretlerinin alıştığından farklı olduğunu ilk gün görebiliriz. Kayma bulunursa kesin hüküm değil, inceleme ve gerekirse temkinli bir politika için alarmdır.",
+        "others": {
+          "A": "Etiketin hemen geldiğini sanmak; temerrüt 12 ay sonra belli olur, bugün hesaplanacak bir canlı accuracy yok.",
+          "C": "Etiketsiz yeniden eğitim beklemek; yeni başvuruların sonucu bilinmediği için onlarla eğitim yapılamaz, izleme ihtiyacı da ortadan kalkmaz.",
+          "D": "Eski test setinin yeni dünyayı temsil ettiğini sanmak; test seti değişmediği için skor hep aynı çıkar ve yeni kitle hakkında hiçbir şey söylemez.",
+          "E": "Sistem sağlığını model sağlığıyla karıştırmak; servis hızlı ve hatasız yanıt verirken yanlış kararlar üretebilir."
+        },
+        "tip": "Etiketleri gecikmeli gelen her modelde (kredi, churn, sigorta) canlıya alırken girdi ve skor dağılımı izlemesini de kur; doğruluğu ancak etiketler geldikçe ölçebilirsin.",
+        "clues": [
+          "ancak 12 ay sonra belli oluyor",
+          "daha genç ve ilk kez kredi kullanan"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-28",
+      "n": 28,
+      "section": "ml",
+      "level": 401,
+      "passage": null,
+      "stem": "Elif'in ekibi bir fabrikada ürün fotoğraflarından kusur tespiti yapacak. Elde yalnızca 400 etiketli fotoğraf var ve daha fazlasını etiketlemek aylar sürüyor. Sıfırdan eğittikleri büyük bir CNN train setinde %100, validation setinde %62 doğruluk veriyor. Teslime iki hafta var. En uygun ilk adım hangisi?",
+      "options": {
+        "A": "Aynı modeli daha çok epoch eğitmek; validation skoru zamanla train skoruna yetişir",
+        "B": "Modeli daha da büyütmek; daha fazla parametre daha iyi genelleme anlamına gelir",
+        "C": "Validation fotoğraflarını da train'e katıp 400'ün tamamıyla eğitmek; daha çok veri sorunu çözer",
+        "D": "Learning rate'i büyütmek; model daha hızlı öğrenince ezberlemeye zaman bulamaz",
+        "E": "Önceden eğitilmiş bir modeli augmentation'la bu fotoğraflara fine-tune etmek"
+      },
+      "answer": "E",
+      "tags": [
+        "ml.fitting",
+        "ml.nn"
+      ],
+      "explain": {
+        "short": "Az veride sıfırdan eğitilen büyük model ezberler; önceden eğitilmiş bir modelin genel görsel bilgisini kullanmak (transfer learning) ve augmentation overfitting'i en hızlı azaltan adımdır.",
+        "why": "Önceden eğitilmiş bir CNN kenar, doku ve şekil gibi genel görsel özellikleri milyonlarca görüntüden zaten öğrenmiştir; 400 fotoğraf yalnızca bu bilgiyi kusur ayrımına uyarlamak için kullanılır. Augmentation (döndürme, kırpma, parlaklık değişimi) aynı fotoğraftan farklı örnekler üretip modelin ezberlemesini zorlaştırır. Usta bir aşçı olan Priya yeni bir mutfağa geçince yemek yapmayı sıfırdan öğrenmez, yalnızca yerel tarifleri öğrenir. İki haftalık süre ve etiket kıtlığı göz önüne alınınca bu, ölçülebilir kazanç getiren en gerçekçi adımdır.",
+        "others": {
+          "A": "Daha uzun eğitimi ilaç sanmak; train zaten %100, devam etmek ezberi derinleştirir ve validation skorunu genellikle kötüleştirir.",
+          "B": "Kapasiteyi genellemeyle eşitlemek; overfitting yapan bir modeli büyütmek ezber kapasitesini artırır.",
+          "C": "Ölçüm setini harcamak; birkaç düzine ek örnek ezberi çözmez ve ekip modelin gerçek başarısını ölçecek veriyi kaybeder.",
+          "D": "Hızı genellemeyle karıştırmak; büyük learning rate eğitimi kararsızlaştırır, overfitting'e karşı güvenilir bir çare değildir."
+        },
+        "tip": "Etiketli veri azsa sıfırdan eğitmeden önce önceden eğitilmiş bir modelle başla; çoğu görüntü ve metin işinde en büyük kazanç buradan gelir.",
+        "clues": [
+          "yalnızca 400 etiketli fotoğraf",
+          "train setinde %100, validation setinde %62"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-29",
+      "n": 29,
+      "section": "ml",
+      "level": 401,
+      "passage": null,
+      "stem": "Priya önceden eğitilmiş bir dil modelini müşteri yorumlarını sınıflandırmak için fine-tune ediyor ve modeli sıfırdan eğitirken kullanılan büyük learning rate'i aynen kullanıyor. İlk birkaç yüz adımda loss düşmek yerine sıçrıyor; birinci epoch sonunda model, fine-tune öncesindeki basit bir baseline'dan bile kötü. Veri temiz, etiketler doğru ve aynı veriyle başka ekipler iyi sonuç almış. En olası sebep ve en uygun düzeltme hangisi?",
+      "options": {
+        "A": "Model underfitting yapıyor; daha büyük bir model seçip aynı learning rate'le devam etmek",
+        "B": "Büyük adımlar öğrenilmiş ağırlıkları bozuyor; learning rate'i belirgin biçimde küçültmek",
+        "C": "Veri az olduğu için overfitting var; dropout ekleyip learning rate'i olduğu gibi bırakmak",
+        "D": "Önceden eğitilmiş ağırlıklar bu göreve uymuyor; modeli rastgele ağırlıklarla sıfırdan eğitmek",
+        "E": "Batch size çok büyük; batch'i 1'e indirip her örnekten sonra ağırlıkları güncellemek"
+      },
+      "answer": "B",
+      "tags": [
+        "ml.optim"
+      ],
+      "explain": {
+        "short": "Önceden eğitilmiş ağırlıklar zaten iyi bir noktada; sıfırdan eğitime göre çok büyük adımlar bu noktayı dağıtır, fine-tuning'de çok daha küçük learning rate gerekir.",
+        "why": "Fine-tuning, iyi bir başlangıç noktasının yakınında küçük düzeltmeler yapmaktır. Sıfırdan eğitim için seçilmiş büyük adımlar, ilk güncellemelerde öğrenilmiş dil bilgisini silecek kadar büyük değişiklik yapar; sıçrayan loss da kararsız adımların işaretidir. Emre usta bir terziden aldığı ceketi biraz daraltmak isterken makası kumaşın ortasına daldırırsa elinde ceket kalmaz. Learning rate'i birkaç kat küçültmek, gerekirse kısa bir warmup eklemek ilk denenecek düzeltmedir.",
+        "others": {
+          "A": "Kökteki belirtiyi kapasite eksikliği sanmak; aynı veriyle başkaları iyi sonuç almış, sorun modelin boyutu değil adım büyüklüğü.",
+          "C": "Kararsızlığı overfitting sanmak; overfitting'de train loss düzgünce düşer, burada ilk adımlarda bile sıçrıyor.",
+          "D": "En değerli kaynağı atmak; önceden eğitilmiş ağırlıklar değil onları bozan güncellemeler sorunlu, sıfırdan eğitim çok daha çok veri ister.",
+          "E": "Gürültüyü artırmayı çare sanmak; tek örnekli güncellemeler daha da gürültülüdür ve büyük learning rate ile kararsızlık artar."
+        },
+        "tip": "Fine-tuning'de learning rate'i sıfırdan eğitimde kullanılandan genellikle bir ya da iki büyüklük mertebesi küçük seç ve ilk adımlarda loss'u yakından izle.",
+        "clues": [
+          "büyük learning rate'i aynen kullanıyor",
+          "loss düşmek yerine sıçrıyor"
+        ]
+      }
+    },
+    {
+      "id": "ml-a-30",
+      "n": 30,
+      "section": "ml",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir bankanın dolandırıcılık ekibi kart işlemlerinde yeni tür saldırıları yakalamak istiyor. Son bir yılda yalnızca 30 işlem kesin dolandırıcılık olarak etiketlenmiş ve ekip, saldırganların sürekli daha önce görülmemiş yöntemler denediğini biliyor. Elde ise etiketsiz 50 milyon işlem var, bunların neredeyse tamamı normal. Hedef, alışılmadık işlemleri incelemeye göndermek. İlk sistem için en uygun yaklaşım hangisi?",
+      "options": {
+        "A": "30 örnekle supervised bir sınıflandırıcı eğitmek; dolandırıcılığı ayırt etmeye bu kadar örnek yeterlidir",
+        "B": "Reinforcement learning; model işlemleri canlıda onaylayıp reddederek ödülden öğrenir ve yeni saldırılara uyum sağlar",
+        "C": "50 milyon işlemin tamamını elle etiketletmek, ardından tam veriyle supervised bir model eğitmek",
+        "D": "30 örneği kopyalayarak çoğaltıp sınıfları eşitlemek; model böylece yeni saldırı türlerini de tanır",
+        "E": "Normal işlemlerin yapısını etiketsiz veriden öğrenip ondan belirgin sapanları işaretleyen anomaly detection"
+      },
+      "answer": "E",
+      "tags": [
+        "ml.basics"
+      ],
+      "explain": {
+        "short": "Etiket neredeyse yok ve hedef daha önce görülmemiş örüntüler; normalin ne olduğunu etiketsiz veriden öğrenip sapmaları işaretleyen unsupervised anomaly detection bu kısıtlara uyar.",
+        "why": "Supervised bir model yalnızca etiketlerde gördüğü türleri tanır; 30 örnek hem öğrenmek için çok azdır hem de yarının yeni saldırısını içermez. Anomaly detection ise elde bol bulunan normal işlemlerden \"olağan\" davranışı öğrenir ve ondan sapan her şeyi, türü daha önce görülmemiş olsa bile, öne çıkarır. Apartman görevlisi Mehmet tüm sakinleri tanıdığı için hiç görmediği bir yüzü hemen fark eder; bunun için hırsızların fotoğraflarını ezberlemesi gerekmez. İnceleme sonuçları biriktikçe bu etiketlerle supervised bir model de eklenebilir.",
+        "others": {
+          "A": "Az örneği yeterli sanmak; 30 örnekten öğrenilen model o örneklere benzeyenleri yakalar, görülmemiş saldırı türlerini kaçırır.",
+          "B": "Yöntemi kısıtlardan bağımsız seçmek; canlı ödemeleri deneme yanılmayla onaylayıp reddetmek müşteriye ve bankaya doğrudan zarar verir, ödül de ancak gecikmeli öğrenilir.",
+          "C": "Kaynakları yok saymak; 50 milyon işlemi elle etiketlemek pratikte imkânsızdır ve neredeyse tamamı normal olduğu için çabanın çoğu boşa gider.",
+          "D": "Oversampling'i yeni bilgi sanmak; aynı 30 örneği çoğaltmak yeni örüntü eklemez, model yalnızca o 30 örneği daha iyi ezberler."
+        },
+        "tip": "Etiket kıt ve tehdit sürekli değişiyorsa önce anomaly detection ile başla; incelenen vakalar biriktikçe supervised bir modelle destekle.",
+        "clues": [
+          "yalnızca 30 işlem",
+          "daha önce görülmemiş yöntemler",
+          "etiketsiz 50 milyon işlem"
+        ]
+      }
+    }
+  ]
+}

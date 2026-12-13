@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "file": "data/q/math-a.json",
+      "title": "Ayrık matematik ve olasılık · A"
+    },
+    {
+      "file": "data/q/ds-a.json",
+      "title": "Veri yapıları · A"
+    },
+    {
+      "file": "data/q/ds-b.json",
+      "title": "Veri yapıları · B"
+    },
+    {
+      "file": "data/q/algo-a.json",
+      "title": "Algoritmalar ve karmaşıklık · A"
+    },
+    {
+      "file": "data/q/algo-b.json",
+      "title": "Algoritmalar ve karmaşıklık · B"
+    },
+    {
+      "file": "data/q/pl-a.json",
+      "title": "Programlama dilleri ve derleyiciler · A"
+    },
+    {
+      "file": "data/q/pl-b.json",
+      "title": "Programlama dilleri ve derleyiciler · B"
+    },
+    {
+      "file": "data/q/arch-a.json",
+      "title": "Bilgisayar mimarisi · A"
+    },
+    {
+      "file": "data/q/os-a.json",
+      "title": "İşletim sistemleri · A"
+    },
+    {
+      "file": "data/q/os-b.json",
+      "title": "İşletim sistemleri · B"
+    },
+    {
+      "file": "data/q/conc-a.json",
+      "title": "Eşzamanlılık · A"
+    },
+    {
+      "file": "data/q/conc-b.json",
+      "title": "Eşzamanlılık · B"
+    },
+    {
+      "file": "data/q/net-a.json",
+      "title": "Ağlar ve web · A"
+    },
+    {
+      "file": "data/q/net-b.json",
+      "title": "Ağlar ve web · B"
+    },
+    {
+      "file": "data/q/db-a.json",
+      "title": "Veritabanları · A"
+    },
+    {
+      "file": "data/q/db-b.json",
+      "title": "Veritabanları · B"
+    },
+    {
+      "file": "data/q/se-a.json",
+      "title": "Yazılım mühendisliği · A"
+    },
+    {
+      "file": "data/q/se-b.json",
+      "title": "Yazılım mühendisliği · B"
+    },
+    {
+      "file": "data/q/dist-a.json",
+      "title": "Dağıtık sistemler ve sistem tasarımı · A"
+    },
+    {
+      "file": "data/q/dist-b.json",
+      "title": "Dağıtık sistemler ve sistem tasarımı · B"
+    },
+    {
+      "file": "data/q/sec-a.json",
+      "title": "Güvenlik · A"
+    },
+    {
+      "file": "data/q/sec-b.json",
+      "title": "Güvenlik · B"
+    },
+    {
+      "file": "data/q/ml-a.json",
+      "title": "Yapay zekâ ve makine öğrenmesi · A"
+    },
+    {
+      "file": "data/q/s402-a.json",
+      "title": "402 · Bitirme senaryoları · A"
+    },
+    {
+      "file": "data/q/s402-b.json",
+      "title": "402 · Bitirme senaryoları · B"
+    }
+  ]
+}

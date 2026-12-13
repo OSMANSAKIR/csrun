@@ -1,0 +1,666 @@
+{
+  "id": "os-b",
+  "title": "İşletim sistemleri · B",
+  "passages": [],
+  "questions": [
+    {
+      "id": "os-b-01",
+      "n": 1,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "TLB (Translation Lookaside Buffer) işlemcide neyi önbelleğe alır?",
+      "options": {
+        "A": "Sık okunan bellek satırlarının verisini, RAM'e gitmeden okumak için",
+        "B": "Sanal sayfa numarasından fiziksel frame numarasına yapılan son çevirileri",
+        "C": "Diskten okunan dosya bloklarını, tekrar okumada diske gitmemek için",
+        "D": "Swap'a atılmış sayfaların diskteki yerlerini, page fault'u hızlandırmak için",
+        "E": "Son dallanma komutlarının hedef adreslerini, branch prediction için"
+      },
+      "answer": "B",
+      "tags": [
+        "os.memory"
+      ],
+      "explain": {
+        "short": "TLB, page table'daki sanal-fiziksel adres çevirilerinin küçük ve çok hızlı bir önbelleğidir.",
+        "why": "Her bellek erişiminde sanal adresin fiziksel adrese çevrilmesi gerekir; bu bilgi bellekteki çok seviyeli page table'da durur ve oraya bakmak birkaç ekstra bellek okuması demektir. TLB son kullanılan çevirileri işlemcinin içinde tutar, böylece çoğu erişimde tabloya hiç gidilmez. Kurye Ayşe her gün aynı birkaç sokağa gidiyorsa adresleri kalın rehberden aramak yerine cebindeki küçük nottan okur; notta yoksa (TLB miss) rehbere döner.",
+        "others": {
+          "A": "Verinin kendisini tutan yapı L1/L2/L3 data cache'tir; TLB veriyi değil, adres çevirisini tutar.",
+          "C": "Dosya bloklarını RAM'de tutan şey işletim sisteminin page cache'idir, işlemcideki TLB değil.",
+          "D": "Swap'taki sayfanın yerini işletim sistemi kendi yapılarında tutar; TLB yalnızca RAM'de bulunan sayfaların çevirisini içerir.",
+          "E": "Dallanma hedeflerini tutan yapı branch target buffer'dır; adı 'buffer' olduğu için TLB ile karıştırılır."
+        },
+        "tip": "TLB miss page fault değildir: TLB miss'te sayfa RAM'dedir ve yalnızca çevirisi tablodan aranır; page fault'ta ise geçerli bir eşleme yoktur.",
+        "clues": [
+          "Translation"
+        ]
+      }
+    },
+    {
+      "id": "os-b-02",
+      "n": 2,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "Linux'ta bir program normal bir dosyaya `write()` çağırıyor ve çağrı başarıyla dönüyor (`O_SYNC` ya da `O_DIRECT` kullanılmıyor). Bu anda yazılan veri tipik olarak nerededir?",
+      "options": {
+        "A": "Diskin kalıcı yüzeyinde; `write()` veri diske ulaşmadan dönmez",
+        "B": "Programın kendi buffer'ında; çekirdek veriyi henüz kopyalamamıştır",
+        "C": "Çekirdeğin page cache'inde dirty olarak; diske sonra yazılacak",
+        "D": "Disk denetleyicisinin kuyruğunda; kalıcılık garantisi verilmiştir",
+        "E": "Swap alanında; RAM'e hemen sığmayan yazılar önce oraya aktarılır"
+      },
+      "answer": "C",
+      "tags": [
+        "os.fs"
+      ],
+      "explain": {
+        "short": "`write()` veriyi çekirdeğin page cache'ine kopyalayıp döner; diske yazma daha sonra arka planda yapılır.",
+        "why": "Diske her yazmayı beklemek çok yavaş olacağı için çekirdek veriyi bellekteki page cache'e kopyalar, sayfayı dirty olarak işaretler ve hemen döner. Dirty sayfalar birkaç saniye içinde ya da `fsync()` çağrılınca diske yazılır. Mehmet'in mektubu postaneye teslim etmesi gibi: gişe 'aldık' dediğinde mektup henüz alıcıya ulaşmamıştır, yalnızca postanenin elindedir.",
+        "others": {
+          "A": "Senkron yazma varsayımı; bu davranış ancak `O_SYNC` gibi bayraklarla ya da `fsync()` ile elde edilir.",
+          "B": "stdio'nun `fwrite` buffer'ı ile `write()` system call'ı karıştırılıyor; `write()` dönmeden önce veriyi çekirdeğe kopyalamıştır.",
+          "D": "Veri diske gönderilmiş olsa bile `write()` dönüşü kalıcılık garantisi vermez; bu garanti için `fsync()` gerekir.",
+          "E": "Swap anonim bellek sayfaları içindir; dosya verisi page cache'ten doğrudan kendi dosyasına yazılır."
+        },
+        "tip": "Verinin elektrik kesintisinde de kalması gerekiyorsa `fsync()` çağır; `write()` başarısı yalnızca çekirdeğin veriyi teslim aldığını söyler."
+      }
+    },
+    {
+      "id": "os-b-03",
+      "n": 3,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "Aynı makinede çalışan iki process neden birbirinin değişkenlerini doğrudan okuyamaz ve bunun için pipe, socket, shared memory gibi IPC mekanizmalarına ihtiyaç duyar?",
+      "options": {
+        "A": "Process'ler farklı işlemci çekirdeklerinde çalıştığı için birbirinin cache'ini göremez",
+        "B": "Değişkenler register'larda tutulur ve register'lar her process'e özeldir",
+        "C": "Derleyici değişken adlarını sildiği için diğer process hangi adrese bakacağını bilemez",
+        "D": "Aynı anda erişim race condition doğuracağı için donanım bunu tamamen yasaklar",
+        "E": "Her process'in kendi sanal adres uzayı vardır; aynı adres farklı fiziksel belleğe eşlenir"
+      },
+      "answer": "E",
+      "tags": [
+        "os.ipc",
+        "os.memory"
+      ],
+      "explain": {
+        "short": "Her process ayrı bir sanal adres uzayında çalışır, bu yüzden bir process'in adresi diğerinin belleğini göstermez.",
+        "why": "İşletim sistemi her process'e kendi page table'ını verir; iki process'te aynı sayısal adres bambaşka fiziksel sayfalara gider ya da hiçbir yere gitmez. Bu yalıtım bir process'in çökmesinin ya da hatalı yazmasının diğerini bozmasını engeller. Paylaşım gerekiyorsa çekirdek aracılık eder: veriyi kopyalar (pipe, socket) ya da aynı fiziksel sayfayı iki tarafa bilerek eşler (shared memory). Ayşe ile John aynı apartmanın farklı dairelerinde oturur; ikisinin de '3 numaralı oda'sı vardır ama bunlar farklı odalardır.",
+        "others": {
+          "A": "Cache'ler donanım tarafından tutarlı tutulur; aynı çekirdekte çalışan iki process de birbirinin belleğini göremez, sebep adres uzayı yalıtımıdır.",
+          "B": "Değişkenlerin çoğu bellekte durur; register'lar context switch'te kaydedilse de yalıtımın asıl kaynağı sanal bellektir.",
+          "C": "Adres bilinse bile işe yaramaz; diğer process o adrese baktığında kendi belleğini ya da geçersiz bir sayfayı görür.",
+          "D": "Aynı process'in thread'leri belleği paylaşır ve race condition'a açıktır; donanım bunu yasaklamaz, process'leri ayıran şey işletim sisteminin eşlemeleridir."
+        },
+        "tip": "Thread'ler aynı adres uzayını paylaşır, process'ler paylaşmaz; process'ler arası her veri alışverişi bir IPC mekanizmasından geçer."
+      }
+    },
+    {
+      "id": "os-b-04",
+      "n": 4,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "Page fault en doğru şekilde hangi durumda oluşur?",
+      "options": {
+        "A": "Program kendisine ayrılmamış bir adrese yazdığında; process her zaman sonlandırılır",
+        "B": "Erişilen sanal adresin çevirisi TLB'de bulunamadığında",
+        "C": "İstenen veri L1/L2 cache'te bulunmayıp RAM'den getirilmesi gerektiğinde",
+        "D": "Erişilen sanal sayfa için page table'da geçerli bir fiziksel eşleme olmadığında",
+        "E": "Fiziksel bellek tamamen dolduğunda ve yeni bir allocation istendiğinde"
+      },
+      "answer": "D",
+      "tags": [
+        "os.memory"
+      ],
+      "explain": {
+        "short": "Page fault, erişilen sayfanın page table'da geçerli bir eşlemesi olmadığında (ya da erişim izni uymadığında) donanımın çekirdeğe verdiği kesmedir.",
+        "why": "İşlemci page table'da sayfayı 'yok' olarak görünce çekirdeği çağırır. Çekirdek duruma bakar: sayfa diskte ya da swap'ta ise getirir, ilk kez dokunulan bir sayfaysa boş bir frame ayırır, copy-on-write sayfasıysa kopyalar ve program hiçbir şey fark etmeden devam eder. Yalnızca adres gerçekten geçersizse process'e segmentation fault gönderilir. Kütüphanede Zeynep'in istediği kitap rafta değilse görevli depodan getirir; kitap kütüphanede hiç yoksa ancak o zaman 'bulunamadı' denir.",
+        "others": {
+          "A": "Page fault ile segmentation fault karıştırılıyor; page fault'ların çoğu normaldir ve çekirdek tarafından sessizce çözülür.",
+          "B": "TLB miss'te sayfa RAM'dedir ve çeviri page table'dan bulunur; bu page fault değildir.",
+          "C": "Bu bir cache miss'tir; donanım veriyi RAM'den getirir, işletim sistemi hiç devreye girmez.",
+          "E": "Bellek dolu olsa bile page fault ancak eşlemesi olmayan bir sayfaya erişilince oluşur; dolu bellek yalnızca çekirdeğin önce bir sayfayı boşaltmasını gerektirir."
+        },
+        "tip": "Minor page fault (sayfa zaten RAM'de, sadece eşlenmemiş) ucuzdur; major page fault diske gider ve milisaniyeler sürebilir. Performans izlerken ikisini ayrı say."
+      }
+    },
+    {
+      "id": "os-b-05",
+      "n": 5,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "32 bit sanal adres ve 4 KiB sayfa kullanan bir sistemde bir program `0x00403A7C` adresine erişiyor. Bu adresin sanal sayfa numarası ve sayfa içi offset'i nedir?",
+      "options": {
+        "A": "Sayfa `0x0040`, offset `0x3A7C`",
+        "B": "Sayfa `0x00403A`, offset `0x7C`",
+        "C": "Sayfa `0x00403`, offset `0xA7C`",
+        "D": "Sayfa `0xA7C`, offset `0x00403`",
+        "E": "Sayfa `0x004`, offset `0x03A7C`"
+      },
+      "answer": "C",
+      "tags": [
+        "os.memory"
+      ],
+      "explain": {
+        "short": "4 KiB = 2^12 bayt olduğu için en düşük 12 bit (3 hex hanesi, `0xA7C`) offset, kalan üst bitler (`0x00403`) sayfa numarasıdır.",
+        "why": "Sayfa içindeki her baytı adreslemek için 4096 farklı değer, yani 12 bit gerekir; her hex hanesi 4 bit olduğundan bu son 3 hanedir. Geri kalan 20 bit hangi sayfada olduğumuzu söyler ve page table'da çevrilen kısım budur; offset çeviride hiç değişmez. Bir otelde oda numarası 1207 ise ilk iki hane katı, son iki hane kattaki odayı söyler; katı bulunca oda numarası aynen kullanılır.",
+        "others": {
+          "A": "4 KiB'taki '4' rakamı 4 hex hanesi sanılmış; 4 hex hanesi 16 bit, yani 64 KiB sayfa demektir.",
+          "B": "Offset 8 bit alınmış; bu 256 baytlık sayfalara karşılık gelir.",
+          "D": "Üst ve alt kısımlar ters çevrilmiş; offset her zaman adresin en düşük bitleridir.",
+          "E": "Offset 20 bit alınmış; bu 1 MiB'lık sayfalara karşılık gelir."
+        },
+        "tip": "Sayfa boyutu 2^k ise offset en düşük k bittir; 4 KiB için 12 bit, 2 MiB huge page için 21 bit.",
+        "clues": [
+          "4 KiB sayfa"
+        ]
+      }
+    },
+    {
+      "id": "os-b-06",
+      "n": 6,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Zeynep `ln rapor.txt yedek.txt` ile bir hard link oluşturuyor, ardından `rapor.txt` dosyasının sonuna yeni bir satır ekliyor ve sonra `rm rapor.txt` çalıştırıyor. Şimdi `cat yedek.txt` ne gösterir?",
+      "options": {
+        "A": "Hata verir: link'in gösterdiği ad silindiği için dosya bulunamaz",
+        "B": "Boş çıktı verir: içerik silinmiştir, yalnızca isim kalmıştır",
+        "C": "Sonradan eklenen satır da dahil dosyanın güncel içeriğini",
+        "D": "Link oluşturulduğu andaki içeriği; eklenen satır bu kopyada yoktur",
+        "E": "İçeriği, ama yalnızca page cache'te durduğu sürece; disk blokları serbest kalmıştır"
+      },
+      "answer": "C",
+      "tags": [
+        "os.fs"
+      ],
+      "explain": {
+        "short": "Hard link aynı inode'a verilen ikinci bir addır; `rm` yalnızca bir adı siler ve içerik son ad silinene kadar yaşar.",
+        "why": "Dosyanın içeriği ve meta verisi inode'dadır; dizindeki adlar yalnızca inode'u gösteren etiketlerdir. `ln` yeni bir etiket ekler ve inode'un link sayısını 2 yapar, bu yüzden iki addan yapılan her değişiklik aynı veriye gider. `rm` bir etiketi kaldırıp sayacı 1'e düşürür; sayaç 0 olmadıkça veri silinmez. Bir evin iki kapısı varsa birini duvarla kapatmak evi yıkmaz, diğer kapıdan girmeye devam edersin.",
+        "others": {
+          "A": "Bu symbolic link davranışıdır; symlink hedefin adını tutar ve ad silinince kırılır, hard link ise doğrudan inode'u gösterir.",
+          "B": "`rm` veriyi sildiği sanılıyor; aslında yalnızca dizin girdisini kaldırır ve inode başka adla erişilebilir kaldıkça içerik durur.",
+          "D": "`ln` dosyayı kopyaladığı sanılıyor; kopya yoktur, iki ad aynı inode'u paylaştığı için eklenen satır her iki addan görünür.",
+          "E": "Disk blokları inode'un link sayısı ve açık fd sayısı sıfıra inince serbest bırakılır; burada hâlâ bir ad var."
+        },
+        "tip": "`ls -li` ile inode numarasını ve link sayısını görebilirsin; aynı inode numarasını gösteren iki ad aynı dosyadır."
+      }
+    },
+    {
+      "id": "os-b-07",
+      "n": 7,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Ana process bir pipe oluşturup `fork` ediyor. Çocuk, `read()` 0 (EOF) dönene kadar pipe'tan okuyup çıkacak. Ana process üç satır yazıp kendi yazma ucunu kapatıyor ve çocuğu bekliyor. Çocuk fork'tan sonra hiçbir fd'yi kapatmıyor. Ne olur?",
+      "code": "pipe(fd)              // fd[0] okuma, fd[1] yazma\nif fork() == 0:       // çocuk\n  while read(fd[0], buf) > 0:\n    işle(buf)\n  exit()\nwrite(fd[1], üç_satır)\nclose(fd[1])\nwait()",
+      "options": {
+        "A": "Çocuk üç satırı okur, EOF alır ve çıkar; ana process normal devam eder",
+        "B": "Çocuk üç satırı okuduktan sonra `read`'de bekler; ana process de `wait`'te takılır",
+        "C": "Çocuk ilk `read`'de takılır; yazma sırasında henüz okumadığı için veri kaybolmuştur",
+        "D": "Ana process yazma ucunu kapatınca çocuk SIGPIPE alır ve okumadan ölür",
+        "E": "Çocuk EOF alır ama son satırı kaybeder; `close` buffer'ı boşaltmadan kapatır"
+      },
+      "answer": "B",
+      "tags": [
+        "os.ipc"
+      ],
+      "explain": {
+        "short": "Pipe'ta EOF ancak yazma ucuna ait tüm fd'ler kapanınca gelir; çocuk kendi `fd[1]` kopyasını açık tuttuğu için EOF hiç gelmez.",
+        "why": "`fork` sonrası iki process'te de `fd[0]` ve `fd[1]` kopyaları vardır. Ana process kendi yazma ucunu kapatsa da çocuğun elindeki `fd[1]` açıktır; çekirdek 'hâlâ yazabilecek biri var' diye düşünür ve boş pipe'ta `read` bloklanır. Çocuk çıkmayınca ana process de `wait`'te bekler. Bir toplantıda 'herkes çıkınca ışıkları kapat' denmiş ama görevli Can'ın kendisi de odada; kendini saymadığı için sonsuza dek bekler.",
+        "others": {
+          "A": "Yalnızca ana process'in kapatmasının yeteceği sanılıyor; EOF için yazma ucunun bütün kopyaları kapanmalıdır.",
+          "C": "Pipe verisi çekirdekteki buffer'da okunana kadar bekler; okuyucunun geç başlaması veriyi kaybettirmez.",
+          "D": "SIGPIPE, okuma uçlarının hepsi kapalıyken yazmaya çalışan tarafa gönderilir; yazma ucunu kapatmak okuyucuya sinyal göndermez.",
+          "E": "`write` döndüğünde veri pipe buffer'ındadır; `close` onu silmez, okuyucu hepsini alır."
+        },
+        "tip": "Fork'tan sonra her process kullanmayacağı pipe ucunu hemen kapatmalı; takılan bir okuyucu gördüğünde ilk bakılacak şey açık unutulmuş yazma uçlarıdır.",
+        "clues": [
+          "hiçbir fd'yi kapatmıyor"
+        ]
+      }
+    },
+    {
+      "id": "os-b-08",
+      "n": 8,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Mehmet'in process'i 2 GB'lık dolu bir heap ile çalışıyor ve `fork()` çağırıyor. Çocuk yalnızca tek bir 4 KiB'lık sayfadaki bir değişkeni değiştirip çıkıyor; ebeveyn bu sürede belleğe yazmıyor. Copy-on-write kullanan modern bir işletim sisteminde bu fork ve yazma yüzünden kopyalanan veri yaklaşık ne kadardır (page table'lar hariç)?",
+      "options": {
+        "A": "2 GB: fork, çocuk için tüm adres uzayının bir kopyasını hemen çıkarır",
+        "B": "Sıfır: iki process aynı belleği paylaşır, çocuğun yazması ebeveyni de değiştirir",
+        "C": "2 GB: kopyalama fork anında değil, arka planda yavaş yavaş tamamlanır",
+        "D": "Yalnızca değişen değişkenin boyutu kadar, yani birkaç bayt",
+        "E": "Yaklaşık 4 KiB: yalnızca yazılan sayfanın bir kopyası çıkarılır"
+      },
+      "answer": "E",
+      "tags": [
+        "os.memory"
+      ],
+      "explain": {
+        "short": "Copy-on-write'ta iki process sayfaları salt okunur paylaşır; yalnızca yazılan sayfa, yazma anında kopyalanır.",
+        "why": "Fork, çocuğa ebeveynin fiziksel sayfalarını gösteren page table'lar verir ve sayfaları salt okunur işaretler. Biri yazmaya çalışınca page fault oluşur, çekirdek yalnızca o sayfanın bir kopyasını çıkarıp yazana verir. Kopyalama birimi sayfadır, bu yüzden birkaç baytlık değişiklik bile tam bir 4 KiB kopyalatır. Ayşe ile John aynı ders notunu paylaşır; John bir sayfaya not almak isteyince sadece o sayfanın fotokopisini çeker, bütün defteri değil.",
+        "others": {
+          "A": "Copy-on-write'tan önceki eski fork davranışı; modern sistemler fork anında veri kopyalamaz.",
+          "B": "Process ile thread karıştırılıyor; copy-on-write sayesinde çocuğun yazması ebeveyni etkilemez.",
+          "C": "Copy-on-write bir arka plan kopyalaması değildir; hiç yazılmayan sayfalar hiçbir zaman kopyalanmaz.",
+          "D": "Donanım koruması ve kopyalama sayfa düzeyinde çalışır; bayt düzeyinde kopyalama yoktur."
+        },
+        "tip": "Fork'tan sonra çok sayfaya dokunan çocuklar (ör. referans sayacı güncelleyen bir runtime) copy-on-write kazancını yok eder; bellek ölçümünde bunu hesaba kat."
+      }
+    },
+    {
+      "id": "os-b-09",
+      "n": 9,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir sunucuda disk %100 dolu. Can, 40 GB'lık `app.log` dosyasını `rm` ile siliyor ama `df` diski hâlâ dolu gösteriyor. Bu log'a yazan uygulama process'i yeniden başlatılmadan çalışmaya devam ediyor. En olası sebep nedir?",
+      "options": {
+        "A": "Uygulama dosyayı hâlâ açık tutuyor; `rm` yalnızca adı sildi, bloklar serbest kalmadı",
+        "B": "`rm` blokları serbest bıraktı ama `df` istatistiği bir sonraki `fsync`'e kadar güncellenmez",
+        "C": "Silinen dosya bir çöp kutusu dizinine taşındı; kutu boşaltılana kadar yer tutmaya devam eder",
+        "D": "Uygulama yazmaya devam ettiği için dosya aynı adla hemen yeniden oluşturuldu ve doldu",
+        "E": "Dosya sistemi silmeyi journal'a commit etmeden blokları bırakamaz; bu işlem saatler sürer"
+      },
+      "answer": "A",
+      "tags": [
+        "os.fs"
+      ],
+      "explain": {
+        "short": "Bir dosyanın blokları, hem link sayısı hem de onu açık tutan fd sayısı sıfıra inince serbest bırakılır.",
+        "why": "`rm` dizindeki adı kaldırır ve link sayısını sıfıra indirir; ama uygulamanın açık bir file descriptor'ı inode'u hâlâ gösterir. Çekirdek, process fd'yi kapatana kadar veriyi silmez; process yazmaya devam ettikçe adsız dosya büyümeyi bile sürdürür. Kiracı Emre içerideyken evin kapısındaki isim levhasını sökmek evi boşaltmaz; ev ancak Emre çıkınca boşalır.",
+        "others": {
+          "B": "`df` dosya sisteminin anlık serbest blok sayısını okur; `fsync` beklemez.",
+          "C": "Çöp kutusu masaüstü dosya yöneticilerinin özelliğidir; `rm` bir şey taşımaz, adı doğrudan kaldırır.",
+          "D": "Açık fd silinen inode'a yazmaya devam eder; process dosyayı yeniden açmadıkça aynı adla yeni dosya oluşmaz.",
+          "E": "Journal commit'i saniyeler içinde olur; blokları tutan şey journal değil, açık fd'dir."
+        },
+        "tip": "`lsof +L1` silinmiş ama açık dosyaları listeler; yer açmak için process'i yeniden başlat ya da log'u silmek yerine boyutunu sıfıra indir (`truncate`).",
+        "clues": [
+          "yeniden başlatılmadan"
+        ]
+      }
+    },
+    {
+      "id": "os-b-10",
+      "n": 10,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Emre'nin servisi bellekte tuttuğu sayaçları kapanırken diske yazmak için SIGTERM'e bir handler kaydetmiş. Operasyon ekibi process'i `kill -9` ile (SIGKILL) durduruyor. Ne olur?",
+      "options": {
+        "A": "Handler çalışmaz; SIGKILL yakalanamaz, process hemen sonlanır ve sayaçlar kaybolur",
+        "B": "Handler çalışır; tüm sonlandırma sinyalleri kayıtlı handler'a yönlendirilir",
+        "C": "Çekirdek process'in açık dosyalarını kapatırken bellekteki sayaçları da diske yazar",
+        "D": "Sinyal kuyruğa alınır; process mevcut işini bitirince handler'ı çalıştırır",
+        "E": "Çekirdek önce SIGTERM gönderir, handler çalışır, birkaç saniye sonra process öldürülür"
+      },
+      "answer": "A",
+      "tags": [
+        "os.ipc"
+      ],
+      "explain": {
+        "short": "SIGKILL yakalanamaz, yok sayılamaz ve engellenemez; çekirdek process'i doğrudan sonlandırır.",
+        "why": "Sinyaller process'e çekirdek üzerinden iletilen küçük bildirimlerdir ve çoğu için process kendi handler'ını kurabilir. SIGKILL ve SIGSTOP bu kuralın dışındadır: işletim sisteminin, takılmış ya da kötü niyetli bir process'i her durumda durdurabilmesi için vardır. Bu yüzden user-space bellekteki, henüz diske yazılmamış her şey kaybolur. Bir binada yangın alarmı çaldığında herkese 'işini toparla' süresi verilir (SIGTERM); ama binayı yıkım ekibi boşaltıyorsa kimse çekmecesini toplayamaz (SIGKILL).",
+        "others": {
+          "B": "Handler'lar sinyal başına kurulur; SIGTERM handler'ı SIGKILL için çalışmaz, SIGKILL için handler kurmak da mümkün değildir.",
+          "C": "Çekirdek page cache'teki dosya verisini yazar ama process'in kendi belleğindeki, `write` edilmemiş veriyi bilmez.",
+          "D": "Engellenebilen sinyaller beklemeye alınabilir; SIGKILL engellenemez ve beklemez.",
+          "E": "Önce SIGTERM, süre dolunca SIGKILL gönderme davranışı container orkestratörlerinin ve servis yöneticilerinin kuralıdır, `kill -9`'un değil."
+        },
+        "tip": "Kapanışta kaydedilmesi gereken durumu SIGTERM handler'ına bırakma, düzenli aralıklarla kalıcı hale getir; servis yöneticisine de SIGKILL'den önce yeterli bekleme süresi ver.",
+        "clues": [
+          "`kill -9`"
+        ]
+      }
+    },
+    {
+      "id": "os-b-11",
+      "n": 11,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir batch sunucusunda aynı anda çalışan job sayısı 8'den 16'ya çıkarılıyor. Throughput artmak yerine çöküyor: CPU kullanımı %90'dan %15'e iniyor, disk sürekli %100 meşgul ve saniyede binlerce major page fault görülüyor. Her job tek başına çalıştığında sorunsuz. En olası sebep nedir?",
+      "options": {
+        "A": "Context switch sayısı ikiye katlandığı için CPU zamanının çoğu switch işine gidiyor",
+        "B": "Zamanlayıcı I/O bekleyen job'ları öne aldığı için CPU-yoğun job'lar aç kalıyor",
+        "C": "TLB 16 process'in çevirilerini tutamadığı için her bellek erişimi TLB miss oluyor",
+        "D": "Job'lardan biri bellek sızdırıyor ve diğerlerinin belleğini zamanla tüketiyor",
+        "E": "Job'ların toplam working set'i RAM'i aşıyor; sayfalar sürekli diske atılıp geri okunuyor"
+      },
+      "answer": "E",
+      "tags": [
+        "os.memory"
+      ],
+      "explain": {
+        "short": "Toplam working set fiziksel belleği aşınca sistem thrashing'e girer: zamanın çoğu sayfaları disk ile RAM arasında taşımaya gider.",
+        "why": "Her job'ın aktif kullandığı sayfalar (working set) RAM'e sığdığı sürece page fault az olur. 16 job'ın toplam working set'i RAM'i aşınca bir job'ın ihtiyaç duyduğu sayfa, diğerinin az önce getirdiği sayfayı dışarı atar; herkes sürekli diski bekler. Sonuç: disk tıkanır, CPU boşta kalır, iş bitmez. Küçük bir masada 16 kişi aynı anda büyük haritalarını açmaya çalışırsa kimse çalışamaz; herkes haritasını katlayıp açmakla vakit geçirir.",
+        "others": {
+          "A": "Context switch yükü CPU'yu meşgul ederdi; burada CPU boşta ve darboğaz disk, bu da sayfa taşımaya işaret eder.",
+          "B": "Starvation bazı job'ları yavaşlatır ama CPU'yu boşta bırakmaz ve binlerce major page fault üretmez.",
+          "C": "TLB miss page table'dan bellek hızında çözülür; diske gitmez ve major page fault oluşturmaz.",
+          "D": "Sızıntı olsaydı job tek başına çalışırken de bellek büyürdü; sorun yalnızca eşzamanlı job sayısı artınca başlıyor."
+        },
+        "tip": "Eşzamanlılığı artırınca CPU düşüp disk ve major page fault fırlıyorsa thrashing'tir; çözüm job sayısını belleğe göre sınırlamak ya da RAM eklemektir.",
+        "clues": [
+          "major page fault",
+          "%90'dan %15'e"
+        ]
+      }
+    },
+    {
+      "id": "os-b-12",
+      "n": 12,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Elif'in uygulaması ayarları şöyle kaydediyor: yeni içeriği `ayar.tmp` dosyasına `write()` ile yazıyor, dosyayı kapatıyor ve `rename(ayar.tmp, ayar.json)` çağırıyor; hiçbir yerde `fsync` yok. Bir elektrik kesintisinden sonra bazı kullanıcılarda `ayar.json` 0 bayt çıkıyor. Sebep nedir?",
+      "options": {
+        "A": "Yeniden adlandırma diske ulaştı ama `ayar.tmp`'nin veri blokları henüz yazılmamıştı",
+        "B": "`rename` atomik olmadığı için eski dosya silindi ama yenisi tam taşınamadı",
+        "C": "`close()` veriyi diske yazdı ama disk bunu kendi önbelleğinde tutup kaybetti",
+        "D": "İki process aynı anda dosyaya yazdı ve race condition içeriği sıfırladı",
+        "E": "Journal tekrar oynatılırken veri blokları sıfırlandı, çünkü journal veriyi de saklar"
+      },
+      "answer": "A",
+      "tags": [
+        "os.fs"
+      ],
+      "explain": {
+        "short": "`fsync` olmadan çekirdek meta veriyi (yeniden adlandırma) veri bloklarından önce diske yazabilir; kesinti araya girince yeni ad boş dosyayı gösterir.",
+        "why": "`write` ve `close` veriyi yalnızca page cache'e bırakır; dosya sistemi veri bloklarını sonra, kendi seçtiği sırayla yazar. `rename` ise bir meta veri işlemidir ve journal sayesinde daha önce kalıcı olabilir. Kesinti bu iki an arasına denk gelirse diskte 'ayar.json, henüz içeriği yazılmamış bir inode'dur' bilgisi kalır. Doğru sıra: yaz, `fsync(ayar.tmp)`, `rename`, gerekiyorsa dizini de `fsync`. Kargo şirketi Can'a 'paketin rafta' mesajını, paket rafa konmadan atmış gibi düşün.",
+        "others": {
+          "B": "`rename` ad alanında atomiktir: ya eski ya yeni dosya görünür; atomiklik değil, veri ile meta verinin yazılma sırası sorundur.",
+          "C": "`close()` veriyi diske yazmaz; veri hâlâ page cache'teydi.",
+          "D": "Tek bir uygulamanın sıralı kaydetme akışında ikinci bir yazar yok; sorun kesintiye özgü.",
+          "E": "Varsayılan journal modlarında yalnızca meta veri journal'lanır ve replay veri bloklarını sıfırlamaz; içerik zaten hiç yazılmamıştı."
+        },
+        "tip": "Atomik dosya değiştirme kalıbı: geçici dosyaya yaz, onu `fsync` et, `rename` et, dizini `fsync` et; adımlardan birini atlamak kesintide boş ya da eski dosya bırakabilir.",
+        "clues": [
+          "hiçbir yerde `fsync` yok",
+          "0 bayt"
+        ]
+      }
+    },
+    {
+      "id": "os-b-13",
+      "n": 13,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir veritabanı sunucusu 64 GB'lık buffer pool'unu bellekte tutuyor ve erişimler bu alana rastgele dağılıyor; swap kullanımı sıfır. Ekip 4 KiB sayfalardan 2 MiB'lık huge page'lere geçince sorgu gecikmesi belirgin şekilde düşüyor. İyileşmenin ana sebebi nedir?",
+      "options": {
+        "A": "Sayfalar diskten daha büyük bloklar halinde okunduğu için page fault sayısı azaldı",
+        "B": "Aynı sayıda TLB girişi çok daha geniş bir alanı kapsıyor; TLB miss ve page walk azaldı",
+        "C": "Büyük sayfalar cache satırlarını büyüttüğü için her okuma daha çok veri getiriyor",
+        "D": "Huge page'ler fiziksel olarak daha hızlı bir DRAM bölgesine yerleştiriliyor",
+        "E": "Bellek parçalanması azaldığı için allocation çağrıları çok daha hızlı çalışıyor"
+      },
+      "answer": "B",
+      "tags": [
+        "os.memory"
+      ],
+      "explain": {
+        "short": "Huge page'ler TLB'nin kapsadığı bellek miktarını (TLB reach) yüzlerce kat artırır, rastgele erişimdeki TLB miss'leri ve page table yürüyüşlerini azaltır.",
+        "why": "TLB'de yalnızca birkaç bin giriş vardır; 4 KiB sayfalarla bu birkaç MB eder ve 64 GB'a rastgele erişimde neredeyse her erişim TLB miss olur, işlemci her seferinde çok seviyeli page table'ı yürür. 2 MiB sayfalarla aynı giriş sayısı birkaç GB'ı kapsar ve page table bir seviye kısalır. Veri zaten RAM'de olduğu için kazanç diskten değil, adres çevirisinden gelir. Bir şehirde sokak sokak adres ezberlemek yerine semt semt ezberlersen aynı hafızayla çok daha geniş bir alanda yol bulursun.",
+        "others": {
+          "A": "Swap sıfır ve buffer pool zaten RAM'de; diskten okuma ya da major page fault bu iyileşmenin kaynağı değil.",
+          "C": "Cache satırı boyutu donanımda sabittir (tipik 64 bayt); sayfa boyutu onu değiştirmez.",
+          "D": "Sayfa boyutu yalnızca adres eşlemesinin taneciğidir; DRAM'in hızını ya da yerleşimini belirlemez.",
+          "E": "Buffer pool başlangıçta bir kez ayrılır; sorgu gecikmesi allocation hızına bağlı değil."
+        },
+        "tip": "Büyük ve rastgele erişilen bellek alanlarında (veritabanı, JVM heap, in-memory index) huge page değerlendirilmeye değer; küçük ve seyrek kullanılan alanlarda bellek israfına dönebilir.",
+        "clues": [
+          "rastgele",
+          "swap kullanımı sıfır"
+        ]
+      }
+    },
+    {
+      "id": "os-b-14",
+      "n": 14,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Aynı makinede bir kamera process'i saniyede 60 kare, her biri 8 MB'lık görüntüleri bir analiz process'ine aktarıyor. Pipe ile yapılan sürüm CPU'nun belirgin bir kısmını tüketiyor; iki tarafın sırayla kullandığı shared memory'deki bir halka buffer'a geçince CPU kullanımı belirgin düşüyor. Farkın ana sebebi nedir?",
+      "options": {
+        "A": "Pipe'ta her kare yazandan çekirdeğe, oradan okuyana kopyalanır; shared memory'de kopya olmaz",
+        "B": "Pipe verisi geçici olarak diske yazılıp okunur; shared memory ise yalnızca RAM'de kalır",
+        "C": "Pipe veriyi aktarırken sıkıştırıp açar; shared memory ham veriyi doğrudan taşır",
+        "D": "Shared memory erişimleri system call ile yapılır ve çekirdek bunları toplu işler",
+        "E": "Pipe yalnızca metin taşıyabildiği için karelerin önce metne kodlanması gerekir"
+      },
+      "answer": "A",
+      "tags": [
+        "os.ipc"
+      ],
+      "explain": {
+        "short": "Pipe her baytı iki kez kopyalar (user'dan çekirdeğe, çekirdekten user'a); shared memory'de iki process aynı fiziksel sayfaları görür.",
+        "why": "Saniyede 480 MB'lık akışta pipe, `write` ile veriyi çekirdek buffer'ına, `read` ile oradan okuyucuya kopyalar; yani saniyede yaklaşık 1 GB bellek kopyası ve buffer küçük olduğu için çok sayıda system call. Shared memory'de çekirdek aynı fiziksel sayfaları iki process'in adres uzayına bir kez eşler; sonrasında erişim sıradan bir bellek okumasıdır. Ayşe'nin John'a bir dosyayı fotokopiyle göndermesi yerine ikisinin aynı masadaki tek kopyaya bakması gibi; ama sıranın kimde olduğunu kendileri ayarlamak zorundadır.",
+        "others": {
+          "B": "Pipe tamamen bellekte, çekirdeğin buffer'ında yaşar; diske hiç yazılmaz.",
+          "C": "Pipe veriye dokunmaz, sıkıştırmaz; maliyet kopyalamadan gelir.",
+          "D": "Shared memory kurulduktan sonra erişim için system call gerekmez; avantajı da tam olarak budur.",
+          "E": "Pipe ham bayt akışı taşır; ikili veri için kodlama gerekmez."
+        },
+        "tip": "Büyük ve sık veri için shared memory, küçük mesajlar için pipe ya da socket; shared memory'de senkronizasyon (kimin yazdığı, kimin okuduğu) tamamen senin sorumluluğundadır.",
+        "clues": [
+          "8 MB"
+        ]
+      }
+    },
+    {
+      "id": "os-b-15",
+      "n": 15,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir e-posta kuyruğu sunucusu her mesajı ortalama 1 KB'lık ayrı bir dosya olarak, binlerce alt dizine dağıtarak saklıyor. Yeni dosya oluşturma çağrıları 'No space left on device' (ENOSPC) hatasıyla başarısız olmaya başlıyor; oysa `df -h` aynı dosya sisteminde %40 boş alan gösteriyor. Var olan dosyaların sonuna ekleme yapmak hâlâ çalışıyor. En olası sebep nedir?",
+      "options": {
+        "A": "Process'in açık dosya sınırı (ulimit) doldu; çekirdek yeni dosya açılmasını reddediyor",
+        "B": "Silinmiş ama hâlâ açık tutulan dosyalar, `df`'nin boş gösterdiği alanı aslında kullanıyor",
+        "C": "Root için ayrılmış bloklara gelindi; normal kullanıcılar boş görünen alanı kullanamıyor",
+        "D": "Dosya sisteminin inode'ları tükendi; boş blok olsa da yeni dosya için inode kalmadı",
+        "E": "`df` page cache'teki dirty veriyi hesaba katmıyor; disk aslında çoktan dolmuş"
+      },
+      "answer": "D",
+      "tags": [
+        "os.fs"
+      ],
+      "explain": {
+        "short": "Her dosya bir inode ister; çok sayıda küçük dosya blokları bitirmeden inode'ları bitirebilir ve yeni dosya oluşturulamaz.",
+        "why": "Dosya sistemi her dosyanın meta verisini bir inode'da tutar ve ext4 gibi birçok dosya sisteminde inode sayısı dosya sistemi oluşturulurken sabitlenir. Ortalama 1 KB'lık milyonlarca dosya, veri bloklarının çoğu boşken bütün inode'ları kullanabilir. Var olan bir dosyayı büyütmek yeni inode istemediği için çalışır, yeni dosya oluşturmak ise çalışmaz. Otoparkta yer bol ama girişteki bilet makinesinde bilet kalmamışsa yeni araç giremez; içerideki araçlar ise park etmeye devam eder.",
+        "others": {
+          "A": "Açık dosya sınırı ENOSPC değil 'Too many open files' (EMFILE) hatası verir; ayrıca var olan dosyayı açıp yazmak da engellenirdi.",
+          "B": "Silinmiş ama açık dosyaların blokları `df`'de kullanılmış görünür; %40 boş görünen alan gerçekten boştur.",
+          "C": "Blok sıkıntısı olsaydı var olan dosyaları büyütmek de başarısız olurdu; ayrıca `df`'nin boş alan sütunu ayrılmış blokları zaten düşer.",
+          "E": "Dirty veri için de yer ayrılır ve `df` bunu gösterir; blok yetmeseydi var olan dosyalara ekleme de başarısız olurdu."
+        },
+        "tip": "`df -i` inode kullanımını gösterir; çok sayıda küçük dosya üreten sistemlerde (mail kuyruğu, cache dizinleri, CI çıktıları) boş alanla birlikte inode'u da izle.",
+        "clues": [
+          "Var olan dosyaların sonuna ekleme yapmak hâlâ çalışıyor",
+          "ortalama 1 KB"
+        ]
+      }
+    },
+    {
+      "id": "os-b-16",
+      "n": 16,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Priya'nın web sunucusu log satırlarını bir pipe üzerinden ayrı bir log process'ine yazıyor (bloklayan `write`). Log process'i, log'ları uzak bir sunucuya gönderirken ağ sorunu yüzünden takılıyor. Birkaç saniye sonra web sunucusu da isteklere cevap vermez oluyor; CPU boşta. Log yazma kapatılıp sunucu yeniden başlatılınca sorun anında kayboluyor. En olası sebep nedir?",
+      "options": {
+        "A": "Okunmayan pipe verisi çekirdek tarafından diske taşınıyor ve disk I/O sunucuyu yavaşlatıyor",
+        "B": "Log process'i takılınca çekirdek web sunucusuna SIGPIPE gönderiyor ve sunucu duruyor",
+        "C": "Pipe'ın çekirdekteki buffer'ı sınırlı; dolunca sunucunun `write` çağrıları bloklanıyor",
+        "D": "Pipe her satırın okuyucu tarafından alındığını bekliyor; `write` her satırda onay bekliyor",
+        "E": "Pipe'ın okuma ucu kapanıyor ve `write` sürekli hata alıp tekrar deneyerek döngüye giriyor"
+      },
+      "answer": "C",
+      "tags": [
+        "os.ipc"
+      ],
+      "explain": {
+        "short": "Pipe'ın kapasitesi sınırlıdır (Linux'ta varsayılan 64 KiB); okuyucu durunca buffer dolar ve bloklayan `write` yer açılana kadar bekler.",
+        "why": "Pipe üretici ile tüketici arasında küçük bir bekleme alanıdır. Okuyucu yavaşlayınca veri bu alanda birikir; dolduğunda çekirdek yazanı uyutur. Bu backpressure'dır ve normalde iyidir, ama yazan taraf istek işleyen thread'lerse onlar da log satırı yazarken takılır. Gecikmenin birkaç saniye sürmesi buffer'ın dolma süresidir; CPU boştadır çünkü herkes uyumaktadır. Bir kasada poşetleyici dursa kasiyer birkaç ürün daha okutur, tezgâh dolunca o da durmak zorunda kalır.",
+        "others": {
+          "A": "Pipe buffer'ı yalnızca bellektedir ve diske taşmaz; dolu pipe yazanı bekletir.",
+          "B": "SIGPIPE okuma uçları tamamen kapanınca gönderilir; takılan ama açık duran okuyucu sinyal üretmez ve SIGPIPE beklemeye değil ölmeye yol açar.",
+          "D": "Pipe asenkron bir buffer'dır; buffer'da yer varken `write` onay beklemeden döner, bu yüzden sorun ilk saniyelerde görülmedi.",
+          "E": "Okuma ucu açık duruyor; hata döngüsü CPU'yu tüketirdi, oysa CPU boşta."
+        },
+        "tip": "Kritik yoldan log gibi ikincil bir alıcıya yazarken bloklamayan yazma ya da düşürme politikası olan bir ara buffer kullan; yavaş tüketici aksi halde üreticiyi de durdurur.",
+        "clues": [
+          "bloklayan `write`",
+          "CPU boşta",
+          "Birkaç saniye sonra"
+        ]
+      }
+    },
+    {
+      "id": "os-b-17",
+      "n": 17,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir mesajlaşma sunucusu `app.log` dosyasını açılışta bir kez açıyor ve açık fd üzerinden sürekli yazıyor. Log günde 30 GB büyüyor, eski log'lar sıkıştırılıp yer açılmalı. Kısıtlar: servis yeniden başlatılamaz (binlerce açık bağlantı kopar); hiçbir log satırı kaybolmamalı; uygulama SIGHUP alınca log dosyasını kapatıp aynı adla yeniden açıyor. Gece çalışacak log döndürme adımı için en uygun karar hangisidir?",
+      "options": {
+        "A": "`app.log`'u `app.log.1`'e kopyalayıp orijinalini sıfır boyuta indirmek, sonra kopyayı sıkıştırmak",
+        "B": "`app.log`'u `rm` ile silmek; uygulama yazmaya devam edince dosya yeniden oluşur",
+        "C": "`app.log`'u `app.log.1` olarak yeniden adlandırıp hemen sıkıştırmak, başka bir şey yapmamak",
+        "D": "`app.log`'u `app.log.1` olarak yeniden adlandırmak, SIGHUP göndermek, sonra eskisini sıkıştırmak",
+        "E": "`app.log`'u yeniden adlandırıp servisi yeniden başlatmak, böylece yeni dosyayı açmasını sağlamak"
+      },
+      "answer": "D",
+      "tags": [
+        "os.fs",
+        "os.ipc"
+      ],
+      "explain": {
+        "short": "Yeniden adlandırma inode'u değiştirmez, yazmalar kaybolmadan eski dosyaya gider; SIGHUP ile uygulama yeni `app.log`'u açınca eski dosya güvenle sıkıştırılır.",
+        "why": "Açık bir fd dosyanın adını değil inode'unu gösterir. `mv` yalnızca adı değiştirdiği için uygulama, SIGHUP gelene kadar aynı inode'a yani artık `app.log.1` adlı dosyaya yazmaya devam eder ve hiçbir satır kaybolmaz. SIGHUP'ta uygulama fd'yi kapatıp yeni bir `app.log` açar; bundan sonra `app.log.1`'e kimse yazmadığı için sıkıştırılıp silinebilir. Bir posta kutusunun üzerindeki ismi değiştirmek postacının o kutuya atmasını durdurmaz; ona yeni kutuyu ayrıca haber vermen gerekir.",
+        "others": {
+          "A": "Kopyalama bitip dosya sıfıra indirilene kadar gelen satırlar ne kopyada ne de yeni dosyada kalır; 'hiçbir satır kaybolmamalı' kısıtı ihlal edilir.",
+          "B": "`rm` yalnızca adı siler; uygulama silinmiş inode'a yazmaya devam eder, yer açılmaz ve yeni log'lar hiçbir addan görünmez.",
+          "C": "Uygulama hâlâ `app.log.1`'in inode'una yazdığı için yeni `app.log` hiç oluşmaz ve sıkıştırma sürerken eklenen satırlar arşive girmeyip kaybolur.",
+          "E": "Yöntem dosya açısından doğru olsa da yeniden başlatma açık bağlantıları koparır; kısıt bunu açıkça yasaklıyor."
+        },
+        "tip": "Uzun yaşayan process'lerde log döndürme 'önce yeniden adlandır, sonra process'e dosyayı yeniden açtır' sırasıyla yapılır; logrotate'in postrotate adımında sinyal göndermek bunun içindir.",
+        "clues": [
+          "SIGHUP alınca log dosyasını kapatıp aynı adla yeniden açıyor",
+          "hiçbir log satırı kaybolmamalı"
+        ]
+      }
+    },
+    {
+      "id": "os-b-18",
+      "n": 18,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Zeynep'in arama servisinde aynı makinede 16 worker process'i, birbirinden bağımsız başlatılarak (fork yok) çalışıyor. Her biri 4 GB'lık salt okunur bir sözlük dosyasında rastgele arama yapıyor. Makinede 32 GB RAM var. Kısıt: her arama bellek hızında olmalı; arama başına system call ya da başka bir process'e mesaj gecikme bütçesini aşıyor. Şu an her worker dosyayı `read()` ile kendi heap'ine yüklüyor ve bellek yetmiyor. En uygun karar hangisidir?",
+      "options": {
+        "A": "Swap alanını 64 GB'a çıkarıp her worker'ın kendi kopyasını tutmasına izin vermek",
+        "B": "Her worker'ın dosyayı salt okunur `mmap` ile eşlemesi; hepsi aynı page cache sayfalarını paylaşır",
+        "C": "Huge page kullanmak; daha az TLB girişiyle her kopya daha az fiziksel bellek tutar",
+        "D": "Sözlüğü tek bir process'te tutup diğer worker'ların her aramayı ona Unix socket ile sorması",
+        "E": "Kendi heap'ine yüklemeye devam etmek; aynı içerikli sayfaları copy-on-write kendiliğinden birleştirir"
+      },
+      "answer": "B",
+      "tags": [
+        "os.memory",
+        "os.fs"
+      ],
+      "explain": {
+        "short": "Aynı dosyanın `mmap` ile eşlenen sayfaları page cache'te tek kopya olarak durur ve 16 process'in adres uzayına ortak eşlenir; toplam bellek 64 GB yerine yaklaşık 4 GB olur.",
+        "why": "`read()` dosyayı page cache'ten her process'in özel belleğine kopyalar, 16 worker 16 kopya demektir. `mmap` ise process'in sanal adreslerini doğrudan page cache'teki sayfalara bağlar; salt okunur olduğu için kimse kopya istemez. İlk erişimdeki page fault'lardan sonra her arama sıradan bir bellek okumasıdır, system call ya da IPC gerekmez. Bir sınıfta herkese ders kitabının fotokopisini dağıtmak yerine projeksiyona tek kopyayı yansıtmak gibi.",
+        "others": {
+          "A": "64 GB'lık çalışan veri 32 GB RAM'e sığmaz; rastgele aramalarda sürekli swap'a gidilir ve sistem thrashing'e girer.",
+          "C": "Huge page adres çevirisini hızlandırır ama kopya sayısını değiştirmez; 16 kopya yine 64 GB tutar.",
+          "D": "Bellek sorunu çözülür ama her arama bir IPC turu gerektirir; kısıt bunu açıkça dışlıyor.",
+          "E": "Copy-on-write yalnızca fork ile paylaşılmış sayfalarda işler; bağımsız process'lerin aynı içerikli sayfaları, açıkça etkinleştirilen özel bir mekanizma (KSM gibi) olmadan birleşmez."
+        },
+        "tip": "Birçok process'in okuduğu büyük, değişmeyen veri (model ağırlıkları, sözlükler, index'ler) için `mmap` bellek kullanımını process sayısından bağımsız hale getirir.",
+        "clues": [
+          "fork yok",
+          "salt okunur"
+        ]
+      }
+    },
+    {
+      "id": "os-b-19",
+      "n": 19,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Aynı sunucudaki bir Go API'si, ayrı bir Python process'indeki görüntü sınıflandırıcıya saniyede yaklaşık 1.000 istek gönderip her birinin cevabını bekliyor; mesajlar birkaç KB. Kısıtlar: birden çok API process'i aynı anda bağlanabilmeli ve her biri kendi cevabını almalı; iki taraf birbirinden bağımsız yeniden başlatılabiliyor (ebeveyn-çocuk ilişkisi yok); servis makine dışından erişilemez olmalı ve erişim dosya sistemi izinleriyle sınırlanmalı; ekip kendi senkronizasyon ve çökme kurtarma kodunu yazmak istemiyor. En uygun IPC mekanizması hangisidir?",
+      "options": {
+        "A": "Anonymous pipe: API process'i sınıflandırıcıyla bir pipe çifti paylaşır",
+        "B": "Sinyal: her istek için SIGUSR1 gönderip isteğin türünü sinyalle bildirmek",
+        "C": "Tek bir named pipe (FIFO): tüm API process'leri aynı FIFO'ya yazıp cevabı oradan okur",
+        "D": "Shared memory: istek ve cevapları ortak bir bölgeye yazıp sırayı kendileri yönetir",
+        "E": "Unix domain socket: dosya yolu üzerinden her istemci için ayrı bir bağlantı açılır"
+      },
+      "answer": "E",
+      "tags": [
+        "os.ipc"
+      ],
+      "explain": {
+        "short": "Unix domain socket, yalnızca aynı makinede erişilebilen, dosya izinleriyle korunan ve her istemciye ayrı çift yönlü bağlantı veren bir IPC mekanizmasıdır.",
+        "why": "Sınıflandırıcı bir dosya yolunda dinler; her API process'i `connect` ile kendi bağlantısını açar, istek ve cevap o bağlantıda gider, bu yüzden cevaplar karışmaz. Bir taraf çökünce bağlantı kapanır ve diğeri bunu hata olarak görür, kurtarma basittir. Socket dosyası makine dışına açılmaz ve izinleri `chmod`/`chown` ile ayarlanır. Saniyede 1.000 küçük mesaj bu yöntem için hafif bir yüktür. Bir ofiste herkesin aynı panoya not asması yerine resepsiyondaki görevliye ayrı ayrı telefonla bağlanması gibi.",
+        "others": {
+          "A": "Anonymous pipe ancak ortak bir atadan (fork) miras alınabilir ve tek yönlüdür; bağımsız başlayan process'ler onu paylaşamaz.",
+          "B": "Sinyal veri taşımaz, yalnızca 'bir şey oldu' der; istek gövdesi ve cevap bununla gönderilemez.",
+          "C": "FIFO tek yönlü ve tek kanallıdır; birden çok istemcinin cevapları aynı kanalda karışır, kim hangi cevabı alacak belli olmaz.",
+          "D": "Shared memory hızlıdır ama senkronizasyon ve bir taraf çökünce kalan kilitlerin temizliği tamamen ekibe kalır; kısıt bunu dışlıyor ve bu yükte hıza ihtiyaç yok."
+        },
+        "tip": "Aynı makinedeki servisler arasında istek-cevap için Unix domain socket iyi bir varsayılandır; TCP loopback'e göre daha az yük taşır ve erişimi dosya izinleriyle kısıtlanır.",
+        "clues": [
+          "ebeveyn-çocuk ilişkisi yok",
+          "dosya sistemi izinleriyle"
+        ]
+      }
+    },
+    {
+      "id": "os-b-20",
+      "n": 20,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir sunucuda, verisini okurken işletim sisteminin page cache'ine güvenen bir veritabanı ile her gece 500 GB'lık soğuk arşivi bir kez baştan sona okuyan bir yedekleme job'u birlikte çalışıyor. Makinede 64 GB RAM var, RAM eklenemiyor ve yedekleme aynı makinede kalmak zorunda. İzlemede, yedekleme sırasında veritabanının sık kullanılan sayfalarının page cache'ten atıldığı ve sonra bir saat boyunca sorguların diske gittiği görülüyor. En uygun karar hangisidir?",
+      "options": {
+        "A": "Yedekleme bitince page cache'i tamamen boşaltmak (`drop_caches`) ve temiz başlamak",
+        "B": "Yedekleme job'unu `nice` ile düşük CPU önceliğinde çalıştırmak",
+        "C": "Swap alanını büyütmek; cache'ten atılan sayfalar swap'ta bekleyip hızla geri gelir",
+        "D": "Yedekleme okumasını cache'e almamak (`O_DIRECT` ya da `POSIX_FADV_DONTNEED`)",
+        "E": "Yedekleme job'unun dosyaları `read()` yerine `mmap` ile okumasını sağlamak"
+      },
+      "answer": "D",
+      "tags": [
+        "os.fs"
+      ],
+      "explain": {
+        "short": "Bir kez okunup bir daha okunmayacak veri page cache'e girmemeli; yedekleme cache'i atlayınca veritabanının sıcak sayfaları yerinde kalır.",
+        "why": "Page cache 'yakın zamanda okunan tekrar okunur' varsayımıyla çalışır; 500 GB'lık tek geçişlik okuma bu varsayımı bozar ve 64 GB'lık cache'i değeri olmayan arşiv sayfalarıyla doldurur. `O_DIRECT` page cache'i atlar, `posix_fadvise` ile `POSIX_FADV_DONTNEED` ise okunan aralığın cache'ten hemen bırakılabileceğini söyler; iki yolda da veritabanının çalışma kümesi korunur. Kütüphane salonuna bir günlüğüne gelen 500 koli arşiv, her gün kullanılan rafları boşalttırmamalı; doğrudan depoya gitmeli.",
+        "others": {
+          "A": "Cache'i boşaltmak veritabanının sıcak sayfalarını da atar; sorun hafiflemez, tersine soğuk başlangıç uzar.",
+          "B": "`nice` yalnızca CPU zamanlamasını etkiler; page cache'te hangi sayfanın kalacağını değiştirmez.",
+          "C": "Page cache'teki temiz dosya sayfaları swap'a yazılmaz, doğrudan atılır ve tekrar gerektiğinde dosyadan okunur; swap bu sorunu çözmez.",
+          "E": "`mmap` de aynı page cache sayfalarını kullanır; okuma yöntemini değiştirmek cache kirlenmesini önlemez."
+        },
+        "tip": "Yedekleme, log arşivleme, büyük ETL taramaları gibi tek geçişlik okumalar page cache'i kirletir; bu iş yüklerinde cache'i atlayan okuma ya da ayrı bir bellek sınırı (cgroup) düşün.",
+        "clues": [
+          "bir kez baştan sona okuyan",
+          "RAM eklenemiyor"
+        ]
+      }
+    }
+  ]
+}

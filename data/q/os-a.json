@@ -1,0 +1,612 @@
+{
+  "id": "os-a",
+  "title": "İşletim sistemleri · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "os-a-01",
+      "n": 1,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir process içinde iki thread çalışıyor. Aşağıdakilerden hangisi her thread'in kendine aittir, öteki thread'le paylaşılmaz?",
+      "options": {
+        "A": "Global değişkenler",
+        "B": "Heap'te ayrılmış nesneler",
+        "C": "Açık dosyaların file descriptor'ları",
+        "D": "Programın makine kodu",
+        "E": "Stack ve register değerleri"
+      },
+      "answer": "E",
+      "tags": [
+        "os.process"
+      ],
+      "explain": {
+        "short": "Her thread ayrı bir yürütme akışıdır; bu yüzden kendi stack'i ve kendi register'ları (program counter dahil) vardır, geri kalan her şey process'indir.",
+        "why": "Process bir ev, thread'ler o evde yaşayan kişiler gibidir. Ayşe ile Mehmet aynı buzdolabını (heap), aynı duvar takvimini (global değişkenler) ve aynı kapı anahtarlarını (file descriptor'lar) kullanır; ama her birinin elindeki yapılacaklar listesi ve şu an hangi satırda olduğu (stack ve program counter) kendine aittir. Bu sayede iki thread aynı fonksiyonu aynı anda çalıştırabilir; her biri kendi stack'inde kendi yerel değişkenlerini tutar.",
+        "others": {
+          "A": "Global değişkenler process'in veri bölümünde durur; bütün thread'ler aynı kopyayı görür.",
+          "B": "Heap process'e aittir; bir thread'in ayırdığı nesneye, adresini bilen her thread erişebilir.",
+          "C": "File descriptor tablosu process'e aittir; bir thread'in açtığı dosyayı öteki thread de aynı numarayla kullanabilir.",
+          "D": "Kod bölümü bütün thread'ler için ortaktır; farklı olan yalnızca her birinin o kodun neresinde olduğudur."
+        },
+        "tip": "Bir değişkenin nerede yaşadığına bak: stack'teyse yalnızca o thread'in, heap'te ya da global ise bütün thread'lerin erişimine açıktır."
+      }
+    },
+    {
+      "id": "os-a-02",
+      "n": 2,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "Mehmet'in programı user mode'da çalışıyor ve bir dosyadan veri okuyacak. Neden disk denetleyicisine kendi koduyla doğrudan komut göndermek yerine `read` system call'unu kullanmak zorunda?",
+      "options": {
+        "A": "Disk denetleyicisinin komut seti gizlidir, yalnızca kernel bilir",
+        "B": "User mode'da donanıma erişen komutlar yasaktır; erişimi kernel denetler",
+        "C": "`read` sıradan bir kütüphane fonksiyonu olduğu için daha hızlıdır",
+        "D": "Diski aynı anda yalnızca bir process açabilir; sırayı `read` tutar",
+        "E": "`read` okumayı arka planda yürütür, program hiç beklemez"
+      },
+      "answer": "B",
+      "tags": [
+        "os.syscall"
+      ],
+      "explain": {
+        "short": "İşlemci user mode'da donanım erişimini ve ayrıcalıklı komutları engeller; program işi kernel'den system call ile ister, kernel de izinleri kontrol edip işi yapar.",
+        "why": "İşlemcinin en az iki çalışma modu vardır: user mode'da programlar donanıma doğrudan dokunamaz, kernel mode'da işletim sistemi her şeye erişebilir. System call, programın kontrollü bir kapıdan (trap) kernel'e geçip 'şu dosyadan şu kadar bayt oku' demesidir; kernel önce Mehmet'in o dosyayı okuma izni olup olmadığına bakar. Banka gişesi gibi: Ayşe kasaya kendisi giremez, görevliden ister; görevli kimliğine ve hesabına bakıp parayı verir. Böylece bir program başka bir kullanıcının dosyasını okuyamaz ya da diski bozamaz.",
+        "others": {
+          "A": "Sorun bilgi eksikliği değil yetkidir; komut setini bilen bir program da user mode'dayken donanıma erişemez.",
+          "C": "System call kernel mode'a geçiş gerektirdiği için sıradan bir fonksiyon çağrısından pahalıdır; zorunluluğun sebebi hız değil korumadır.",
+          "D": "Pek çok process aynı anda dosya açıp okuyabilir; kernel istekleri sıraya koyar ama zorunluluğun sebebi donanım erişiminin ayrıcalıklı olmasıdır.",
+          "E": "Sıradan `read` blocking'dir: veri gelene kadar process beklemeye alınır; system call kendiliğinden paralellik sağlamaz."
+        },
+        "tip": "Dosya, ağ, yeni process, bellek isteme gibi process'in dışına taşan her iş sonunda bir system call'a dönüşür; `strace` ile bir programın hangilerini yaptığını görebilirsin."
+      }
+    },
+    {
+      "id": "os-a-03",
+      "n": 3,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "Zamanlama algoritmalarını karşılaştırırken kullanılan turnaround time bir process için neyi ölçer?",
+      "options": {
+        "A": "Gelişinden tamamen bitişine kadar geçen toplam süreyi",
+        "B": "Ready kuyruğunda CPU beklerken geçirdiği toplam süreyi",
+        "C": "Gelişinden CPU'yu ilk kez almasına kadar geçen süreyi",
+        "D": "CPU üzerinde fiilen çalıştığı toplam süreyi",
+        "E": "Birim zamanda tamamlanan process sayısını"
+      },
+      "answer": "A",
+      "tags": [
+        "os.scheduling"
+      ],
+      "explain": {
+        "short": "Turnaround time, process'in sisteme girişinden işini bitirmesine kadar geçen süredir: bekleme, çalışma ve I/O dahil hepsi.",
+        "why": "Kuru temizlemeciye bıraktığın ceketi düşün: turnaround, ceketi teslim ettiğin andan temiz hâlini geri aldığın ana kadar geçen süredir. Bu sürenin içinde ceketin sırada beklediği zaman (waiting time) da, gerçekten temizlendiği zaman (CPU burst) da vardır. Formülle: turnaround = bitiş anı - geliş anı.",
+        "others": {
+          "B": "Bu waiting time'dır; turnaround bunu da içerir ama process'in çalıştığı süreyi de kapsar.",
+          "C": "Bu response time'dır; kullanıcının ilk tepkiyi ne kadar sürede gördüğünü ölçer, işin bitişini değil.",
+          "D": "Bu burst time, yani process'in ihtiyaç duyduğu CPU süresidir; zamanlama algoritması onu değiştiremez, yalnızca beklemeyi değiştirir.",
+          "E": "Bu throughput'tur; tek bir process'in değil, bütün sistemin ölçüsüdür."
+        },
+        "tip": "I/O yoksa turnaround = waiting + burst. Hesaplarken önce zaman çizelgesini çiz, sonra her ölçüyü aynı çizelgeden ayrı ayrı oku."
+      }
+    },
+    {
+      "id": "os-a-04",
+      "n": 4,
+      "section": "os",
+      "level": 101,
+      "passage": null,
+      "stem": "Ayşe'nin process'i diskten veri okuduğu için blocked (waiting) durumdaydı. Okuma tamamlandı. Klasik process durum modelinde bu process şimdi hangi duruma geçer?",
+      "options": {
+        "A": "Running: veri hazır olduğu için CPU'ya hemen döner",
+        "B": "Ready: CPU'nun kendisine verilmesini sırada bekler",
+        "C": "Blocked: kendi durumunu değiştirene kadar orada kalır",
+        "D": "Zombie: sonucu parent okuyana kadar bekler",
+        "E": "New: I/O bittiği için baştan yüklenmesi gerekir"
+      },
+      "answer": "B",
+      "tags": [
+        "os.process"
+      ],
+      "explain": {
+        "short": "I/O'su biten process çalışmaya hazırdır ama CPU'yu o anda başka biri kullanıyor olabilir; bu yüzden ready kuyruğuna girer ve scheduler'ın onu seçmesini bekler.",
+        "why": "Tahlil sonucunu bekleyen hasta gibi düşün: sonuç çıkınca doğrudan doktorun odasına girmez, sıraya yazılır ve doktor müsait olunca çağrılır. Blocked'tan çıkmak 'çalışabilirim' demektir, 'çalışıyorum' değil. CPU'yu kimin alacağına process'in kendisi değil scheduler karar verir.",
+        "others": {
+          "A": "CPU'yu o an başka bir process kullanıyor olabilir; blocked'tan çıkan process doğrudan running'e değil, önce ready'ye geçer.",
+          "C": "Blocked process hiç çalışmadığı için kendi durumunu değiştiremez; I/O tamamlanınca gelen interrupt'la kernel onu ready yapar.",
+          "D": "Zombie, işi bitmiş ama çıkış durumu parent tarafından henüz okunmamış process'tir; bir I/O'nun bitmesi process'in bitmesi demek değildir.",
+          "E": "New, process'in ilk oluşturulduğu andaki durumdur; I/O bekleyen process'in belleği ve durumu yerinde durur, yeniden yüklenmez."
+        },
+        "tip": "Geçişleri hatırla: running → blocked (I/O ister), blocked → ready (I/O biter), ready → running (scheduler seçer). Hiçbir ok blocked'tan doğrudan running'e gitmez."
+      }
+    },
+    {
+      "id": "os-a-05",
+      "n": 5,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki kod tek bir process olarak başlatılıyor ve bütün `fork` çağrıları başarılı oluyor. Ekrana toplam kaç kez `merhaba` yazılır?",
+      "code": "fork()\nfork()\nfork()\nprint(\"merhaba\")",
+      "options": {
+        "A": "3",
+        "B": "8",
+        "C": "4",
+        "D": "7",
+        "E": "6"
+      },
+      "answer": "B",
+      "tags": [
+        "os.process"
+      ],
+      "explain": {
+        "short": "Her `fork` o anda var olan her process'i ikiye katlar: 1 → 2 → 4 → 8 process olur ve her biri `print` satırını bir kez çalıştırır.",
+        "why": "`fork`, çağıran process'in kopyasını oluşturur ve iki kopya da `fork`'tan sonraki satırdan devam eder. İlk `fork`'tan sonra 2 process vardır; ikinci `fork`'u bu ikisi de çalıştırır, 4 olur; üçüncüyü dördü de çalıştırır, 8 olur. Her fotokopinin de bir sonraki turda fotokopisinin çekildiğini düşün: üç turda 1 sayfa 8 sayfaya çıkar. Art arda n tane `fork` 2^n process üretir.",
+        "others": {
+          "A": "3, `fork` sayısını yazdırılan satır sayısıyla karıştırmaktır; `print` her process'te bir kez çalışır ve process sayısı üstel artar.",
+          "C": "4, yalnızca ilk process'in `fork` yaptığını sanmaktır (1 parent + 3 child); oysa child da kaldığı yerden devam edip sonraki `fork`'ları çalıştırır.",
+          "D": "7, yalnızca child'ların yazdığını sanmaktır; parent da `fork`'tan sonra devam eder ve kendi `merhaba`'sını yazar.",
+          "E": "6, her `fork`'un iki process ürettiğini düşünüp sonuçları toplamaktır; her `fork` o ana kadarki bütün process'lerde çalıştığı için sayı toplanmaz, katlanır."
+        },
+        "tip": "`fork` içeren kodu okurken process ağacını çiz; gerçek kodda `fork`'tan hemen sonra dönen değere bakıp child ile parent'ı ayırmak bu patlamayı önler."
+      }
+    },
+    {
+      "id": "os-a-06",
+      "n": 6,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Üç process t = 0'da P1, P2, P3 sırasıyla ready kuyruğuna giriyor. CPU burst süreleri P1 = 4 ms, P2 = 3 ms, P3 = 2 ms. Zamanlama Round Robin, quantum 2 ms; context switch süresi ihmal ediliyor ve hiçbiri I/O yapmıyor. P2'nin turnaround time'ı kaç ms'dir?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "9",
+        "E": "7"
+      },
+      "answer": "D",
+      "tags": [
+        "os.scheduling"
+      ],
+      "explain": {
+        "short": "Çizelge P1 0-2, P2 2-4, P3 4-6, P1 6-8, P2 8-9 olduğu için P2 9. ms'de biter; geliş anı 0 olduğundan turnaround 9 ms'dir.",
+        "why": "Round Robin'de her process en fazla bir quantum çalışır, bitmezse kuyruğun sonuna geçer. P2 ilk diliminde 2 ms çalışır, 1 ms işi kalır ve P3 ile P1'in arkasına girer. P3 6'da, P1 8'de biter, P2 de son 1 ms'ini 8-9 arasında çalışır. Her müşterinin bir seferde yalnızca iki işlem yaptırabildiği banka gişesi gibi: işi kalan, sıranın sonuna yeniden girer.",
+        "others": {
+          "A": "4, P2'nin ilk diliminin bittiği andır; 3 ms'lik işinin 1 ms'si kaldığı için P2 orada bitmez.",
+          "B": "5, işleri kısadan uzuna çalıştıran SJF'nin sonucudur (P3 0-2, P2 2-5); Round Robin süreye göre sıralamaz.",
+          "C": "6, P2'nin waiting time'ıdır (9 - 3); soru beklemeyi değil gelişten bitişe kadar geçen süreyi soruyor.",
+          "E": "7, FCFS'nin sonucudur (P1 0-4, P2 4-7); Round Robin P1'i 2 ms sonra keser."
+        },
+        "tip": "Zamanlama sorularında önce Gantt çizelgesini çiz; turnaround, waiting ve response time aynı çizelgenin farklı okumalarıdır."
+      }
+    },
+    {
+      "id": "os-a-07",
+      "n": 7,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Tek çekirdekli bir makinede Zeynep'in programı `while true: x = x + 1` döngüsüne girmiş; hiç system call yapmıyor, I/O beklemiyor. Aynı anda ready durumda bir metin editörü de var. İşletim sistemi preemptive zamanlama kullanıyor. Ne olur?",
+      "options": {
+        "A": "Timer interrupt kernel'i çalıştırır, kernel döngüyü kesip editöre geçer",
+        "B": "Program system call yapmadığı için kernel devreye giremez, editör donar",
+        "C": "Kernel sonsuz döngüyü fark eder ve programı sonlandırır",
+        "D": "Editör ancak döngü kendiliğinden bitince CPU alabilir",
+        "E": "İki process tek çekirdekte gerçekten aynı anda, yarı hızda çalışır"
+      },
+      "answer": "A",
+      "tags": [
+        "os.syscall",
+        "os.scheduling"
+      ],
+      "explain": {
+        "short": "Kernel kontrolü yalnızca system call'larla değil donanım interrupt'larıyla da geri alır; periyodik timer interrupt, quantum'u dolan process'i kesip context switch yapmasını sağlar.",
+        "why": "Kernel, process'in kendisini çağırmasını beklemek zorunda değildir: donanım zamanlayıcısı düzenli aralıklarla interrupt üretir ve işlemci o an ne çalıştırıyor olursa olsun kernel'deki interrupt işleyicisine atlar. Scheduler orada döngüdeki process'in süresinin dolduğunu görür, register'larını kaydeder ve editörü çalıştırır. Satranç saati gibi: oyuncu düşünmeyi bitirmese de süresi dolunca saat karşı tarafa geçer. Döngü ölmez, sırası gelince kaldığı yerden devam eder.",
+        "others": {
+          "B": "Bu, kernel'in yalnızca system call'larla devreye girdiğini sanmaktır; timer interrupt process'in iş birliğine gerek bırakmaz (bu durum ancak cooperative sistemlerde yaşanırdı).",
+          "C": "Kernel bir döngünün sonsuz olup olmadığına bakmaz, genel olarak buna karar da veremez; yalnızca CPU zamanını paylaştırır.",
+          "D": "Bu non-preemptive zamanlamanın davranışıdır; kökte sistem preemptive olarak verilmiştir.",
+          "E": "Tek çekirdek bir anda tek komut akışı yürütür; 'aynı anda' görüntüsü hızlı sıra değişimlerinden gelir."
+        },
+        "tip": "Sonsuz döngüye giren bir program `top`'ta bir çekirdeği %100 kullanır ama makineyi kilitlemez; sistemin hâlâ cevap vermesini timer interrupt'a borçlusun."
+      }
+    },
+    {
+      "id": "os-a-08",
+      "n": 8,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir sistem MLFQ (multi-level feedback queue) kullanıyor: quantum'unu sonuna kadar kullanan process bir alt kuyruğa iner, quantum dolmadan CPU'yu bırakan bulunduğu kuyrukta kalır. En üst kuyruğun quantum'u 10 ms. Üç process var: hiç I/O yapmayan bir video kodlayıcı, 2 saniyelik hesaplamalar arasında kısa disk okumaları yapan bir derleyici ve her tuş vuruşunda 1 ms çalışıp yeniden bekleyen bir metin editörü. Bir süre sonra hangisi en üst kuyrukta kalır?",
+      "options": {
+        "A": "Video kodlayıcı; en çok CPU isteyen öne alınır",
+        "B": "Derleyici; disk beklediği için ödüllendirilir",
+        "C": "Rastgele biri; MLFQ geçmiş davranışa bakmaz",
+        "D": "Video kodlayıcı ve derleyici; uzun işler önce biter",
+        "E": "Metin editörü; quantum dolmadan CPU'yu bırakır"
+      },
+      "answer": "E",
+      "tags": [
+        "os.scheduling"
+      ],
+      "explain": {
+        "short": "Metin editörü her seferinde 1 ms çalışıp beklemeye geçtiği için 10 ms'lik quantum'u hiç doldurmaz ve en üst kuyrukta kalır; öbür ikisi quantum'u doldurup aşağı iner.",
+        "why": "MLFQ, bir işin ne kadar süreceğini önceden bilmeden geçmiş davranışına bakarak tahmin yürütür. Quantum'u sürekli dolduran process CPU-bound sayılır ve aşağı itilir; kısa çalışıp bekleyen process etkileşimli sayılır ve yukarıda tutulur. Derleyici ara sıra diski beklese de her seferinde 2 saniye, yani quantum'un 200 katı hesap yapar. Kafede tek bir espresso isteyen Can'ı yirmi kişilik sipariş veren Ayşe'nin arkasında bekletmemek gibi: kısa iş isteyen öne alınır, kullanıcı da editörü akıcı hisseder.",
+        "others": {
+          "A": "MLFQ'nun mantığı tersidir: quantum'u sürekli dolduran CPU-bound process aşağı itilir, uzun işler alt kuyruklarda çalışır.",
+          "B": "Ödül I/O yapmaya değil quantum'u doldurmadan bırakmaya verilir; derleyici her seferinde 2 saniye çalıştığı için quantum'u doldurur ve iner.",
+          "C": "MLFQ'nun bütün fikri geçmiş davranıştır: bir process'in hangi kuyrukta olduğu, son quantum'larını nasıl kullandığına bağlıdır.",
+          "D": "MLFQ uzun işleri öne almaz; kısa ve etkileşimli işleri öne alarak SJF'ye yaklaşmaya çalışır."
+        },
+        "tip": "Gerçek MLFQ'larda periyodik bir priority boost da vardır: alt kuyruklardaki uzun işler aç kalmasın diye herkes belirli aralıklarla en üste çıkarılır."
+      }
+    },
+    {
+      "id": "os-a-09",
+      "n": 9,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Aşağıdaki kodda `fork` başarılı oluyor; `wait`, parent'ı child bitene kadar bekletiyor. Ekrana sırasıyla ne yazılır?",
+      "code": "x = 10\npid = fork()\nif pid == 0:          // child\n  x = x + 5\n  print(x)\n  exit()\nwait()                // parent\nprint(x)",
+      "options": {
+        "A": "15, sonra 15",
+        "B": "5, sonra 10",
+        "C": "10, sonra 15",
+        "D": "15, sonra 10",
+        "E": "Sıra belirsiz: 15, 10 ya da 10, 15"
+      },
+      "answer": "D",
+      "tags": [
+        "os.process"
+      ],
+      "explain": {
+        "short": "Child, parent'ın belleğinin kopyasını alır; child'ın `x`'i 15 yapması parent'ın `x`'ini değiştirmez ve `wait`, child'ın önce yazmasını garanti eder.",
+        "why": "`fork` sonrasında iki process'in ayrı adres alanları vardır; child, `fork` anındaki değerlerle (x = 10) başlar. Child kendi kopyasını 15 yapıp yazar ve çıkar; parent `wait`'te child'ın bitmesini bekledikten sonra kendi, hiç değişmemiş `x`'ini, yani 10'u yazar. Ayşe'nin bir belgenin fotokopisini Mehmet'e verdiğini düşün: Mehmet kopyasına not alırsa Ayşe'nin aslı değişmez. Kernel bu kopyayı copy-on-write ile tembelce yapar ama sonuç gerçek bir kopyayla aynıdır.",
+        "others": {
+          "A": "Bu, child ile parent'ın belleği paylaştığını sanmaktır; belleği thread'ler paylaşır, `fork` ile oluşan process'ler paylaşmaz.",
+          "B": "Child boş bir bellekle başlamaz; `fork` anındaki bütün değişkenlerin kopyasını alır, bu yüzden `x` 10'dan başlar.",
+          "C": "`wait` parent'ı child bitene kadar durdurur; parent'ın satırı child'ınkinden önce yazılamaz.",
+          "E": "`wait` olmasaydı sıra belirsiz olurdu; burada parent yazdırmadan önce child'ın bitmesini beklediği için sıra sabittir."
+        },
+        "tip": "Process'ler arasında veri taşımak istiyorsan ortak değişkene güvenme; pipe, dosya ya da paylaşılan bellek gibi açık bir IPC yolu kullan."
+      }
+    },
+    {
+      "id": "os-a-10",
+      "n": 10,
+      "section": "os",
+      "level": 201,
+      "passage": null,
+      "stem": "Can'ın programı 1 MiB'lık (1.048.576 bayt) veriyi bir döngüde her seferinde 1 bayt olarak, C'deki `fputc` gibi tamponlu bir kütüphane fonksiyonuyla dosyaya yazıyor. Kütüphanenin tamponu 4 KiB (4.096 bayt); tampon dolunca içeriği tek bir `write` system call'uyla kernel'e verilir. Dosyayı açma ve kapama dışında kaç `write` system call'u yapılır?",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "256",
+        "D": "4.096",
+        "E": "1.048.576"
+      },
+      "answer": "C",
+      "tags": [
+        "os.syscall"
+      ],
+      "explain": {
+        "short": "Her 4.096 bayt tamponu bir kez doldurur ve bir `write` tetikler: 1.048.576 / 4.096 = 256.",
+        "why": "Tamponlu I/O'nun amacı pahalı system call sayısını azaltmaktır: bir baytlık yazmalar önce process'in kendi belleğindeki tampona eklenir, kernel'e ancak tampon dolunca toplu olarak gider. Her mektup için ayrı sefere çıkmak yerine çantası dolunca dağıtıma çıkan postacı gibi. Veri tam 256 tampon doldurduğu için kapanışta ayrıca boşaltılacak bir şey kalmaz.",
+        "others": {
+          "A": "Kütüphane fonksiyonları diske kendileri yazamaz; veri kernel'e eninde sonunda bir system call ile ulaşmak zorundadır.",
+          "B": "Tampon 1 MiB'ı birden tutamaz; yalnızca 4 KiB taşır ve her dolduğunda boşaltılır.",
+          "D": "4.096 tamponun bayt cinsinden boyutudur, çağrı sayısı değil; sayı, toplam veriyi tampon boyutuna bölerek bulunur.",
+          "E": "Bu, her `fputc`'nin bir system call olduğunu sanmaktır; tampon olmasaydı doğru olurdu."
+        },
+        "tip": "Bir program beklenmedik kadar yavaşsa `strace -c` ile system call sayısına bak; bayt bayt `write` ya da `read` görüyorsan çözüm genellikle tampon eklemektir."
+      }
+    },
+    {
+      "id": "os-a-11",
+      "n": 11,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Boşta duran bir makinede tek thread'li bir rapor programı `time` ile çalıştırılıyor: real 10,0 s, user 0,3 s, sys 0,1 s. Bu ölçüm en iyi nasıl açıklanır?",
+      "options": {
+        "A": "Program çoğunlukla kernel mode'da çalıştı; system call'lar pahalı",
+        "B": "İş birden çok çekirdeğe bölündüğü için CPU süresi küçük göründü",
+        "C": "Context switch süreleri user ve sys'e yazılmadığı için kayboldu",
+        "D": "Process çoğunlukla blocked kaldı; disk ya da ağ yanıtı bekledi",
+        "E": "Scheduler process'i ready kuyruğunda bekletti, ona CPU vermedi"
+      },
+      "answer": "D",
+      "tags": [
+        "os.syscall"
+      ],
+      "explain": {
+        "short": "user + sys yalnızca 0,4 s; kalan 9,6 s'de process CPU kullanmadı, makine boş olduğu için CPU sırası da beklemedi, yani bir şeyi (disk, ağ, veritabanı yanıtı) bekledi.",
+        "why": "`time` üç sayı verir: real duvar saatidir, user process'in kendi kodunda, sys ise kernel'in onun adına harcadığı CPU süresidir. real, CPU süresinden çok uzunsa process ya CPU sırası bekliyordur ya da blocked'tır; makine boş olduğu için sıra beklemesi yoktur. Ayşe'nin 10 dakikalık banka işinin 9,5 dakikasının telefonda müşteri temsilcisini beklerken geçmesi gibi: yavaşlık Ayşe'den değil karşı tarafın cevabından gelir. Bu programı hızlandırmak için kodu optimize etmek değil, beklenen şeyi (yavaş sorgu, ağ çağrısı) bulmak gerekir.",
+        "others": {
+          "A": "Kernel mode'da harcanan CPU süresi sys'tir ve yalnızca 0,1 s'dir; çok pahalı system call yapılsaydı sys yüksek olurdu.",
+          "B": "Program tek thread'lidir; ayrıca paralel çalışan bir programda user + sys real'den büyük olabilir, küçük değil.",
+          "C": "Bir context switch mikrosaniyeler sürer; 9,6 saniyeyi açıklamak için saniyede yüz binlerce geçiş gerekirdi.",
+          "E": "Makine boştayken ready kuyruğunda rakip yoktur; ready olan process hemen CPU alır."
+        },
+        "tip": "real ≈ user + sys ise program CPU-bound, real ≫ user + sys ise bir şeyi bekliyor; profiler açmadan önce bu üç sayıya bakmak doğru yeri gösterir."
+      }
+    },
+    {
+      "id": "os-a-12",
+      "n": 12,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Zeynep, sistemin daha hızlı tepki vermesi için Round Robin quantum'unu 10 ms'den 10 µs'ye düşürmeyi öneriyor. Bu makinede bir context switch yaklaşık 5 µs sürüyor ve ready kuyruğunda sürekli birkaç CPU-bound process var. Bu değişikliğin en önemli sonucu ne olur?",
+      "options": {
+        "A": "CPU zamanının en az üçte biri geçişlere gider, toplam iş yavaşlar",
+        "B": "Context switch kısa olduğu için toplam süre neredeyse hiç değişmez",
+        "C": "Process'lere daha sık sıra geldiği için hepsi daha erken biter",
+        "D": "Round Robin FCFS'ye dönüşür, kısa işler uzunların arkasında kalır",
+        "E": "Bazı process'ler starvation'a girer ve hiç CPU alamaz"
+      },
+      "answer": "A",
+      "tags": [
+        "os.scheduling",
+        "os.syscall"
+      ],
+      "explain": {
+        "short": "Her 10 µs'lik iş için 5 µs geçiş harcanır: 15 µs'nin 5'i, yani CPU'nun üçte biri faydalı işe değil geçişe gider; cache ısınmadan kesildiği için gerçek kayıp daha da büyüktür.",
+        "why": "Quantum küçüldükçe CPU daha sık el değiştirir ve her değişim sabit bir maliyet ödetir. Quantum 10 ms iken 5 µs'lik geçiş zamanın binde yarısıdır, 10 µs iken üçte biridir. Ayrıca her geçişten sonra yeni process'in verisi cache'te olmadığı için ilk mikrosaniyeler yavaş geçer. Kırk dakikalık derste her otuz saniyede bir sınıf değiştiren öğretmen gibi: koridorda yürümek ders anlatmaktan çok zaman alır. Response time biraz iyileşir ama işlerin bitişi gecikir.",
+        "others": {
+          "B": "Mutlak süre kısa ama quantum'un yarısı kadardır; küçük bir maliyet saniyede on binlerce kez ödenince büyür.",
+          "C": "Sıra daha sık gelir ama her seferinde daha az iş yapılır; CPU'nun bir kısmı geçişe gittiği için işler daha geç biter.",
+          "D": "FCFS'ye yaklaşan durum quantum'un çok büyük olmasıdır; çok küçük quantum tam tersine çok sık kesme demektir.",
+          "E": "Round Robin herkese sırayla quantum verdiği için starvation oluşturmaz; sorun açlık değil verimsizliktir."
+        },
+        "tip": "Quantum'u context switch maliyetinin yüzlerce katı seç; gerçek sistemler bu yüzden milisaniye mertebesinde zaman dilimleri kullanır."
+      }
+    },
+    {
+      "id": "os-a-13",
+      "n": 13,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Can'ın C ile yazılmış sunucusu tek process içinde 8 worker thread'le istek işliyor; özel bir signal handler tanımlı değil. Bir thread geçersiz bir pointer'ı okuyup segmentation fault alıyor. Ne olur?",
+      "options": {
+        "A": "Yalnızca o thread ölür, diğer 7 thread çalışmaya devam eder",
+        "B": "İşletim sistemi çöken thread'i otomatik olarak yeniden başlatır",
+        "C": "Diğer thread'ler devam eder, paylaşılan bellek salt okunur olur",
+        "D": "Main thread ölür, kalan thread'ler init'e bağlanıp devam eder",
+        "E": "Bütün process sonlanır, öteki thread'lerin istekleri de düşer"
+      },
+      "answer": "E",
+      "tags": [
+        "os.process"
+      ],
+      "explain": {
+        "short": "SIGSEGV'nin varsayılan davranışı process'i sonlandırmaktır; thread'ler ayrı process değil aynı process'in parçaları olduğu için hepsi birlikte gider.",
+        "why": "Thread'ler aynı adres alanını paylaşır; biri belleği bozmuşsa öbürlerinin güvenle devam edebileceğinin bir garantisi yoktur, bu yüzden bu sinyalin varsayılan davranışı process düzeyinde uygulanır. Aynı teknedeki kürekçiler gibi: biri tekneye delik açarsa yalnızca o değil, hepsi batar. Ayrı process'ler ise ayrı tekneler gibidir; birinin batması ötekini etkilemez.",
+        "others": {
+          "A": "Bu, Java ya da Python'da yakalanmamış bir exception'ın yalnızca o thread'i bitirmesiyle karıştırmaktır; native bir segfault process'in tamamını sonlandırır.",
+          "B": "İşletim sistemi çöken bir thread'i kendiliğinden yeniden başlatmaz; yeniden başlatma, systemd gibi bir supervisor'ın process düzeyinde yaptığı iştir.",
+          "C": "Paylaşılan belleği salt okunur yapan böyle bir koruma mekanizması yoktur; process bütünüyle sonlanır.",
+          "D": "init'e bağlanma (reparenting) parent'ı ölen child process'ler içindir; thread'ler ayrı process değildir, process ölünce onlar da yok olur."
+        },
+        "tip": "Çökme ihtimali olan kodu ana iş akışıyla aynı process'te çalıştırma; izolasyon gerekiyorsa sınır thread değil process olmalıdır."
+      }
+    },
+    {
+      "id": "os-a-14",
+      "n": 14,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Linux'ta thread'leri kernel zamanlar. Emre ölçüyor: aynı process'in iki thread'i arasındaki context switch, iki farklı process arasındakinden belirgin şekilde ucuz. Farkın asıl sebebi nedir?",
+      "options": {
+        "A": "Thread geçişi kernel'e uğramadan tamamen user mode'da yapılır",
+        "B": "Thread'lerin kendi register'ları olmadığından kaydedilecek şey yoktur",
+        "C": "Thread'ler aynı stack'i kullandığı için stack değiştirilmez",
+        "D": "Adres alanı aynı kalır; page table değişmez, TLB ve cache işe yarar",
+        "E": "Scheduler aynı process'in thread'lerini kuyrukta öne alır"
+      },
+      "answer": "D",
+      "tags": [
+        "os.syscall",
+        "os.process"
+      ],
+      "explain": {
+        "short": "İki thread aynı adres alanını paylaştığı için kernel page table'ı değiştirmez; TLB ve cache'teki girişler işe yaramaya devam eder, process geçişinde ise bunlar büyük ölçüde boşa gider.",
+        "why": "Her context switch'te register'lar ve stack pointer kaydedilip yeniden yüklenir; bu kısım thread ve process için aynıdır. Fark, process değişince sanal adreslerin anlamının da değişmesidir: kernel yeni page table'a geçer, eski adres çevirileri yeni process için işe yaramaz ve cache yeni process'in verisiyle yeniden ısınır. Aynı mutfakta nöbet değiştiren iki aşçı ile başka bir restoranın mutfağına geçen aşçı arasındaki fark gibi: tezgâh ve malzemeler yerindeyse işi devralmak çabuktur.",
+        "others": {
+          "A": "Bu user-level (green) thread'ler için geçerlidir; kökte thread'leri kernel'in zamanladığı söylendiği için geçiş kernel'den geçer.",
+          "B": "Her thread'in kendi register değerleri ve program counter'ı vardır; context switch'te bunlar da kaydedilir.",
+          "C": "Her thread'in ayrı bir stack'i vardır; geçişte stack pointer da değişir.",
+          "E": "Scheduler thread'leri ait oldukları process'e göre kayırmaz; ayrıca soru sıralama değil, tek bir geçişin maliyetidir."
+        },
+        "tip": "Çok sayıda işi aynı process'in thread'lerinde koşturmak geçiş maliyetini düşürür; bedeli, bir thread'in hatasının bütün process'i etkileyebilmesidir."
+      }
+    },
+    {
+      "id": "os-a-15",
+      "n": 15,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Emre'nin sunucusunda strict priority scheduling var: yüksek öncelikli kuyrukta process varken düşük öncelikli kuyruğa hiç sıra gelmez. Gün boyu kısa ama kesintisiz yüksek öncelikli istekler geliyor. Düşük öncelikli rapor işi 6 saattir ready durumda ama bir kez bile CPU almadı. Durumun adı ve doğru çözüm hangisi?",
+      "options": {
+        "A": "Starvation; bekledikçe önceliği artıran aging eklenmeli",
+        "B": "Convoy effect; SJF'ye geçilip kısa işler öne alınmalı",
+        "C": "Blocking; rapor işi I/O bekliyor, disk hızlandırılmalı",
+        "D": "Quantum yetersiz; rapor işinin quantum'u büyütülmeli",
+        "E": "Geçiş yükü; process sayısı azaltılırsa sıra gelir"
+      },
+      "answer": "A",
+      "tags": [
+        "os.scheduling"
+      ],
+      "explain": {
+        "short": "Ready olduğu hâlde hiç CPU alamamak starvation'dır; aging, bekleyen process'in önceliğini zamanla yükselterek eninde sonunda sıra almasını garanti eder.",
+        "why": "Strict priority'de düşük öncelikli iş ancak yüksek öncelikli kuyruk boşken çalışır; kuyruk hiç boşalmıyorsa o an hiç gelmez. Acil serviste sürekli ağır vaka geliyorsa, hafif yaralı Mehmet sonsuza kadar bekleyebilir. Aging, Mehmet'in beklediği her saate bir puan ekleyip sıranın bir noktada ona gelmesini sağlamak gibidir. Rapor işinde bir hata yoktur; sorun zamanlama politikasındadır.",
+        "others": {
+          "B": "Convoy effect, uzun bir işin önde durup kısaları beklettiği FCFS sorunudur; burada kısa işler uzun işi bekletiyor ve SJF durumu daha da kötüleştirir.",
+          "C": "Kökte rapor işinin ready olduğu, yani CPU beklediği söyleniyor; blocked bir process I/O bekler ve CPU istemez.",
+          "D": "Quantum, process CPU'yu aldıktan sonra ne kadar çalışacağını belirler; rapor işine sıranın hiç gelmemesini değiştirmez.",
+          "E": "Kuyrukta tek bir yüksek öncelikli process bile durdukça strict priority rapor işini çalıştırmaz; process sayısını azaltmak bunu değiştirmez."
+        },
+        "tip": "Öncelik kullanan her zamanlayıcıda 'en düşük öncelikli iş en kötü durumda ne zaman çalışır?' diye sor; cevap 'belki hiç' ise aging ya da garantili bir pay ekle."
+      }
+    },
+    {
+      "id": "os-a-16",
+      "n": 16,
+      "section": "os",
+      "level": 301,
+      "passage": null,
+      "stem": "Priya'nın sunucu programı her gelen iş için `fork` ile bir child açıyor; child işini bitirip `exit` ile çıkıyor. Birkaç gün sonra `ps` çıktısında binlerce `<defunct>` (zombie) process görünüyor ve yeni process açılamıyor. En olası sebep nedir?",
+      "options": {
+        "A": "Child'lar sonsuz döngüde kalıyor ve CPU'yu bırakmıyor",
+        "B": "Parent ölmüş, sahipsiz kalan child'lar temizlenmiyor",
+        "C": "Parent, çıkan child'ların durumunu `wait` ile toplamıyor",
+        "D": "Child'lar disk I/O'sunda takılıp kalıyor ve bitemiyor",
+        "E": "Child'lar çıkmadan önce belleklerini serbest bırakmıyor"
+      },
+      "answer": "C",
+      "tags": [
+        "os.process"
+      ],
+      "explain": {
+        "short": "Çıkan bir child, parent'ı `wait` ile çıkış durumunu okuyana kadar process tablosunda zombie olarak kalır; parent hiç `wait` çağırmazsa zombie'ler birikir ve process tablosu dolar.",
+        "why": "Child bittiğinde kernel belleğini ve kaynaklarını hemen geri alır ama process tablosundaki küçük bir kaydı (PID ve çıkış kodu) parent okusun diye saklar. Parent `wait` (ya da `waitpid`) ile bu kaydı okuyunca kayıt silinir. Kargo şubesinde teslim alınmayan paketler gibi: her biri küçük ama raflar dolunca yeni paket kabul edilemez. Çözüm, parent'ın child'larını düzenli olarak `wait` ile toplaması ya da SIGCHLD sinyalini işlemesidir.",
+        "others": {
+          "A": "Sonsuz döngüdeki process zombie değil running ya da ready görünür; zombie, işi bitmiş process'tir.",
+          "B": "Parent ölürse child'ları init (PID 1) evlat edinir ve onları otomatik olarak toplar; zombie birikmesi tam tersine parent'ın yaşadığını gösterir.",
+          "D": "I/O'da takılan process blocked (Linux'ta `D` durumu) görünür; zombie ise çoktan çıkmış process'tir.",
+          "E": "Process çıkınca kernel belleğinin tamamını zaten geri alır; zombie'den geriye yalnızca process tablosundaki kayıt kalır."
+        },
+        "tip": "`ps`'te zombie görürsen suçlu zombie'nin kendisi değil parent'ıdır; parent'ın PID'sini bulup onun `wait` mantığını düzelt."
+      }
+    },
+    {
+      "id": "os-a-17",
+      "n": 17,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir harita servisinin API'si ve gece çalışan rota hesaplama batch'i aynı 8 çekirdekli sunucuda. Batch CPU-bound, 8 thread kullanıyor ve tek başına 2 saatte bitiyor; sabaha kadar 6 saatlik pencere var. Batch yokken API'nin p99 latency'si 40 ms, batch çalışırken 900 ms; hedef 100 ms'nin altı. Yeni makine alınamıyor, batch'i gündüze almak yasak. En uygun karar hangisi?",
+      "options": {
+        "A": "API'nin worker thread sayısını 8'den 64'e çıkarmak",
+        "B": "Batch'i en düşük öncelikle (ör. `nice 19`) çalıştırmak",
+        "C": "Batch'i 32 thread'e bölüp işi daha erken bitirmek",
+        "D": "Quantum'u büyütüp context switch sayısını azaltmak",
+        "E": "Batch'e yüksek öncelik verip 2 saati kısaltmak"
+      },
+      "answer": "B",
+      "tags": [
+        "os.scheduling"
+      ],
+      "explain": {
+        "short": "Düşük öncelikli batch boşta kalan CPU'yu kullanır, API isteği geldiğinde scheduler CPU'yu API'ye verir; batch biraz uzar ama 6 saatlik pencere buna fazlasıyla yeter.",
+        "why": "Sorun, iki işin aynı anda CPU istemesi ve scheduler'ın onlara eşit davranmasıdır: her API isteği 8 CPU-bound batch thread'iyle sıra yarışına girer. Batch'e düşük öncelik vermek ona 'kimse istemiyorsa çalış' demektir; Linux'un CFS'inde nice 19, nice 0'a göre kabaca 70 kat küçük pay alır. Batch 2 saatten 3 saate çıksa bile pencere 6 saattir; kısıtı ihlal etmeden API'nin gecikmesi kurtarılır. Otoyolda kamyonların sağ şeride alınması gibi: yük yine taşınır ama ambulans takılmaz.",
+        "others": {
+          "A": "Batch yokken p99 40 ms olduğuna göre API'de thread eksikliği yok; gecikme CPU sırasından geliyor ve her istek yine batch thread'leriyle aynı sıraya girer.",
+          "C": "8 çekirdekte 32 thread işi hızlandırmaz, sadece daha çok rakip üretir; batch kısalmaz, API'nin sıra beklemesi artar.",
+          "D": "Büyük quantum, CPU'yu alan batch thread'inin daha uzun kesintisiz çalışması demektir; API isteği daha da uzun bekler.",
+          "E": "Batch'e öncelik vermek API'yi daha da geride bırakır; 6 saatlik pencere varken 2 saati kısaltmanın bir getirisi yoktur."
+        },
+        "tip": "Aynı makinede latency-sensitive bir servis ile batch işi varsa zamanı esnek olanı geri çek: batch'i düşük öncelikle ya da sınırlı CPU payıyla (cgroup) çalıştır."
+      }
+    },
+    {
+      "id": "os-a-18",
+      "n": 18,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir belge dönüştürme servisi, yüklenen dosyaları üçüncü parti bir C kütüphanesiyle PDF'e çeviriyor. Kütüphane bozuk dosyalarda yaklaşık 10.000 dosyada bir segfault veriyor ve kaynak koduna erişim yok. Servis saniyede 200 istek alıyor; bir çökme, o an işlenen diğer isteklerin düşmesine yol açmamalı. Bellek bol. En uygun karar hangisi?",
+      "options": {
+        "A": "Dönüştürmeyi thread pool'da çalıştırıp çağrıyı try/catch ile sarmak",
+        "B": "Servisi çöktüğünde systemd ile otomatik yeniden başlatmak",
+        "C": "Dönüştürmeyi ayrı worker process'lerden oluşan bir havuzda yapmak",
+        "D": "Her isteği ayrı bir thread'de çalıştırıp çökeni yenisiyle değiştirmek",
+        "E": "Dönüştürmeyi async/await ile event loop'ta çalıştırıp hatada yeniden denemek"
+      },
+      "answer": "C",
+      "tags": [
+        "os.process"
+      ],
+      "explain": {
+        "short": "Ayrı process'lerin ayrı adres alanı vardır; bir worker'ın segfault'u yalnızca o worker'ı ve işlediği tek isteği düşürür, havuz yerine yenisini açar ve servis ayakta kalır.",
+        "why": "Native bir kütüphanenin segfault'u dilin hata yakalama mekanizmasıyla yakalanamaz ve bulunduğu process'i öldürür; bu yüzden izolasyon sınırı process olmalıdır. Havuz önceden açılmış, uzun yaşayan worker'lardan oluştuğu için her istekte process oluşturma maliyeti de ödenmez. Saniyede 200 istekte 10.000'de bir çökme, kabaca 50 saniyede bir worker kaybı demektir; supervisor onu sessizce yeniler ve kaybedilen yalnızca bozuk dosyanın isteğidir. Fabrikada riskli bir makineyi ayrı bir odaya koymak gibi: patlarsa yalnızca o oda etkilenir, üretim hattı durmaz.",
+        "others": {
+          "A": "try/catch dilin exception'larını yakalar; segfault işletim sisteminden gelen bir sinyaldir ve aynı process'teki her thread'i birlikte sonlandırır.",
+          "B": "Yeniden başlatma kesintiyi kısaltır ama çökme anında işlenen bütün istekler yine düşer; kısıt tam olarak bunu yasaklıyor.",
+          "D": "Thread'ler aynı adres alanındadır; bir thread'in segfault'u bütün process'i öldürür, çökenin yerine yenisini açacak kimse kalmaz.",
+          "E": "async/await işi aynı process'te, hatta aynı thread'de yürütür; segfault olunca event loop ve üzerindeki bütün istekler birlikte gider."
+        },
+        "tip": "Güvenmediğin native kodu (eski C kütüphanesi, eklenti, kullanıcı betiği) ana process'ten ayır; tarayıcıların sekmeleri ayrı process'lerde çalıştırması da aynı fikirdir."
+      }
+    },
+    {
+      "id": "os-a-19",
+      "n": 19,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ödeme servisinin denetim (audit) log'u her satır için `write` ve ardından `fsync` çağırıyor. Yük saniyede 50.000 satıra çıktı; disk saniyede en fazla yaklaşık 2.000 `fsync` tamamlayabiliyor ve servis log yazarken tıkanıyor. Kısıt: elektrik kesintisinde en fazla son 1 saniyenin kaydı kaybolabilir ve satır sırası korunmalı. En uygun karar hangisi?",
+      "options": {
+        "A": "`fsync`'i kaldırıp page cache'in diske yazılmasını kernel'e bırakmak",
+        "B": "Her satırı ayrı bir thread'de `write` + `fsync` ile paralel yazmak",
+        "C": "Satırları bellekte toplayıp 100 ms'de bir `write` + `fsync` yapmak",
+        "D": "Her satırı ayrı bir dosyaya yazıp o dosyayı `fsync` etmek",
+        "E": "Dosyayı `O_DIRECT` ile açıp her satırı page cache'siz yazmak"
+      },
+      "answer": "C",
+      "tags": [
+        "os.syscall"
+      ],
+      "explain": {
+        "short": "Toplu yazma (group commit) saniyede 50.000 `fsync` yerine 10 tane yapar; disk sınırının çok altında kalır ve kesintide en fazla son ~100 ms kaybolur, kısıt sağlanır.",
+        "why": "Darboğaz, `fsync`'in her seferinde diskin veriyi kalıcı yazdığını onaylamasını beklemesidir ve disk bu onayı saniyede ancak 2.000 kez verebiliyor. Satırları bellekte biriktirip tek bir `write` ve `fsync` ile göndermek, aynı onayı binlerce satır için bir kez almaktır. Kesinti anında kaybolabilecek olan yalnızca henüz `fsync` edilmemiş son grup, yani yaklaşık 100 ms'lik kayıttır. Her mektubu ayrı ayrı postaneye götürmek yerine çantayla düzenli aralıklarla gitmek gibi: mektuplar sırasıyla, toplu ve güvenle ulaşır.",
+        "others": {
+          "A": "Page cache'teki kirli veri kernel uygun gördüğünde (Linux'ta tipik olarak onlarca saniye içinde) diske yazılır; 1 saniyelik kayıp sınırı garanti edilemez.",
+          "B": "Her satır yine kendi `fsync`'ini bekler, saniyede 50.000 onay isteği diskin 2.000'lik sınırını aşar; üstelik thread'lerin `write`'ları farklı sırayla çalışabileceği için satır sırası kısıtı bozulur.",
+          "D": "Her satır yine kendi `fsync`'ini gerektirir; üstüne dosya oluşturma maliyeti ve sıranın takibi eklenir.",
+          "E": "`O_DIRECT` page cache'i atlar ama her küçük satırı ayrı bir disk yazmasına çevirir; diskin kendi cache'ini de boşaltmadığı için `fsync` gerekliliğini kaldırmaz."
+        },
+        "tip": "Veritabanları da commit'leri aynı yolla toplar; dayanıklılık gereksinimini 'en fazla kaç ms kayıp kabul' diye sayıyla yazmak doğru tasarımı neredeyse kendiliğinden gösterir."
+      }
+    },
+    {
+      "id": "os-a-20",
+      "n": 20,
+      "section": "os",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir sipariş servisi, 32 çekirdekli bir host'ta CPU limiti 2 çekirdek olan bir container'da çalışıyor (CFS quota: her 100 ms'lik dönemde toplam 200 ms CPU). Runtime, kod koşturan worker thread sayısını (I/O beklemeleri bu thread'leri meşgul etmiyor) host'un çekirdek sayısına bakarak 32 seçiyor. Ortalama CPU kullanımı 1,2 çekirdek, ama yük gelince p99 latency 100 ms civarına sıçrıyor ve metriklerde sık throttling görülüyor. Limit platform kuralı gereği artırılamaz. En uygun karar hangisi?",
+      "options": {
+        "A": "Worker sayısını 64'e çıkarıp işi daha çok paralelleştirmek",
+        "B": "Process'e negatif nice değeriyle daha yüksek öncelik vermek",
+        "C": "Servisi daha çok çekirdeği olan bir host'a taşımak",
+        "D": "Ortalama 1,2 çekirdek olduğu için ağ timeout'larını artırmak",
+        "E": "Worker sayısını container limitine göre 2'ye indirmek"
+      },
+      "answer": "E",
+      "tags": [
+        "os.scheduling"
+      ],
+      "explain": {
+        "short": "32 thread 200 ms'lik quota'yı dönemin başında yaklaşık 6 ms'de tüketiyor ve container dönemin geri kalanında durduruluyor; thread sayısını limite indirmek CPU kullanımını dönem boyunca yayar ve throttling'i bitirir.",
+        "why": "CFS quota bir bütçedir: container her 100 ms'de toplam 200 ms CPU harcayabilir, kaç thread'le harcadığı fark etmez. 32 thread aynı anda koşunca bu bütçe 200 / 32 ≈ 6 ms'de biter ve sonraki ~94 ms boyunca hiçbir thread çalışamaz; o arada gelen istek bekler, p99'daki 100 ms buradan gelir. 2 thread ise aynı bütçeyi dönem boyunca dengeli harcar. Aylık yemek kartını ayın ilk günü 32 arkadaşına ısmarlayıp ayın geri kalanında aç kalan Can gibi: bütçe aynı, sorun hepsinin bir anda harcanması.",
+        "others": {
+          "A": "Daha çok thread bütçeyi daha da hızlı tüketir; throttling süresi uzar ve gecikme kötüleşir.",
+          "B": "Öncelik, CPU'nun rakip process'lerle nasıl paylaşılacağını belirler; container'ın quota sınırını aşmasına izin vermez, throttling aynen sürer.",
+          "C": "Runtime host'un çekirdek sayısına baktığı için büyük host'ta daha çok thread açar; quota aynı kaldığı için bütçe daha da hızlı biter.",
+          "D": "Ortalama limitin altında olsa da 100 ms'lik dönemlerin içindeki patlamalar quota'yı aşıyor; sorun ağda değil CPU throttling'dedir."
+        },
+        "tip": "Container'da çalışan bir runtime'ın kaç çekirdek gördüğünü kontrol et (ör. Go'da `GOMAXPROCS`, JVM'de aktif işlemci sayısı); host'un değil container limitinin sayısını kullanmalı."
+      }
+    }
+  ]
+}

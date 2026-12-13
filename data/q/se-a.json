@@ -1,0 +1,944 @@
+{
+ "id": "se-a",
+ "title": "Yazılım mühendisliği · A",
+ "passages": [],
+ "questions": [
+  {
+   "id": "se-a-01",
+   "n": 1,
+   "section": "se",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir `BankAccount` sınıfında `balance` alanı private yapılmış; bakiye yalnızca `deposit` ve `withdraw` metotlarıyla değiştirilebiliyor. Encapsulation'ın burada sağladığı asıl fayda nedir?",
+   "options": {
+    "A": "Nesnenin bellekte daha az yer kaplaması ve metot çağrılarının belirgin biçimde hızlanması",
+    "B": "Başka sınıfların `BankAccount`'tan türeyip davranışını değiştirebilmesi",
+    "C": "Bakiyenin hiçbir nesne tarafından okunamaması, yani verinin şifrelenmesi",
+    "D": "Bakiyenin eksiye düşmemesi gibi kuralların tek yerde korunup atlanamaması",
+    "E": "Aynı metot adının farklı hesap türlerinde farklı biçimde çalışabilmesi"
+   },
+   "answer": "D",
+   "tags": [
+    "se.oop"
+   ],
+   "explain": {
+    "short": "Durumu yalnızca kendi metotları değiştirebildiği için nesne, kurallarını (invariant) tek yerde koruyabilir.",
+    "why": "`balance` public olsaydı kodun herhangi bir yerinde `account.balance = -500` yazılabilir, 'bakiye eksiye düşemez' kuralı kimsenin haberi olmadan delinirdi. Alan gizlenip değişiklik `withdraw` üzerinden yapılınca kural bir kez yazılır ve her değişiklik ondan geçmek zorunda kalır. Markette kasa çekmecesine herkes elini sokamaz; para yalnızca kasiyer Ayşe'nin işlemiyle girip çıkar, bu yüzden gün sonu sayımı tutar.",
+    "others": {
+     "A": "Erişim belirleyicileri bir derleme zamanı kuralıdır; performansı ya da bellek kullanımını belirgin biçimde değiştirmez.",
+     "B": "Alt sınıfla davranış değiştirmek kalıtımın konusudur; encapsulation tersine, iç durumu alt sınıflara bile açmamayı önerir.",
+     "C": "Private bir alan şifrelenmiş değildir; getter ile okunabilir, reflection gibi yollarla erişilebilir. Erişim kısıtı güvenlik mekanizması değil, tasarım sınırıdır.",
+     "E": "Aynı çağrının türe göre farklı davranması polymorphism'dir; encapsulation ile sıkça karıştırılır."
+    },
+    "tip": "Bir alana dışarıdan setter açmadan önce sor: bu değer hangi kurallara uymalı ve o kuralları kim koruyacak?",
+    "clues": [
+     "yalnızca `deposit` ve `withdraw` metotlarıyla"
+    ]
+   }
+  },
+  {
+   "id": "se-a-02",
+   "n": 2,
+   "section": "se",
+   "level": 101,
+   "passage": null,
+   "stem": "Single Responsibility Principle'daki 'tek sorumluluk' ifadesinin en doğru yorumu hangisidir?",
+   "options": {
+    "A": "Her sınıfta yalnızca tek bir public metot bulunmalıdır",
+    "B": "Her sınıf tek bir iş yapmalı, bu yüzden birkaç satırı geçmemelidir",
+    "C": "Bir sınıf başka hiçbir sınıfa bağımlı olmamalıdır",
+    "D": "Aynı işi yapan iki kod parçası hiçbir yerde tekrar etmemelidir",
+    "E": "Bir sınıfın değişmek için tek bir sebebi (paydaşı) olmalıdır"
+   },
+   "answer": "E",
+   "tags": [
+    "se.solid"
+   ],
+   "explain": {
+    "short": "SRP'de sorumluluk 'değişme sebebi' demektir: bir sınıf tek bir paydaş grubunun isteğiyle değişmelidir.",
+    "why": "Bir sınıfın birden fazla metodu olabilir; önemli olan, bu metotların hepsinin aynı kişinin ya da ekibin isteğiyle değişmesidir. Maaş hesabını finans, rapor düzenini insan kaynakları istiyorsa ikisini aynı sınıfa koymak, birinin değişikliğinin ötekini bozması riskini doğurur. Mehmet'in mutfağında tatlıcı ve ızgaracı aynı tezgâhı paylaşırsa biri tezgâhı kendine göre düzenlediğinde öteki işini yapamaz.",
+    "others": {
+     "A": "Metot sayısı ölçüt değildir; aynı sebeple değişen on metot tek bir sınıfta rahatça durabilir.",
+     "B": "Satır sayısına indirgemek SRP'yi 'her şeyi minicik böl' diye okumaktır; bu, ilgili kodu dağıtıp cohesion'ı düşürür.",
+     "C": "Bağımlılık hiç olmaması mümkün değildir; bağımlılıkların yönü ve azlığı başka ilkelerin (DIP, coupling) konusudur.",
+     "D": "Kod tekrarından kaçınmak DRY ilkesidir; SRP ile adı benzer amaçlı olduğu için karıştırılır."
+    },
+    "tip": "Bir sınıfın değişiklik geçmişine bak: commit'leri farklı ekiplerin istekleri tetikliyorsa sınıf birden fazla sorumluluk taşıyordur."
+   }
+  },
+  {
+   "id": "se-a-03",
+   "n": 3,
+   "section": "se",
+   "level": 101,
+   "passage": null,
+   "stem": "İki modül arasında 'low coupling' (gevşek bağlılık) olması neyi ifade eder?",
+   "options": {
+    "A": "Bir modülün içindeki fonksiyonların aynı amaca hizmet etmesini",
+    "B": "Modüllerin birbiriyle hiçbir şekilde haberleşmemesini",
+    "C": "Her modülün ayrı bir sunucuda, ayrı process olarak çalışmasını",
+    "D": "Bir modüldeki değişikliğin ötekini olabildiğince az etkilemesini",
+    "E": "Modüllerin birbirini import etmek yerine ortak kodu kopyalamasını"
+   },
+   "answer": "D",
+   "tags": [
+    "se.architecture"
+   ],
+   "explain": {
+    "short": "Coupling, modüllerin birbirine ne kadar bağımlı olduğudur; gevşek olması, birindeki değişikliğin ötekine az yayılması demektir.",
+    "why": "Modüller birlikte çalışmak için elbette haberleşir; gevşek bağlılıkta bu haberleşme dar ve açık bir arayüzden yapılır, karşı tarafın iç ayrıntılarına dokunulmaz. Böylece bir modülün içi değişince öteki yeniden yazılmak zorunda kalmaz. Elektrikli aletler prize standart fişle bağlanır; Zeynep evin kablolarını yenilese de süpürgesini değiştirmesi gerekmez.",
+    "others": {
+     "A": "Modülün içindeki parçaların aynı amaca hizmet etmesi cohesion'dır; coupling ile çift olarak anıldığı için karıştırılır.",
+     "B": "Hiç haberleşmeyen modüller bir sistem oluşturamaz; amaç bağı koparmak değil, dar ve kararlı tutmaktır.",
+     "C": "Ayrı sunucuda çalışmak coupling'i azaltmaz; ağ üzerinden birbirinin iç yapısına bağımlı servisler sıkı bağlı kalır.",
+     "E": "Kopyalanan kod görünürde import'u kaldırır ama iki kopya birlikte değişmek zorunda kalır; gizli bir bağlılık ve tekrar doğar."
+    },
+    "tip": "Hedef çiftini birlikte hatırla: modül içinde yüksek cohesion, modüller arasında düşük coupling."
+   }
+  },
+  {
+   "id": "se-a-04",
+   "n": 4,
+   "section": "se",
+   "level": 101,
+   "passage": null,
+   "stem": "Bir `HttpRequest` nesnesinin 2 zorunlu ve 10 isteğe bağlı alanı var (timeout, retry sayısı, header'lar, proxy...). Ekip `new HttpRequest(url, \"GET\", null, null, 30, true, null, ...)` gibi hangi parametrenin ne olduğu okunamayan çağrılardan yakınıyor; nesne oluştuktan sonra da değişmemeli. Bu kullanım yerine en uygun kalıp hangisidir?",
+   "options": {
+    "A": "Singleton",
+    "B": "Adapter",
+    "C": "Observer",
+    "D": "Builder",
+    "E": "Prototype"
+   },
+   "answer": "D",
+   "tags": [
+    "se.patterns"
+   ],
+   "explain": {
+    "short": "Builder, çok sayıda isteğe bağlı parametresi olan nesneyi adım adım ve okunur biçimde kurup sonunda değişmez nesneyi üretir.",
+    "why": "Builder ile çağrı `HttpRequest.builder(url, \"GET\").timeout(30).retries(3).build()` gibi okunur; her değerin yanında adı yazar, verilmeyenler varsayılanı alır. Nesne `build()` anında bir kez oluştuğu için sonrasında setter açmaya gerek kalmaz ve değişmez kalabilir. Elif sandviççide 'şu ekmek, şu peynir, domates olmasın' diye tek tek söyler; tezgâhtar en sonda sandviçi tek seferde paketler.",
+    "others": {
+     "A": "Singleton bir sınıftan tek örnek olmasını sağlar; parametrelerin okunurluğuyla ilgisi yoktur ve her isteğin farklı olması gerekir.",
+     "B": "Adapter var olan bir arayüzü beklenen başka bir arayüze çevirir; nesne kurma sorununu çözmez.",
+     "C": "Observer bir olaydan birden çok nesnenin haberdar olmasını sağlar; nesne oluşturmayla ilgili değildir.",
+     "E": "Prototype hazır bir nesneyi kopyalayarak yenisini üretir; kopyanın farklı alanlarını ayarlamak yine aynı okunurluk sorununu getirir."
+    },
+    "tip": "Constructor'da üçten fazla isteğe bağlı parametre ve `null` yazılan yerler görüyorsan Builder ya da dilin named parameter özelliği zamanı gelmiştir.",
+    "clues": [
+     "10 isteğe bağlı alanı",
+     "nesne oluştuktan sonra da değişmemeli"
+    ]
+   }
+  },
+  {
+   "id": "se-a-05",
+   "n": 5,
+   "section": "se",
+   "level": 101,
+   "passage": null,
+   "stem": "Presentation → business → data access şeklinde katmanlanmış klasik bir uygulamada aşağıdakilerden hangisi katmanlar arası bağımlılık kuralını ihlal eder?",
+   "options": {
+    "A": "Controller'ın bir business servisini çağırması",
+    "B": "Business katmanının repository üzerinden veri okuması",
+    "C": "Repository'nin ekrandaki form nesnesini alıp okuması",
+    "D": "Business katmanının kendi doğrulama kurallarını içermesi",
+    "E": "Data access katmanının veritabanı sürücüsünü kullanması"
+   },
+   "answer": "C",
+   "tags": [
+    "se.architecture"
+   ],
+   "explain": {
+    "short": "Katmanlı mimaride bağımlılık yalnızca aşağı doğru akar; en alttaki data access katmanı en üstteki presentation katmanını tanımamalıdır.",
+    "why": "Repository ekran form nesnesine bağlanırsa ekranda bir alanın adı değiştiğinde veri erişim kodu da kırılır, aynı repository'yi bir batch job'dan ya da API'den kullanmak da imkânsızlaşır. Doğrusu, üst katmanın veriyi kendi nesnesinden çıkarıp alt katmana sade bir tiple vermesidir. Bir binada üst kat alttaki kolonlara yaslanır; temel, çatının biçimine göre dökülmez.",
+    "others": {
+     "A": "Presentation'ın hemen altındaki business katmanını çağırması katmanlı mimarinin olağan akışıdır.",
+     "B": "Business katmanının veriyi data access üzerinden alması da kuralın tam istediği yöndür.",
+     "D": "İş kurallarının business katmanında olması onun asıl görevidir; ihlal değil, beklenen durumdur.",
+     "E": "Veritabanı sürücüsü katmanların altındaki bir altyapıdır; data access katmanının onu kullanması doğaldır."
+    },
+    "tip": "Kod incelemede alt katmandaki bir dosyanın üst katmandan bir şey import ettiğini görürsen yönü ters dönmüş bir bağımlılık bulmuşsundur."
+   }
+  },
+  {
+   "id": "se-a-06",
+   "n": 6,
+   "section": "se",
+   "level": 101,
+   "passage": null,
+   "stem": "'Composition over inheritance' önerisindeki composition ne anlama gelir?",
+   "options": {
+    "A": "Bir sınıfın birden fazla üst sınıftan aynı anda türemesi",
+    "B": "Nesnenin işin bir kısmını alanında tuttuğu başka bir nesneye yaptırması",
+    "C": "Küçük fonksiyonların `f(g(x))` biçiminde art arda zincirlenip birleştirilmesi",
+    "D": "Üst sınıfın metotlarını alt sınıfta override edip yeniden kullanmak",
+    "E": "Birbiriyle ilgili sınıfları aynı dosyada ya da pakette toplamak"
+   },
+   "answer": "B",
+   "tags": [
+    "se.oop"
+   ],
+   "explain": {
+    "short": "Composition, bir nesnenin davranışın bir parçasını sahip olduğu başka bir nesneye yaptırmasıdır ('bir şeye sahip', has-a).",
+    "why": "Kalıtımda alt sınıf üst sınıfın iç ayrıntılarına sıkıca bağlanır ve bu bağ derleme anında sabitlenir. Composition'da nesne bir alanında, örneğin bir `logger`, tuttuğu nesneye işi devreder; o nesne bir interface arkasında durduğu için gerekirse çalışma zamanında değiştirilebilir. Can arabasına yeni motor istediğinde yeni araba almaz, motoru söküp takar; araba motora sahiptir ama motor değildir.",
+    "others": {
+     "A": "Birden fazla üst sınıftan türemek multiple inheritance'tır; yine kalıtımdır, önerinin kaçınmak istediği şeyin bir türüdür.",
+     "C": "`f(g(x))` fonksiyon bileşkesidir (function composition); adı aynı olduğu için karıştırılır ama nesne tasarımındaki composition değildir.",
+     "D": "Override ederek yeniden kullanmak tam olarak kalıtımla yeniden kullanmaktır.",
+     "E": "Dosya ya da paket düzeni kod organizasyonudur; nesneler arasındaki ilişkiyi belirlemez."
+    },
+    "tip": "'X bir Y'dir' cümlesi her durumda doğru değilse kalıtım yerine 'X bir Y'ye sahiptir' diye kurmayı dene."
+   }
+  },
+  {
+   "id": "se-a-07",
+   "n": 7,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "`Rectangle` kullanan kodun tamamı 'genişliği 5, yüksekliği 4 yaparsam alan 20 olur' varsayımıyla yazılmış. Aşağıdaki kod ne yazdırır ve durum hangi ilkeyle ilgilidir?",
+   "code": "class Rectangle:\n  setWidth(w):  this.w = w\n  setHeight(h): this.h = h\n  area(): return this.w * this.h\nclass Square extends Rectangle:\n  setWidth(w):  this.w = w; this.h = w\n  setHeight(h): this.w = h; this.h = h\nr = new Square(); r.setWidth(5); r.setHeight(4); print(r.area())",
+   "options": {
+    "A": "20; `Square` sorunsuz çalışır, ilke ihlali yoktur",
+    "B": "25; Open/Closed Principle ihlalidir",
+    "C": "20; Interface Segregation Principle ihlalidir",
+    "D": "16; Single Responsibility Principle ihlalidir",
+    "E": "16; Liskov Substitution Principle ihlalidir"
+   },
+   "answer": "E",
+   "tags": [
+    "se.solid"
+   ],
+   "explain": {
+    "short": "Son çağrı `setHeight(4)` iki kenarı da 4 yapar, alan 16 olur; alt sınıf üst sınıfın sözünü bozduğu için LSP ihlalidir.",
+    "why": "`setWidth(5)` kareyi 5×5 yapar, ardından `setHeight(4)` iki kenarı da 4'e çeker ve sonuç 16 olur. `Rectangle` bekleyen kod 'genişlik ve yükseklik bağımsız değişir' sözüne güveniyordu; `Square` bu sözü tutmadığı için yerine geçemiyor. Matematikte kare bir dikdörtgendir ama değiştirilebilir bir nesne olarak aynı davranışı vermez. Kiralık araç sözleşmesinde 'otomatik vites' yazıyorsa, Priya'ya manuel araç vermek araba olsa da sözü bozar.",
+    "others": {
+     "A": "Kod sorunsuz görünür ama sonuç 20 değil 16'dır; alt sınıfın davranışı kenarları birbirine bağlıyor.",
+     "B": "25 için ilk çağrının kalıcı olduğunu düşünmek gerekir, oysa son `setHeight` iki kenarı da değiştirir; OCP de yeni davranışın mevcut kodu değiştirmeden eklenmesiyle ilgilidir.",
+     "C": "Sonuç 20 değildir; ISP istemcilerin kullanmadığı metotlara bağlanmasıyla ilgilidir, burada öyle bir durum yok.",
+     "D": "16 doğru ama sorun sınıfın çok iş yapması değil, alt sınıfın üst sınıfın yerine geçememesidir."
+    },
+    "tip": "Bir alt sınıf üst sınıfın metodunu override ederken onun garantilerini daraltıyor ya da değiştiriyorsa 'is-a' ilişkisi koddaki davranış için yanlıştır.",
+    "clues": [
+     "r.setHeight(4)"
+    ]
+   }
+  },
+  {
+   "id": "se-a-08",
+   "n": 8,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir e-ticaret sitesinde kargo ücreti, kullanıcının ödeme sayfasında seçtiği firmaya göre farklı bir formülle hesaplanıyor ve her çeyrekte yeni bir firma ekleniyor. `calculateShipping` içindeki `if firma == ...` zinciri büyüdükçe test etmek zorlaşıyor. Bu kullanım yerine en uygun kalıp hangisidir?",
+   "options": {
+    "A": "Singleton: tek bir hesaplayıcı nesnesi bütün firmalar için kullanılır",
+    "B": "Strategy: her firmanın formülü aynı interface'i uygulayan ayrı bir sınıftır",
+    "C": "Observer: firmalar sipariş olayına abone olup ücreti kendileri yazar",
+    "D": "Facade: bütün firmaların API'leri tek bir sade sınıfın arkasına saklanır",
+    "E": "Decorator: her firma bir önceki firmanın hesapladığı ücreti sarıp günceller"
+   },
+   "answer": "B",
+   "tags": [
+    "se.patterns"
+   ],
+   "explain": {
+    "short": "Aynı işin birbirinin yerine geçebilen farklı algoritmaları çalışma zamanında seçiliyorsa Strategy kullanılır.",
+    "why": "Her firmanın formülü `ShippingStrategy` gibi bir interface'i uygulayan ayrı bir sınıfa taşınınca her biri tek başına test edilir, yeni firma eklemek mevcut kodu değiştirmeden yeni bir sınıf yazmak olur. Ödeme sayfası kullanıcının seçimine göre doğru stratejiyi alır ve yalnızca `calculate` çağırır. Ayşe işe giderken o günkü trafiğe göre metro, otobüs ya da bisiklet seçer; varış noktası aynı, yol değişir.",
+    "others": {
+     "A": "Tek bir nesne olması `if` zincirini ortadan kaldırmaz; sorun örnek sayısı değil, formüllerin aynı yerde birikmesidir.",
+     "C": "Observer'da bir olaya birden çok dinleyici tepki verir; burada ise tek bir firmanın tek bir hesabı seçilmelidir.",
+     "D": "Facade karmaşık bir alt sistemi sadeleştirir ama içindeki firma ayrımını yine bir yerde `if` ile yapmak zorunda kalır.",
+     "E": "Decorator davranışları üst üste ekler; firmaların ücretleri birbirini sarmaz, biri seçilir."
+    },
+    "tip": "Bir metotta 'türüne göre şunu yap' dalları büyüyor ve dallar sık ekleniyorsa her dalı bir strateji nesnesine çıkarmayı düşün.",
+    "clues": [
+     "seçtiği firmaya göre farklı bir formülle",
+     "her çeyrekte yeni bir firma ekleniyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-09",
+   "n": 9,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "Overload'ları derleme zamanında, değişkenin statik tipine göre seçen bir dilde (Java ya da C# gibi) aşağıdaki kod ne yazdırır? `Dog`, `describe` metodunu override ediyor (virtual).",
+   "code": "class Animal { describe(): return \"hayvan\" }\nclass Dog extends Animal { describe(): return \"köpek\" }\nshow(x: Animal): return \"A:\" + x.describe()\nshow(x: Dog):    return \"D:\" + x.describe()\na: Animal = new Dog()\nprint(show(a))",
+   "options": {
+    "A": "D:köpek",
+    "B": "A:hayvan",
+    "C": "D:hayvan",
+    "D": "A:köpek",
+    "E": "Derleme hatası: çağrı belirsiz (ambiguous)"
+   },
+   "answer": "D",
+   "tags": [
+    "se.oop"
+   ],
+   "explain": {
+    "short": "Hangi `show` çağrılacağı statik tipe (`Animal`) göre seçilir, `describe` ise nesnenin gerçek tipine (`Dog`) göre çalışır: `A:köpek`.",
+    "why": "Overload seçimi derleme anında yapılır ve derleyici `a`'yı yalnızca `Animal` olarak bilir, bu yüzden `show(x: Animal)` seçilir. Override edilmiş `describe` ise çalışma anında nesnenin gerçek tipine bakılarak çağrılır (dynamic dispatch) ve `Dog`'un sürümü çalışır. Kargo görevlisi paketi üstündeki etikete göre rafa koyar (overload), paketi açan kişi ise içinden gerçekte ne çıkıyorsa onu kullanır (override).",
+    "others": {
+     "A": "Overload seçiminin de çalışma anındaki gerçek tipe göre yapıldığını varsaymaktır; bu davranış ancak double dispatch ya da Visitor ile elde edilir.",
+     "B": "Statik tip yalnızca overload seçimini belirler; virtual `describe` çağrısı gerçek nesne olan `Dog`'a gider.",
+     "C": "İki seçimi tam tersine karıştırmaktır: overload'ı gerçek tipe, override'ı statik tipe bağlamak.",
+     "E": "`Animal` statik tipine tam uyan tek bir overload vardır; belirsizlik olmaz."
+    },
+    "tip": "Override 'nesne kim?' sorusuna, overload 'değişkenin tipi ne?' sorusuna bakar; ikisi aynı satırda buluşunca sonucu bu ayrımla çöz.",
+    "clues": [
+     "a: Animal = new Dog()",
+     "derleme zamanında, değişkenin statik tipine göre"
+    ]
+   }
+  },
+  {
+   "id": "se-a-10",
+   "n": 10,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "`Sipariş` ve `Fatura` microservice'leri ayrı repo'larda tutuluyor ve ayrı pipeline'larla deploy ediliyor, ama ikisi de aynı veritabanındaki `orders` tablosunu doğrudan okuyup yazıyor. `Sipariş` ekibi `status` kolonunu sayıdan metne çevirmek istiyor. Bu tasarımın doğal sonucu nedir?",
+   "options": {
+    "A": "Servisler ayrı process'lerde çalıştığı için değişiklik `Fatura`'yı etkilemez",
+    "B": "Değişiklik `Fatura` ile koordineli yapılmalı; servisler bağımsız deploy edilemez",
+    "C": "Veritabanı şemayı iki servis için ayrı versiyonlar, `Fatura` eski kolonu görür",
+    "D": "Yalnızca `Fatura`'nın cache'i temizlenmelidir, kodunda değişiklik gerekmez",
+    "E": "Servisler ayrı repo'larda olduğu için uyumsuzluk derleme hatasıyla hemen yakalanır"
+   },
+   "answer": "B",
+   "tags": [
+    "se.architecture"
+   ],
+   "explain": {
+    "short": "Ortak tablo iki servis arasında gizli bir sözleşmedir; şema değişince ikisi birlikte değişip birlikte deploy edilmek zorunda kalır.",
+    "why": "Microservice'lerin asıl vaadi bağımsız değişip bağımsız deploy edilebilmektir; bu da her servisin verisini kendisinin sahiplenmesini ve başkalarının ona API üzerinden erişmesini gerektirir. Aynı tabloyu doğrudan paylaşan servisler ayrı process'lerde çalışsa da şemaya sıkıca bağlıdır, buna 'distributed monolith' denir. Emre ile ev arkadaşı aynı buzdolabı rafını kullanıyorsa Emre rafı düzenlemeden önce arkadaşına haber vermek zorundadır; ayrı odalarda yaşamaları bunu değiştirmez.",
+    "others": {
+     "A": "Ayrı process olmak kod bağımlılığını kaldırır ama veri şemasına olan bağımlılığı kaldırmaz.",
+     "C": "Sıradan bir veritabanı tabloyu istemciye göre versiyonlamaz; değişiklik herkes için aynı anda geçerli olur.",
+     "D": "Sorun önbellekteki eski veri değil, `Fatura` kodunun kolonun tipini sayı olarak varsaymasıdır.",
+     "E": "Ayrı repo'lar arasında derleyici kontrolü yoktur; uyumsuzluk çoğu zaman ancak çalışma anında, üretimde ortaya çıkar."
+    },
+    "tip": "'Microservice'lerimiz var ama hep birlikte deploy ediyoruz' cümlesini duyarsan ilk bakacağın yer paylaşılan tablolardır.",
+    "clues": [
+     "aynı veritabanındaki `orders` tablosunu doğrudan okuyup yazıyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-11",
+   "n": 11,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "`OrderService`'in constructor'ında `this.repo = new MySqlOrderRepository()` yazıyor. Ekip `OrderService`'i veritabanı olmadan unit test etmek istiyor. Dependency Inversion Principle'a uygun değişiklik hangisidir?",
+   "options": {
+    "A": "`MySqlOrderRepository`'yi yalnızca static metotlardan oluşan bir sınıfa çevirmek",
+    "B": "`OrderService`'i bir `OrderRepository` interface'ine bağlayıp onu constructor'dan almak",
+    "C": "`OrderRepository` interface'i yazıp servis içinde yine `new MySqlOrderRepository()` demek",
+    "D": "`OrderService`'i `MySqlOrderRepository`'den türetip metotlarını doğrudan kullanmak",
+    "E": "`MySqlOrderRepository`'yi Singleton yapıp her yerden aynı örneğe ulaşmak"
+   },
+   "answer": "B",
+   "tags": [
+    "se.solid"
+   ],
+   "explain": {
+    "short": "Üst seviye iş kodu somut veritabanı sınıfına değil bir soyutlamaya bağlanmalı ve somut nesne dışarıdan verilmelidir.",
+    "why": "`OrderService` yalnızca `OrderRepository` interface'ini bildiğinde üretimde MySQL sürümü, testte ise bellekte çalışan sahte bir repository verilebilir. Bağımlılığın constructor'dan gelmesi (dependency injection) bu seçimi servisin dışına taşır. Zeynep'in şarj aleti duvardaki standart prize bağlıdır; evde şebekeden, kampta jeneratörden beslenir ve aletin içini açmak gerekmez.",
+    "others": {
+     "A": "Static metotlara geçmek bağımlılığı daha da sabitler; static çağrılar test sırasında yerine sahtesi konamayan çağrılardır.",
+     "C": "Interface yazmak tek başına yetmez; servis somut sınıfı kendisi oluşturdukça yine MySQL'e bağlı kalır.",
+     "D": "Kalıtım, servisi veritabanı sınıfına en sıkı biçimde bağlar ve 'sipariş servisi bir repository'dir' gibi yanlış bir ilişki kurar.",
+     "E": "Singleton global erişim sağlar ama servis yine somut sınıfa ve gerçek veritabanına bağlı kalır."
+    },
+    "tip": "Bir sınıfın içinde altyapı nesnesine `new` yazıldığını görürsen o satır genellikle test edilebilirliğin önündeki ilk engeldir.",
+    "clues": [
+     "this.repo = new MySqlOrderRepository()"
+    ]
+   }
+  },
+  {
+   "id": "se-a-12",
+   "n": 12,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir sipariş tamamlandığında e-posta gönderilmesi, stoktan düşülmesi ve analitik kaydı atılması gerekiyor; neredeyse her ay yeni bir tepki ekleniyor (ör. sadakat puanı). Sipariş modülünün bu tepkilerin hangileri olduğunu bilmemesi isteniyor. Bu kullanım yerine hangi kalıp uyar?",
+   "options": {
+    "A": "Builder",
+    "B": "Chain of Responsibility",
+    "C": "Template Method",
+    "D": "Adapter",
+    "E": "Observer"
+   },
+   "answer": "E",
+   "tags": [
+    "se.patterns"
+   ],
+   "explain": {
+    "short": "Bir olaya kaç dinleyicinin tepki vereceğini olayı yayan bilmeden tümüne haber vermek Observer'ın işidir.",
+    "why": "Sipariş modülü yalnızca 'sipariş tamamlandı' olayını yayınlar; e-posta, stok ve analitik modülleri bu olaya abone olur. Yeni tepki eklemek yeni bir abone yazmaktır ve sipariş kodu değişmez. Mehmet mahallenin mesajlaşma grubuna 'su kesintisi var' yazar; mesajı kimlerin okuyup ne yapacağını bilmesi gerekmez.",
+    "others": {
+     "A": "Builder karmaşık bir nesneyi adım adım kurar; olay bildirimiyle ilgisi yoktur.",
+     "B": "Chain of Responsibility'de istek zincirde ilerler ve genellikle onu işleyebilen ilk halka durdurur; burada ise tüm tepkilerin çalışması gerekir.",
+     "C": "Template Method adımları üst sınıfa sabitler; yeni tepki eklemek o üst sınıfı ya da hiyerarşiyi değiştirmeyi gerektirir.",
+     "D": "Adapter bir arayüzü ötekine çevirir; birden çok alıcıya haber yaymaz."
+    },
+    "tip": "Gerçek projelerde bu kalıp çoğu zaman bir event bus ya da mesaj kuyruğu olarak karşına çıkar; fikir aynıdır, yayıncı aboneleri tanımaz.",
+    "clues": [
+     "bu tepkilerin hangileri olduğunu bilmemesi"
+    ]
+   }
+  },
+  {
+   "id": "se-a-13",
+   "n": 13,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "Hexagonal (ports and adapters) mimariyle yazılan bir uygulamada çekirdek, ödeme almak için `PaymentGateway` adlı bir interface tanımlıyor. Ekip, bir ödeme sağlayıcısının HTTP API'sini çağıran sınıfı yazacak. Bu sınıf nerede durmalı ve bağımlılık hangi yönde olmalı?",
+   "options": {
+    "A": "Çekirdeğin dışında bir adapter'da; `PaymentGateway`'i uygular, çekirdek onu bilmez",
+    "B": "Çekirdeğin içinde; ödeme bir iş kuralı olduğu için domain sınıflarıyla yan yana durur",
+    "C": "Çekirdeğin dışında; çekirdek onu doğrudan import edip çağırır, interface gereksizdir",
+    "D": "Port'un içinde; port hem interface'i hem HTTP çağrısını birlikte barındırır",
+    "E": "Controller'ın içinde; dış dünyayla konuşan her şey giriş noktasında toplanır"
+   },
+   "answer": "A",
+   "tags": [
+    "se.architecture"
+   ],
+   "explain": {
+    "short": "Port çekirdeğin tanımladığı interface'tir, onu dış teknolojiyle gerçekleyen sınıf ise çekirdeğin dışında duran ve çekirdeğe doğru bağımlı olan adapter'dır.",
+    "why": "Hexagonal mimaride bağımlılıklar hep içeri, çekirdeğe doğru akar: çekirdek ne istediğini (`PaymentGateway`) söyler, dış dünyadaki adapter bu sözleşmeyi HTTP ile yerine getirir. Böylece sağlayıcı değişince yalnızca adapter değişir, çekirdek testte sahte bir gateway ile çalışır. Bir otel resepsiyonu 'taksi lazım' der; hangi taksi firmasının geleceğini resepsiyon kuralları değil, anlaşmalı firma belirler.",
+    "others": {
+     "B": "HTTP ayrıntısı iş kuralı değildir; çekirdeğe girerse çekirdek dış teknolojiye bağımlı hâle gelir ve testte gerçek API gerekir.",
+     "C": "Çekirdek adapter'ı doğrudan çağırırsa bağımlılık dışarı doğru döner; bu, mimarinin ters çevirmek istediği yöndür.",
+     "D": "Port yalnızca sözleşmedir; uygulamayı da içine almak sözleşme ile teknolojiyi yeniden birleştirir.",
+     "E": "Controller dışarıdan gelen istekleri karşılayan (driving) taraftır; dışarıya giden çağrılar ayrı bir (driven) adapter'da durur."
+    },
+    "tip": "Çekirdekteki bir dosya bir HTTP client, ORM ya da SDK paketini import ediyorsa sınır delinmiş demektir.",
+    "clues": [
+     "çekirdek, ödeme almak için `PaymentGateway` adlı bir interface tanımlıyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-14",
+   "n": 14,
+   "section": "se",
+   "level": 201,
+   "passage": null,
+   "stem": "Bir oyunda 4 karakter türü ve 5 silah türü var; her karakterin hareketi, her silahın saldırısı farklı davranıyor. Her karakter her silahı kullanabiliyor ve oyun sırasında silah değiştirebiliyor. Her kombinasyon için ayrı alt sınıf yazmak 20 sınıf gerektirir. Bunun yerine karakter bir `weapon` alanı tutup saldırıyı ona devrederse, `Character` ve `Weapon` soyut tipleri sayılmadan kaç somut sınıf gerekir?",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "20",
+    "D": "9",
+    "E": "24"
+   },
+   "answer": "D",
+   "tags": [
+    "se.oop"
+   ],
+   "explain": {
+    "short": "Karakterler ve silahlar ayrı eksenler olur: 4 karakter sınıfı + 5 silah sınıfı = 9.",
+    "why": "Kalıtımda iki bağımsız değişim ekseni çarpılır (4 × 5), composition'da ise toplanır (4 + 5). Karakter yalnızca `weapon.attack()` çağırır; silahı değiştirmek alana başka bir nesne atamaktır, yeni sınıf gerektirmez. Elif'in dolabında 4 ceket ve 5 pantolon varsa 20 hazır takım dikmesi gerekmez; parçaları istediği gibi eşleştirir.",
+    "others": {
+     "A": "Yalnızca karakterleri saymaktır; silahların saldırısı farklı davrandığı için her biri ayrı bir sınıf olarak gerekir.",
+     "B": "Yalnızca silahları saymaktır; karakterlerin hareketi de türe göre farklı olduğundan onlar da ayrı sınıflardır.",
+     "C": "Kalıtımlı çözümün sayısıdır; composition'ın kaldırdığı çarpım budur.",
+     "E": "Composition'ı kalıtıma ek bir katman sanıp 20 kombinasyon sınıfını korumak ve üstüne karakterleri eklemektir."
+    },
+    "tip": "Sınıf adlarında iki kavram yan yana birleşmeye başladıysa (`ArcherWithAxe`) iki ayrı eksen yakalamışsın demektir; birini alana taşı.",
+    "clues": [
+     "oyun sırasında silah değiştirebiliyor",
+     "saldırıyı ona devrederse"
+    ]
+   }
+  },
+  {
+   "id": "se-a-15",
+   "n": 15,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "John, eklenen eleman sayısını tutmak için hazır bir `Bag` sınıfından türeyen `CountingBag` yazıyor. Kod ne yazdırır ve sebebi nedir?",
+   "code": "class Bag:\n  add(x): items.append(x)\n  addAll(xs): for x in xs: this.add(x)\nclass CountingBag extends Bag:\n  count = 0\n  add(x): count += 1; super.add(x)\n  addAll(xs): count += len(xs); super.addAll(xs)\nb = new CountingBag(); b.addAll([1, 2, 3]); print(b.count)",
+   "options": {
+    "A": "6; üst sınıfın `addAll`'u her eleman için override edilen `add`'i çağırıyor",
+    "B": "3; `super.addAll` içindeki `this.add` her zaman üst sınıfın kendi `add`'ini çalıştırır",
+    "C": "0; `count` alanı üst sınıfın kodunda görünmediği için hiç artmaz",
+    "D": "3; `addAll` override edildiği için alt sınıfın `add`'i hiç çağrılmaz",
+    "E": "Sonsuz döngü; `add` ile `addAll` birbirini durmadan çağırır"
+   },
+   "answer": "A",
+   "tags": [
+    "se.oop"
+   ],
+   "explain": {
+    "short": "`count` önce `addAll`'da 3 artar, sonra üst sınıfın döngüsündeki her `this.add` alt sınıfın `add`'ine gidip 3 kez daha artırır: 6.",
+    "why": "`this` üst sınıfın kodunda da gerçek nesneyi, yani `CountingBag`'i gösterir; bu yüzden üst sınıfın içindeki `this.add` çağrısı override edilmiş sürüme gider. Alt sınıf, üst sınıfın `addAll`'unun içeride `add`'i kullandığını bilmeden doğru çalışamıyor; bu 'fragile base class' sorunudur. Üst sınıfın yazarı ileride `addAll`'u döngü olmadan yazarsa sayaç bu kez 3 çıkar ve alt sınıf kendi kodu değişmeden bozulur. Ayşe ustabaşının iş tarifini kendi notlarıyla genişletir ama ustabaşının tarifinin içinde kendi adımlarına atıf olduğunu bilmezse aynı işi iki kez sayar.",
+    "others": {
+     "B": "Bu, `super` çağrısının içinde `this`'in de üst sınıfa döndüğünü sanmaktır; `this` hep gerçek nesnedir ve virtual çağrılar ona göre çözülür.",
+     "C": "`count` alt sınıfın alanıdır ve alt sınıfın metotları onu artırır; üst sınıfın onu görmemesi artışı engellemez.",
+     "D": "`addAll`'u override etmek, `super.addAll` içindeki `add` çağrılarını kaldırmaz; o çağrılar yine alt sınıfın `add`'ine gider.",
+     "E": "`add` hiçbir yerde `addAll`'u çağırmaz; çağrı tek yönlüdür ve döngü sonlanır."
+    },
+    "tip": "Kendi yazmadığın bir sınıftan türeyip metot override ediyorsan onun iç çağrı düzenine bağlanırsın; sarmalayıp devretmek (composition) bu kırılganlığı kaldırır.",
+    "clues": [
+     "addAll(xs): for x in xs: this.add(x)"
+    ]
+   }
+  },
+  {
+   "id": "se-a-16",
+   "n": 16,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "Ortak bir `Device` interface'i `print`, `scan` ve `fax` metotlarını içeriyor. Yalnızca fiş yazdıran `ReceiptService` bu interface'e bağlı. `fax` metodunun imzası değişince `ReceiptService` de yeniden derlenip test edilip deploy edilmek zorunda kaldı. Bu bağımlılığı ortadan kaldıran düzeltme hangisidir?",
+   "options": {
+    "A": "Interface'i `Printer`, `Scanner`, `Fax` diye bölüp servisi yalnızca `Printer`'a bağlamak",
+    "B": "`Device`'ı uygulayan tek cihaz sınıfını print, scan ve fax için üç ayrı sınıfa bölmek",
+    "C": "`fax` için interface'te varsayılan (default) boş bir implementasyon tanımlamak",
+    "D": "`ReceiptService`'i `Device` yerine doğrudan somut cihaz sınıfına bağlamak",
+    "E": "`Device` interface'ini metotları aynı kalan bir abstract class'a çevirmek"
+   },
+   "answer": "A",
+   "tags": [
+    "se.solid"
+   ],
+   "explain": {
+    "short": "İstemci kullanmadığı metotlara bağlı olmamalı (ISP); `ReceiptService` yalnızca `print` içeren dar bir interface'e bağlanınca `fax` değişikliği ona ulaşmaz.",
+    "why": "Sorun cihaz sınıfının büyüklüğü değil, istemcinin baktığı interface'in geniş olmasıdır: `ReceiptService` `Device`'a bağlı olduğu sürece o tipteki her değişiklik ona da dokunur. Interface'leri istemcilerin ihtiyacına göre bölünce her istemci yalnızca kullandığı yüzeye bağımlı kalır; tek bir cihaz sınıfı üç interface'i birden uygulamaya devam edebilir. Can'ın restoran menüsünde yalnızca kahvaltı faslını bilmesi gerekiyorsa akşam yemeği fiyatları değişti diye ona yeni menü bastırılmaz.",
+    "others": {
+     "B": "Uygulama tarafını bölmek bir SRP düzenlemesidir; `ReceiptService` hâlâ üç metodu birden içeren `Device`'a bağlı kaldıkça sorun sürer.",
+     "C": "Default implementasyon uygulayanların işini kolaylaştırır ama `fax`'ın imzası yine `Device`'ın parçasıdır ve istemci ona bağlı kalır.",
+     "D": "Somut sınıfa bağlanmak bağımlılığı genişletir; artık sınıfın tüm public yüzeyi ve iç değişiklikleri de istemciyi etkiler.",
+     "E": "Abstract class'a çevirmek tipin türünü değiştirir, içeriğini değil; geniş yüzey ve bağımlılık aynen kalır."
+    },
+    "tip": "Interface'i uygulayan sınıfa göre değil, onu kullanan istemciye göre adlandır ve boyutlandır.",
+    "clues": [
+     "Yalnızca fiş yazdıran `ReceiptService`"
+    ]
+   }
+  },
+  {
+   "id": "se-a-17",
+   "n": 17,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir projede ayarlar her yerden `ConfigManager.getInstance()` ile okunup yazılıyor (Singleton). Testler tek tek çalıştırılınca geçiyor, ama hepsi birlikte çalışınca çalışma sırasına bağlı olarak bazıları kırılıyor. En olası sebep nedir?",
+   "options": {
+    "A": "`getInstance()`'ın her çağrıda yeni bir nesne üretip önceki ayarları kaybetmesi",
+    "B": "Ayar dosyasının her testte diskten yeniden okunup testleri yavaşlatması",
+    "C": "Bir testin değiştirdiği ayarın aynı örnekte kalıp sonraki testlere taşınması",
+    "D": "Örnek lazy oluşturulduğu için ilk testte henüz hazır olmaması",
+    "E": "`getInstance()` static olduğu için derleyicinin dönüş değerini önbelleğe alması"
+   },
+   "answer": "C",
+   "tags": [
+    "se.patterns"
+   ],
+   "explain": {
+    "short": "Singleton process boyunca tek örnek olduğu için bir testte yapılan değişiklik temizlenmeden sonraki testlere sızar; sonuç sıraya bağlı olur.",
+    "why": "Testler aynı process'te çalışır ve Singleton'ın tek örneği hepsi tarafından paylaşılır; bu, aslında gizli bir global değişkendir. Bir test `timeout`'u 1 yapıp geri almazsa ondan sonra çalışan test beklemediği bir ayarla karşılaşır, tek başına çalıştırıldığında ise sorun görünmez. Ofiste ortak kullanılan bir toplantı odasında biri beyaz tahtayı silmeden çıkarsa sonraki ekip notları kendi toplantısınınmış gibi okur.",
+    "others": {
+     "A": "Singleton tam tersini yapar: her çağrıda aynı örneği döndürür; sorun da bu paylaşımdan doğar.",
+     "B": "Yavaşlık testleri uzatır ama sıraya bağlı olarak sonuçlarını değiştirmez.",
+     "D": "Lazy oluşturma ilk çağrıda nesneyi kurar; ilk test de ona hazır bir örnek olarak ulaşır.",
+     "E": "Derleyici metodun dönüş değerini önbelleğe almaz; aynı nesnenin dönmesi Singleton'ın kendi tasarımıdır."
+    },
+    "tip": "Testlerin sırayla değişen sonuç veriyorsa önce paylaşılan durumu ara: Singleton, static alan, ortak veritabanı ya da dosya.",
+    "clues": [
+     "sırasına bağlı olarak",
+     "okunup yazılıyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-18",
+   "n": 18,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir monolith'teki istek akışı dört microservice'e bölünüyor ve her istek S1 → S2 → S3 → S4 zinciriyle senkron işleniyor; dördünün de başarılı olması gerekiyor. Her servisin birbirinden bağımsız olarak %99,9 erişilebilir olduğunu, retry ve fallback olmadığını varsayın. Akışın bütün olarak erişilebilirliği yaklaşık kaçtır?",
+   "options": {
+    "A": "%99,99",
+    "B": "%99,6",
+    "C": "%99,9",
+    "D": "%96,0",
+    "E": "%99,7"
+   },
+   "answer": "B",
+   "tags": [
+    "se.architecture"
+   ],
+   "explain": {
+    "short": "Bağımsız ve hepsi gereken parçaların erişilebilirlikleri çarpılır: 0,999⁴ ≈ 0,996, yani yaklaşık %99,6.",
+    "why": "İsteğin başarılı olması için dört servisin aynı anda ayakta olması gerekir; bağımsız olayların birlikte gerçekleşme olasılığı çarpımdır. Kayıplar kabaca toplanır: dört kez %0,1, toplam yaklaşık %0,4. Monolith'te tek bir process'in içindeki fonksiyon çağrısı olan adımlar, ağ üzerinden senkron çağrılara dönünce her biri ayrı bir arıza noktası olur. Mehmet'in sabah treni, aktarma otobüsü, vapuru ve servisi ayrı ayrı çok dakik olsa da dördüne birden yetişmek zorundaysa geç kalma ihtimali hepsinin toplamına yaklaşır.",
+    "others": {
+     "A": "Servis sayısı arttıkça sistemin daha dayanıklı olduğunu sanmaktır; bu yalnızca yedekli (biri yeterli) yapılarda geçerlidir, zincirde değil.",
+     "C": "Zincirin erişilebilirliğini tek bir servisinkine eşit saymaktır; her halka kendi kaybını ekler.",
+     "D": "%0,1'lik kaybı %1 okuyup dört kez toplamaktır; bir basamak kayması.",
+     "E": "Yalnızca S2, S3 ve S4'e yapılan üç ağ çağrısını sayıp S1'in kendi arızasını unutmaktır."
+    },
+    "tip": "Senkron çağrı zincirini uzatmadan önce hesapla; zincirde gerçekten senkron olması gerekmeyen adımları kuyrukla ayırmak bu çarpımı kırar.",
+    "clues": [
+     "dördünün de başarılı olması gerekiyor",
+     "retry ve fallback olmadığını"
+    ]
+   }
+  },
+  {
+   "id": "se-a-19",
+   "n": 19,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir sigorta uygulamasında poliçe türüne göre (`kasko`, `konut`, `sağlık`) davranan `switch` blokları prim hesabı, PDF şablonu, iptal kuralı gibi altı farklı yerde tekrar ediyor. Yeni bir poliçe türü eklendiğinde altı yerin hepsi bulunup değiştirilmeli ve neredeyse her seferinde biri unutuluyor. Sorunun kökü ve uygun düzeltme hangisidir?",
+   "options": {
+    "A": "SRP ihlali; her `switch` bloğunu ayrı bir yardımcı fonksiyona taşımak",
+    "B": "OCP ihlali; her türün davranışını kendi sınıfına taşıyıp polymorphism ile çağırmak",
+    "C": "ISP ihlali; poliçe interface'ini prim, PDF ve iptal için üç parçaya bölmek",
+    "D": "LSP ihlali; bütün türleri tek bir sınıfta birleştirip bir tür bayrağıyla ayırmak",
+    "E": "DRY ihlali; altı `switch`'i tek bir `switch` altında toplayıp işi parametreyle seçmek"
+   },
+   "answer": "B",
+   "tags": [
+    "se.solid",
+    "se.oop"
+   ],
+   "explain": {
+    "short": "Yeni bir tür eklemek mevcut kodu altı yerde değiştirmeyi gerektiriyor (OCP ihlali); davranışı türün kendi sınıfına taşımak bunu tek bir yeni sınıfa indirir.",
+    "why": "Her tür `Policy` gibi bir tipin alt sınıfı olup `premium()`, `pdfTemplate()`, `cancelRule()` metotlarını kendisi uygularsa çağıran kod yalnızca `policy.premium()` der ve türü sormaz. Yeni tür eklemek yeni bir sınıf yazmak olur; derleyici eksik bir metodu da hemen hatırlatır, unutulan yer kalmaz. Bir müzede her eserin yanında kendi açıklama kartı durursa yeni eser gelince altı ayrı broşürü güncellemek gerekmez.",
+    "others": {
+     "A": "`switch`'leri başka fonksiyonlara taşımak yerlerini değiştirir ama sayısını değiştirmez; yeni tür yine altı yere dokunur.",
+     "C": "Sorun istemcilerin geniş bir interface'e bağlı olması değil, tür ayrımının altı yere dağılmasıdır; interface'i bölmek her yerdeki `switch`'i yerinde bırakır.",
+     "D": "Bayrakla ayırmak `switch`'leri çoğaltır; ayrıca LSP alt tiplerin yerine geçebilmesiyle ilgilidir, burada sorun o değil.",
+     "E": "Tek dev `switch` ilgisiz işleri birbirine bağlar ve her yeni tür yine o bloğa ve her iş dalına dokunur."
+    },
+    "tip": "Aynı tür ayrımını yapan ikinci `switch`'i yazdığın an polymorphism'e geçmenin işaretidir; tek bir yerde (ör. factory'de) kalan `switch` ise sorun değildir.",
+    "clues": [
+     "altı farklı yerde tekrar ediyor",
+     "neredeyse her seferinde biri unutuluyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-20",
+   "n": 20,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "Katmanlı bir uygulamada domain sınıfları (ör. `Invoice`) doğrudan ORM'in entity taban sınıfından türüyor ve ORM anotasyonlarını taşıyor. Ekip ORM kütüphanesini değiştirmeye karar verince iş kurallarının bulunduğu yüzlerce dosyaya dokunmak gerekti; ayrıca domain testleri veritabanı olmadan çalışmıyor. Bu iki sorunun ortak sebebi nedir?",
+   "options": {
+    "A": "Domain sınıflarında fazla iş kuralı olması; kurallar servis katmanına taşınmalıydı",
+    "B": "ORM'in lazy loading kullanması; eager loading'e geçmek ikisini de çözer",
+    "C": "Bağımlılığın domain'den altyapıya doğru olması; domain altyapıyı tanımamalıydı",
+    "D": "Uygulamanın monolith olması; ORM ayrı bir microservice'e taşınmalıydı",
+    "E": "Test framework'ünün mock desteğinin zayıf olması; daha güçlü bir araç seçilmeli"
+   },
+   "answer": "C",
+   "tags": [
+    "se.architecture",
+    "se.solid"
+   ],
+   "explain": {
+    "short": "İş kuralları altyapıya (ORM) bağımlı olduğu için altyapı değişince kurallar da değişiyor ve kurallar altyapı olmadan çalışamıyor.",
+    "why": "Dependency Inversion'a göre iş kuralları gibi üst seviye kod, ORM gibi ayrıntılara bağlı olmamalıdır; ayrıntı, çekirdeğin tanımladığı interface'lere uymalıdır. Domain sınıfları sade nesneler olur, kalıcılık ise onları kendi tablolarına eşleyen ayrı bir altyapı kodunda yapılırsa ORM değişikliği yalnızca o kodu etkiler. Hexagonal ve clean architecture bu yönü kuralın merkezine koyar. John'un tarif defteri belirli bir fırın markasının düğmelerine göre yazılırsa fırın değişince bütün tarifleri yeniden yazar; tarif '180 derece, 20 dakika' derse yalnızca fırının ayarı değişir.",
+    "others": {
+     "A": "Kuralları servislere taşımak 'anemic domain' üretir ama sorunu çözmez; servisler de ORM'e bağlıysa aynı bağımlılık sürer.",
+     "B": "Yükleme stratejisi performans konusudur; domain'in ORM'e bağımlı olmasını değiştirmez.",
+     "D": "Monolith içinde de bağımlılık yönü doğru kurulabilir; ORM'i ağın öbür ucuna taşımak bağımlılığı kaldırmaz, yalnızca uzatır.",
+     "E": "Mock aracı bir belirtiyi hafifletebilir; domain'in ORM taban sınıfından türemesini ve ORM değişikliğinin maliyetini çözmez."
+    },
+    "tip": "Domain sınıflarının import listesinde framework adı görmüyorsan doğru yoldasın.",
+    "clues": [
+     "doğrudan ORM'in entity taban sınıfından türüyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-21",
+   "n": 21,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "İki durum var. (1) Bir video işleme kütüphanesi codec, buffer, muxer gibi 14 sınıf sunuyor; ekibin tek ihtiyacı 'bu dosyayı MP4'e çevir'. (2) Mevcut kodun tamamı `Notifier.send(message)` çağırıyor; yeni SMS sağlayıcısının kütüphanesi ise `dispatch(payload, options)` bekliyor ve kütüphane değiştirilemiyor. Hangi eşleştirme doğrudur?",
+   "options": {
+    "A": "(1) Adapter, (2) Facade",
+    "B": "(1) Facade, (2) Decorator",
+    "C": "(1) Adapter, (2) Adapter",
+    "D": "(1) Builder, (2) Adapter",
+    "E": "(1) Facade, (2) Adapter"
+   },
+   "answer": "E",
+   "tags": [
+    "se.patterns"
+   ],
+   "explain": {
+    "short": "Karmaşık bir alt sistemi tek sade girişle kullanmak Facade, var olan bir arayüzü kodun beklediği arayüze çevirmek Adapter'dır.",
+    "why": "Birinci durumda uyulması gereken hazır bir arayüz yok; amaç 14 sınıfı tek bir `convertToMp4(file)` arkasına saklamak, bu Facade'dır. İkinci durumda kod zaten `Notifier.send` arayüzünü bekliyor; `Notifier`'ı uygulayıp çağrıyı `dispatch`'e çeviren sınıf Adapter'dır. Facade bir otelin resepsiyonudur, onlarca birimi tek masada toplar; Adapter ise Priya'nın yurt dışında kullandığı priz dönüştürücüdür, var olan fişi var olan prize uydurur.",
+    "others": {
+     "A": "İkisinin amacı yer değiştirmiştir: beklenen bir arayüze uydurma işi ikinci durumda, sadeleştirme işi birinci durumdadır.",
+     "B": "Decorator aynı arayüzü koruyup davranış ekler; burada arayüzün kendisi farklı ve çevrilmesi gerekiyor.",
+     "C": "Birinci durumda kodun uyması beklenen hazır bir hedef arayüz yoktur; asıl iş çok sınıfı sadeleştirmektir.",
+     "D": "Builder bir nesneyi adım adım kurar; kütüphanenin karmaşık kullanımını tek bir işlem arkasına saklamaz."
+    },
+    "tip": "Ayırt etmek için sor: 'Uymam gereken bir arayüz zaten var mı?' Varsa Adapter, yoksa ve amaç sadeleştirmekse Facade.",
+    "clues": [
+     "ekibin tek ihtiyacı",
+     "Mevcut kodun tamamı `Notifier.send(message)` çağırıyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-22",
+   "n": 22,
+   "section": "se",
+   "level": 301,
+   "passage": null,
+   "stem": "Bir kod tabanında 40 farklı yerde `order.getCustomer().getAddress().getCity()` zinciri bulunuyor. `Address` sınıfı şehir bilgisini yeni bir `location` nesnesinin içine taşıyacak şekilde değişince 40 yerin hepsi kırıldı. Sorunun kökü nedir?",
+   "options": {
+    "A": "Çağıranların, nesnelerin birkaç seviye derindeki iç yapısına bağımlı olması",
+    "B": "Getter kullanılması; alanlar public olsaydı değişiklik kimseyi kırmazdı",
+    "C": "`Address`'in `Customer`'dan türetilmemiş, ayrı bir sınıf olarak yazılması",
+    "D": "Uzun metot zincirlerinin çalışma zamanında yavaş ve hataya açık olması",
+    "E": "`Address`'in değiştirilmesi; kullanımdaki sınıfların alanlarına hiç dokunulmamalı"
+   },
+   "answer": "A",
+   "tags": [
+    "se.oop"
+   ],
+   "explain": {
+    "short": "Her çağıran `Order`'ın içinden geçip `Address`'in yapısını bildiği için bu yapıdaki değişiklik 40 yere yayıldı.",
+    "why": "Law of Demeter 'yalnızca yakın arkadaşlarınla konuş' der: bir nesne kendi alanlarına ve parametrelerine çağrı yapar, onların içinden geçip daha derine uzanmaz. `order.shippingCity()` gibi bir metot olsaydı `Address`'in iç düzeni değişince yalnızca o metot güncellenirdi. Emre bir şirkette fatura sorduğunda muhasebe müdürüne gider; müdürün masasındaki dosyaların hangi çekmecede olduğunu bilmek zorunda kalmaz.",
+    "others": {
+     "B": "Public alanlar iç yapıya bağımlılığı artırır; getter ya da alan fark etmez, çağıran yine zincirin her halkasını tanır.",
+     "C": "Adres bir müşteri türü değildir; kalıtım burada yanlış bir ilişki kurar ve bağımlılığı kaldırmaz.",
+     "D": "Kırılma performanstan değil yapısal bağımlılıktan doğdu; zincirin hızı sorunla ilgisizdir.",
+     "E": "Sınıfların değişmesi kaçınılmazdır; hedef değişikliği yasaklamak değil, etkisini sınıfın içinde tutmaktır."
+    },
+    "tip": "Bir satırda üçten fazla nokta görüyorsan ilk nesneye 'bunu benim için sen yap' diyen bir metot eklemeyi düşün (tell, don't ask).",
+    "clues": [
+     "order.getCustomer().getAddress().getCity()",
+     "40 yerin hepsi kırıldı"
+    ]
+   }
+  },
+  {
+   "id": "se-a-23",
+   "n": 23,
+   "section": "se",
+   "level": 401,
+   "passage": null,
+   "stem": "Beş geliştiricili bir ekip yeni bir randevu yönetimi ürününe başlıyor. Ayrı bir operasyon ya da DevOps kişisi yok ve ilk yıl beklenen yük günde birkaç bin istek. Randevu, faturalama ve bildirim alanlarının sınırları müşteri görüşmelerine göre neredeyse her hafta değişiyor. Yönetim, ekip büyüyünce bazı parçaların ileride ayrı servis olabileceğini söylüyor. Başlangıç için en uygun mimari karar hangisidir?",
+   "options": {
+    "A": "Her alan için ayrı microservice ve ayrı veritabanı; ileride bölmekle uğraşmamak için",
+    "B": "Her endpoint'i ayrı bir serverless function olarak yazmak; ölçek kendiliğinden gelsin",
+    "C": "Tek deploy edilen, modülleri yalnızca tanımlı interface'lerle konuşan bir monolith",
+    "D": "Microservice'ler kurup tek bir ortak veritabanı kullanmak; esneklik ve sadelik birlikte",
+    "E": "Modül ayrımı yapmadan tek bir monolith; sınırlar değiştiği için yapı kurmaya değmez"
+   },
+   "answer": "C",
+   "tags": [
+    "se.architecture"
+   ],
+   "explain": {
+    "short": "Küçük ekip, düşük yük ve haftalık değişen sınırlar modular monolith'i gösterir; net modül sınırları da ileride ayırmayı mümkün kılar.",
+    "why": "Sınırlar her hafta değişirken onları ağ çağrıları, ayrı veritabanları ve ayrı pipeline'larla sabitlemek her yeniden çizimi pahalı bir göç işine çevirir; operasyon kişisi olmayan beş kişilik ekip bu yükü taşıyamaz, birkaç bin istek de ölçek gerekçesi oluşturmaz. Tek deploy'luk monolith içinde modüllerin yalnızca açık interface'lerle konuşması, sınır değişince kodu taşımayı ucuz tutar. Sınırlar oturup ekip büyüdüğünde, iyi ayrılmış bir modül en az acıyla ayrı servise çıkarılabilir. Yeni açılan bir kafe önce tek mutfakta bölümler kurar; menü oturmadan her bölüm için ayrı dükkân kiralamaz.",
+    "others": {
+     "A": "Microservice'ler ancak sınırlar oturduğunda değer üretir; değişen sınırlarla her hafta servisler arası sözleşme ve veri göçü gerekir.",
+     "B": "Ölçek ihtiyacı yokken çok sayıda function dağıtık sistemin bütün karmaşıklığını getirir ve iş kurallarını parçalar.",
+     "D": "Ortak veritabanı servisleri şema üzerinden birbirine bağlar; hem dağıtık sistemin hem de monolith'in maliyetini birlikte öder.",
+     "E": "Sınırların değişmesi yapıyı gereksiz kılmaz; modülsüz monolith zamanla her şeyin her şeye bağlı olduğu bir yumağa dönüşür ve ileride ayırmayı imkânsızlaştırır."
+    },
+    "tip": "Microservice önce bir organizasyon ve operasyon kararıdır; servis sınırını çizmeden önce o sınırın monolith içinde aylarca değişmeden durduğunu gör.",
+    "clues": [
+     "Beş geliştiricili",
+     "Ayrı bir operasyon ya da DevOps kişisi yok",
+     "neredeyse her hafta değişiyor"
+    ]
+   }
+  },
+  {
+   "id": "se-a-24",
+   "n": 24,
+   "section": "se",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir ödeme ekibi üç sağlayıcının (Kuzey, Güney, Doğu) SDK istemcilerini kendi `PaymentClient` interface'i arkasında kullanıyor. SDK sınıfları değiştirilemiyor ve kalıtıma kapalı. Şimdi retry, loglama ve metrik davranışları sağlayıcıya göre farklı birleşimlerle eklenecek: Kuzey'de üçü birden, Güney'de yalnızca loglama, Doğu'da retry ve metrik. Birleşimler yapılandırmayla, kod değişmeden değiştirilebilmeli. En uygun yaklaşım hangisidir?",
+   "options": {
+    "A": "Her birleşim için `PaymentClient`'ı uygulayan ayrı bir sınıf yazmak (`RetryLoggingClient` gibi)",
+    "B": "Üç davranışı bir taban sınıfa koyup sağlayıcı sınıflarını Template Method ile ondan türetmek",
+    "C": "Her davranışı, başka bir `PaymentClient`'ı sarıp kendisi de onu uygulayan bir Decorator yapmak",
+    "D": "Bütün davranışları bir Singleton `PaymentManager`'da toplayıp bayraklarla açıp kapatmak",
+    "E": "Her SDK için ayrı bir Adapter yazıp retry, loglama ve metrik kodunu her adapter'ın içine kopyalamak"
+   },
+   "answer": "C",
+   "tags": [
+    "se.patterns"
+   ],
+   "explain": {
+    "short": "Aynı interface'i koruyup davranışları istenen sırayla üst üste sarmak Decorator'dır; yapılandırma yalnızca hangi sarmalayıcıların dizileceğini seçer.",
+    "why": "`RetryClient`, `LoggingClient` ve `MetricsClient` her biri bir `PaymentClient` alır ve aynı interface'i uygular; Kuzey için `Retry(Logging(Metrics(kuzey)))`, Güney için `Logging(guney)` kurulur. Üç davranış üç sınıf olarak kalır, birleşim sayısı arttıkça sınıf sayısı artmaz ve SDK'lara hiç dokunulmaz. Can kahvesini sırayla süt, şurup ve krema ekleterek sipariş eder; kafe her olası karışım için ayrı bir ürün tanımlamaz.",
+    "others": {
+     "A": "Davranış birleşimlerini sınıfa dökmek sayıyı katlar; üç davranıştan yedi birleşim, her yeni davranışla iki katı sınıf demektir ve yapılandırmayla seçilemez.",
+     "B": "SDK sınıfları kalıtıma kapalı; ayrıca Template Method birleşimleri sınıf yapısına sabitler, çalışma anındaki yapılandırmaya bırakmaz.",
+     "D": "Bayraklarla dolu tek bir merkez sınıf her yeni davranışta büyür ve sağlayıcıya özgü birleşimleri iç içe `if`'lerle yönetmek zorunda kalır.",
+     "E": "Adapter arayüz farkını çözer ama davranışları her adapter'a kopyalamak tekrar üretir ve birleşimi yine kod değişikliğine bağlar."
+    },
+    "tip": "Retry, cache, loglama, rate limit gibi çapraz kesen davranışları çağrının etrafına eklemen gerekiyorsa önce bir sarmalayıcı zinciri düşün; HTTP middleware'leri de aynı fikirdir.",
+    "clues": [
+     "kalıtıma kapalı",
+     "farklı birleşimlerle",
+     "yapılandırmayla, kod değişmeden"
+    ]
+   }
+  },
+  {
+   "id": "se-a-25",
+   "n": 25,
+   "section": "se",
+   "level": 401,
+   "passage": null,
+   "stem": "2.000 satırlık `PayrollReport` sınıfı hem vergi kesintisini hesaplıyor hem de raporun PDF düzenini üretiyor. Vergi kurallarını finans ekibi ayda bir, PDF düzenini insan kaynakları her hafta değiştirtiyor. Geçen ay bir PDF düzeni değişikliği, iki işin ortak kullandığı bir yuvarlama yardımcısını değiştirdiği için vergi tutarlarını bozdu. Ekip altı kişi ve uygulama tek parça deploy ediliyor; bu yapı değişmeyecek. Hatanın kök nedenini gideren karar hangisidir?",
+   "options": {
+    "A": "Sınıfa daha çok unit test yazıp yapısını olduğu gibi korumak",
+    "B": "Vergi hesabını ve PDF düzenini ayrı microservice'lere taşımak",
+    "C": "Sınıfı her metot için ayrı bir sınıfa bölüp onlarca küçük sınıf hâline getirmek",
+    "D": "PDF değişikliklerini yalnızca ayda bir, vergiyle aynı sürümde yayınlamak",
+    "E": "Vergi hesabını ve PDF düzenini, yardımcılarıyla birlikte ayrı sınıflara ayırmak"
+   },
+   "answer": "E",
+   "tags": [
+    "se.solid"
+   ],
+   "explain": {
+    "short": "İki farklı paydaşın sebebiyle değişen iki iş aynı sınıfta ve ortak yardımcıda birleşmiş; onları ayırmak birinin değişikliğinin ötekine sızmasını önler.",
+    "why": "Hata, PDF için yapılan bir değişikliğin vergi hesabının da dayandığı koda dokunmasından doğdu; bu SRP'nin tarif ettiği durumdur: bir sınıf birden fazla aktörün isteğiyle değişiyor. Vergi hesabı kendi yuvarlama kuralıyla, PDF düzeni kendi biçimlendirme kodlarıyla ayrı sınıflarda durursa insan kaynaklarının isteği vergi koduna ulaşamaz. Bu ayrım tek deploy'luk yapı içinde yapılabilir; dağıtım biçimine dokunmak gerekmez. Bir binada su ve elektrik tesisatı aynı borudan geçerse tesisatçı Ahmet'in işi elektriği de keser; ayrı kanallar bu kazayı imkânsız kılar.",
+    "others": {
+     "A": "Testler bir sonraki kırılmayı yakalamaya yardım eder ama iki işi aynı koda bağlayan yapıyı değiştirmez; kök neden yerinde kalır.",
+     "B": "Ayrı servis bu ayrımı sağlar ama verilen kısıta aykırıdır; ayrıca aynı ayrım sınıf düzeyinde çok daha ucuza yapılır.",
+     "C": "Metot başına sınıf, SRP'yi satır sayısıyla karıştırmaktır; aynı sebeple değişen kodu dağıtır ve ortak yardımcı sorununu çözmez.",
+     "D": "Sürüm takvimini birleştirmek değişiklikleri seyreltir ama bir değişikliğin ötekini bozmasını engellemez; üstelik insan kaynaklarını bekletir."
+    },
+    "tip": "İki ekibin talepleri aynı dosyada sürekli merge conflict üretiyorsa o dosyayı ekiplerin sınırına göre bölmenin zamanı gelmiştir.",
+    "clues": [
+     "finans ekibi ayda bir, PDF düzenini insan kaynakları her hafta",
+     "ortak kullandığı bir yuvarlama yardımcısını"
+    ]
+   }
+  },
+  {
+   "id": "se-a-26",
+   "n": 26,
+   "section": "se",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir kargo şirketinin fiyat hesaplama kuralları bugün REST controller'larının içinde yazılı. Önümüzdeki çeyrekte aynı kuralların gece çalışan bir CSV toplu fiyatlama job'unda da kullanılması ve veritabanının başka bir ürüne taşınması gerekiyor. Kuralların iki yerde kopyalanması tutarsızlık riski yüzünden kabul edilmiyor ve kuralların veritabanı olmadan hızlıca test edilebilmesi isteniyor. En uygun yapı hangisidir?",
+   "options": {
+    "A": "Kuralları port'lar tanımlayan bir çekirdeğe almak; REST, CSV job'u ve veritabanı birer adapter olur",
+    "B": "CSV job'unun kurallara ulaşmak için mevcut REST endpoint'lerini HTTP üzerinden satır satır çağırması",
+    "C": "Kuralları veritabanında stored procedure olarak yazıp REST'in ve CSV job'unun onu çağırması",
+    "D": "Kuralları controller'dan CSV job'una kopyalayıp iki kopyayı ortak testlerle eşit tutmak",
+    "E": "Kuralları veritabanına doğrudan erişen static metotlarla ortak bir `PricingUtils` sınıfına taşımak"
+   },
+   "answer": "A",
+   "tags": [
+    "se.architecture"
+   ],
+   "explain": {
+    "short": "Hexagonal yapı kuralları tek bir çekirdekte toplar; iki giriş noktası ve değişecek veritabanı çekirdeğe dokunmadan takılıp çıkarılan adapter'lar olur.",
+    "why": "Çekirdek 'fiyatı hesapla' işini sunar ve ihtiyaç duyduğu veriyi kendi tanımladığı bir repository port'u üzerinden ister. REST controller'ı ve CSV job'u bu çekirdeği çağıran iki giriş adapter'ıdır, böylece kurallar tek yerde kalır. Veritabanı göçü yalnızca repository adapter'ını değiştirir, testlerde ise bu port bellek içi sahte bir uygulamayla doldurulur. Bir mutfakta yemeği aşçı pişirir; garsonla gelen sipariş de paket servisten gelen sipariş de aynı aşçıya gider ve tedarikçi değişince tarif değişmez.",
+    "others": {
+     "B": "Tekrarı önler ama kuralları yine controller'a ve veritabanına bağlı bırakır; ne veritabanı göçünü kolaylaştırır ne de veritabanısız test sağlar, gecelik job'u da ağ çağrılarıyla yavaşlatır.",
+     "C": "Kuralları tam da değişecek olan veritabanı ürününe gömmek, taşımayı en zor hâle getirir ve veritabanısız testi imkânsız kılar.",
+     "D": "Kısıtlar kopyalamayı açıkça reddediyor; ortak testler iki kopyanın ayrışmasını ancak geç fark eder.",
+     "E": "Tek yere toplamak tekrarı çözer ama static metotlar veritabanına doğrudan bağlı kaldıkça test ve göç sorunu sürer."
+    },
+    "tip": "Aynı iş kuralının ikinci bir giriş noktası (API, job, kuyruk tüketicisi) kazandığı an, kuralı çekirdeğe çekmenin en ucuz zamanıdır.",
+    "clues": [
+     "REST controller'larının içinde yazılı",
+     "veritabanı olmadan hızlıca test",
+     "iki yerde kopyalanması"
+    ]
+   }
+  },
+  {
+   "id": "se-a-27",
+   "n": 27,
+   "section": "se",
+   "level": 401,
+   "passage": null,
+   "stem": "Bir sepet servisinde `Money` sınıfı (`amount`, `currency`) üzerindeki `add` metodu nesnenin kendi `amount` alanını değiştiriyor. Kampanya modülü, ücretsiz kargo sınırını tutan tek bir `Money` nesnesini referans olarak birçok sepete veriyor. Bir gün bir sepette yapılan `add` çağrısının ardından ücretsiz kargo sınırı bütün kullanıcılar için değişti. `Money` yüzlerce yerde kullanılıyor ve bu türden hataların bir daha yaşanmaması isteniyor. En uygun karar hangisidir?",
+   "options": {
+    "A": "`Money`'yi immutable bir value object yapmak; `add` yeni bir nesne döndürür",
+    "B": "Sınırı tutan değişkeni `final` ya da `const` olarak işaretlemek",
+    "C": "`Money` nesnesini her kullanımda kopyalamayı zorunlu bir kod inceleme kuralı yapmak",
+    "D": "`amount` alanını private yapıp değişikliği `setAmount` metoduna taşımak",
+    "E": "`Money`'yi Singleton yapıp bütün tutarları tek bir yerden yönetmek"
+   },
+   "answer": "A",
+   "tags": [
+    "se.oop"
+   ],
+   "explain": {
+    "short": "Değişmeyen bir değer nesnesi paylaşılsa bile kimse onu bozamaz; `add` yeni nesne döndürdüğü için paylaşılan sınır olduğu gibi kalır.",
+    "why": "Hata, aynı nesneyi gösteren birçok referanstan birinin nesneyi yerinde değiştirmesinden (aliasing) doğdu. Para gibi değerler kimliği olan varlıklar değil, değerdir; 100 TL'nin 'kendisi' değişmez, toplama yeni bir tutar üretir. `Money` immutable olunca bu hata sınıfı derleme ve tasarım düzeyinde ortadan kalkar, kimsenin dikkatine bağlı olmaz. Mağaza vitrinindeki fiyat etiketini müşteri Can kendi sepetine göre değiştiremez; kendi fişine yeni bir toplam yazılır.",
+    "others": {
+     "B": "`final` yalnızca değişkenin başka nesneye bağlanmasını engeller; gösterdiği nesnenin içi yine `add` ile değişebilir.",
+     "C": "Kopyalama kuralı insanların her seferinde hatırlamasına dayanır; yüzlerce kullanım noktasında biri mutlaka unutulur.",
+     "D": "Setter'a taşımak değişikliği metoda alır ama nesne yine değiştirilebilir kalır; paylaşılan nesneyi bozma yolu açık durur.",
+     "E": "Tek örnek bütün tutarları aynı nesnede toplar; paylaşım sorununu çözmez, tersine her kullanımı aynı duruma bağlar."
+    },
+    "tip": "Tarih, para, koordinat gibi 'değer' gibi davranan tipleri baştan immutable tasarla; paylaşmak o zaman güvenli ve bedava olur.",
+    "clues": [
+     "nesnenin kendi `amount` alanını değiştiriyor",
+     "referans olarak birçok sepete"
+    ]
+   }
+  },
+  {
+   "id": "se-a-28",
+   "n": 28,
+   "section": "se",
+   "level": 401,
+   "passage": null,
+   "stem": "15 yıllık bir sigorta monolith'i yeni bir yapıya taşınacak. İş tarafı yeni özellik akışının durmasını kabul etmiyor; daha önceki 'sıfırdan yeniden yazalım' girişimi iki yıl sonra yarıda bırakılmış. Monolith'e bütün istekler HTTP üzerinden geliyor ve en sık değişen modül hasar ihbarı. En uygun geçiş stratejisi hangisidir?",
+   "options": {
+    "A": "Paralel bir ekiple sistemi sıfırdan yazıp hazır olunca tek seferde geçmek",
+    "B": "Önce bütün veritabanını yeni şemaya taşıyıp uygulamayı sonra ele almak",
+    "C": "Önüne yönlendirme katmanı koyup hasar ihbarından başlayarak uç noktaları tek tek taşımak",
+    "D": "Yeni özellik geliştirmeyi altı ay durdurup monolith'i baştan refactor etmek",
+    "E": "Monolith'in her modülünü aynı anda ayrı bir microservice'e bölüp hepsini birlikte yayına almak"
+   },
+   "answer": "C",
+   "tags": [
+    "se.architecture",
+    "se.patterns"
+   ],
+   "explain": {
+    "short": "Strangler fig yaklaşımı: bir yönlendirme katmanı arkasında işlevleri tek tek yeni yapıya alıp eskisini zamanla söndürmek, özellik akışını durdurmadan riski küçük parçalara böler.",
+    "why": "Bütün istekler HTTP'den geldiği için önlerine bir proxy ya da API gateway koymak kolaydır; başta her şey monolith'e gider, hasar ihbarı yeni yapıda hazır olunca yalnızca o yollar yeni koda yönlendirilir. Her adım tek başına yayına alınır, sorun çıkarsa yönlendirme geri çevrilir ve iş tarafı yeni özellik almaya devam eder. En sık değişen modülle başlamak, yeni yapının faydasını en erken orada gösterir. Elif evini boşaltmadan oda oda tadilat yaptırır; bir oda bitince eşyalarını oraya taşır, ev hiç kullanılmaz hâle gelmez.",
+    "others": {
+     "A": "Tek seferlik yeniden yazım, daha önce iki yılda başarısız olan yaklaşımın aynısıdır; o sürede eski sistem de değişmeye devam eder ve iki sistem birbirinden uzaklaşır.",
+     "B": "Veritabanını önce taşımak, eski uygulamanın tamamını aynı anda yeni şemaya uyarlamayı gerektirir; en riskli parçayı en başa ve tek seferde koyar.",
+     "D": "Kısıtlar özellik akışının durmasını açıkça reddediyor; ayrıca yerinde büyük refactor da tek seferlik riskin bir başka biçimidir.",
+     "E": "Her şeyi aynı anda bölmek, adı microservice olan bir big-bang geçiştir; geri dönüş yolu olmadan en büyük riski tek güne toplar."
+    },
+    "tip": "Eski bir sistemi taşırken her adımın sonunda 'şu an yayındayız ve geri dönebiliriz' diyebilmelisin; diyemiyorsan adım fazla büyüktür.",
+    "clues": [
+     "yeni özellik akışının durmasını kabul etmiyor",
+     "bütün istekler HTTP üzerinden geliyor",
+     "en sık değişen modül hasar ihbarı"
+    ]
+   }
+  }
+ ]
+}

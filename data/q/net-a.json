@@ -1,0 +1,711 @@
+{
+  "id": "net-a",
+  "title": "Ağlar ve web · A",
+  "passages": [],
+  "questions": [
+    {
+      "id": "net-a-01",
+      "n": 1,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "Bir web isteği gönderilirken veri ağ yığınında yukarıdan aşağı inerken kapsülleme (encapsulation) yapılır. Kapsülleme ne demektir?",
+      "options": {
+        "A": "Her katman üstten gelen veriyi içine bakmadan yük olarak alır, önüne kendi başlığını ekler",
+        "B": "Her katman üstten gelen veriyi açıp kendi biçimine çevirir ve önceki başlıkları atar",
+        "C": "Veri yalnızca en alt katmanda bir kez paketlenir; üstteki katmanlar başlık eklemez",
+        "D": "Kapsülleme verinin şifrelenmesidir; yoldaki cihazlar içeriği okuyamasın diye yapılır",
+        "E": "Başlıkları yalnızca uç cihazlar okur; yoldaki router'lar ve switch'ler hiçbir başlığa bakmaz"
+      },
+      "answer": "A",
+      "tags": [
+        "net.layers"
+      ],
+      "explain": {
+        "short": "Kapsülleme, her katmanın üstten gelen veriyi kapalı bir yük gibi alıp önüne yalnızca kendi işine yarayan başlığı eklemesidir.",
+        "why": "Ayşe bir mektubu zarfa koyar, kargo şirketi zarfı bir koliye, koliyi de bir konteynere yerleştirir. Her aşama yalnızca kendi etiketini yapıştırır ve içerideki zarfı açmaz. Ağda da HTTP mesajı TCP segmentinin, segment IP paketinin, paket de Ethernet frame'inin yükü olur. Alıcı tarafta her katman kendi başlığını söküp kalanını üstteki katmana verir.",
+        "others": {
+          "B": "Katmanların birbirinin verisini yorumladığını sanmak; alt katman üst katmanın baytlarına dokunmaz, yalnızca önüne başlık ekler.",
+          "C": "Paketlemenin tek seferlik olduğunu sanmak; her katman kendi başlığını ekler, bu yüzden bir frame'de iç içe birkaç başlık görülür.",
+          "D": "Kapsüllemeyi şifrelemeyle karıştırmak; başlık eklemek içeriği gizlemez, şifreleme TLS gibi ayrı bir mekanizmanın işidir.",
+          "E": "Yoldaki cihazların başlık okumadığını sanmak; switch frame başlığındaki MAC adresine, router IP başlığındaki hedef adrese bakarak karar verir."
+        },
+        "tip": "Wireshark'ta bir paketi açtığında iç içe açılan her satır bir kapsülleme katmanıdır; dıştakini soymadan içtekine ulaşılmaz."
+      }
+    },
+    {
+      "id": "net-a-02",
+      "n": 2,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "TCP'nin UDP'den farklı olarak uygulamaya verdiği temel garanti hangisidir?",
+      "options": {
+        "A": "Baytlar alıcıya sırasıyla ve eksiksiz verilir; kaybolan parça yeniden gönderilir",
+        "B": "Her paket hedefe aynı ağda gönderilen bir UDP paketinden daha kısa sürede ulaşır",
+        "C": "Bağlantı boyunca uç noktalar arasında belirli bir bant genişliği ayrılır ve korunur",
+        "D": "Taşınan veri otomatik olarak şifrelenir, yoldaki cihazlar içeriği okuyamaz",
+        "E": "Bağlantıdaki bütün paketler hedefe her zaman aynı router'lar üzerinden aynı yolla gider"
+      },
+      "answer": "A",
+      "tags": [
+        "net.transport"
+      ],
+      "explain": {
+        "short": "TCP, uygulamaya sıralı ve eksiksiz bir bayt akışı sunar; kaybolanı yeniden gönderir, sırası bozulanı yeniden dizer.",
+        "why": "Mehmet bir kitabı sayfa sayfa kargoyla yolluyor: TCP numaralı sayfaları sayan, eksik sayfayı tekrar isteyen ve kitabı sırasıyla teslim eden bir kargo memurudur. UDP ise her sayfayı ayrı zarfla atar; kaybolursa ya da karışık gelirse bununla uygulama uğraşır. Bu garanti için TCP sequence number ve ACK kullanır. Ağ tamamen koparsa TCP de teslim edemez ama bunu uygulamaya hata olarak bildirir.",
+        "others": {
+          "B": "Güvenilirliği hızla karıştırmak; handshake ve yeniden gönderim yüzünden TCP çoğu zaman daha fazla gecikme ekler.",
+          "C": "TCP'yi telefon hattı gibi kaynak ayıran bir devre sanmak; internet paket anahtarlamalıdır, TCP bant genişliği ayırmaz.",
+          "D": "TCP ile TLS'i karıştırmak; TCP içeriği düz taşır, şifreleme TLS'in işidir.",
+          "E": "Sıralamanın aynı yoldan gitmekten geldiğini sanmak; paketler farklı yollardan gidebilir, sırayı alıcıdaki sequence number'lar kurar."
+        },
+        "tip": "UDP seçen bir uygulama, ihtiyaç duyduğu kadar güvenilirliği kendisi kurmak zorundadır; TCP seçen ise bunun bedelini gecikmeyle öder."
+      }
+    },
+    {
+      "id": "net-a-03",
+      "n": 3,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "Tarayıcıya `www.ornek.com` yazdığında DNS'in bu işteki görevi nedir?",
+      "options": {
+        "A": "Alan adını, bağlanılacak sunucunun IP adresine çevirmek",
+        "B": "Bilgisayarına ağa katılabilmesi için bir IP adresi atamak",
+        "C": "Bir IP adresini, aynı ağdaki cihazın MAC adresine çevirmek",
+        "D": "Paketlerin sunucuya hangi router'lardan geçeceğini seçmek",
+        "E": "Sunucuyla kurulan bağlantıyı şifreleyip kimliğini doğrulamak"
+      },
+      "answer": "A",
+      "tags": [
+        "net.dns"
+      ],
+      "explain": {
+        "short": "DNS, insanların hatırladığı alan adlarını bilgisayarların bağlanmak için ihtiyaç duyduğu IP adreslerine çevirir.",
+        "why": "Ayşe telefonunda 'Annem' kaydına dokunduğunda rehber onu bir numaraya çevirir; görüşmeyi telefon şebekesi kurar. DNS internetin rehberidir: `www.ornek.com` için bir IP adresi döner. Bağlantıyı kurmak, paketleri taşımak ve şifrelemek başka mekanizmaların işidir.",
+        "others": {
+          "B": "DNS'i DHCP ile karıştırmak; cihaza adres atayan DHCP'dir, DNS yalnızca ad sorgularını yanıtlar.",
+          "C": "DNS'i ARP ile karıştırmak; yerel ağda IP adresinden MAC adresini bulan ARP'tir.",
+          "D": "Ad çözümlemeyi routing ile karıştırmak; DNS hedef adresi söyler, o adrese giden yolu router'lar seçer.",
+          "E": "DNS'i TLS ile karıştırmak; sunucunun kimliğini sertifikayla doğrulayıp bağlantıyı şifreleyen TLS'tir."
+        },
+        "tip": "'Site açılmıyor' denince ilk sorulardan biri şudur: ad doğru IP'ye çözülüyor mu? Bunu IP ile doğrudan bağlanmayı deneyerek ayırabilirsin."
+      }
+    },
+    {
+      "id": "net-a-04",
+      "n": 4,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "IP adresi ile MAC adresinin rolleri hakkında hangisi doğrudur?",
+      "options": {
+        "A": "MAC adresi paketi internet boyunca hedefe taşır; IP adresi yalnızca yerel ağ içinde kullanılır",
+        "B": "IP adresi ağlar arası yönlendirmede, MAC adresi aynı ağdaki bir sonraki cihaza teslimde kullanılır",
+        "C": "İkisi aynı bilgiyi taşır; MAC adresi, IP adresinin ağ kartına yazılmış bir kopyasıdır",
+        "D": "MAC adresi cihazın coğrafi konumunu gösterir; router'lar paketin yönünü MAC adresinin ilk baytlarından seçer",
+        "E": "IP adresi cihaza üretim sırasında kazınır; MAC adresi ise cihazın bağlandığı ağa göre değişir"
+      },
+      "answer": "B",
+      "tags": [
+        "net.routing"
+      ],
+      "explain": {
+        "short": "IP adresi uçtan uca hedefi belirtir ve routing'e yön verir; MAC adresi yalnızca aynı ağ içindeki tek bir adımlık teslimde kullanılır.",
+        "why": "John İstanbul'dan Ankara'ya bir koli yolluyor. Kolinin üstündeki Ankara adresi yol boyunca değişmez; bu IP adresidir. Her aktarma noktasında ise koli 'şu kamyona yükle' diye bir sonraki araca verilir; o araç bilgisi MAC adresidir ve her aktarmada değişir. Router'lar IP adresine bakıp sonraki adımı seçer, o adıma teslim için yeni bir frame ve yeni MAC adresleri kullanır.",
+        "others": {
+          "A": "Rolleri ters çevirmek; MAC adresi router'ı geçmez, ağlar arasında taşınan IP başlığıdır.",
+          "C": "İki adresi aynı şeyin kopyası sanmak; biri ağ kartının yerel kimliği, öteki ağdaki konumu belirten mantıksal adrestir ve birbirinden türetilmez.",
+          "D": "MAC adresine konum bilgisi yüklemek; MAC adresinin ilk baytları üreticiyi gösterir, yerle ilgisi yoktur ve router'lar yönü IP adresine göre seçer.",
+          "E": "Hangisinin kalıcı olduğunu karıştırmak; MAC adresi ağ kartına üretimde verilir, IP adresi ise bağlanılan ağa göre atanır."
+        },
+        "tip": "Laptop'unu evden kafeye götürdüğünde IP adresin değişir, MAC adresin değişmez; bu tek gözlem iki adresin rolünü özetler."
+      }
+    },
+    {
+      "id": "net-a-05",
+      "n": 5,
+      "section": "net",
+      "level": 101,
+      "passage": null,
+      "stem": "Evdeki modem/router'da çalışan NAT (Network Address Translation) ne işe yarar?",
+      "options": {
+        "A": "Alan adlarını IP adreslerine çevirerek evdeki cihazların siteleri bulmasını sağlar",
+        "B": "Evdeki her cihaza internetten doğrudan erişilebilen, kendine ait ayrı bir public IP adresi atar ve yönetir",
+        "C": "Cihazların private adreslerini tek public IP'ye çevirir, yanıtları bir tabloyla doğru cihaza döndürür",
+        "D": "İnternetten gelen bütün trafiği şifreleyerek evdeki cihazları dinlenmeye karşı korur",
+        "E": "Paketleri sıkıştırarak evin internet bağlantısının bant genişliğini artırır"
+      },
+      "answer": "C",
+      "tags": [
+        "net.routing"
+      ],
+      "explain": {
+        "short": "NAT, içerideki cihazların private adreslerini router'ın tek public IP'sine çevirir ve hangi bağlantının kime ait olduğunu bir tabloda tutar.",
+        "why": "Bir apartmanın tek bir posta adresi var. Kapıcı Emre, dışarı giden her mektuba 'Daire 5' notunu kendi defterine yazar; yanıt geldiğinde deftere bakıp mektubu Daire 5'e çıkarır. NAT da giden paketin kaynak adresini ve portunu public IP ile kendi seçtiği bir porta çevirir, eşlemeyi tabloya yazar, dönen yanıtı bu tabloya göre doğru cihaza iletir. Böylece evdeki on cihaz tek public IP'yi paylaşır.",
+        "others": {
+          "A": "NAT'ı DNS ile karıştırmak; adları IP adresine çeviren DNS'tir, NAT yalnızca adresleri birbirine çevirir.",
+          "B": "NAT'ın tam tersini söylemek; NAT'ın varlık sebebi her cihaza ayrı public IP verilememesidir.",
+          "D": "Adres çevirisini şifrelemeyle karıştırmak; NAT paketin içeriğine dokunmaz, yalnızca adres ve port alanlarını değiştirir.",
+          "E": "NAT'a performans işlevi yüklemek; NAT veriyi sıkıştırmaz, bant genişliğini artırmaz."
+        },
+        "tip": "Bilgisayarında `192.168.x.x` gibi bir adres görüp bir siteye 'IP'n nedir' diye sorduğunda farklı bir adres görmen NAT'ın ta kendisidir."
+      }
+    },
+    {
+      "id": "net-a-06",
+      "n": 6,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "İstemci ile sunucu arasındaki RTT 100 ms. İstemci yeni bir TCP bağlantısı açıp kurulur kurulmaz küçük bir request gönderiyor. TLS yok, TCP Fast Open kullanılmıyor; paket kaybı ve sunucunun işlem süresi sıfır kabul ediliyor. Bağlantıyı açmaya başladığı andan itibaren yanıtın ilk baytı istemciye en erken ne zaman ulaşır?",
+      "options": {
+        "A": "50 ms",
+        "B": "100 ms",
+        "C": "150 ms",
+        "D": "200 ms",
+        "E": "250 ms"
+      },
+      "answer": "D",
+      "tags": [
+        "net.transport"
+      ],
+      "explain": {
+        "short": "Handshake'in SYN ve SYN-ACK'i bir RTT sürer, request son ACK ile birlikte yola çıkar ve request-response ikinci RTT'yi alır: toplam 200 ms.",
+        "why": "SYN 50 ms'de sunucuya varır, SYN-ACK 100 ms'de istemciye döner. İstemci üçüncü adım olan ACK'i gönderirken request'i de hemen arkasından yollayabilir; ACK'in karşıya varmasını beklemez. Request 150 ms'de sunucuya ulaşır, yanıt 200 ms'de istemcidedir. Ayşe'nin telefonda önce 'alo, duyuyor musun' 'duyuyorum' diye bir tur konuşması, sonra asıl soruyu sorup cevabı alması gibi: iki tur gidip gelme.",
+        "others": {
+          "A": "Yalnızca tek yön gecikmeyi saymak; yanıtın istemciye dönmesi için en az bir tam gidiş-dönüş gerekir.",
+          "B": "Handshake'i unutmak; bu yalnızca zaten açık bir bağlantıda request-response süresidir.",
+          "C": "Request'in sunucuya vardığı anı cevap sanmak; yanıtın istemciye dönmesi 50 ms daha sürer.",
+          "E": "İstemcinin request'i göndermeden önce kendi ACK'inin sunucuya varmasını beklediğini sanmak; ACK ile veri art arda gönderilebilir."
+        },
+        "tip": "Her yeni bağlantı en az bir RTT'lik tanışma bedeli öder; uzak sunuculara keep-alive ve connection reuse bu yüzden büyük fark yaratır."
+      }
+    },
+    {
+      "id": "net-a-07",
+      "n": 7,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "`api.ornek.com` için A kaydının TTL'i 3600 saniye. Zeynep'in ofisindeki resolver bu kaydı 09:20'de authoritative sunucudan alıp cache'liyor ve TTL'e kurallara uygun şekilde uyuyor. Ekip 10:00'da kaydı yeni bir IP adresine çeviriyor. Cihazlardaki yerel cache'leri yok sayarsan, bu resolver'ı kullananlar için ne olur?",
+      "options": {
+        "A": "10:00'dan itibaren yeni IP'yi alırlar; authoritative sunucu değişikliği resolver'lara bildirir",
+        "B": "11:00'e kadar eski IP'yi alırlar; TTL, kaydın değiştirildiği andan itibaren saymaya başlar",
+        "C": "10:20'ye kadar eski IP'yi alırlar; o saatten sonraki ilk sorguda resolver yeni IP'yi öğrenir",
+        "D": "Yaklaşık 48 saat eski IP'yi alırlar; DNS değişikliklerinin tüm internete yayılması bu kadar sürer",
+        "E": "Resolver yeniden başlatılana kadar eski IP'yi alırlar; cache'teki kayıt kendiliğinden düşmez"
+      },
+      "answer": "C",
+      "tags": [
+        "net.dns"
+      ],
+      "explain": {
+        "short": "TTL, resolver'ın kaydı cache'lediği andan itibaren sayılır: 09:20 + 1 saat = 10:20'ye kadar eski cevap verilebilir.",
+        "why": "Mehmet bir mağazanın açılış saatini öğrenip notuna 'bir saat geçerli' yazıyor. Mağaza saatini arada değiştirse de Mehmet notu bir saat dolana kadar kullanır, sonra tekrar sorar. Resolver da kaydı 09:20'de aldı ve bir saat boyunca authoritative sunucuya hiç sormadan cache'ten cevap verir. Süre dolunca gelen ilk sorguda yeniden sorar ve yeni IP'yi öğrenir.",
+        "others": {
+          "A": "DNS'in değişiklikleri ittiğini sanmak; resolver'lar çekerek çalışır, authoritative sunucu kimin neyi cache'lediğini bilmez.",
+          "B": "TTL'in değişiklik anında başladığını sanmak; saat resolver'ın kaydı aldığı anda, yani 09:20'de başlamıştır.",
+          "D": "Yaygın '48 saat yayılma' efsanesine güvenmek; gecikmeyi belirleyen sabit bir süre değil, cache'lerdeki TTL'dir.",
+          "E": "Cache'in süresiz olduğunu sanmak; TTL dolduğunda kayıt geçersiz sayılır ve yeniden sorulur."
+        },
+        "tip": "Bir kaydı değiştirirken en kötü durumda eski cevabın ne kadar yaşayacağını hesaplamak için o anki TTL'e bak; değişiklik ancak eski TTL dolunca her yere ulaşır.",
+        "clues": [
+          "09:20"
+        ]
+      }
+    },
+    {
+      "id": "net-a-08",
+      "n": 8,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Ayşe'nin laptop'u ev ağında `192.168.1.20` adresinde, ağ maskesi /24. Aynı ağdaki yazıcı `192.168.1.50`, default gateway (router) `192.168.1.1`. Laptop hem yazıcıya hem de internetteki `203.0.113.7` adresli sunucuya paket gönderiyor. İki durumda Ethernet frame'inin hedef MAC adresi ne olur?",
+      "options": {
+        "A": "İkisinde de router'ın MAC adresi; aynı ağdaki trafik de router üzerinden geçer",
+        "B": "Yazıcıda yazıcının MAC adresi; sunucuda ARP ile öğrenilen sunucunun kendi MAC adresi",
+        "C": "İkisinde de hedef MAC boş bırakılır; switch IP adresine bakarak frame'i doğru porta iletir",
+        "D": "Yazıcıda yazıcının MAC adresi; sunucuda broadcast adresi, sunucu kendisine geleni alır",
+        "E": "Yazıcıda yazıcının MAC adresi; sunucuda router'ın MAC adresi, hedef IP sunucununki kalır"
+      },
+      "answer": "E",
+      "tags": [
+        "net.routing",
+        "net.layers"
+      ],
+      "explain": {
+        "short": "Aynı ağdaki hedefe frame doğrudan hedefin MAC adresiyle, başka ağdaki hedefe ise default gateway'in MAC adresiyle gönderilir; IP başlığındaki hedef değişmez.",
+        "why": "Laptop önce ağ maskesine bakar: `192.168.1.50` kendi ağında, `203.0.113.7` değil. Yazıcı için ARP ile yazıcının MAC adresini bulur ve frame'i ona yollar. Sunucu için frame'i router'a adresler ama IP başlığına sunucunun adresini yazar. Can'ın apartmandaki komşusuna zarfı kapısına bırakması, başka şehre gidecek zarfı ise üstündeki adresi değiştirmeden postaneye vermesi gibi.",
+        "others": {
+          "A": "Her trafiğin router'dan geçtiğini sanmak; aynı ağdaki cihazlar birbirine doğrudan frame gönderir.",
+          "B": "ARP'nin internet boyunca çalıştığını sanmak; ARP yalnızca yerel ağda yanıt alır, uzaktaki sunucunun MAC adresi laptop için anlamsızdır.",
+          "C": "Switch'in IP adresine baktığını sanmak; switch frame'i hedef MAC adresine göre iletir, MAC boş bırakılamaz.",
+          "D": "Broadcast'in ağlar arasında yayıldığını sanmak; broadcast router'da durur, sunucuya hiç ulaşmaz."
+        },
+        "tip": "Başka ağdaki bir hedefe giden paketi yakalarsan hedef MAC olarak hep gateway'in adresini görürsün; 'gateway'in MAC'i yanlış' hatası bu yüzden internetin tamamını keser."
+      }
+    },
+    {
+      "id": "net-a-09",
+      "n": 9,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Can'ın gönderici programı bir TCP bağlantısına art arda iki ayrı `send` çağrısıyla önce `SIPARIS:42` sonra `SIPARIS:43` yazıyor. Alıcı tarafta Mehmet'in kodu her `recv` çağrısından dönen veriyi ayrı ve tam bir mesaj sayıyor. Bu varsayım hakkında hangisi doğrudur?",
+      "options": {
+        "A": "Doğrudur; TCP her `send` çağrısını ayrı bir paketle taşır ve alıcıya aynı sınırlarla verir",
+        "B": "Yanlıştır; TCP bir bayt akışıdır, tek `recv` iki mesajı birleşik ya da bir mesajı yarım getirebilir",
+        "C": "Yalnızca paket kaybı olursa bozulur; kayıp yoksa her `recv` çağrısı tam olarak bir `send`'e karşılık gelir",
+        "D": "Yanlıştır; TCP mesajların sırasını korumaz, bu yüzden `SIPARIS:43` önce okunabilir",
+        "E": "Yalnızca mesajlar 1500 bayttan büyükse bozulur; küçük mesajlar her zaman tek parça gelir"
+      },
+      "answer": "B",
+      "tags": [
+        "net.transport"
+      ],
+      "explain": {
+        "short": "TCP mesaj değil bayt akışı taşır; `send` çağrılarının sınırları alıcıya ulaşmaz.",
+        "why": "Zeynep bir hortumla kovaya önce bir bardak su, sonra bir bardak daha döküyor; kovadan bakan kişi suyun hangi bardaktan geldiğini ayıramaz. TCP de baytları sıralı bir akış olarak verir: gönderici küçük yazmaları birleştirebilir, alıcının buffer'ı o an ne kadar doluysa `recv` o kadarını döndürür. Mesaj sınırını uygulamanın kendisi işaretlemelidir.",
+        "others": {
+          "A": "`send` çağrısını bir pakete eşlemek; TCP yazmaları birleştirip bölebilir, sınır bilgisi hiçbir başlıkta taşınmaz.",
+          "C": "Bölünmenin yalnızca kayıptan geldiğini sanmak; kayıpsız bir ağda da küçük yazmalar birleştirilir ya da alıcı bunları tek okumada alır.",
+          "D": "Doğru sonuca yanlış sebeple varmak; TCP sırayı kesinlikle korur, sorun sıra değil sınırdır.",
+          "E": "Sorunu yalnızca büyük mesajlara bağlamak; küçük mesajlar da birleşik gelebilir, boyut eşiği bir garanti değildir."
+        },
+        "tip": "TCP üzerine kendi protokolünü kuruyorsan her mesajın başına uzunluk alanı koy ya da net bir ayırıcı kullan; testte görünmeyen bu hata yük altında ortaya çıkar."
+      }
+    },
+    {
+      "id": "net-a-10",
+      "n": 10,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Cache'i tamamen boş bir recursive resolver, `www.ornek.org` adını ilk kez çözüyor. Resolver hangi sunuculara hangi sırayla sorar?",
+      "options": {
+        "A": "Önce `.org` sunucusuna, o bilmezse root sunucusuna, en son `ornek.org` sunucusuna",
+        "B": "Önce root sunucusuna, sonra `.org` sunucusuna, en son `ornek.org`'un authoritative sunucusuna",
+        "C": "Doğrudan `ornek.org`'un authoritative sunucusuna; o sunucunun adresini alan adının kendisinden hesaplar",
+        "D": "Yalnızca root sunucusuna; root bütün alan adlarının IP adreslerini tutar ve doğrudan verir",
+        "E": "Doğrudan `www.ornek.org` sunucusunun kendisine; web sunucusu kendi IP adresini bildirir"
+      },
+      "answer": "B",
+      "tags": [
+        "net.dns"
+      ],
+      "explain": {
+        "short": "Çözümleme hiyerarşinin tepesinden başlar: root `.org` sunucularını, `.org` da `ornek.org`'un authoritative sunucularını gösterir, cevabı o verir.",
+        "why": "Elif büyük bir şirkette birini arıyor: santral ona ilgili binanın numarasını, bina santrali kat sekreterinin numarasını, sekreter de kişinin dahili numarasını verir. Root ve TLD sunucuları cevabı bilmez, yalnızca bir sonraki adımı gösteren yönlendirmeler (referral) döner. Resolver bu zinciri izler ve sonuçları cache'ler; bir sonraki `.org` sorgusunda root'a hiç uğramaz.",
+        "others": {
+          "A": "Hiyerarşiyi tersten kurmak; resolver `.org` sunucusunun adresini zaten root'tan öğrenir, cache boşken ona doğrudan gidemez.",
+          "C": "Sunucu adresinin addan türetilebildiğini sanmak; alan adı ile IP arasında hesaplanabilir bir ilişki yoktur, bu bilgi ancak sorularak öğrenilir.",
+          "D": "Root'u dev bir rehber sanmak; root yalnızca TLD sunucularını bilir, milyonlarca kaydı tutmaz.",
+          "E": "Tavuk-yumurta sorununu görmemek; web sunucusuna ulaşmak için zaten onun IP adresini bilmek gerekir."
+        },
+        "tip": "`dig +trace` komutu bu zinciri adım adım gösterir; bir alan adı neden çözülmüyor diye bakarken hangi halkanın koptuğunu böyle bulursun."
+      }
+    },
+    {
+      "id": "net-a-11",
+      "n": 11,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Bir router'ın routing tablosunda şu satırlar var: `10.0.0.0/8 → R1`, `10.1.0.0/16 → R2`, `10.1.2.0/24 → R3`, `0.0.0.0/0 → R4`. Hedef adresi `10.1.3.7` olan bir paket hangi yöne gönderilir?",
+      "options": {
+        "A": "R1; tabloda hedefle eşleşen ilk satır seçilir",
+        "B": "R3; hedefe bakılmaksızın en uzun prefix'li satır seçilir",
+        "C": "R4; tam eşleşen satır olmadığı için default route kullanılır",
+        "D": "Hiçbir yere; tam eşleşen satır olmadığı için paket düşürülür",
+        "E": "R2; eşleşenler içinde en uzun prefix'li olan seçilir"
+      },
+      "answer": "E",
+      "tags": [
+        "net.routing"
+      ],
+      "explain": {
+        "short": "`10.1.3.7`, /8 ve /16 satırlarına uyar ama `10.1.2.0/24`'e uymaz; eşleşenler arasında en uzun prefix /16 olduğu için R2 seçilir.",
+        "why": "Router longest prefix match kuralını kullanır: hedefi kapsayan satırlar arasından en dar, yani en ayrıntılı olanı seçer. Emre bir kargoyu dağıtırken önce 'Türkiye' kutusuna değil, 'Ankara, Çankaya' kutusuna bakar; ama mahallesi listede yoksa 'Çankaya'da kalır. Burada `10.1.2.0/24` yalnızca `10.1.2.x` adreslerini kapsar, `10.1.3.7` onun dışındadır. Default route yalnızca başka hiçbir satır eşleşmezse kullanılır.",
+        "others": {
+          "A": "Tabloyu yukarıdan aşağı ilk eşleşmeyle okumak; satırların sırası değil prefix uzunluğu belirleyicidir.",
+          "B": "En uzun prefix'i hedefi kapsayıp kapsamadığına bakmadan seçmek; /24 satırı `10.1.3.7`'yi kapsamaz.",
+          "C": "Default route'u 'tam eşleşme yoksa' kuralı sanmak; prefix eşleşmesi kısmi olabilir ve /16 zaten eşleşiyor.",
+          "D": "Routing'in tam adres eşleşmesi aradığını sanmak; satırlar tek adresleri değil adres bloklarını temsil eder."
+        },
+        "tip": "Bir alt ağa yanlışlıkla daha uzun bir prefix eklemek, o bloğun trafiğini sessizce başka yöne çeker; route değişikliklerinde hangi adreslerin kapsandığını hesapla.",
+        "clues": [
+          "10.1.3.7"
+        ]
+      }
+    },
+    {
+      "id": "net-a-12",
+      "n": 12,
+      "section": "net",
+      "level": 201,
+      "passage": null,
+      "stem": "Zeynep kablolu ağda HTTP/1.1 ile gönderilen bir HTTPS isteğini taşıyan frame'i Wireshark'ta açıyor; TLS anahtarlarını Wireshark'a verdiği için şifreli içerik de çözülüyor. Başlıklar dıştan içe hangi sırayla görünür?",
+      "options": {
+        "A": "TLS, Ethernet, IP, TCP, HTTP",
+        "B": "Ethernet, IP, TCP, TLS, HTTP",
+        "C": "Ethernet, TCP, IP, TLS, HTTP",
+        "D": "HTTP, TLS, TCP, IP, Ethernet",
+        "E": "Ethernet, IP, TLS, TCP, HTTP"
+      },
+      "answer": "B",
+      "tags": [
+        "net.layers"
+      ],
+      "explain": {
+        "short": "En dışta yerel ağ teslimini yapan Ethernet, onun içinde IP, onun içinde TCP, TCP'nin taşıdığı TLS kaydı ve en içte TLS'in şifrelediği HTTP mesajı vardır.",
+        "why": "Kapsüllemede üstteki her katmanın verisi alttakinin yükü olur, bu yüzden dıştan içe gitmek yığında aşağıdan yukarı çıkmaktır. Kablodan önce frame okunur, router'ların baktığı IP başlığı ondan sonra gelir, uç makinedeki uygulamaya giden bayt akışını TCP taşır. TLS bu akışın üzerinde çalışır ve HTTP'yi şifreler. Ayşe'nin konteynerden koliyi, koliden zarfı, zarftan mühürlü mektubu çıkarması gibi.",
+        "others": {
+          "A": "Güvenliğin her şeyi sardığını sanmak; TLS yalnızca uygulama verisini şifreler, IP ve TCP başlıkları açık kalır ki yoldaki cihazlar paketi taşıyabilsin.",
+          "C": "TCP ile IP'nin yerini karıştırmak; TCP segmenti IP paketinin içinde taşınır, router'lar TCP'yi açmadan IP başlığına bakar.",
+          "D": "Yığının çizim sırasını kapsülleme sırası sanmak; en dışta en alttaki katman olur, HTTP en içtedir.",
+          "E": "TLS'i TCP'nin altına koymak; TLS'in sıralı ve güvenilir bir akışa ihtiyacı vardır, o akışı TCP sağlar."
+        },
+        "tip": "TLS'in IP ve TCP başlıklarını şifrelemediğini akılda tut: HTTPS kullansan da yoldaki biri kimin kiminle hangi sıklıkta konuştuğunu görebilir."
+      }
+    },
+    {
+      "id": "net-a-13",
+      "n": 13,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Emre, 1 Gbit/s'lik bir hat üzerinden RTT'si 100 ms olan uzak bir sunucuya tek bir TCP bağlantısıyla büyük bir dosya kopyalıyor. Alıcının receive window'u 64 KB'ta sabit (window scaling kapalı), paket kaybı yok. Aktarım hızı yaklaşık ne olur ve neden?",
+      "options": {
+        "A": "Yaklaşık 0,5 Mbit/s; gönderici saniyede bir pencere dolusu veri yollayabilir",
+        "B": "Yaklaşık 2,6 Mbit/s; bir pencerenin gidip onayının dönmesi iki RTT sürer",
+        "C": "Yaklaşık 5 Mbit/s; her RTT'de en fazla bir pencere onaysız veri yolda olabilir",
+        "D": "Yaklaşık 10 Mbit/s; pencere tek yön gecikmesi olan her 50 ms'de bir yenilenir",
+        "E": "Yaklaşık 1 Gbit/s; kayıp olmadığı sürece TCP hattın kapasitesinin tamamını kullanır"
+      },
+      "answer": "C",
+      "tags": [
+        "net.transport"
+      ],
+      "explain": {
+        "short": "Gönderici onay gelmeden en fazla bir pencere yollayabilir ve onay bir RTT sonra gelir: 64 KB / 0,1 s ≈ 640 KB/s ≈ 5 Mbit/s.",
+        "why": "Flow control, göndericinin onaylanmamış veri miktarını alıcının ilan ettiği pencereyle sınırlar. Pencere dolunca gönderici durur ve ilk onayın dönmesini, yani bir RTT'yi bekler. Bu yüzden hız hattın kapasitesine değil pencere/RTT oranına takılır. John'un tek el arabasıyla 100 metrelik yolda kum taşıması gibi: yol ne kadar geniş olursa olsun, her gidiş-dönüşte bir araba dolusu taşınır.",
+        "others": {
+          "A": "Pencereyi saniyelik bir kota sanmak; pencere her saniye değil her RTT'de yenilenir.",
+          "B": "RTT'yi tek yön gecikme sanıp ikiyle çarpmak; RTT zaten verinin gidişini ve onayın dönüşünü kapsar.",
+          "D": "Onayın beklenmesini atlamak; gönderici pencereyi yeniden doldurmak için verinin gidip onayın dönmesini, yani tam bir RTT'yi bekler.",
+          "E": "Kayıpsızlığı tam hız sanmak; kayıp olmasa bile küçük pencere ve uzun RTT hattı boş bekletir."
+        },
+        "tip": "Uzak bir veri merkezine kopyalama beklenenden çok yavaşsa bant genişliği × RTT hesabını yap; pencere bu değerden küçükse hattı büyütmek hiçbir şey kazandırmaz.",
+        "clues": [
+          "64 KB",
+          "100 ms"
+        ]
+      }
+    },
+    {
+      "id": "net-a-14",
+      "n": 14,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Priya'nın sunucusu uzak bir makineye büyük bir yedek dosyası gönderiyor. Alıcı makine hızlı ve receive buffer'ı neredeyse boş. Yoldaki bir router'ın kuyruğu dolup paket düşürmeye başlıyor ve gönderici kısa süre sonra hızını belirgin şekilde düşürüyor. Bu yavaşlamayı hangi mekanizma, neye bakarak yapıyor?",
+      "options": {
+        "A": "Congestion control; kayıpları tıkanıklık işareti sayıp congestion window'u küçültüyor",
+        "B": "Flow control; alıcı receive window'u küçülterek göndericiyi bilerek frenliyor",
+        "C": "Router göndericiye doğrudan 'yavaşla' mesajı yolluyor ve gönderici hızını bu mesaja göre ayarlıyor",
+        "D": "IP katmanı kaybolan paketleri fark edip sonraki paketleri daha seyrek gönderiyor",
+        "E": "TCP hızı hiç değiştirmiyor; yavaşlayan uygulamanın kendi `send` çağrılarıdır"
+      },
+      "answer": "A",
+      "tags": [
+        "net.transport"
+      ],
+      "explain": {
+        "short": "Alıcı rahat olduğuna göre fren alıcıdan değil ağdan gelir: TCP'nin congestion control'ü kayıpları tıkanıklık sinyali sayar ve congestion window'u küçültür.",
+        "why": "TCP'de iki ayrı fren vardır. Flow control alıcıyı korur: alıcı 'buffer'ım doluyor' diye pencereyi küçültür. Congestion control ağı korur: gönderici kayıp ya da artan gecikme gibi dolaylı işaretlerden yolun tıkandığını çıkarır ve kendi congestion window'unu küçültür. Gönderici her an bu ikisinden küçük olanı kadar onaysız veri yollar. Otoyolda trafik sıkışınca Can'ın, gideceği yerdeki otoparkın boş olmasına rağmen yavaşlaması gibi.",
+        "others": {
+          "B": "Flow control ile congestion control'ü karıştırmak; alıcının buffer'ı boşken onun pencereyi küçültmesi için bir sebep yok.",
+          "C": "Router'ların göndericiyi aktif olarak yönettiğini sanmak; router genellikle yalnızca paketi düşürür ya da işaretler, sonucu çıkarmak göndericiye kalır.",
+          "D": "Hız ayarını IP katmanına yüklemek; IP kayıpları fark etmez ve yeniden gönderim ya da hız kontrolü yapmaz.",
+          "E": "TCP'nin hızı kendi ayarlamadığını sanmak; uygulama aynı hızda yazmaya çalışsa da TCP'nin gönderimi pencereyle sınırlanır, `send` bu yüzden bloklanır."
+        },
+        "tip": "Bir aktarım yavaşken alıcının penceresi büyükse darboğaz ağdadır; alıcının penceresi sıfıra iniyorsa darboğaz alıcı uygulamadır. Bu ayrım hangi tarafı inceleyeceğini söyler.",
+        "clues": [
+          "receive buffer'ı neredeyse boş"
+        ]
+      }
+    },
+    {
+      "id": "net-a-15",
+      "n": 15,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Bir A kaydının TTL'i 86400 saniyeydi (bir gün). Can, sunucu taşıma günü sabah TTL'i 60 saniyeye indirdi ve beş dakika sonra kaydı yeni IP adresine çevirdi. Authoritative sunucuların hepsinin değişikliği birkaç saniyede aldığı doğrulandı. Buna rağmen bazı kullanıcılar ertesi güne kadar eski sunucuya gitti. En olası sebep nedir?",
+      "options": {
+        "A": "60 saniyelik TTL çok kısa olduğu için resolver'lar bu değeri reddedip bir günlük varsayılan TTL kullandı",
+        "B": "Resolver'lar kaydı daha önce bir günlük TTL ile cache'lemişti; yeni TTL'i ancak o süre dolunca öğrendiler",
+        "C": "TTL ve IP değişikliği ayrı ayrı yapıldığı için resolver'lar iki güncellemeyi birleştiremeyip eskisinde kaldı",
+        "D": "Authoritative sunucular yeni IP'yi yalnızca daha önce hiç sorgu yapmamış resolver'lara veriyor",
+        "E": "Kullanıcıların tarayıcıları IP adresini süresiz saklıyor; TTL yalnızca resolver'ları etkiliyor"
+      },
+      "answer": "B",
+      "tags": [
+        "net.dns"
+      ],
+      "explain": {
+        "short": "TTL, cache'lenen kaydın içinde gelir; sabah bir günlük TTL ile cache'lenmiş kayıt, TTL'in 60'a indiğinden haberi olmadan bir gün yaşar.",
+        "why": "Resolver'lar TTL'i ayrı bir duyuru olarak almaz, kaydı çektiklerinde kaydın parçası olarak alır. Taşımadan bir saat önce kaydı çeken bir resolver, onu 24 saat boyunca bir daha sormadan kullanır. Ayşe'nin bir yıllık abonelik dergisi gibi: dergi aylık yayına geçse bile Ayşe'nin elindeki sözleşme dolana kadar eski düzen sürer. Doğru sıra, TTL'i en az eski TTL kadar önce düşürmek, sonra IP'yi değiştirmektir.",
+        "others": {
+          "A": "Kısa TTL'in reddedildiğini sanmak; bazı resolver'lar alt sınır koysa da bu saniyeler ya da dakikalar mertebesindedir, bir güne çıkarılmaz.",
+          "C": "Kayıt güncellemelerinin birleştirilmesi gerektiğini sanmak; resolver her sorguda kaydın o anki tam hâlini alır.",
+          "D": "Authoritative sunucunun soranı hatırladığını sanmak; authoritative sunucu herkese aynı güncel cevabı verir, eski cevabı cache tutar.",
+          "E": "Tarayıcı cache'ini süresiz sanmak; tarayıcılar ve işletim sistemleri DNS cevaplarını kısa süre tutar ve TTL'i aşmaz."
+        },
+        "tip": "Taşıma planı yaparken TTL'i en az eski TTL süresi kadar önceden düşür, taşıma bitip her şey oturunca yeniden yükselt.",
+        "clues": [
+          "86400 saniyeydi",
+          "beş dakika sonra"
+        ]
+      }
+    },
+    {
+      "id": "net-a-16",
+      "n": 16,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Elif, `rapor.ornek.com` kaydını eklemeden önce merak edip ofis bilgisayarından sorguladı ve 'böyle bir ad yok' (NXDOMAIN) cevabı aldı. Hemen ardından kaydı ekledi. Telefonundan mobil veriyle sorgulayınca kayıt geliyor, ama ofisteki resolver bir süredir hâlâ 'yok' diyor. Sebep nedir?",
+      "options": {
+        "A": "Ofisteki resolver 'yok' cevabını da cache'ledi; bu negatif kayıt dolana kadar tekrar sormuyor",
+        "B": "Yeni eklenen kayıt, kendi TTL süresi dolmadan hiçbir resolver tarafından görülemez",
+        "C": "Ofisteki resolver, authoritative sunucudan yeni kayıt için bir bildirim gelmesini bekliyor",
+        "D": "Mobil operatör, kaydı authoritative sunucudan bağımsız olarak kendi DNS'ine önceden eklemiş",
+        "E": "Yeni alt alan adları, üst alan adı olan `ornek.com`'un TTL'i dolana kadar hiçbir yerde çözülemez"
+      },
+      "answer": "A",
+      "tags": [
+        "net.dns"
+      ],
+      "explain": {
+        "short": "Resolver'lar 'böyle bir ad yok' cevabını da belirli bir süre cache'ler (negative caching); Elif'in erken sorgusu bu negatif kaydı ofis resolver'ına yerleştirdi.",
+        "why": "Kayıt eklenmeden yapılan sorgu, ofis resolver'ına 'bu ad yok' bilgisini öğretti. Resolver bu bilgiyi zone'un ayarlarında belirlenen negatif cache süresi boyunca saklar ve authoritative sunucuya tekrar sormaz. Mobil operatörün resolver'ı bu adı daha önce hiç sormadığı için doğrudan güncel cevabı aldı. Mehmet'in bir kitapçıya 'bu kitap var mı' diye sorup 'yok' cevabını alması, kitap ertesi gün raflara gelse de Mehmet'in bir süre tekrar sormaması gibi.",
+        "others": {
+          "B": "TTL'i bir bekleme süresi sanmak; TTL yalnızca cache'te kalma süresidir, kaydı daha önce görmemiş bir resolver onu hemen alır.",
+          "C": "DNS'in değişiklikleri ittiğini sanmak; resolver'lar bildirim almaz, cache süresi dolunca tekrar sorar.",
+          "D": "Farklı sonucun operatörden kaynaklandığını varsaymak; mobil resolver da aynı authoritative sunucuya sorar, fark yalnızca cache geçmişindedir.",
+          "E": "Üst alanın TTL'inin alt kayıtları bloke ettiğini sanmak; her kayıt kendi cache durumuna göre çözülür, telefonun cevap alması bunu zaten çürütür."
+        },
+        "tip": "Yeni bir ad yayına alınmadan önce onu 'var mı' diye sorgulamak, kendi resolver'ında bir süre görünmez olmasına yol açabilir; kontrolü authoritative sunucuya doğrudan sorarak yap.",
+        "clues": [
+          "eklemeden önce"
+        ]
+      }
+    },
+    {
+      "id": "net-a-17",
+      "n": 17,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Mehmet evdeki laptop'unda bir web sunucusu çalıştırıyor. Laptop internetteki sitelere sorunsuz bağlanıyor. Başka şehirdeki John, Mehmet'in modeminin public IP adresine bağlanmayı denediğinde bağlantı hiç kurulamıyor. Modemde port yönlendirme (port forwarding) ayarı yok. En olası sebep nedir?",
+      "options": {
+        "A": "Public IP adresleri yalnızca giden trafik için kullanılabilir, dışarıdan gelen bağlantıları kabul edemez",
+        "B": "John'un paketleri laptop'un MAC adresini taşımadığı için internette yolunu kaybediyor",
+        "C": "Modem John'un paketlerini laptop'a iletiyor ama laptop'un yanıtları NAT'tan dışarı çıkamıyor",
+        "D": "Laptop'un private IP adresi sık değiştiği için John'un elindeki public adres artık geçersiz",
+        "E": "NAT tablosunda bu bağlantı için kayıt yok; modem gelen paketi hangi cihaza vereceğini bilemiyor"
+      },
+      "answer": "E",
+      "tags": [
+        "net.routing"
+      ],
+      "explain": {
+        "short": "NAT eşlemeleri içeriden başlatılan bağlantılarla oluşur; dışarıdan gelen ilk paket için tabloda kayıt olmadığından modem onu hiçbir cihaza iletmez.",
+        "why": "Laptop bir siteye bağlandığında modem 'bu public port şu cihazın şu portu' diye bir kayıt açar ve dönen yanıtları buna göre dağıtır. John'un paketi ise içeriden başlatılmış hiçbir bağlantıya ait değildir. Modemin arkasında birçok cihaz olabileceği için paketi kime vereceğini bilemez ve düşürür. Apartman kapıcısı Emre'nin, hangi daireye ait olduğu yazmayan bir mektubu dağıtamaması gibi; port forwarding kapıcıya 'bu tür mektuplar Daire 5'e' demektir.",
+        "others": {
+          "A": "Public IP'nin tek yönlü olduğunu sanmak; public IP gelen bağlantıyı alabilir, onu içerideki doğru cihaza ulaştıracak eşleme eksiktir.",
+          "B": "MAC adresinin internette taşındığını sanmak; John'un MAC adresinden haberi olması gerekmez, MAC'i yalnızca son adımda modem belirler.",
+          "C": "Sorunu dönüş yolunda aramak; paket daha laptop'a hiç ulaşmaz, düşen gelen paketin kendisidir.",
+          "D": "Private adres değişimini sebep sanmak; John zaten public adrese bağlanıyor, private adres sabit olsa da kural olmadan paket iletilmez."
+        },
+        "tip": "Ev ya da ofis ağındaki bir servisi dışarı açmak için ya port forwarding kuralı gerekir ya da cihazın dışarıya kendisi bağlanıp hattı açık tuttuğu bir tünel; uzaktan erişim araçlarının çoğu ikincisini kullanır.",
+        "clues": [
+          "port yönlendirme (port forwarding) ayarı yok"
+        ]
+      }
+    },
+    {
+      "id": "net-a-18",
+      "n": 18,
+      "section": "net",
+      "level": 301,
+      "passage": null,
+      "stem": "Şirket, çalışanların trafiğini yeni bir VPN tünelinden geçirmeye başladı; tünel her paketin önüne ek başlıklar koyuyor. O günden beri SSH oturumu açılıyor ve kısa komutlar çalışıyor, ama uzun bir dosya listesi ya da büyük web sayfaları yarıda takılıp kalıyor. Yoldaki bir firewall bütün ICMP mesajlarını engelliyor. En olası sebep nedir?",
+      "options": {
+        "A": "Şifreleme büyük paketlerin çözülmesini yavaşlatıyor ve bağlantı bu yüzden zaman aşımına düşüyor",
+        "B": "TCP tünelin içinde handshake'i tamamlayamıyor, bu yüzden büyük miktarda veri hiçbir zaman gönderilemiyor",
+        "C": "Ek başlıklarla büyüyen paketler MTU'yu aşıyor; 'çok büyük' uyarısı ICMP olduğundan göndericiye ulaşmıyor",
+        "D": "VPN IP adreslerini değiştirdiği için büyük yanıtlar yanlış MAC adresine gönderilip kayboluyor",
+        "E": "Firewall büyük paketleri saldırı sayıp düşürüyor, küçük paketlerin geçmesine izin veriyor"
+      },
+      "answer": "C",
+      "tags": [
+        "net.layers"
+      ],
+      "explain": {
+        "short": "Kapsülleme paketleri büyütür; hattın taşıyabileceği boyutu aşan paket düşer ve göndericiye bunu söyleyecek ICMP mesajı engellendiği için gönderici boyutu hiç küçültmez.",
+        "why": "Kısa komutların paketleri küçüktür, tünel başlıkları eklense de sınırın altında kalır. Büyük yanıtlarda paketler tam boyuttadır; tünel başlığı eklenince sınırı aşarlar. Normalde yoldaki router 'bu paket çok büyük, küçült' diye bir ICMP mesajı döner ve gönderici ayarını yapar. Firewall bu mesajı yuttuğunda gönderici aynı büyük paketi tekrar tekrar yollar, bağlantı açık görünür ama akmaz. Zeynep'in kapıdan geçmeyen bir dolabı tekrar tekrar itmesi, ama kapıdaki kişinin 'sökerek getir' diye seslendiğini hiç duymaması gibi.",
+        "others": {
+          "A": "Sorunu şifreleme maliyetine bağlamak; şifreleme yavaşlatsa bile sayfaları sonsuza kadar takılı bırakmaz, bu davranış boyuta bağlı bir kaybı gösterir.",
+          "B": "Handshake'in bozulduğunu sanmak; SSH oturumu açıldığına göre handshake sorunsuz tamamlanıyor.",
+          "D": "MAC adresini sorunun parçası sanmak; MAC her adımda yeniden belirlenir ve paket boyutuna göre değişmez.",
+          "E": "Firewall'un boyuta göre bilerek filtrelediğini varsaymak; burada engellenen paketin kendisi değil, boyut sorununu bildirecek ICMP mesajıdır."
+        },
+        "tip": "'Bağlanıyor ama büyük veride takılıyor' belirtisi gördüğünde önce MTU'yu ve ICMP'nin engellenip engellenmediğini kontrol et; ICMP'yi topyekün kapatmak bu yüzden kötü bir alışkanlıktır.",
+        "clues": [
+          "bütün ICMP mesajlarını engelliyor",
+          "ek başlıklar"
+        ]
+      }
+    },
+    {
+      "id": "net-a-19",
+      "n": 19,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Zeynep'in ekibi bir sesli görüşme uygulaması yapıyor. Kısıtlar: ağızdan kulağa gecikme 150 ms'yi geçmemeli; ses her 20 ms'de bir küçük paket olarak üretiliyor; kullanıcılar %1-2 paket kaybında duyulan hafif cızırtıyı kabul ediyor, ama konuşmanın donup sonra hızlanarak yetişmesini kabul etmiyor; kullanıcıların çoğu kayıplı mobil ağlarda. Ses verisini taşımak için en uygun karar hangisidir?",
+      "options": {
+        "A": "TCP kullanmak ve Nagle algoritmasını kapatmak; paketler beklemeden gider, kayıplar da telafi edilir",
+        "B": "TCP kullanmak ve receive buffer'ı büyütmek; kayıp anında gelen ses buffer'da beklerken kaybolmaz",
+        "C": "UDP kullanmak ama her kayıp paketi gelene kadar yeniden istemek, sırası bozulmasın diye sonrakileri bekletmek",
+        "D": "UDP kullanmak; geç kalan ya da kaybolan paketi yeniden istemeden atlayıp kısa bir jitter buffer ile oynatmak",
+        "E": "Her 20 ms'lik ses parçasını ayrı bir HTTP isteğiyle göndermek; böylece her parça birbirinden bağımsız olur"
+      },
+      "answer": "D",
+      "tags": [
+        "net.transport"
+      ],
+      "explain": {
+        "short": "Gerçek zamanlı seste geç gelen paket kayıp paketten farksızdır; UDP ile kaybı atlayıp küçük bir jitter buffer kullanmak donmayı önler ve gecikme bütçesini korur.",
+        "why": "TCP bir paketi kaybedince sonraki paketleri elinde tutup kayıp olan yeniden gelene kadar uygulamaya vermez (head-of-line blocking). Kayıplı bir mobil ağda bu, bir RTT'den uzun duraklamalar ve ardından hızlanan ses demektir; tam da kabul edilmeyen durum. UDP'de her paket bağımsız teslim edilir; uygulama kaybı kısa bir cızırtı ya da tahmini bir parçayla geçiştirir. Jitter buffer ise paketlerin düzensiz varışını birkaç on milisaniyelik bekletmeyle düzeltir. Telefonda Ayşe bir kelimeyi kaçırınca konuşma durmaz, cümle akmaya devam eder.",
+        "others": {
+          "A": "Nagle'ı kapatmanın her şeyi çözdüğünü sanmak; Nagle gönderimdeki birleştirmeyi kaldırır ama kayıptan sonraki head-of-line blocking yerinde kalır.",
+          "B": "Daha büyük buffer'ın gecikmeye iyi geleceğini sanmak; buffer büyüdükçe bekleme artar, donma ve gecikme sorunu büyür.",
+          "C": "UDP üzerinde TCP'yi yeniden yazmak; her kaybı bekleyip sırayı zorlamak aynı donmayı geri getirir.",
+          "E": "Bağımsızlığı HTTP isteğiyle sağlamaya çalışmak; her istek altta yine TCP ve başlık maliyeti taşır, 20 ms'de bir istek gecikme bütçesini aşar."
+        },
+        "tip": "Bir verinin 'geç gelirse işe yaramaz' olduğunu fark ettiğin an güvenilir teslim yerine zamanında teslimi seçmelisin; canlı ses, görüntü ve oyun durumu bunun tipik örnekleridir.",
+        "clues": [
+          "donup sonra hızlanarak yetişmesini kabul etmiyor"
+        ]
+      }
+    },
+    {
+      "id": "net-a-20",
+      "n": 20,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir ödeme servisinin 400 pod'u her request'te veritabanının adını (`db.ic.ornek`) DNS ile çözüyor; toplam saniyede yaklaşık 60 bin sorgu tek bir merkezi resolver kümesine gidiyor. Yoğun saatlerde resolver'da timeout'lar başlıyor ve request latency'sinde ani sıçramalar oluyor. Kaydın TTL'i 30 saniye; veritabanı failover olduğunda kayıt yeni IP'ye çevriliyor ve servislerin bunu 1 dakika içinde izlemesi gerekiyor. En uygun karar hangisidir?",
+      "options": {
+        "A": "Veritabanının IP adresini konfigürasyona sabit yazıp bu ad için DNS'i tamamen devreden çıkarmak",
+        "B": "Kaydın TTL'ini 0 yapmak; böylece her sorgu her zaman veritabanının en güncel IP adresini döndürür",
+        "C": "Kaydın TTL'ini bir güne çıkarmak; böylece merkezi resolver'a giden sorgu sayısı belirgin şekilde düşer",
+        "D": "Her node'a TTL'e uyan yerel bir caching resolver koyup sorguların büyük kısmını orada yanıtlamak",
+        "E": "Uygulamadaki DNS timeout süresini 5 saniyeden 30 saniyeye çıkarıp timeout hatalarını azaltmak"
+      },
+      "answer": "D",
+      "tags": [
+        "net.dns"
+      ],
+      "explain": {
+        "short": "Yerel cache, aynı adın her request'te ağ üzerinden sorulmasını keser; TTL'e uyduğu için failover en geç 30 saniyede izlenir.",
+        "why": "Sorun, sonucu 30 saniye boyunca değişmeyecek bir sorunun saniyede on binlerce kez uzaktaki bir resolver'a sorulmasıdır. Her node'daki yerel cache bu adı en fazla TTL'de bir kez sorar; merkezi resolver'ın yükü kat kat düşer, sorgular yerelde mikrosaniyeler içinde yanıtlanır. TTL'e uyulduğu için failover'dan sonra yeni IP en geç 30 saniyede görülür, bu da 1 dakikalık kısıtın içindedir. Can'ın her mesai başında yemekhaneyi arayıp menüyü sorması yerine, sabah asılan menüye bakması gibi.",
+        "others": {
+          "A": "Yükü kaldırmak için failover'ı feda etmek; sabit IP ile servisler yeni veritabanını hiç görmez, 1 dakika kısıtı çiğnenir.",
+          "B": "Daha kısa TTL'i daha iyi sanmak; TTL 0 cache'i tamamen kapatır, sorun olan yükü daha da artırır.",
+          "C": "Yalnızca yükü düşünüp failover kısıtını unutmak; bir günlük TTL ile servisler yeni IP'yi bir güne kadar görmeyebilir.",
+          "E": "Belirtiyi sebep sanmak; timeout'u uzatmak hatayı azaltmaz, yalnızca latency sıçramalarını daha da büyütür."
+        },
+        "tip": "Bir bağımlılık çağrısı her request'te tekrar ediyorsa önce sonucu ne kadar süre değişmez diye sor; o süre kadar yakında cache'lemek çoğu zaman en ucuz ölçekleme adımıdır.",
+        "clues": [
+          "her request'te",
+          "TTL'i 30 saniye"
+        ]
+      }
+    },
+    {
+      "id": "net-a-21",
+      "n": 21,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir şirketin 300 sunucusu private bir subnet'te ve internete tek bir public IP'ye sahip NAT gateway üzerinden çıkıyor. Sunucuların hepsi aynı dış ödeme API'sine (tek IP, tek port) her işlem için yeni bir TCP bağlantısı açıp işlem bitince kapatıyor. Yoğun saatlerde bazı yeni bağlantılar kurulamıyor; NAT gateway'in CPU ve bant genişliği kullanımı düşük. API sağlayıcı yalnızca bu tek public IP'yi allowlist'te tutuyor ve yeni IP eklemiyor. En uygun karar hangisidir?",
+      "options": {
+        "A": "NAT gateway'i işlemcisi ve belleği daha güçlü bir makineye taşıyıp daha çok bağlantı kaldırmasını sağlamak",
+        "B": "Dış hattın bant genişliğini iki katına çıkarıp yoğun saatlerde bağlantıların daha hızlı tamamlanmasını sağlamak",
+        "C": "NAT gateway'e ikinci bir public IP ekleyip giden bağlantıları iki adres arasında dağıtmak",
+        "D": "Bağlantıları TCP yerine UDP üzerinden kurarak NAT tablosunda bağlantı başına kayıt tutulmasını önlemek",
+        "E": "Sunuculara connection pooling ve keep-alive ekleyip açık bağlantıları işlemler arasında yeniden kullanmak"
+      },
+      "answer": "E",
+      "tags": [
+        "net.routing"
+      ],
+      "explain": {
+        "short": "Hedef IP, hedef port ve public IP sabit olduğu için her bağlantıyı ayıran tek şey NAT'ın seçtiği kaynak port; bu portlar biter. Bağlantıları yeniden kullanmak tüketimi kökten azaltır.",
+        "why": "NAT her bağlantıya public IP üzerinde ayrı bir kaynak port verir ve kapanan bağlantının kaydını bir süre daha tutar. Aynı hedefe giden bağlantılar için kullanılabilecek port sayısı sınırlıdır; saniyede binlerce kısa ömürlü bağlantı bu havuzu tüketir, CPU ise boştadır. Allowlist yeni IP eklemeyi yasakladığı için çözüm daha az port tüketmektir: birkaç yüz kalıcı bağlantı binlerce işlemi taşıyabilir. Ayrıca her işlemde handshake maliyeti de ortadan kalkar. Priya'nın her mektup için yeni bir posta kutusu kiralamak yerine tek kutuyu tekrar tekrar kullanması gibi.",
+        "others": {
+          "A": "Darboğazı işlem gücü sanmak; CPU zaten düşük, tükenen şey port gibi sayılabilir bir kaynaktır.",
+          "B": "Darboğazı bant genişliği sanmak; kullanım düşük ve sorun verinin miktarı değil bağlantıların sayısıdır.",
+          "C": "Teknik olarak işe yarayacak ama kısıtı çiğneyen yolu seçmek; API sağlayıcı ikinci IP'yi allowlist'e almıyor, o adresten gelen istekler reddedilir.",
+          "D": "UDP'nin NAT kaydı gerektirmediğini sanmak; NAT UDP akışları için de port eşlemesi tutar, ayrıca API TCP üzerinden çalışıyor."
+        },
+        "tip": "NAT arkasındaki bir servis 'ara sıra bağlanamıyor' ve kaynaklar boştaysa önce aynı hedefe giden eşzamanlı ve yeni kapanmış bağlantı sayısına bak; bağlantı havuzu çoğu zaman tek satırlık bir ayarla bu sorunu bitirir.",
+        "clues": [
+          "tek IP, tek port",
+          "yeni IP eklemiyor"
+        ]
+      }
+    },
+    {
+      "id": "net-a-22",
+      "n": 22,
+      "section": "net",
+      "level": 401,
+      "passage": null,
+      "stem": "Bir saha uygulaması teknisyenlerin 500 MB'a varan videolarını sunucuya yüklüyor. Telefonlar sık sık Wi-Fi ile hücresel ağ arasında geçiş yapıyor ve her geçişte cihazın IP adresi değişiyor; o anda yükleme kopuyor ve en baştan başlıyor. Kısıt: müşterilerin kurumsal ağlarındaki proxy'ler yalnızca TCP üzerinden HTTPS geçiriyor, yani taşıma protokolü değiştirilemiyor. En uygun karar hangisidir?",
+      "options": {
+        "A": "TCP keep-alive süresini uzatıp bağlantının ağ geçişi sırasında açık kalmasını sağlamak",
+        "B": "Telefonun MAC adresini sabitleyip sunucunun cihazı geçişten sonra tanımaya devam etmesini sağlamak",
+        "C": "Sunucunun DNS kaydının TTL'ini düşürüp istemcinin geçişten sonra sunucuyu daha hızlı bulmasını sağlamak",
+        "D": "Dosyayı parçalara bölüp sunucunun aldığı son parçayı kaydetmesini, kopunca oradan devam etmeyi sağlamak",
+        "E": "TCP receive window'u büyütüp geçiş süresince gönderilen veriyi sunucu tarafında buffer'da bekletmek"
+      },
+      "answer": "D",
+      "tags": [
+        "net.layers",
+        "net.transport"
+      ],
+      "explain": {
+        "short": "TCP bağlantısı iki ucun IP adresi ve portuyla tanımlanır; IP değişince eski bağlantı geri gelmez, bu yüzden kopmaya dayanıklılık bir üst katmanda, uygulamada kurulmalıdır.",
+        "why": "Sunucu için bağlantı, istemcinin IP ve portu ile kendi IP ve portundan oluşan dörtlüdür. Telefonun IP'si değişince yeni paketler bu dörtlüye uymaz; hiçbir TCP ayarı eski bağlantıyı kurtaramaz. Alt katman bu garantiyi veremiyorsa onu üst katman verir: dosya parçalara bölünür, sunucu hangi parçaya kadar aldığını saklar, istemci yeni bağlantıyla oradan devam eder. Elif'in uzun bir kitabı okurken araya ayraç koyması gibi; ışık kesilip geri gelince baştan değil ayraçtan devam eder.",
+        "others": {
+          "A": "Bağlantının yalnızca boşta kaldığı için koptuğunu sanmak; keep-alive boştaki bağlantıyı yoklar, değişen IP adresini düzeltemez.",
+          "B": "MAC adresinin uçtan uca kimlik olduğunu sanmak; MAC yalnızca yerel ağda görünür, sunucu onu hiç görmez.",
+          "C": "Sorunu sunucuyu bulmakta sanmak; sunucunun adresi değişmedi, değişen istemcinin adresi.",
+          "E": "Daha büyük buffer'ın kopukluğu örteceğini sanmak; bağlantı tamamen bittiğinde buffer'daki veri de onunla birlikte gider."
+        },
+        "tip": "Mobil istemcilerde ağ değişimini istisna değil olağan durum say; büyük yüklemeleri baştan devam ettirilebilir (resumable) tasarla.",
+        "clues": [
+          "IP adresi değişiyor",
+          "taşıma protokolü değiştirilemiyor"
+        ]
+      }
+    }
+  ]
+}
